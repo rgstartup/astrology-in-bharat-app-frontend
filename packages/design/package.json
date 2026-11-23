@@ -9,12 +9,14 @@
     "./styles/**"
   ],
   "exports": {
-    "./tailwind": "./src/shadcn/tailwind.config.ts",
     "./tokens": "./src/themes/bharat/index.ts",
     "./themes": "./src/themes/index.ts",
     "./themes/bharat": "./src/themes/bharat/index.ts",
     "./themes/vedic": "./src/themes/vedic/index.ts",
     "./themes/*": "./src/themes/*/index.ts",
+    "./themes/bharat.css": "./src/themes/bharat.css",
+    "./themes/vedic.css": "./src/themes/vedic.css",
+    "./themes/*.css": "./src/themes/*.css",
     "./styles": {
       "types": "./styles/index.d.ts",
       "default": "./styles/index.css"
