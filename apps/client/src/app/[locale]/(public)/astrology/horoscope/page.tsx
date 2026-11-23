@@ -5,7 +5,6 @@ import { useRouter, Link } from "@/i18n/navigation";
 import { clientAPI } from "@/actions";
 import { useLanguageStore, horoscopeTranslations } from "@/store/languageStore";
 import { ZodiacSignsData } from "@/components/features/services/zodiac";
-import HeroComponent from "./hero.component";
 import ZodiacGrid from "./zodiac-grid.component";
 import HoroscopeSidebar from "./horoscope-sidebar.component";
 import HoroscopeSeoContent from "./horoscope-seo-content.component";
