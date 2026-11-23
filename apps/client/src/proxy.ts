@@ -30,7 +30,7 @@ function withI18nCookies(response: NextResponse, request: NextRequest) {
   return response;
 }
 
-const PROTECTED_ROUTES = ["/client", "/dashboard", "/consultation"];
+const PROTECTED_ROUTES = ["/client", "/my-account", "/consultation"];
 const isProtectedRoute = (pathname: string) =>
   PROTECTED_ROUTES.some((prefix) => pathname.startsWith(prefix));
 

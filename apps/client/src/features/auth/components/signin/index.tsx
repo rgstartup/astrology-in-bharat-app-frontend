@@ -32,7 +32,7 @@ interface SignInFormInputs {
 const SignInForm: React.FC = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const callback_url = searchParams.get("callback_url") || "/dashboard";
+  const callback_url = searchParams.get("callback_url") || "/my-account";
   const init = useAuthStore((state) => state.init);
 
   const t = useTranslations("Auth");
@@ -241,7 +241,7 @@ const SignInForm: React.FC = () => {
           <Link
             href={withCallbackUrl(
               PATHS.REGISTER,
-              callback_url !== "/dashboard" ? callback_url : undefined,
+              callback_url !== "/my-account" ? callback_url : undefined,
             )}
             className="font-bold text-orange hover:text-[#EA580C] underline-offset-2 hover:underline transition-colors"
           >

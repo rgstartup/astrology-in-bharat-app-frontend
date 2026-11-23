@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Wallet, X } from "@repo/design/lucide";
-import { WalletRechargeForm } from "@/features/dashboard";
+import { WalletRechargeForm } from "@/features/account";
 
 export interface InsufficientFundsStepProps {
   currentBalance: number;

@@ -46,7 +46,7 @@ export const OtpVerification: React.FC<OtpVerificationProps> = ({
   onResend,
   onVerify,
   onSuccess,
-  redirectUrl = "/dashboard",
+  redirectUrl = "/my-account",
   initialCountdown = 60,
 }) => {
   const router = useRouter();

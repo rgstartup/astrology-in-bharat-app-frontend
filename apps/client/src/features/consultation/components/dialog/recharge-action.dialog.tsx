@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { WalletRechargeModal } from "@/features/dashboard/wallet";
+import { WalletRechargeModal } from "@/features/account/wallet";
 import type { ChatPausedPayload } from "@/realtime/types/chat";
 
 interface RoomPausedDialogProps {
