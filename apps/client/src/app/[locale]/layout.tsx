@@ -16,7 +16,6 @@ import { RealtimeProvider } from "@/realtime/socket.provider";
 import NotificationProvider from "@/providers/NotificationProvider";
 import { SmoothScroll } from "@repo/design/components";
 import { Toaster } from "@repo/design/shadcn";
-import PlatformReviewModal from "@/components/features/reviews";
 import { ConsultationPrepHost } from "@/features/consultation-prep";
 import { ConsultationPrepProvider } from "@/features/consultation-prep/stores/consultationPrepStore";
 import { ConsultationRequestStateProvider } from "@/features/consultation-prep/stores/consultation-request-state.store";
@@ -73,7 +72,6 @@ export default async function LocaleLayout({ children, params }: Props) {
                   <ConsultationPrepProvider>
                     <ConsultationRequestStateProvider>
                       <SmoothScroll>{children}</SmoothScroll>
-                      <PlatformReviewModal />
                       <ConsultationPrepHost />
                       <ConsultationTrackerHost />
                     </ConsultationRequestStateProvider>

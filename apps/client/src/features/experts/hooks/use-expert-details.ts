@@ -14,7 +14,6 @@ export const useExpertDetails = (
   initialAvailable: boolean = false,
   initialBusy: boolean = false,
 ) => {
-  const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<
@@ -51,8 +50,6 @@ export const useExpertDetails = (
   };
 
   return {
-    isReviewModalOpen,
-    setIsReviewModalOpen,
     selectedVideo,
     setSelectedVideo,
     selectedImage,

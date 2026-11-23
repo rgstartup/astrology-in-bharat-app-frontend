@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import ReviewModal from "@/components/features/reviews/";
 import ExpertProfileCard from "./expert-profile-card";
 import ExpertContentSection from "./expert-content-section.component";
 import ExpertMediaModals from "./expert-media-modals.component";
@@ -29,8 +28,6 @@ export default function ExpertDetailsClient({ expert }: { expert: IExpert }) {
     (expert as any).userId || (expert as any).user_id || (expert as any).user?.id || "";
 
   const {
-    isReviewModalOpen,
-    setIsReviewModalOpen,
     selectedVideo,
     setSelectedVideo,
     selectedImage,
@@ -87,12 +84,6 @@ export default function ExpertDetailsClient({ expert }: { expert: IExpert }) {
           </div>
         </div>
       </div>
-
-      <ReviewModal
-        isOpen={isReviewModalOpen}
-        onClose={() => setIsReviewModalOpen(false)}
-        onSubmit={() => setIsReviewModalOpen(false)}
-      />
 
       <ExpertMediaModals
         expertName={expertName}

@@ -142,10 +142,6 @@ function ProfileTabPanel({
           }}
           userPhone={user?.phone}
           userName={user?.name}
-          reviewModalOpen={profileLogic.reviewModalOpen}
-          onCloseReviewModal={() => profileLogic.setReviewModalOpen(false)}
-          onOpenReviewModal={profileLogic.handleOpenReviewModal}
-          onReviewSubmit={profileLogic.handleReviewSubmit}
         />
       );
     case "reports":

@@ -7,7 +7,6 @@ import { useLanguageStore } from "@/store/languageStore";
 import { profileTranslations } from "@/lib/translations/profile";
 import { cancelMyOrder } from "@/libs/api-profile";
 import { toast } from "@repo/design/shadcn";
-import ReviewModal from "../../ui/modals/ReviewModal";
 import { SkeletonPulse as Skeleton } from "@repo/design/shadcn";
 
 const NextLink = Link as any;
@@ -24,10 +23,6 @@ interface OrdersTabProps {
   onReportIssue: (order: any) => void;
   userPhone?: string;
   userName?: string;
-  reviewModalOpen: boolean;
-  onCloseReviewModal: () => void;
-  onOpenReviewModal: (merchantId: any, orderId: any) => void;
-  onReviewSubmit: (data: any) => void;
   hasMore?: boolean;
   loadingMore?: boolean;
   onLoadMore?: () => void;
@@ -56,12 +51,10 @@ function OrderStatusBadge({ status, t }: { status?: string; t: any }) {
 function MerchantGroupView({
   group,
   order,
-  onOpenReviewModal,
   t,
 }: {
   group: any;
   order: any;
-  onOpenReviewModal: (merchantId: any, orderId: any) => void;
   t: any;
 }) {
   const isDelivered = group.status?.toLowerCase() === "delivered";
@@ -139,17 +132,9 @@ function MerchantGroupView({
                     {t.qty}: {item.quantity || 1}
                   </span>
                   {order.status?.toLowerCase() === "delivered" && (
-                    <button
-                      onClick={() =>
-                        onOpenReviewModal(
-                          order.merchantId || group.merchant_id,
-                          order.id,
-                        )
-                      }
-                      className="text-orange font-black text-xs no-underline hover:underline bg-transparent border-0 p-0 cursor-pointer"
-                    >
-                      {t.writeReview}
-                    </button>
+                    <span className="text-gray-400 text-xs font-medium">
+                      Reviewed
+                    </span>
                   )}
                 </div>
               </div>
@@ -316,10 +301,6 @@ const OrdersTab: React.FC<OrdersTabProps> = ({
   onReportIssue,
   userPhone,
   userName,
-  reviewModalOpen,
-  onCloseReviewModal,
-  onOpenReviewModal,
-  onReviewSubmit,
   hasMore,
   loadingMore,
   onLoadMore,
@@ -548,7 +529,6 @@ const OrdersTab: React.FC<OrdersTabProps> = ({
                                     key={group.merchant_id || gIdx}
                                     group={group}
                                     order={order}
-                                    onOpenReviewModal={onOpenReviewModal}
                                     t={t}
                                   />
                                 ),
@@ -801,12 +781,6 @@ const OrdersTab: React.FC<OrdersTabProps> = ({
           </div>
         )}
       </div>
-
-      <ReviewModal
-        isOpen={reviewModalOpen}
-        onClose={onCloseReviewModal}
-        onSubmit={onReviewSubmit}
-      />
 
       <CancelOrderModal
         isOpen={cancelModalOpen}
