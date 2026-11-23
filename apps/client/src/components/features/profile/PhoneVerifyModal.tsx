@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from '@repo/ui';
-import { api as http } from '@/actions';
+import { clientAPI } from '@/actions';
 import { getErrorMessage } from "@repo/lib";
 
 interface PhoneVerifyModalProps {
@@ -39,12 +39,12 @@ const PhoneVerifyModal: React.FC<PhoneVerifyModalProps> = ({ isOpen, onClose, ph
         setLoading(true);
         setError('');
         setSuccessMsg('');
-        const [res, err] = await http.post<any>('/client/profile/phone/send-otp', { phone });
+        const result = await clientAPI.post<any>('/client/profile/phone/send-otp', { phone });
 
-        if (err) {
-            setError(getErrorMessage(err) || 'Failed to send OTP.');
+        if (!result.ok) {
+            setError(getErrorMessage(result.error) || 'Failed to send OTP.');
         } else {
-            setSuccessMsg(res?.message || 'OTP sent successfully!');
+            setSuccessMsg(result.data?.message || 'OTP sent successfully!');
             setStep(2);
         }
         setLoading(false);
@@ -58,12 +58,12 @@ const PhoneVerifyModal: React.FC<PhoneVerifyModalProps> = ({ isOpen, onClose, ph
         setLoading(true);
         setError('');
         setSuccessMsg('');
-        const [res, err] = await http.post<any>('/client/profile/phone/verify-otp', { phone, code: otp });
+        const result = await clientAPI.post<any>('/client/profile/phone/verify-otp', { phone, code: otp });
 
-        if (err) {
-            setError(getErrorMessage(err) || 'Verification failed. Incorrect OTP.');
+        if (!result.ok) {
+            setError(getErrorMessage(result.error) || 'Verification failed. Incorrect OTP.');
         } else {
-            setSuccessMsg(res?.message || 'Phone verified successfully!');
+            setSuccessMsg(result.data?.message || 'Phone verified successfully!');
             setTimeout(() => {
                 onSuccess();
             }, 1500);

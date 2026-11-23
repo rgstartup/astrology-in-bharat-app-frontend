@@ -96,7 +96,8 @@ export const useProfileBaseLogic = () => {
     const loadProfile = useCallback(async () => {
         try {
             setProfileLoading(true);
-            const [data, profileErr] = await getClientProfile();
+            const profileResult = await getClientProfile();
+            const data = profileResult.ok ? profileResult.data : null;
             if (data) {
                 setProfileData({
                     ...data,
@@ -111,7 +112,7 @@ export const useProfileBaseLogic = () => {
             }
         } catch (error: any) {
             console.error("❌ Error loading profile:", error);
-            if (error.status !== 404) {
+            if (error?.status !== 404) {
                 toast.error("Failed to load profile data");
             }
         } finally {
@@ -132,10 +133,10 @@ export const useProfileBaseLogic = () => {
 
         try {
             setSavingSections((prev) => ({ ...prev, personal: true }));
-            const [uploadResult, uploadErr] = await uploadClientDocument(file);
+            const uploadResult = await uploadClientDocument(file);
 
-            if (uploadResult && (uploadResult as any).url) {
-                const imageUrl = (uploadResult as any).url;
+            if (uploadResult.ok && uploadResult.data && (uploadResult.data as any).url) {
+                const imageUrl = (uploadResult.data as any).url;
                 setProfileData((prev) => ({ ...prev, profile_picture: imageUrl }));
                 setImagePreview(imageUrl);
                 updateUser({ avatar: imageUrl, profile_picture: imageUrl });
@@ -287,15 +288,15 @@ export const useProfileBaseLogic = () => {
 
             let savedData: any;
             try {
-                const [updateRes, updateErr] = await updateClientProfile(payload);
-                if (updateErr) throw updateErr;
-                savedData = updateRes;
+                const updateResult = await updateClientProfile(payload);
+                if (!updateResult.ok) throw updateResult.error;
+                savedData = updateResult.data;
             } catch (err: any) {
                 const status = err?.status ?? err?.response?.status;
                 if (status === 404) {
-                    const [createRes, createErr] = await createClientProfile(payload);
-                    if (createErr) throw createErr;
-                    savedData = createRes;
+                    const createResult = await createClientProfile(payload);
+                    if (!createResult.ok) throw createResult.error;
+                    savedData = createResult.data;
                 } else {
                     throw err;
                 }

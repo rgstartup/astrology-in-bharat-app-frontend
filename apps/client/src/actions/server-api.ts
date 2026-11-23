@@ -30,3 +30,6 @@ export const serverAPI = createExpertApiEnvelopeInstance({
     }
   },
 });
+
+// Backward-compatible alias for shop route (not migrated) and other consumers
+export const apiV2Server = serverAPI;

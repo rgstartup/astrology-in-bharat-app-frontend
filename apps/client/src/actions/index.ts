@@ -21,3 +21,7 @@ export const clientAPI = createExpertApiEnvelopeInstance({
   },
   credentials: "include",
 });
+
+// Backward-compatible aliases for shop route (not migrated) and proxy.ts
+export const api = clientAPI;
+export const apiV2 = clientAPI;

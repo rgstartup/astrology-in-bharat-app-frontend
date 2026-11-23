@@ -77,7 +77,7 @@ export function useDashboardOverview() {
       const lat = (u as any)?.latitude || "28.6139";
       const lon = (u as any)?.longitude || "77.2090";
 
-      const [res, err] = await fetchBirthAstrologyDetails({
+      const result = await fetchBirthAstrologyDetails({
         datetime,
         lat,
         lon,
@@ -85,14 +85,14 @@ export function useDashboardOverview() {
 
       if (!isMounted) return;
 
-      if (err || !res) {
+      if (!result.ok || !result.data) {
         setAstrologyDetails({
           birthDate: u.date_of_birth,
           birthTime: u.time_of_birth,
           birthPlace: u.place_of_birth,
         });
       } else {
-        const d = res?.data || res;
+        const d = (result.data as any)?.data || result.data;
         setAstrologyDetails({
           sunSign: d?.soorya_rasi?.name || d?.sun_sign || "Aries",
           moonSign: d?.chandra_rasi?.name || d?.moon_sign || "Taurus",
@@ -127,13 +127,13 @@ export function useDashboardOverview() {
     let isMounted = true;
     const checkActiveConsultation = async () => {
       setIsLoadingConsultation(true);
-      const [res, err] = await fetchActiveClientConsultation();
+      const result = await fetchActiveClientConsultation();
       if (!isMounted) return;
 
-      if (err || !res) {
+      if (!result.ok || !result.data) {
         setActiveConsultation(null);
       } else {
-        const session = res?.data ?? res;
+        const session = (result.data as any)?.data ?? result.data;
         if (session && (session.status === "active" || session.status === "pending")) {
           setActiveConsultation(session);
         } else {

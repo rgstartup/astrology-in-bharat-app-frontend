@@ -125,15 +125,15 @@ export default function UserDisputeChatModal({
       setLoading(true);
 
       // 1. Fetch Dispute Status for persistent banner after refresh
-      const [response, disputeErr] = await getDisputeById(disputeId);
+      const disputeResult = await getDisputeById(disputeId);
       const disputeData =
-        (response as any)?.data || (response as any)?.dispute || response;
+        (disputeResult.ok ? disputeResult.data : null) as any;
 
       // 2. Fetch Messages
-      const [data, msgsErr] = await getDisputeMessages(disputeId);
-      let msgs: Message[] = Array.isArray(data)
-        ? data
-        : (data as any)?.messages || (data as any)?.data || [];
+      const msgsResult = await getDisputeMessages(disputeId);
+      let msgs: Message[] = Array.isArray(msgsResult.ok ? msgsResult.data : null)
+        ? (msgsResult.data as any)
+        : (msgsResult.ok ? ((msgsResult.data as any)?.messages || (msgsResult.data as any)?.data || []) : []);
 
       if (
         disputeData?.status === "close_requested" ||
@@ -168,10 +168,11 @@ export default function UserDisputeChatModal({
 
     try {
       setLoading(true);
-      const [msgData, sendErr] = await sendDisputeMessage(disputeId, {
+      const result = await sendDisputeMessage(disputeId, {
         message: newMessage,
       });
 
+      const msgData = result.ok ? result.data : null;
       if (msgData && (msgData as any).id) {
         setMessages((prev) => [...prev, msgData as Message]);
       } else {
@@ -197,17 +198,18 @@ export default function UserDisputeChatModal({
 
     try {
       setUploading(true);
-      const [uploadRes, uploadErr] = await uploadClientDocument(file);
+      const uploadResult = await uploadClientDocument(file);
 
-      if (uploadRes && (uploadRes as any).url) {
+      if (uploadResult.ok && uploadResult.data && (uploadResult.data as any).url) {
         const attachmentType = file.type.startsWith("image")
           ? "image"
           : "document";
-        const [msgData, sendErr] = await sendDisputeMessage(disputeId, {
-          attachmentUrl: (uploadRes as any).url,
+        const msgResult = await sendDisputeMessage(disputeId, {
+          attachmentUrl: (uploadResult.data as any).url,
           attachmentType,
         });
 
+        const msgData = msgResult.ok ? msgResult.data : null;
         if (msgData && (msgData as any).id) {
           setMessages((prev) => [...prev, msgData as Message]);
         } else {

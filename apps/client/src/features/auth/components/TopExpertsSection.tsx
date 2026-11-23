@@ -6,7 +6,7 @@ import { IExpert } from "@repo/lib";
 import { usePresenceStore } from "@/store/presenceStore";
 import { useExpertPresence } from "@/hooks/useExpertPresence";
 import { toExpertStatus } from "@/realtime/types/presence";
-import { api } from "@/actions";
+import { clientAPI } from "@/actions";
 import { formatSpecializationsString } from "@/utils/expert-utils";
 import { Skeleton } from "@repo/design/shadcn";
 
@@ -47,24 +47,24 @@ const TopExpertsSection: React.FC = () => {
   useEffect(() => {
     const fetchTopExperts = async () => {
       setLoading(true);
-      const [res, error] = await api
+      const result = await clientAPI
         .get<IExpert[]>("/expert/account/top-rated?limit=3")
         .finally(() => setLoading(false));
 
-      if (error || !res) {
+      if (!result.ok || !result.data) {
         console.warn(
           "⚠️ Failed to fetch top experts, using dummy data.",
-          error,
+          result.error,
         );
         return;
       }
 
-      setExperts(res);
+      setExperts(result.data);
 
       // Join presence rooms so the dots live-update (backend fans out room-only).
       const presenceStore = usePresenceStore.getState();
       presenceStore.batchSetExpertStatus(
-        res.map((item) => ({
+        result.data.map((item) => ({
           expertId: Number(item.id),
           status: toExpertStatus(
             item.status ?? item.isAvailableForConsultation ?? item.is_available,
@@ -72,7 +72,7 @@ const TopExpertsSection: React.FC = () => {
           lastSeenAt: item.lastSeenAt ?? item.last_seen_at ?? null,
         })),
       );
-      presenceStore.subscribeManyToExperts(res.map((item) => Number(item.id)));
+      presenceStore.subscribeManyToExperts(result.data.map((item) => Number(item.id)));
     };
 
     fetchTopExperts();

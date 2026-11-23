@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { apiV2, API_ROUTES } from "@/actions";
+import { clientAPI, API_ROUTES } from "@/actions";
 import { getMeAction, getWalletBalanceAction } from "@/actions/auth";
 import { useConsultationRoomStore } from "@/features/consultation/stores/consultation-room.store";
 import { endConsultation } from "@/realtime/topics/consultation";
@@ -148,7 +148,7 @@ export const authStore = create<AuthState>()(
         }
 
         try {
-          await apiV2.post(API_ROUTES.AUTH.LOGOUT);
+          await clientAPI.post(API_ROUTES.AUTH.LOGOUT);
         } catch {
           // ignore
         }

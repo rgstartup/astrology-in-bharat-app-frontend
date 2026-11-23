@@ -39,14 +39,15 @@ export function usePersonalHoroscope(
     setIsLoading(true);
     setError(null);
 
-    const [res, err] = await fetchDailyHoroscope(effectiveSign, lang);
+    const result = await fetchDailyHoroscope(effectiveSign, lang);
+    const res = result.ok ? (result.data as any) : null;
 
-    if (err || !res?.data) {
+    if (!res?.data) {
       setData({
         ...DEFAULT_HOROSCOPE_DATA,
         sign: effectiveSign,
       });
-      setError(err);
+      setError(result.ok ? null : result.error);
       setIsLoading(false);
       return;
     }

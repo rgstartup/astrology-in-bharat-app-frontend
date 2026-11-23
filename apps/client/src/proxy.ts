@@ -64,7 +64,7 @@ const inflightRefreshes = new Map<string, Promise<RefreshOutcome>>();
  */
 async function performRefresh(refreshToken: string): Promise<RefreshOutcome> {
   try {
-    const [data, error] = await api
+    const result = await api
       .extend({
         headers: {
           Cookie: `${AUTH_COOKIE_NAMES.REFRESH_TOKEN}=${refreshToken}`,
@@ -74,6 +74,9 @@ async function performRefresh(refreshToken: string): Promise<RefreshOutcome> {
         accessToken: string;
         refreshToken: string;
       }>(API_ROUTES.AUTH.REFRESH, { refreshToken });
+
+    const data = result.ok ? result.data : null;
+    const error = result.ok ? null : result.error;
 
     if (error || !data?.accessToken || !data.refreshToken) {
       return { ok: false, error, data };

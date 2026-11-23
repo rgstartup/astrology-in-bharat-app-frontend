@@ -197,10 +197,11 @@ export const RecommendedExperts: React.FC = () => {
     let isMounted = true;
     const loadExperts = async () => {
       setIsLoading(true);
-      const [res, err] = await fetchRecommendedExperts(4, "rating");
+      const result = await fetchRecommendedExperts(4, "rating");
       if (!isMounted) return;
 
-      if (!err && res?.data && Array.isArray(res.data) && res.data.length > 0) {
+      const res = result.ok ? (result.data as any) : null;
+      if (res?.data && Array.isArray(res.data) && res.data.length > 0) {
         const store = usePresenceStore.getState();
         store.batchSetExpertStatus(
           res.data.map((item: any) => ({

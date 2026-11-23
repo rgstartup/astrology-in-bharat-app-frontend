@@ -111,7 +111,8 @@ export function useWalletTransactions() {
     if (!result.ok || !result.data) {
       return;
     }
-    useAuthStore.getState().updateBalance(result.data.balance);
+    const data = result.data as any;
+    useAuthStore.getState().updateBalance(data.balance);
   }, []);
 
   useEffect(() => {

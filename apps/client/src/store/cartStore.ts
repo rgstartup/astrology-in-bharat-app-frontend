@@ -55,14 +55,15 @@ export const cartStore = create<CartState>((set, get) => ({
 
     set({ isLoading: true });
 
-    const [res, error] = await CartService.getCart().finally(() =>
+    const result = await CartService.getCart().finally(() =>
       set({ isLoading: false }),
     );
 
-    if (error || !res) {
-      console.error("Failed to fetch cart:", error);
+    if (!result.ok || !result.data) {
+      console.error("Failed to fetch cart:", result.error);
       return;
     }
+    const res = result.data as any;
     const rawItems = res.items ? res.items : [];
     const { count, total } = calculateTotals(rawItems);
     set({ cartItems: rawItems, cartCount: count, cartTotal: total });
@@ -78,8 +79,8 @@ export const cartStore = create<CartState>((set, get) => ({
 
     set({ isLoading: true });
     try {
-      const [_, error] = await CartService.addToCart(productId, quantity);
-      if (error) throw error;
+      const result = await CartService.addToCart(productId, quantity);
+      if (!result.ok) throw result.error;
 
       toast.success("Added to cart! Click to view", {
         onClick: () => (window.location.href = "/cart"),
@@ -118,12 +119,12 @@ export const cartStore = create<CartState>((set, get) => ({
 
     debounceTimeouts[productId] = setTimeout(async () => {
       try {
-        const [res, error] = await CartService.updateQuantity(
+        const result = await CartService.updateQuantity(
           productId,
           quantity,
         );
 
-        if (error || !res) throw error;
+        if (!result.ok) throw result.error;
       } catch (error: any) {
         console.error("Update quantity error:", error);
         toast.error(getFormattedError(error, "Failed to update quantity"));
@@ -136,9 +137,9 @@ export const cartStore = create<CartState>((set, get) => ({
 
   removeFromCart: async (productId: string) => {
     try {
-      const [_, error] = await CartService.removeFromCart(productId);
+      const result = await CartService.removeFromCart(productId);
 
-      if (error) throw error;
+      if (!result.ok) throw result.error;
       toast.success("Item removed");
 
       set((state) => {

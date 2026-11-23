@@ -16,7 +16,9 @@ export const useCart = () => {
       productId: string;
       quantity: number;
     }) => {
-      const [data, error] = await CartService.addToCart(productId, quantity);
+      const result = await CartService.addToCart(productId, quantity);
+const data = result.ok ? result.data : null;
+const error = result.ok ? null : result.error;
       if (error) throw error;
       return data;
     },

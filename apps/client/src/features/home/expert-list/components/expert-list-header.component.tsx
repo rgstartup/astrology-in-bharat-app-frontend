@@ -97,9 +97,10 @@ export const ExpertListHeader: React.FC<ExpertListHeaderProps> = ({
   useEffect(() => {
     setLoading(true);
     fetchSpecializations()
-      .then(([res, error]) => {
-        if (error || !res) return;
-        setSpecializations(res.data || []);
+      .then((result) => {
+        if (!result.ok || !result.data) return;
+        const data = (result.data as any).data || result.data;
+        setSpecializations(Array.isArray(data) ? data : []);
       })
       .finally(() => setLoading(false));
   }, [setLoading]);

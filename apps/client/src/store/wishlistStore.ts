@@ -98,12 +98,17 @@ export const wishlistStore = create<WishlistState>((set, get) => ({
 
     set({ isLoading: true });
     try {
-      const [[pData], [eData], [pujaData], [merchantData]] = await Promise.all([
+      const [pResult, eResult, pujaResult, merchantResult] = await Promise.all([
         WishlistService.getWishlist(),
         WishlistService.getExpertWishlist(),
         WishlistService.getPujaWishlist(),
         WishlistService.getMerchantWishlist(),
       ]);
+
+      const pData = pResult.ok ? pResult.data : null;
+      const eData = eResult.ok ? eResult.data : null;
+      const pujaData = pujaResult.ok ? pujaResult.data : null;
+      const merchantData = merchantResult.ok ? merchantResult.data : null;
 
       const pItems = (Array.isArray(pData) ? pData : ((pData as any)?.items || (pData as any)?.data || (pData as any)?.wishlist || [])).filter(Boolean);
       const eItems = (Array.isArray(eData) ? eData : ((eData as any)?.items || (eData as any)?.data || (eData as any)?.wishlist || [])).filter(Boolean);

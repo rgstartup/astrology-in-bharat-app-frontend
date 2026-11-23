@@ -60,8 +60,9 @@ export function useRecentActivity() {
 
     // 1. Fetch recent Kundli reports
     try {
-      const [reportsRes] = await fetchRecentKundliReports();
-      const reports = Array.isArray(reportsRes?.data) ? reportsRes.data : [];
+      const reportsResult = await fetchRecentKundliReports();
+      const reportsRes = reportsResult.ok ? reportsResult.data : null;
+      const reports = Array.isArray(reportsRes?.data) ? reportsRes.data : Array.isArray(reportsRes) ? reportsRes : [];
       reports.slice(0, 2).forEach((rep: any) => {
         activities.push({
           id: `rep-${rep.id}`,
@@ -84,7 +85,8 @@ export function useRecentActivity() {
 
     // 2. Fetch recent consultations
     try {
-      const [consultRes] = await fetchConsultationHistory(3);
+      const consultResult = await fetchConsultationHistory(3);
+      const consultRes = consultResult.ok ? consultResult.data : null;
       const consultations = Array.isArray(consultRes?.data)
         ? consultRes.data
         : Array.isArray(consultRes)
@@ -110,7 +112,8 @@ export function useRecentActivity() {
 
     // 3. Fetch recent orders
     try {
-      const [ordersRes] = await fetchMyOrders(2);
+      const ordersResult = await fetchMyOrders(2);
+      const ordersRes = ordersResult.ok ? ordersResult.data : null;
       const orders = Array.isArray(ordersRes?.data)
         ? ordersRes.data
         : Array.isArray(ordersRes)

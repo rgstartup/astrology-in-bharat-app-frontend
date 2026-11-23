@@ -11,10 +11,10 @@ export default function ShopOrdersPage() {
 
   useEffect(() => {
     let isMounted = true;
-    ShopOrderService.getMyOrders().then(([res, err]) => {
+    ShopOrderService.getMyOrders().then((result) => {
       if (!isMounted) return;
-      if (!err && res) {
-        const data = res?.data ?? res;
+      if (result.ok && result.data) {
+        const data = result.data.data ?? result.data;
         setOrders(Array.isArray(data) ? data : []);
       } else {
         setOrders([]);

@@ -35,7 +35,8 @@ export const useCheckout = () => {
     const fetchPlatformFee = async () => {
       const result = await clientAPI.get<any>("/settings/platform-fee");
       if (result.ok && result.data) {
-        setPlatformFee(Number(result.data.platform_fee) || 0);
+        const data = result.data as any;
+        setPlatformFee(Number(data.platform_fee) || 0);
       }
     };
     fetchPlatformFee();
@@ -62,9 +63,10 @@ export const useCheckout = () => {
 
   useEffect(() => {
     const fetchRewards = async () => {
-      const [res, err] = await getMyRewards();
-      if (!err && res) {
-        setAvailableCoupons(res.data || res);
+      const result = await getMyRewards();
+      if (result.ok && result.data) {
+        const data = result.data as any;
+        setAvailableCoupons(data.data || data);
       }
     };
     fetchRewards();
@@ -115,7 +117,8 @@ export const useCheckout = () => {
         if (!result.ok) {
           console.error("Failed to fetch product for direct buy:", result.error);
         } else if (result.data) {
-          setDirectProduct(result.data.data || result.data);
+          const data = result.data as any;
+          setDirectProduct(data.data || data);
         }
         setLoadingProduct(false);
       };
@@ -141,8 +144,8 @@ export const useCheckout = () => {
       return;
     }
 
-    const data = result.data.data || result.data;
-    const disc = data.discountAmount;
+    const data = (result.data as any).data || result.data;
+    const disc = (data as any).discountAmount;
     const isSuccess = data.success;
 
     if (isSuccess && disc !== undefined) {
@@ -181,8 +184,9 @@ export const useCheckout = () => {
   useEffect(() => {
     const fetchProfileAddress = async () => {
       setLoadingProfile(true);
-      const [profile, error] = await getClientProfile();
-      if (!error && profile) {
+      const result = await getClientProfile();
+      const profile = result.ok ? (result.data as any) : null;
+      if (profile) {
         if (profile.addresses && profile.addresses.length > 0) {
           const defaultAddr = profile.addresses[0];
           setAddress({
@@ -199,8 +203,8 @@ export const useCheckout = () => {
         } else {
           setAddress(prev => ({ ...prev, phone: profile.phone || "", alternate_phone: "" }));
         }
-      } else if (error) {
-        console.error("Failed to load profile for address:", error);
+      } else if (!result.ok) {
+        console.error("Failed to load profile for address:", result.error);
       }
       setLoadingProfile(false);
     };

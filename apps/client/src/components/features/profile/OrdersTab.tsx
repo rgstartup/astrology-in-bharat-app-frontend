@@ -352,13 +352,13 @@ const OrdersTab: React.FC<OrdersTabProps> = ({
     setCancellingOrderId(cancelOrderId);
     setCancelModalOpen(false);
 
-    const [, err] = await cancelMyOrder(cancelOrderId, cancelReason);
+    const result = await cancelMyOrder(cancelOrderId, cancelReason);
     setCancellingOrderId(null);
     setCancelOrderId(null);
     setCancelReason("");
 
-    if (err) {
-      toast.error(err.message || "Failed to cancel order");
+    if (!result.ok) {
+      toast.error(result.error?.message || "Failed to cancel order");
       return;
     }
 

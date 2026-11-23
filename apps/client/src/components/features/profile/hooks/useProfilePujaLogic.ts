@@ -11,8 +11,9 @@ export const useProfilePujaLogic = (isAuthenticated: boolean, activeTab: string)
         if (activeTab === "pujas" && isAuthenticated) {
             setLoadingPuja(true);
             try {
-                const [data, error] = await getMyPujaAppointments();
-                if (!error && data) {
+                const result = await getMyPujaAppointments();
+                if (result.ok && result.data) {
+                    const data = result.data as any;
                     setPujaBookings(Array.isArray(data) ? data : (data.data || []));
                 }
             } catch (err) {
@@ -28,9 +29,9 @@ export const useProfilePujaLogic = (isAuthenticated: boolean, activeTab: string)
     }, [loadPujaBookings]);
 
     const handleUpdatePujaStatus = async (id: string, status: string, extra: any = {}) => {
-        const [res, error] = await updatePujaAppointmentStatus(id, { status, ...extra });
-        if (error) {
-            toast.error(getErrorMessage(error) || "Failed to update booking");
+        const result = await updatePujaAppointmentStatus(id, { status, ...extra });
+        if (!result.ok) {
+            toast.error(getErrorMessage(result.error) || "Failed to update booking");
             return false;
         }
         toast.success(`Booking ${status} successfully`);

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { MessageSquare, X } from "@repo/design/lucide";
-import { apiV2 } from "@/actions";
+import { clientAPI } from "@/actions";
 import { useAuthStore } from "@/store/authStore";
 
 interface FloatingActiveSession {
@@ -37,7 +37,7 @@ const FloatingChatButton: React.FC<{ show: boolean }> = ({ show }) => {
     const checkActiveSession = async () => {
       // TODO: migrate to a canonical `GET /client/chat/active` once the
       // backend exposes it. Legacy `/chat/sessions/active-client` is deprecated.
-      const res = await apiV2.get<FloatingActiveSession>(
+      const res = await clientAPI.get<FloatingActiveSession>(
         "/chat/sessions/active-client",
       );
 

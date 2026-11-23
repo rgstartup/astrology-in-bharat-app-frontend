@@ -1,12 +1,12 @@
 import React from "react";
 import { ExpertDetailsClient } from "@/features/experts";
-import { apiV2, API_ROUTES } from "@/actions";
+import { clientAPI, API_ROUTES } from "@/actions";
 import { IExpert } from "@repo/lib";
 
 export default async function ProfileSlot({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
 
-  const result = await apiV2.get<IExpert>(API_ROUTES.EXPERTS.ACCOUNT.replace(":id", id));
+  const result = await clientAPI.get<IExpert>(API_ROUTES.EXPERTS.ACCOUNT.replace(":id", id));
 
   if (!result.ok) {
     console.log(result.error.message);

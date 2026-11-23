@@ -21,7 +21,7 @@ export const updateCurrentUser = async (
   if (!validation.success) {
     const message =
       validation.error.issues[0]?.message || "Invalid profile data";
-    return [null, new Error(message)] as const;
+    return { ok: false, data: null, error: new Error(message) as any };
   }
 
   return await clientAPI
