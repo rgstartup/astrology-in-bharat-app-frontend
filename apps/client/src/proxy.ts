@@ -2,11 +2,16 @@ import { NextResponse } from "next/server";
 import { NextRequest } from "next/server";
 import { decodeToken } from "@repo/lib";
 import { api, API_ROUTES, AUTH_COOKIE_NAMES } from "./actions";
-import { setAccessToken, setRefreshToken, clearAuthCookies } from "./actions/cookie";
+import {
+  setAccessToken,
+  setRefreshToken,
+  clearAuthCookies,
+} from "./actions/cookie";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 import { withCallbackUrl } from "./utils/getPathnameOrDefault";
 import { PATHS } from "@repo/routes";
+import { cookies } from "next/headers";
 
 const handleI18nRouting = createMiddleware(routing);
 
@@ -64,10 +69,12 @@ const inflightRefreshes = new Map<string, Promise<RefreshOutcome>>();
  */
 async function performRefresh(refreshToken: string): Promise<RefreshOutcome> {
   try {
+    const cookieStore = await cookies();
+
     const result = await api
       .extend({
         headers: {
-          Cookie: `${AUTH_COOKIE_NAMES.REFRESH_TOKEN}=${refreshToken}`,
+          Cookie: cookieStore.toString(),
         },
       })
       .post<{
@@ -131,7 +138,9 @@ async function refreshSession(
     return redirectToLogout(request, pathname, isProtected);
   }
 
-  const response = redirect ? redirectToCallback(request) : handleI18nRouting(request);
+  const response = redirect
+    ? redirectToCallback(request)
+    : handleI18nRouting(request);
 
   setAccessToken(response.cookies, outcome.accessToken);
   setRefreshToken(response.cookies, outcome.refreshToken);
@@ -152,7 +161,10 @@ const isBackgroundRequest = (request: NextRequest): boolean =>
 
 const sessionExpiredResponse = (request: NextRequest): NextResponse => {
   const response = NextResponse.json(
-    { code: "SESSION_EXPIRED", message: "Session expired. Please login again." },
+    {
+      code: "SESSION_EXPIRED",
+      message: "Session expired. Please login again.",
+    },
     { status: 401 },
   );
   clearAuthCookies(response.cookies);
@@ -191,7 +203,10 @@ const redirectToLogout = (
   return response;
 };
 
-const redirectToLogin = (request: NextRequest, pathname: string): NextResponse => {
+const redirectToLogin = (
+  request: NextRequest,
+  pathname: string,
+): NextResponse => {
   if (isBackgroundRequest(request)) {
     return sessionExpiredResponse(request);
   }
@@ -238,8 +253,12 @@ export async function proxy(request: NextRequest) {
   const isPathProtected = isProtectedRoute(normalizedPathname);
   const isPathAuth = isAuthRoute(normalizedPathname);
 
-  const accessToken = request.cookies.get(AUTH_COOKIE_NAMES.ACCESS_TOKEN)?.value;
-  const refreshToken = request.cookies.get(AUTH_COOKIE_NAMES.REFRESH_TOKEN)?.value;
+  const accessToken = request.cookies.get(
+    AUTH_COOKIE_NAMES.ACCESS_TOKEN,
+  )?.value;
+  const refreshToken = request.cookies.get(
+    AUTH_COOKIE_NAMES.REFRESH_TOKEN,
+  )?.value;
 
   /*
    * 1. Auth routes (/sign-in, /register)
@@ -257,7 +276,13 @@ export async function proxy(request: NextRequest) {
       }
 
       if (refreshToken) {
-        return refreshSession(refreshToken, request, pathname, isPathProtected, true);
+        return refreshSession(
+          refreshToken,
+          request,
+          pathname,
+          isPathProtected,
+          true,
+        );
       }
 
       // Expired accessToken and no refreshToken -> clear cookies and allow viewing auth page
@@ -267,7 +292,13 @@ export async function proxy(request: NextRequest) {
     }
 
     if (refreshToken) {
-      return refreshSession(refreshToken, request, pathname, isPathProtected, true);
+      return refreshSession(
+        refreshToken,
+        request,
+        pathname,
+        isPathProtected,
+        true,
+      );
     }
 
     return handleI18nRouting(request);
@@ -329,5 +360,7 @@ export async function proxy(request: NextRequest) {
 
 // Matcher configuration for proxy
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|images|socket|\\.well-known).*)"],
+  matcher: [
+    "/((?!api|_next/static|_next/image|favicon.ico|images|socket|\\.well-known).*)",
+  ],
 };
