@@ -1,3 +1,4 @@
+import "@mantine/core/styles.layer.css";
 import "@repo/design/styles";
 import "@/styles/globals.css";
 import "@repo/design/fontawesome.css";

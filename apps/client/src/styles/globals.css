@@ -1,7 +1,6 @@
 @layer theme, base, mantine, components, utilities;
 
 @import "tailwindcss";
-@import "@mantine/core/styles.layer.css";
 @import "@repo/design/themes/bharat.css";
 @source "../../../../packages/design/src";
 
