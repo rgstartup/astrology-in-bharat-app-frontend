@@ -7,7 +7,7 @@ export const expertMantineTheme = createTheme({
   headings: {
     fontFamily: "var(--font-display)",
   },
-  radius: "md" as unknown as MantineTheme["radius"],
+  defaultRadius: "md",
   primaryColor: "saffron",
   primaryShade: 7,
   colors: {

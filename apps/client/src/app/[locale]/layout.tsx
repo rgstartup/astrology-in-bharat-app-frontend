@@ -1,6 +1,3 @@
-import { DM_Sans, Fraunces, JetBrains_Mono } from "next/font/google";
-
-import "@mantine/core/styles.layer.css";
 import "@repo/design/styles";
 import "@/styles/globals.css";
 import "@repo/design/fontawesome.css";
@@ -38,21 +35,6 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-const dmSansFont = DM_Sans({
-  variable: "--font-ui",
-  weight: ["400", "500", "600", "700"],
-});
-
-const frauncesFont = Fraunces({
-  variable: "--font-display",
-  weight: ["400", "600"],
-});
-
-const jetBrainsMonoFont = JetBrains_Mono({
-  variable: "--font-mono",
-  weight: ["400", "500"],
-});
-
 type Props = {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
@@ -77,9 +59,19 @@ export default async function LocaleLayout({ children, params }: Props) {
       data-theme="bharat"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${dmSansFont.variable} ${frauncesFont.variable} ${jetBrainsMonoFont.variable}`}
     >
-      <head />
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800;900&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="min-h-screen bg-white text-black font-sans">
         <MantineProvider theme={clientMantineTheme}>
           <NextIntlClientProvider>
