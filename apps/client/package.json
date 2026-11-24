@@ -42,6 +42,8 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
+    "@mantine/core": "^9.8.2",
+    "@mantine/hooks": "^9.8.2",
     "@repo/storybook": "workspace:*",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^26.6.3",
@@ -52,6 +54,8 @@
     "eslint-config-next": "16.3.7",
     "ngrok": "5.0.0-beta.2",
     "postcss": "^8.5.28",
+    "postcss-preset-mantine": "^1.18.0",
+    "postcss-simple-vars": "^7.0.1",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2"
   }

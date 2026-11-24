@@ -1,0 +1,4 @@
+.root {
+  font-family: var(--font-ui);
+  border-radius: var(--radius-md);
+}

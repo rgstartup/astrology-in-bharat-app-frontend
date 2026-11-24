@@ -1,8 +1,14 @@
+import { DM_Sans, Fraunces, JetBrains_Mono } from "next/font/google";
+
+import "@mantine/core/styles.layer.css";
 import "@repo/design/styles";
 import "@/styles/globals.css";
 import "@repo/design/fontawesome.css";
 import "@repo/design/swiper/css";
 import "@repo/design/swiper/css/navigation";
+
+import { ColorSchemeScript, MantineProvider, mantineHtmlProps } from "@mantine/core";
+import { clientMantineTheme } from "@/lib/mantine-theme";
 
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -32,6 +38,21 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+const dmSansFont = DM_Sans({
+  variable: "--font-ui",
+  weight: ["400", "500", "600", "700"],
+});
+
+const frauncesFont = Fraunces({
+  variable: "--font-display",
+  weight: ["400", "600"],
+});
+
+const jetBrainsMonoFont = JetBrains_Mono({
+  variable: "--font-mono",
+  weight: ["400", "500"],
+});
+
 type Props = {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
@@ -51,36 +72,36 @@ export default async function LocaleLayout({ children, params }: Props) {
   const initialUser = userResult.ok ? userResult.data : null;
 
   return (
-    <html lang={locale} data-theme="bharat" data-scroll-behavior="smooth">
+    <html
+      lang={locale}
+      {...mantineHtmlProps}
+      data-theme="bharat"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={`${dmSansFont.variable} ${frauncesFont.variable} ${jetBrainsMonoFont.variable}`}
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Text:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Source+Code+Pro:ital,wght@0,400;0,500;0,600;1,400&display=swap"
-          rel="stylesheet"
-        />
+        <ColorSchemeScript />
       </head>
       <body className="min-h-screen bg-white text-black font-sans">
-        <NextIntlClientProvider>
-          <RealtimeProvider>
-              <NotificationProvider>
-                <QueryProvider>
-                  <ConsultationPrepProvider>
-                    <ConsultationRequestStateProvider>
-                      <SmoothScroll>{children}</SmoothScroll>
-                      <ConsultationPrepHost />
-                      <ConsultationTrackerHost />
-                    </ConsultationRequestStateProvider>
-                  </ConsultationPrepProvider>
-                </QueryProvider>
-              </NotificationProvider>
-          </RealtimeProvider>
-          <AuthInitializer initialUser={initialUser} />
-        </NextIntlClientProvider>
+        <MantineProvider theme={clientMantineTheme}>
+          <NextIntlClientProvider>
+            <RealtimeProvider>
+                <NotificationProvider>
+                  <QueryProvider>
+                    <ConsultationPrepProvider>
+                      <ConsultationRequestStateProvider>
+                        <SmoothScroll>{children}</SmoothScroll>
+                        <ConsultationPrepHost />
+                        <ConsultationTrackerHost />
+                      </ConsultationRequestStateProvider>
+                    </ConsultationPrepProvider>
+                  </QueryProvider>
+                </NotificationProvider>
+            </RealtimeProvider>
+            <AuthInitializer initialUser={initialUser} />
+          </NextIntlClientProvider>
+        </MantineProvider>
         <Toaster />
       </body>
     </html>

@@ -529,6 +529,16 @@ Before implementing frontend UI changes:
 - Do not sacrifice accessibility for styling convenience.
 - Do not delete or move existing files as part of migration without explicit authorization.
 
+## 15. Mantine Skills & MCP Documentation
+
+- Installed skills (in `.agents/skills/`): `mantine-combobox`, `mantine-form`, `mantine-custom-components`.
+  - `mantine-combobox` — custom dropdown/select/autocomplete/multiselect with Mantine Combobox primitives (`useCombobox`, `Combobox.Target`, `Combobox.Option`, `Combobox.Dropdown`).
+  - `mantine-form` — forms with `@mantine/form` (`useForm`, validation schemas, `form.useWatchValue`, `createFormContext`, controlled/uncontrolled modes).
+  - `mantine-custom-components` — custom components with Mantine factory/polymorphicFactory, Styles API (`classNames`, `styles`, `vars`), `createVarsResolver`, compound components, `Component.extend()`.
+- Mantine MCP available — use it to search documentation and retrieve component props, hooks, and API signatures.
+- Official docs: https://mantine.dev/llms.txt (summary), https://mantine.dev/llms-full.txt (full).
+- Always verify APIs against the installed Mantine version (9.8.2). Do not assume APIs from prior versions. Do not invent component props, Styles API selectors, or theme configuration options.
+
 <!-- BEGIN:turborepo-agent-rules -->
 
 # This is NOT the Turborepo you know

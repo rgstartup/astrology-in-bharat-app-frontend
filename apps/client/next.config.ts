@@ -9,7 +9,7 @@ const withNextIntl = createNextIntlPlugin({
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.1.29"],
   productionBrowserSourceMaps: false,
-  transpilePackages: ["@repo/ui", "@repo/routes"],
+  transpilePackages: ["@repo/ui", "@repo/routes", "@repo/design"],
   images: {
     qualities: [100, 75],
     remotePatterns: [
