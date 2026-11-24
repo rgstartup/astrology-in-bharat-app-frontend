@@ -28,7 +28,7 @@
    - No TanStack Query / React Query for standard fetches.
 
 5. **Design System & Palette:**
-   - Built on shadcn/ui and `@repo/ui` primitives.
+   - Built on Mantine + CSS Modules for new UI, with `@repo/ui` primitives. Legacy shadcn/ui components remain until migrated (no new shadcn components).
    - **White-First Surface:** Crisp white (`bg-white` / `#ffffff`), slate borders/surfaces (`border-slate-200`). No `#FFFDF9` or warm-yellow tinted fills.
    - **Accent Colors:** Saffron/orange strictly for primary action buttons, active tabs, and highlighted icons; emerald for subtle status indicators/success badges.
    - **Airbnb Design Benchmark:** Max 40% visual influence (clean typography, generous whitespace, refined cards, compact rounded controls).

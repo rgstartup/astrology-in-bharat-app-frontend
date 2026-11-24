@@ -1,5 +1,9 @@
 # React & Next.js Guidelines (Next.js 16 & React 19)
 
+## Project docs
+
+Read `docs/architecture.md` and `docs/design.md` before frontend changes. UI design reference: `docs/DESIGN-airbnb.md`; component naming: `docs/react-symmetric-component-naming.md`. Cross-cutting hubs: `../docs/architecture.md`, `../docs/design.md`.
+
 ## 1. Async Next.js 16 & React 19 Conventions
 
 - **Page Props**: `params` and `searchParams` in Next.js 16 page/layout components are promises. Always await them:
@@ -46,7 +50,8 @@
 
 ## 5. UI, Styling & State Management
 
-- Style with **Tailwind CSS v4** utility classes.
+- Components: **Mantine** is the component library for all new UI. Do not add new shadcn/ui components or primitives. See §14.
+- Styling: **CSS Modules** (`*.module.css`) for component styles; **Tailwind CSS v4** only for page composition, layout, and simple utilities. See §14.
 - Standard toast notifications: `react-toastify` (`toast.error(...)`, `toast.success(...)`).
 - Icons: Prefer `lucide-react` or `react-icons`.
 - Server state: Use TanStack React Query (`@tanstack/react-query`). Client UI state: Zustand.
@@ -406,6 +411,123 @@ Component decomposition is covered by the existing guideline in **§8 React Comp
 - Update tests affected by intentional structural changes; add focused tests for extracted business logic.
 - Run type checks, ESLint, and relevant tests; report any checks that could not be completed.
 - Do not silently change business rules, API contracts, or user-facing behavior.
+
+## 14. Frontend Styling Architecture (Mantine + CSS Modules)
+
+Frontend-wide policy. Architecture summary: `docs/architecture.md` §6.
+
+> **Setup status (2026-11-24):** policy is adopted; `@mantine/*` and the Mantine theme provider are not wired yet. Do not assume Mantine is installed — verify before importing, and do not add the dependency as part of an unrelated change.
+
+### 14.1 Priority order
+
+1. **Mantine** components for UI primitives.
+2. **CSS Modules** for component styling.
+3. **Mantine theme + CSS variables** for design tokens.
+4. **Tailwind** for minimal layout and utility styling.
+
+### 14.2 Component library
+
+- Mantine is the preferred component library for all new UI development.
+- Do **not** introduce new shadcn/ui components or primitives.
+- Prefer Mantine's built-in components before implementing custom components.
+- Use Mantine for accessible, interactive primitives: Modal/Drawer, Menu/Popover, Select/Autocomplete, DatePicker, Tooltip, Tabs, Notifications, inputs and form controls.
+- Do not recreate functionality Mantine already provides.
+- Build custom components on top of Mantine where appropriate.
+
+### 14.3 CSS Modules (primary styling)
+
+- Use `.module.css` files for reusable component styles, colocated with their components.
+- Prefer semantic class names over utility-like names.
+- Use CSS selectors, pseudo-classes, data attributes, and media queries where appropriate.
+- Use CSS variables for design tokens.
+- Avoid duplicating styles across components; extract genuinely shared styling into design-system components or shared styles.
+
+```tsx
+import styles from "./card.module.css";
+
+export function Card({ children }) {
+  return <div className={styles.card}>{children}</div>;
+}
+```
+
+```css
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+}
+```
+
+### 14.4 Tailwind (minimal usage)
+
+- Use Tailwind mainly for: page composition, Flexbox/Grid layouts, responsive positioning, simple spacing/alignment, and occasional one-off utilities.
+- Avoid building entire components from long utility strings, recreating component styles in Tailwind when CSS Modules fit, writing CSS Modules that merely reproduce Tailwind utilities, and adding unnecessary Tailwind plugins or utility abstractions.
+- When styling becomes complex or stateful, prefer CSS Modules.
+
+### 14.5 Mantine styling
+
+- Use Mantine's theme system for global tokens and component defaults.
+- Use CSS variables for shared colors, typography, borders, shadows, and radii.
+- Prefer Mantine's `classNames` and `styles` APIs for internal customization; pair `classNames` with CSS Modules for substantial customization.
+- Avoid excessive inline styles and additional styling runtimes/CSS-in-JS libraries.
+
+### 14.6 Class composition
+
+- Use the existing `cn()` utility (`@repo/design/lib/utils`) for conditional and mixed class composition. Do not add another class-composition helper.
+
+```tsx
+import { cn } from "@repo/design/lib/utils";
+import styles from "./button.module.css";
+
+<button className={cn(styles.button, active && styles.active, "flex items-center gap-2")} />
+```
+
+### 14.7 Design tokens
+
+- Maintain one centralized token system: CSS custom properties for colors, typography, spacing, radii, and shadows.
+- Keep Mantine theme values aligned with the global CSS variables.
+- Do not hardcode repeated design values or introduce arbitrary colors when a token exists.
+
+### 14.8 Gradual migration from shadcn/ui
+
+- Migration is incremental. Do **not** perform a complete shadcn-to-Mantine rewrite.
+- Do not modify existing screens unnecessarily, and do not migrate unrelated components as part of another feature.
+- When an existing shadcn component needs substantial modification, evaluate replacing it with Mantine.
+- New features must use Mantine instead of shadcn.
+- Existing shadcn components remain until their migration is justified.
+- Preserve existing component APIs where practical to minimize consumer changes.
+- Do not remove old dependencies or components until usage has been verified.
+
+### 14.9 Shared design system
+
+- Shared reusable components live in the existing shared design-system package; do not implement the same component independently per app.
+- Keep app-specific page layouts and business logic in their apps.
+- Avoid abstraction for components used only once.
+- Keep styling and behavior consistent across applications.
+
+### 14.10 Agent workflow
+
+Before implementing frontend UI changes:
+
+1. Inspect the existing component and styling architecture.
+2. Check whether an appropriate Mantine component already exists.
+3. Check existing shared components and design tokens.
+4. Follow the CSS Modules-first approach.
+5. Use Tailwind only where it provides a clear advantage.
+6. Preserve existing functionality and visual consistency.
+7. Verify responsive behavior and accessibility.
+8. Run the relevant type, lint, and build checks.
+
+### 14.11 Constraints
+
+- Do not introduce new shadcn/ui components.
+- Do not rewrite existing screens without an explicit migration requirement.
+- Do not introduce competing styling systems.
+- Do not duplicate Mantine functionality.
+- Do not create unnecessary CSS abstractions.
+- Do not sacrifice accessibility for styling convenience.
+- Do not delete or move existing files as part of migration without explicit authorization.
 
 <!-- BEGIN:turborepo-agent-rules -->
 
