@@ -15,7 +15,8 @@ import "@repo/design/styles";
 import "react-toastify/dist/ReactToastify.css";
 import "@/styles/index.css";
 
-import { ColorSchemeScript, MantineProvider, mantineHtmlProps } from "@mantine/core";
+import { MantineProvider, mantineHtmlProps } from "@mantine/core";
+import { ColorSchemeScriptClient } from "@/components/ColorSchemeScript";
 
 const dmSansFont = DM_Sans({
   variable: "--font-ui",
@@ -47,7 +48,7 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <ColorSchemeScript />
+        <ColorSchemeScriptClient />
       </head>
       <body className="font-sans">
         <MantineProvider theme={expertMantineTheme}>
