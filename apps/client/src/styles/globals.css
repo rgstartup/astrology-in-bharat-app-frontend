@@ -1,7 +1,50 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500;600;700;900&display=swap");
 @import "tailwindcss";
 @import "@repo/design/themes/bharat.css";
 @source "../../../packages/design/src";
+
+@theme {
+  /* Colors — Astrology Site Design System v1.0 */
+  --color-cream: #FFFBF5;
+  --color-surface: #FFFFFF;
+  --color-sand: #F6EFE6;
+  --color-border: #E8E0D6;
+  --color-night: #14112B;
+  --color-night-raised: #1E1B4B;
+  --color-night-border: #2E2A63;
+  --color-ink: #1F1B2E;
+  --color-ink-2: #5E5870;
+  --color-ink-3: #8A849A;
+  --color-ink-on-night: #F4F1FF;
+  --color-primary: #C2410C;
+  --color-primary-hover: #9A3412;
+  --color-primary-soft: #FFF1E6;
+  --color-lunar: #4B5FE8;
+  --color-lunar-soft: #E9ECFD;
+  --color-gold: #E8B04B;
+  --color-gold-soft: #FFF4DC;
+  --color-fire: #F2674B;
+  --color-earth: #6B8F5E;
+  --color-air: #5BA7D6;
+  --color-water: #5B6FD6;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-1: 0 1px 2px rgba(31,27,46,.06), 0 2px 8px rgba(31,27,46,.06);
+  --shadow-2: 0 6px 20px rgba(31,27,46,.12);
+  --shadow-3: 0 16px 48px rgba(31,27,46,.18);
+
+  /* Fonts */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-ui: "DM Sans", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
 
 @custom-variant dark (&:where(.dark, .dark *));
 
