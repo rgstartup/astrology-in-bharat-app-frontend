@@ -7,8 +7,7 @@ import "@repo/design/fontawesome.css";
 import "@repo/design/swiper/css";
 import "@repo/design/swiper/css/navigation";
 
-import { MantineProvider, mantineHtmlProps } from "@mantine/core";
-import { ColorSchemeScriptClient } from "@/components/ColorSchemeScript";
+import { MantineProvider } from "@mantine/core";
 import { clientMantineTheme } from "@/lib/mantine-theme";
 
 import { Metadata } from "next";
@@ -75,15 +74,12 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html
       lang={locale}
-      {...mantineHtmlProps}
       data-theme="bharat"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${dmSansFont.variable} ${frauncesFont.variable} ${jetBrainsMonoFont.variable}`}
     >
-      <head>
-        <ColorSchemeScriptClient />
-      </head>
+      <head />
       <body className="min-h-screen bg-white text-black font-sans">
         <MantineProvider theme={clientMantineTheme}>
           <NextIntlClientProvider>
