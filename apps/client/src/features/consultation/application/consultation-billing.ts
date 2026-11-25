@@ -1,8 +1,10 @@
 import { type IExpert } from "@repo/lib";
 import type { ChatSession } from "@/lib/types";
-import type { ConsultationEndedPayload } from "@/realtime/types/consultation";
-import type { useConsultation } from "@/realtime/hooks/use-consultation";
-import { resolveChatRate, resolveModePrice } from "@/lib/pricing";
+import type {
+  ConsultationEndedPayload,
+  ConsultationSessionSummary,
+} from "@/realtime/types/consultation";
+import { resolveChatRate } from "@/lib/pricing";
 
 /**
  * Normalizes backend end reasons into client summary keys.
@@ -18,114 +20,63 @@ export function normalizeEndReason(
   return reason;
 }
 
-/**
- * Computes session total cost using consumed amount or elapsed duration.
- *
- * @param consumed - Consumed amount reported by socket pause/verdict.
- * @param elapsedSecs - Total elapsed seconds from timer.
- * @param ratePerMin - Per-minute rate.
- * @returns Total charged amount.
- */
-export function calculateSessionCost(
-  consumed: number,
-  elapsedSecs: number,
-  ratePerMin: number,
-): number {
-  if (consumed > 0) return Math.round(consumed);
-  if (elapsedSecs > 0 && ratePerMin > 0) {
-    const minutes = Math.ceil(elapsedSecs / 60);
-    return Math.round(minutes * ratePerMin);
-  }
-  return 0;
-}
-
-/**
- * Computes remaining wallet balance after deducting session cost.
- *
- * @param currentBalance - Starting wallet balance from authStore.
- * @param sessionCost - Total session cost.
- * @returns Net remaining balance (floored at 0).
- */
-export function calculateRemainingBalance(
-  currentBalance: number,
-  sessionCost: number,
-): number {
-  const net = currentBalance - sessionCost;
-  if (net < 0) return 0;
-  return net;
-}
-
 type BuildSessionSummaryParams = {
   expertData: IExpert;
   endedVerdict: ConsultationEndedPayload | null;
-  pausedState: ReturnType<typeof useConsultation>["paused"];
-  elapsedTime: number;
+  backendSummary: ConsultationSessionSummary | null;
   balance: number;
-  isFree: boolean;
-  freeMinutes: number;
 };
 
 /**
- * Builds the end-of-session billing summary.
- * Bills at the ended mode's rate (voice/video ends → that mode's rate),
- * not chat. Latches the last server-reported consumed amount so the
- * summary bills what the server actually charged even after pausedState clears.
+ * Maps the authoritative backend `ConsultationSessionSummary` into the
+ * `ChatSession` shape consumed by `SessionSummaryModal` and `BillingBreakdown`.
+ *
+ * @param params - Expert data, socket ended payload, backend summary, and fallback balance.
+ * @returns Chat rate and mapped session summary (null if session has not ended).
  */
 export function buildSessionSummary({
   expertData,
   endedVerdict,
-  pausedState,
-  elapsedTime,
+  backendSummary,
   balance,
-  isFree,
-  freeMinutes,
 }: BuildSessionSummaryParams): {
   chatRate: number;
   sessionSummary: ChatSession | null;
 } {
   const chatRate = resolveChatRate(expertData);
+  const summary = endedVerdict?.summary ?? backendSummary;
 
-  const endedMode = endedVerdict?.mode;
-  const summaryRate =
-    endedMode === "voice" || endedMode === "video"
-      ? resolveModePrice(expertData, endedMode)
-      : chatRate;
-
-  const consumedAmount =
-    pausedState !== null ? Number(pausedState.consumedAmount) || 0 : 0;
-
-  if (!endedVerdict) {
+  if (!endedVerdict && !summary) {
     return { chatRate, sessionSummary: null };
   }
 
-  const reason = normalizeEndReason(endedVerdict.reason);
-  let finalDuration = elapsedTime;
-  if (
-    typeof endedVerdict.totalDurationSeconds === "number" &&
-    endedVerdict.totalDurationSeconds > 0
-  ) {
-    finalDuration = endedVerdict.totalDurationSeconds;
-  }
-
-  const totalCost = calculateSessionCost(consumedAmount, finalDuration, summaryRate);
-  const remainingBalance = calculateRemainingBalance(balance, totalCost);
-  const durationMinutes = finalDuration > 0 ? finalDuration / 60 : 0;
+  const reason = normalizeEndReason(summary?.reason ?? endedVerdict?.reason);
+  const durationSeconds =
+    summary?.durationSeconds ?? endedVerdict?.totalDurationSeconds ?? 0;
+  const durationMinutes =
+    summary?.durationMinutes ??
+    (durationSeconds > 0 ? durationSeconds / 60 : 0);
+  const ratePerMinute = summary?.ratePerMinute ?? chatRate;
+  const amountDeducted = summary?.amountDeducted ?? 0;
+  const remainingBalance = summary?.remainingBalance ?? balance;
 
   return {
     chatRate,
     sessionSummary: {
-      status: "completed",
+      status: summary?.status ?? "completed",
       reason,
-      duration_seconds: finalDuration,
+      duration_seconds: durationSeconds,
       durationMins: durationMinutes,
-      pricePerMinute: summaryRate,
-      price_per_minute: summaryRate,
-      totalCost,
-      total_cost: totalCost,
+      pricePerMinute: ratePerMinute,
+      price_per_minute: ratePerMinute,
+      totalCost: amountDeducted,
+      total_cost: amountDeducted,
+      promotionalDiscount: summary?.promotionalDiscount ?? 0,
+      grossAmount: summary?.grossAmount ?? amountDeducted,
       remainingBalance,
-      isFree,
-      is_free: isFree,
-      freeMinutes,
+      isFree: summary?.isFree ?? false,
+      is_free: summary?.isFree ?? false,
+      freeMinutes: summary?.freeMinutes ?? 0,
     } as unknown as ChatSession,
   };
 }

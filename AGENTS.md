@@ -539,6 +539,12 @@ Before implementing frontend UI changes:
 - Official docs: https://mantine.dev/llms.txt (summary), https://mantine.dev/llms-full.txt (full).
 - Always verify APIs against the installed Mantine version (9.8.2). Do not assume APIs from prior versions. Do not invent component props, Styles API selectors, or theme configuration options.
 
+## 16. Root Archive
+
+- When told to archive something, do **not** create an archive directory inside `frontend/`, `backend/`, or `frontend/apps/*`.
+- The project-level `archive/` directory at the repo root is the intended location for archived work.
+- If a task requires archiving, place the archived content under `archive/` at the project root, or follow the specific archival instructions given.
+
 <!-- BEGIN:turborepo-agent-rules -->
 
 # This is NOT the Turborepo you know

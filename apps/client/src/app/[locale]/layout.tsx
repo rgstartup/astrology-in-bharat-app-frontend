@@ -1,9 +1,7 @@
+import "@/styles/layer.css";
 import "@mantine/core/styles.layer.css";
 import "@repo/design/styles";
 import "@/styles/globals.css";
-import "@repo/design/fontawesome.css";
-import "@repo/design/swiper/css";
-import "@repo/design/swiper/css/navigation";
 
 import { MantineProvider } from "@mantine/core";
 import { clientMantineTheme } from "@/lib/mantine-theme";
@@ -77,17 +75,17 @@ export default async function LocaleLayout({ children, params }: Props) {
         <MantineProvider theme={clientMantineTheme}>
           <NextIntlClientProvider>
             <RealtimeProvider>
-                <NotificationProvider>
-                  <QueryProvider>
-                    <ConsultationPrepProvider>
-                      <ConsultationRequestStateProvider>
-                        <SmoothScroll>{children}</SmoothScroll>
-                        <ConsultationPrepHost />
-                        <ConsultationTrackerHost />
-                      </ConsultationRequestStateProvider>
-                    </ConsultationPrepProvider>
-                  </QueryProvider>
-                </NotificationProvider>
+              <NotificationProvider>
+                <QueryProvider>
+                  <ConsultationPrepProvider>
+                    <ConsultationRequestStateProvider>
+                      <SmoothScroll>{children}</SmoothScroll>
+                      <ConsultationPrepHost />
+                      <ConsultationTrackerHost />
+                    </ConsultationRequestStateProvider>
+                  </ConsultationPrepProvider>
+                </QueryProvider>
+              </NotificationProvider>
             </RealtimeProvider>
             <AuthInitializer initialUser={initialUser} />
           </NextIntlClientProvider>

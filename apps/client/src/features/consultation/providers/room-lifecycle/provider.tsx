@@ -116,13 +116,11 @@ export function RoomLifecycleProvider({
   });
 
   const { chatRate, sessionSummary } = useRoomSessionSummary({
+    consultationId: roomConsultationId,
     expertData,
     endedVerdict: ended,
-    pausedState: paused,
-    elapsedTime,
+    sessionStatus,
     balance,
-    isFree: false,
-    freeMinutes: 0,
   });
 
   const roomMode = resolveRoomMode(initialSessions, consultationState?.mode);

@@ -2,49 +2,78 @@
 
 import { useEffect, useState } from "react";
 import { type IExpert } from "@repo/lib";
-import type { ChatSession } from "@/lib/types";
-import type { ConsultationEndedPayload } from "@/realtime/types/consultation";
-import type { useConsultation } from "@/realtime/hooks/use-consultation";
+import { clientAPI } from "@/actions";
+import { useAuthStore } from "@/store/authStore";
+import type {
+  ConsultationEndedPayload,
+  ConsultationSessionSummary,
+} from "@/realtime/types/consultation";
+import type { RoomSessionStatus } from "./use-room-verdict";
 import { buildSessionSummary } from "../application/consultation-billing";
 
 type RoomSessionSummaryParams = {
+  consultationId: number | string | null;
   expertData: IExpert;
   endedVerdict: ConsultationEndedPayload | null;
-  pausedState: ReturnType<typeof useConsultation>["paused"];
-  elapsedTime: number;
+  sessionStatus: RoomSessionStatus;
   balance: number;
-  isFree: boolean;
-  freeMinutes: number;
 };
 
 /**
- * End-of-session billing: per-minute chat rate, last server-reported consumed
- * amount (event latch — must persist after `pausedState` clears so the
- * end-summary bills what the server actually charged), and the derived
- * summary handed to SessionSummaryModal.
+ * Provides the authoritative backend-generated session summary for `SessionSummaryModal`.
+ * Uses `endedVerdict.summary` from the `consultation:ended` socket event, falling back
+ * to `GET /client/consultations/:id/summary` on page refresh of a completed room, and
+ * syncs `authStore.balance` when `remainingBalance` is returned.
+ *
+ * @param params - Consultation ID, expert data, socket ended payload, room status, and wallet balance.
+ * @returns Per-minute chat rate and mapped `sessionSummary`.
  */
 export function useRoomSessionSummary({
+  consultationId,
   expertData,
   endedVerdict,
-  pausedState,
-  elapsedTime,
+  sessionStatus,
   balance,
-  isFree,
-  freeMinutes,
 }: RoomSessionSummaryParams) {
-  const [consumedAmount, setConsumedAmount] = useState(0);
+  const [fetchedSummary, setFetchedSummary] =
+    useState<ConsultationSessionSummary | null>(null);
+
+  const liveSummary = endedVerdict?.summary ?? null;
+
   useEffect(() => {
-    if (pausedState) setConsumedAmount(Number(pausedState.consumedAmount) || 0);
-  }, [pausedState]);
+    if (liveSummary) {
+      if (typeof liveSummary.remainingBalance === "number") {
+        useAuthStore.getState().updateBalance(liveSummary.remainingBalance);
+      }
+      return;
+    }
+
+    if (consultationId == null || sessionStatus !== "completed" || fetchedSummary !== null) return;
+
+    let cancelled = false;
+    clientAPI
+      .get<ConsultationSessionSummary>(
+        `/client/consultations/${consultationId}/summary`,
+      )
+      .then((res) => {
+        if (cancelled || !res.ok || !res.data) return;
+        setFetchedSummary(res.data);
+        if (typeof res.data.remainingBalance === "number") {
+          useAuthStore.getState().updateBalance(res.data.remainingBalance);
+        }
+      })
+      .catch(() => undefined);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [consultationId, liveSummary, sessionStatus, fetchedSummary]);
 
   const { chatRate, sessionSummary } = buildSessionSummary({
     expertData,
     endedVerdict,
-    pausedState,
-    elapsedTime,
+    backendSummary: fetchedSummary,
     balance,
-    isFree,
-    freeMinutes,
   });
 
   return { chatRate, sessionSummary };

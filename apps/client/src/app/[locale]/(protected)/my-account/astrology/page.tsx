@@ -3,7 +3,12 @@
 import React from "react";
 import { Link } from "@/i18n/navigation";
 import { PATHS } from "@repo/routes";
-import { Card, CardContent, Button, useAccountOverview, ASTROLOGY_HUB_MODULES } from "@/features/account";
+import {
+  Card,
+  Button,
+  useAccountOverview,
+  ASTROLOGY_HUB_MODULES,
+} from "@/features/account";
 import {
   Sparkles,
   Scroll,
@@ -33,7 +38,6 @@ const ICON_MAP: Record<string, any> = {
 export default function MyAstrologyHubPage() {
   const { astrologyDetails, hasBirthDetails } = useAccountOverview();
 
-
   return (
     <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-300">
       {/* Page Header */}
@@ -51,7 +55,8 @@ export default function MyAstrologyHubPage() {
             My Astrology
           </h1>
           <p className="text-sm sm:text-base text-slate-600 font-medium mt-1">
-            Your personal astrological library powered by your verified birth chart
+            Your personal astrological library powered by your verified birth
+            chart
           </p>
         </div>
 
@@ -60,7 +65,8 @@ export default function MyAstrologyHubPage() {
             <Compass className="w-5 h-5 text-[#ff6b00]" />
             <div className="text-xs">
               <p className="font-bold text-slate-900 leading-tight">
-                {astrologyDetails?.sunSign || "Gemini"} Sun • {astrologyDetails?.moonSign || "Taurus"} Moon
+                {astrologyDetails?.sunSign || "Gemini"} Sun •{" "}
+                {astrologyDetails?.moonSign || "Taurus"} Moon
               </p>
               <p className="text-[10px] text-slate-500 leading-tight">
                 Ascendant: {astrologyDetails?.ascendant || "Gemini"}

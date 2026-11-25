@@ -1,0 +1,229 @@
+.section {
+  position: relative;
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+  background-color: var(--color-sand, #f6efe6);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-top: 2.5rem;
+    padding-bottom: 6rem;
+  }
+}
+
+.header {
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .header {
+    margin-bottom: 3rem;
+  }
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* ToolCard styles */
+.toolCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: 160px;
+  background-color: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #e8e0d6);
+  border-radius: var(--radius-lg, 16px);
+  padding: 1.25rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  outline: none;
+}
+
+@media (min-width: 768px) {
+  .toolCard {
+    padding: 1.5rem;
+  }
+}
+
+.toolCard:hover {
+  border-color: var(--color-primary, #c2410c);
+  background-color: var(--color-primary-soft, #fff1e6);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-2, 0 6px 20px rgba(31, 27, 46, 0.12));
+}
+
+.iconWrapper {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-primary, #c2410c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.toolCard:hover .iconWrapper {
+  transform: scale(1.1);
+}
+
+.toolTitle {
+  color: var(--color-ink, #1f1b2e);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.toolCard:hover .toolTitle {
+  color: var(--color-primary, #c2410c);
+}
+
+.toolDescription {
+  color: var(--color-ink-2, #5e5870);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.chevronIcon {
+  margin-top: auto;
+  color: var(--color-ink-3, #8a849a);
+  opacity: 0.5;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.toolCard:hover .chevronIcon {
+  color: var(--color-lunar, #4b5fe8);
+  opacity: 1;
+}
+
+/* Row Section Mini Card */
+.rowCard {
+  flex: 1 1 180px;
+  min-width: 180px;
+  background-color: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #e8e0d6);
+  border-radius: var(--radius-md, 12px);
+  padding: 1rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+@media (min-width: 768px) {
+  .rowCard {
+    padding: 1.25rem;
+  }
+}
+
+.rowCard:hover {
+  border-color: var(--color-primary, #c2410c);
+  background-color: var(--color-primary-soft, #fff1e6);
+  transform: translateY(-4px);
+}
+
+.rowIconWrapper {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background-color: var(--color-primary, #c2410c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.rowCard:hover .rowIconWrapper {
+  transform: scale(1.1);
+}
+
+/* Split & List Item */
+.listItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #e8e0d6);
+  border-radius: var(--radius-md, 12px);
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.listItem:hover {
+  border-color: var(--color-primary, #c2410c);
+  background-color: var(--color-primary-soft, #fff1e6);
+  transform: translateY(-2px);
+}
+
+.listArrow {
+  color: var(--color-primary, #c2410c);
+  opacity: 0.5;
+  font-weight: 700;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.listItem:hover .listArrow {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+/* Bento Tiles */
+.bentoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .bentoGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bentoGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.bentoFeatured {
+  grid-column: 1 / -1;
+  min-height: 200px;
+}
+
+@media (min-width: 1024px) {
+  .bentoFeatured {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+.bentoWide {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  .bentoWide {
+    grid-column: span 2;
+  }
+}

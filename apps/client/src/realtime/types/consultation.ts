@@ -53,6 +53,23 @@ export type ConsultationStatePayload =
   | ConsultationStatePausedPayload
   | ConsultationStateBasePayload;
 
+export interface ConsultationSessionSummary {
+  status: "completed" | "cancelled" | "expired" | "terminated";
+  reason: string;
+  durationSeconds: number;
+  durationMinutes: number;
+  ratePerMinute: number;
+  grossAmount: number;
+  promotionalDiscount: number;
+  consumedPromotionalSeconds: number;
+  isFree: boolean;
+  freeMinutes: number;
+  amountDeducted: number;
+  payableAmount: number;
+  remainingBalance?: number;
+  currency: string;
+}
+
 export interface ConsultationEndedPayload {
   consultationId: number;
   sessionId?: number | null;
@@ -60,6 +77,7 @@ export interface ConsultationEndedPayload {
   endedBy: string;
   reason: string;
   totalDurationSeconds?: number;
+  summary?: ConsultationSessionSummary;
   timestamp: string;
 }
 

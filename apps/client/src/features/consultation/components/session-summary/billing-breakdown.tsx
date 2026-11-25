@@ -14,6 +14,8 @@ export type BillingSummary = {
   totalCost?: number;
   total_cost?: number;
   final_price?: number;
+  promotionalDiscount?: number;
+  grossAmount?: number;
   remainingBalance?: number;
   freeMinutes?: number;
 } | null;
@@ -57,6 +59,14 @@ const formatDuration = (sessionSummary: BillingBreakdownProps["sessionSummary"])
 };
 
 /**
+ * Formats an INR amount cleanly (integer when whole, 2 decimals otherwise).
+ */
+const formatRupees = (amount: number): string => {
+  const rounded = Math.round(amount * 100) / 100;
+  return Number.isInteger(rounded) ? `${rounded}` : rounded.toFixed(2);
+};
+
+/**
  * Renders the promotional discount line when free minutes applied.
  */
 function FreeDiscountRow({
@@ -67,12 +77,14 @@ function FreeDiscountRow({
   freeMinutes: number;
 }) {
   const isFree = Boolean(sessionSummary?.isFree || sessionSummary?.is_free);
-  if (!isFree) return null;
+  const discount = sessionSummary?.promotionalDiscount ?? 0;
+  if (!isFree && discount <= 0) return null;
+  const mins = sessionSummary?.freeMinutes ?? freeMinutes;
   return (
     <div className="flex items-center justify-between py-2 text-sm">
       <span className="text-[#626260]">Free minutes applied</span>
       <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 border border-emerald-200">
-        −{sessionSummary?.freeMinutes ?? freeMinutes} min
+        −{mins} min{discount > 0 ? ` (−₹${formatRupees(discount)})` : ""}
       </span>
     </div>
   );
@@ -86,6 +98,12 @@ function FreeDiscountRow({
  */
 export default function BillingBreakdown({ sessionSummary, freeMinutes }: BillingBreakdownProps) {
   if (sessionSummary?.status === "terminated") return null;
+
+  const totalCharged =
+    sessionSummary?.totalCost ??
+    sessionSummary?.total_cost ??
+    sessionSummary?.final_price ??
+    0;
 
   return (
     <section aria-label="Billing summary" className="flex w-full flex-col gap-3.5">
@@ -104,7 +122,7 @@ export default function BillingBreakdown({ sessionSummary, freeMinutes }: Billin
       <div className="flex items-center justify-between border-b border-[#ece8e1] py-2.5 text-sm">
         <span className="text-[#626260]">Rate per minute</span>
         <span className="font-medium text-[#111111]">
-          ₹{sessionSummary?.pricePerMinute ?? sessionSummary?.price_per_minute ?? 0}
+          ₹{formatRupees(sessionSummary?.pricePerMinute ?? sessionSummary?.price_per_minute ?? 0)}
         </span>
       </div>
 
@@ -113,18 +131,14 @@ export default function BillingBreakdown({ sessionSummary, freeMinutes }: Billin
       <div className="flex items-center justify-between border-b border-[#ece8e1] py-3">
         <span className="text-sm font-medium text-[#111111]">Total charged</span>
         <span className="text-xl font-semibold tracking-[-0.3px] text-[#111111]">
-          ₹
-          {sessionSummary?.totalCost ??
-            sessionSummary?.total_cost ??
-            sessionSummary?.final_price ??
-            0}
+          ₹{formatRupees(totalCharged)}
         </span>
       </div>
 
       <div className="flex items-center justify-between pt-2.5 text-sm">
         <span className="text-[#626260]">Wallet balance remaining</span>
         <span className="font-medium text-[#111111]">
-          ₹{Math.floor(sessionSummary?.remainingBalance ?? 0)}
+          ₹{formatRupees(sessionSummary?.remainingBalance ?? 0)}
         </span>
       </div>
     </div>
