@@ -15,6 +15,12 @@ export interface ExpertListingReservationRequirements {
   voice: ExpertListingReservationRequirement;
 }
 
+export interface ExpertListingSpecialization {
+  id: number;
+  title: string;
+  slug: string;
+}
+
 export interface ExpertListingItem {
   id: number;
   name: string | null;
@@ -28,7 +34,7 @@ export interface ExpertListingItem {
   isAvailableForConsultation: boolean;
   last_seen_at: string | null;
   lastSeenAt: string | null;
-  specializations: string[];
+  specializations: ExpertListingSpecialization[];
   pricing: ExpertListingPricing | null;
   reservation_requirements: ExpertListingReservationRequirements;
 }
