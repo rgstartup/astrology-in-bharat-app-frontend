@@ -22,11 +22,11 @@ export interface OnboardingWizardStore {
 
   // Step 0: Professions
   professions: ProfessionItem[];
-  selectedProfessions: number[];
+  selectedProfessions: string[];
 
   // Step 1: Specializations
   specializations: SpecializationItem[];
-  selectedSpecializations: number[];
+  selectedSpecializations: string[];
 
   // Step 2: Profile
   fullName: string;
@@ -48,11 +48,11 @@ export interface OnboardingWizardStore {
 
   // Actions — step 0
   setProfessions: (professions: ProfessionItem[]) => void;
-  toggleProfession: (id: number) => void;
+  toggleProfession: (slug: string) => void;
 
   // Actions — step 1
   setSpecializations: (specializations: SpecializationItem[]) => void;
-  toggleSpecialization: (id: number) => void;
+  toggleSpecialization: (slug: string) => void;
 
   // Actions — step 2
   setFullName: (value: string) => void;
@@ -105,20 +105,20 @@ export const useOnboardingStore = create<OnboardingWizardStore>((set) => ({
 
   // Actions — step 0
   setProfessions: (professions) => set({ professions }),
-  toggleProfession: (id) =>
+  toggleProfession: (slug) =>
     set((state) => ({
-      selectedProfessions: state.selectedProfessions.includes(id)
-        ? state.selectedProfessions.filter((p) => p !== id)
-        : [...state.selectedProfessions, id],
+      selectedProfessions: state.selectedProfessions.includes(slug)
+        ? state.selectedProfessions.filter((p) => p !== slug)
+        : [...state.selectedProfessions, slug],
     })),
 
   // Actions — step 1
   setSpecializations: (specializations) => set({ specializations }),
-  toggleSpecialization: (id) =>
+  toggleSpecialization: (slug) =>
     set((state) => ({
-      selectedSpecializations: state.selectedSpecializations.includes(id)
-        ? state.selectedSpecializations.filter((sid) => sid !== id)
-        : [...state.selectedSpecializations, id],
+      selectedSpecializations: state.selectedSpecializations.includes(slug)
+        ? state.selectedSpecializations.filter((sid) => sid !== slug)
+        : [...state.selectedSpecializations, slug],
     })),
 
   // Actions — step 2

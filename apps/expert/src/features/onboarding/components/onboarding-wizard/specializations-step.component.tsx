@@ -6,8 +6,8 @@ import type { SpecializationItem } from "@repo/lib/contracts/expert/account-api"
 
 interface SpecializationsStepProps {
   specializations: SpecializationItem[];
-  selected: number[];
-  onToggle: (id: number) => void;
+  selected: string[];
+  onToggle: (slug: string) => void;
   disabled?: boolean;
 }
 
@@ -33,13 +33,13 @@ export function SpecializationsStep({
       </p>
       <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {specializations.map((specialization) => {
-          const isSelected = selected.includes(specialization.id);
+          const isSelected = selected.includes(specialization.slug);
           return (
             <button
-              key={specialization.id}
+              key={specialization.slug}
               type="button"
               disabled={disabled}
-              onClick={() => onToggle(specialization.id)}
+              onClick={() => onToggle(specialization.slug)}
               aria-pressed={isSelected}
               className={cn(
                 "flex items-center justify-between gap-3 rounded-xl border bg-white p-4 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50",

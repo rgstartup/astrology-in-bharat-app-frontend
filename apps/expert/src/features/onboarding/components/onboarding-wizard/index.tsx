@@ -131,7 +131,7 @@ export function OnboardingWizard() {
     }
     setSubmitting(true);
     const syncResult = await api.put(API_ROUTES.PROFESSIONS.SYNC_ME, {
-      profession_ids: store.selectedProfessions,
+      slugs: store.selectedProfessions,
     });
     if (!syncResult.ok) {
       toast.error(syncResult.error?.message || "Failed to save professions");
@@ -150,7 +150,7 @@ export function OnboardingWizard() {
     setSubmitting(true);
     if (store.selectedSpecializations.length > 0) {
       const syncResult = await api.put(API_ROUTES.SPECIALIZATIONS.SYNC_ME, {
-        specialization_ids: store.selectedSpecializations,
+        slugs: store.selectedSpecializations,
       });
       if (!syncResult.ok) {
         toast.error(

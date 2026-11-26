@@ -6,8 +6,8 @@ import type { ProfessionItem } from "@repo/lib/contracts/expert/account-api";
 
 interface ProfessionsStepProps {
   professions: ProfessionItem[];
-  selected: number[];
-  onToggle: (id: number) => void;
+  selected: string[];
+  onToggle: (slug: string) => void;
   disabled?: boolean;
 }
 
@@ -24,13 +24,13 @@ export function ProfessionsStep({
       </p>
       <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {professions.map((profession) => {
-          const isSelected = selected.includes(profession.id);
+          const isSelected = selected.includes(profession.slug);
           return (
             <button
-              key={profession.id}
+              key={profession.slug}
               type="button"
               disabled={disabled}
-              onClick={() => onToggle(profession.id)}
+              onClick={() => onToggle(profession.slug)}
               aria-pressed={isSelected}
               className={cn(
                 "flex items-center justify-between gap-3 rounded-xl border bg-white p-4 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50",
