@@ -6,8 +6,8 @@ import { usePresenceStore } from "@/store/presenceStore";
 import { ExpertClientStatus, toExpertStatus } from "@/realtime/types/presence";
 import type { IExpert, Specialization } from "@repo/lib";
 import { fetchSpecializations } from "../api/fetch-specializations";
-import dummyExperts from "../data/dummy-experts.json";
 import { ExploreFilterState, SortOption, ConsultationMode } from "../types";
+import { ExpertListingResponse } from "@repo/lib/contracts/index";
 
 export const defaultFilters: ExploreFilterState = {
   searchQuery: "",
@@ -22,62 +22,10 @@ export const defaultFilters: ExploreFilterState = {
   sortBy: "recommended",
 };
 
-const fallbackExperts: Expert[] = dummyExperts.map(
-  (item: any, index: number) => ({
-    id: item.id || `dummy-${index}`,
-    name: item.user?.name || item.name || "Astrologer Guru",
-    avatar: item.user?.avatar || item.avatar || "/images/dummy-expert.jpg",
-    about:
-      item.about ||
-      "Distinguished Vedic Astrologer, Tarot Master and Spiritual Counselor providing deep transformational guidance.",
-    languages: Array.isArray(item.languages)
-      ? item.languages.join(", ")
-      : item.languages || "Hindi, English",
-    experience_in_years: item.experience_in_years || index * 3 + 5,
-    rating: item.rating || 4.9,
-    total_reviews: 120 + index * 45,
-    specializations: item.specialization
-      ? item.specialization.split(",").map((s: string, idx: number) => ({
-          id: `spec-${idx}`,
-          specialization: {
-            id: `spec2-${idx}`,
-            title: s.trim(),
-            slug: s.trim().toLowerCase().replace(/\s+/g, "-"),
-          },
-        }))
-      : [
-          {
-            id: "spec-1",
-            specialization: { id: "s-1", title: "Vedic", slug: "vedic" },
-          },
-          {
-            id: "spec-2",
-            specialization: { id: "s-2", title: "Kundli", slug: "kundli" },
-          },
-        ],
-    pricing: {
-      id: `pricing-${item.id || index}`,
-      chat_price: item.price || 25 + index * 10,
-      call_price: item.price || 30 + index * 10,
-      video_call_price: (item.price || 35 + index * 10) * 1.5,
-      report_price: (item.price || 50) * 4,
-      horoscope_price: (item.price || 50) * 3,
-      currency: "INR",
-    },
-    price: item.price || 25 + index * 10,
-    chat_price: item.price || 25 + index * 10,
-    call_price: item.price || 30 + index * 10,
-    video_call_price: (item.price || 35 + index * 10) * 1.5,
-    is_available: item.is_available ?? true,
-    is_busy: false,
-    total_likes: 24 + index * 8,
-  }),
-);
-
-export function useExploreExperts(initialExperts?: Expert[]) {
+export function useExploreExperts(initialExperts?: IExpert[]) {
   const [filters, setFilters] = useState<ExploreFilterState>(defaultFilters);
   const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [experts, setExperts] = useState<Expert[]>(
+  const [experts, setExperts] = useState<IExpert[]>(
     initialExperts && initialExperts.length > 0 ? initialExperts : [],
   );
   const [loading, setLoading] = useState<boolean>(
@@ -102,9 +50,7 @@ export function useExploreExperts(initialExperts?: Expert[]) {
       initialExperts.map((item) => ({
         expertId: Number(item.id),
         status: toExpertStatus(
-          item.status ??
-          item.isAvailableForConsultation ??
-          item.is_available,
+          item.status ?? item.isAvailableForConsultation ?? item.is_available,
         ),
         lastSeenAt: item.lastSeenAt ?? item.last_seen_at ?? null,
       })),
@@ -147,8 +93,10 @@ export function useExploreExperts(initialExperts?: Expert[]) {
             is_busy: false,
           };
         }
+
         const presence = presenceMap[Number(exp.id)];
         if (!presence) return exp;
+
         return {
           ...exp,
           isAvailableForConsultation: presence.isAvailableForConsultation,
@@ -176,7 +124,7 @@ export function useExploreExperts(initialExperts?: Expert[]) {
     const currentFilters = filtersRef.current;
     const currentSearch = debouncedSearchRef.current;
     const params = new URLSearchParams();
-    params.append("limit", "18");
+    params.append("limit", "10");
     params.append("page", String(currentPage));
 
     if (currentSearch) {
@@ -222,81 +170,21 @@ export function useExploreExperts(initialExperts?: Expert[]) {
       setLoading(true);
       try {
         const query = buildQuery(targetPage);
-        const result = await clientAPI.get<any>(
+        const result = await clientAPI.get<ExpertListingResponse>(
           `${API_ROUTES.EXPERTS.LIST}?${query}`,
         );
 
-        if (!result.ok || !result.data?.data) {
-          // If error or empty response on first load, use client-side filtered fallback
+        if (!result.ok || !result.data) {
+          // No dummy data — surface empty state on API failure
           if (!append) {
-            const currentFilters = filtersRef.current;
-            const currentSearch = debouncedSearchRef.current;
-            let filteredFallback = [...fallbackExperts];
-
-            if (currentSearch) {
-              const queryLower = currentSearch.toLowerCase();
-              filteredFallback = filteredFallback.filter(
-                (e) =>
-                  e.name.toLowerCase().includes(queryLower) ||
-                  e.about?.toLowerCase().includes(queryLower) ||
-                  e.specializations?.some((s) =>
-                    s.specialization.title.toLowerCase().includes(queryLower),
-                  ),
-              );
-            }
-
-            if (currentFilters.selectedSpecializations.length > 0) {
-              filteredFallback = filteredFallback.filter((e) =>
-                e.specializations?.some(
-                  (s) =>
-                    currentFilters.selectedSpecializations.includes(
-                      s.specialization.title,
-                    ) ||
-                    currentFilters.selectedSpecializations.includes(
-                      s.specialization.id,
-                    ),
-                ),
-              );
-            }
-
-            if (currentFilters.onlyOnline) {
-              filteredFallback = filteredFallback.filter(
-                (e) =>
-                  e.isAvailableForConsultation ??
-                  e.status === "online" ??
-                  e.is_available,
-              );
-            }
-
-            if (currentFilters.minRating > 0) {
-              filteredFallback = filteredFallback.filter(
-                (e) => (e.rating || 0) >= currentFilters.minRating,
-              );
-            }
-
-            if (currentFilters.maxPrice < 1000) {
-              filteredFallback = filteredFallback.filter(
-                (e) =>
-                  (e.price || e.chat_price || 0) <= currentFilters.maxPrice,
-              );
-            }
-
-            if (currentFilters.languages.length > 0) {
-              filteredFallback = filteredFallback.filter((e) =>
-                currentFilters.languages.some((l) =>
-                  (e.languages || "").toLowerCase().includes(l.toLowerCase()),
-                ),
-              );
-            }
-
-            setExperts(filteredFallback);
-            setTotalCount(filteredFallback.length);
+            setExperts([]);
+            setTotalCount(0);
             setHasMore(false);
           }
           return;
         }
 
-        const newItems: Expert[] = result.data.data || [];
+        const newItems: IExpert[] = result.data.data || [];
         if (newItems.length > 0) {
           const store = usePresenceStore.getState();
           store.batchSetExpertStatus(
@@ -304,17 +192,21 @@ export function useExploreExperts(initialExperts?: Expert[]) {
               expertId: item.id,
               status: toExpertStatus(
                 item.status ??
-                item.isAvailableForConsultation ??
-                item.is_available,
+                  item.isAvailableForConsultation ??
+                  item.is_available,
               ),
-              lastSeenAt: (item as any).lastSeenAt ?? (item as any).last_seen_at ?? null,
+              lastSeenAt:
+                (item as any).lastSeenAt ?? (item as any).last_seen_at ?? null,
             })),
           );
           store.subscribeManyToExperts(newItems.map((item) => item.id));
         }
         setExperts((prev) => {
           const updated = append ? [...prev, ...newItems] : newItems;
-          const total = result.data.meta?.total !== undefined ? result.data.meta.total : updated.length;
+          const total =
+            result.data.meta?.total !== undefined
+              ? result.data.meta.total
+              : updated.length;
           setTotalCount(total);
           const nextListLength = updated.length;
           setHasMore(nextListLength < total);

@@ -1,4 +1,4 @@
-import { Expert } from "@repo/lib";
+import { IExpert as Expert } from "@repo/lib";
 
 export interface ExpertProfileCardProps {
   expert: Expert;

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import type { Expert } from "@repo/lib";
+import type { IExpert as Expert } from "@repo/lib";
 import {
   ExploreExpertsProvider,
   useExploreExpertsContext,

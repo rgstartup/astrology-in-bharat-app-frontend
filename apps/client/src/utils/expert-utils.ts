@@ -1,4 +1,4 @@
-import type { IExpert } from "@repo/lib";
+import type { IExpert as Expert } from "@repo/lib";
 
 /**
  * Extracts and normalizes an array of human-readable specialization names
