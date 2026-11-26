@@ -1,9 +1,6 @@
-import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker";
+import { Badge, Divider, Group } from "@mantine/core";
 import { MessageCircle, Phone, RefreshCw, Video } from "@repo/design/lucide";
 
-/**
- * Session boundary rule rendered as a shadcn marker (separator variant).
- */
 function badgeIcon(label: string) {
   const lower = label.toLowerCase();
   if (lower.includes("video")) return Video;
@@ -12,18 +9,35 @@ function badgeIcon(label: string) {
   return RefreshCw;
 }
 
+/**
+ * Session boundary rule rendered as a Mantine Divider with centered pill Badge.
+ */
 export function ChatSessionBadge({ label }: { label: string }) {
   const Icon = badgeIcon(label);
   return (
-    <Marker variant="separator" className="bg-[#f5f1ec] py-2">
-      <MarkerIcon>
-        <Icon className="h-3 w-3" />
-      </MarkerIcon>
-      <MarkerContent>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d3cec6] bg-white px-2.5 py-0.5 font-sans text-[10px] font-medium normal-case text-[#626260] shadow-[0_1px_2px_rgba(17,17,17,0.04)]">
+    <Divider
+      my="xs"
+      color="#E3CDB5"
+      label={
+        <Badge
+          variant="outline"
+          radius="xl"
+          size="xs"
+          leftSection={<Icon size={11} />}
+          styles={{
+            root: {
+              borderColor: "#E3CDB5",
+              backgroundColor: "#FFFFFF",
+              color: "#6B3F1F",
+              textTransform: "none",
+              fontWeight: 500,
+            },
+          }}
+        >
           {label}
-        </span>
-      </MarkerContent>
-    </Marker>
+        </Badge>
+      }
+      labelPosition="center"
+    />
   );
 }

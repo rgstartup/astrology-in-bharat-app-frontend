@@ -33,8 +33,8 @@ interface ChatMessageAreaProps {
 function PendingNotice() {
   return (
     <div className="my-2 flex justify-center">
-      <div className="flex items-center gap-2 rounded-xl border border-[#d3cec6] bg-white px-4 py-2.5 font-sans text-xs font-medium text-[#626260]">
-        <Info className="size-4 shrink-0 text-[#111111]" />
+      <div className="flex items-center gap-2 rounded-xl border border-[#C5C0B1] bg-[#FFFEFB] px-4 py-2.5 font-sans text-xs font-medium text-[#605D52]">
+        <Info className="size-4 shrink-0 text-[#FF4F00]" />
         <span>Consultation is pending. Select start session to begin.</span>
       </div>
     </div>
@@ -84,7 +84,7 @@ function TimelineList({
       <div
         ref={scrollRef}
         data-chat-scroll
-        className="flex flex-1 flex-col gap-4 overflow-y-auto bg-[#f5f1ec] px-4 py-4 sm:px-6"
+        className="flex flex-1 flex-col gap-4 overflow-y-auto bg-[#FFFEFB] px-4 py-4 sm:px-6"
       >
         <div className="mx-auto flex w-full max-w-4xl flex-col gap-3">
           {timeline.map((item) => {
@@ -93,6 +93,9 @@ function TimelineList({
             }
             if (item.kind === "session") {
               return <ChatSessionBadge key={item.key} label={item.label} />;
+            }
+            if (item.kind === "session_event") {
+              return null;
             }
             const msg = item.message;
             return (
@@ -120,10 +123,14 @@ function TimelineList({
   );
 }
 
-function EmptyTimeline({ typingStatus, messagesEndRef }: Pick<ChatMessageAreaProps, "typingStatus" | "messagesEndRef">) {
+function EmptyTimeline({
+  sessionStatus,
+  typingStatus,
+  messagesEndRef,
+}: Pick<ChatMessageAreaProps, "sessionStatus" | "typingStatus" | "messagesEndRef">) {
   return (
-    <div className="flex flex-1 flex-col gap-4 overflow-y-auto bg-[#f5f1ec] px-4 py-4 sm:px-6">
-      <ChatEmptyState />
+    <div className="flex flex-1 flex-col gap-4 overflow-y-auto bg-[#FFFEFB] px-4 py-4 sm:px-6">
+      <ChatEmptyState sessionStatus={sessionStatus} />
       <div className="mx-auto w-full max-w-4xl">
         <ChatTypingIndicator typingStatus={typingStatus} />
         <div ref={messagesEndRef} className="h-1" />
@@ -133,7 +140,7 @@ function EmptyTimeline({ typingStatus, messagesEndRef }: Pick<ChatMessageAreaPro
 }
 
 /**
- * Scrollable message timeline on the cream canvas with a centered column.
+ * Scrollable message timeline on the Zapier warm-white canvas with a centered column.
  */
 export function ChatMessageArea({
   messages,
@@ -151,15 +158,19 @@ export function ChatMessageArea({
 
   if (timeline.length === 0) {
     return (
-      <div className="flex min-h-0 flex-1 flex-col bg-[#f5f1ec]">
+      <div className="flex min-h-0 flex-1 flex-col bg-[#FFFEFB]">
         <PendingSlot sessionStatus={sessionStatus} isNewFlow={isNewFlow} />
-        <EmptyTimeline typingStatus={typingStatus} messagesEndRef={messagesEndRef} />
+        <EmptyTimeline
+          sessionStatus={sessionStatus}
+          typingStatus={typingStatus}
+          messagesEndRef={messagesEndRef}
+        />
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-[#f5f1ec]">
+    <div className="flex min-h-0 flex-1 flex-col bg-[#FFFEFB]">
       <PendingSlot sessionStatus={sessionStatus} isNewFlow={isNewFlow} />
       <TimelineList
         timeline={timeline}

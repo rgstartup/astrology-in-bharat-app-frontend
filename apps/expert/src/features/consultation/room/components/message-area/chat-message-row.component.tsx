@@ -1,17 +1,10 @@
+import { Avatar, Badge, Box, Group, Stack, Text } from "@mantine/core";
 import { AlertCircle } from "@repo/design/lucide";
 import { isAttachmentFallbackText } from "@repo/chat";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {
-  Message,
-  MessageAvatar,
-  MessageContent,
-  MessageFooter,
-} from "@/components/ui/message";
-import { Bubble, BubbleContent } from "@/components/ui/bubble";
-import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker";
 import { ChatIntroCard } from "./chat-intro-card.component";
 import { ChatAttachmentView } from "./chat-attachment-view.component";
-import type { ChatMessage } from  "../../types";
+import { workspaceStyles } from "../workspace";
+import type { ChatMessage } from "../../types";
 
 interface ChatMessageRowProps {
   message: ChatMessage;
@@ -32,8 +25,11 @@ export function ChatMessageRow({
 }: ChatMessageRowProps) {
   const isExpert = message.senderType === "expert";
   const isAdmin = message.senderType === "admin";
-  const hasAttachment = Boolean(message.attachmentUrl || message.attachment_url || message.imageUrl || message.mediaUrl);
-  const attachmentUrl = message.attachmentUrl || message.attachment_url || message.imageUrl || message.mediaUrl;
+  const hasAttachment = Boolean(
+    message.attachmentUrl || message.attachment_url || message.imageUrl || message.mediaUrl,
+  );
+  const attachmentUrl =
+    message.attachmentUrl || message.attachment_url || message.imageUrl || message.mediaUrl;
   const attachmentType = message.attachmentType || message.attachment_type;
   const isIntroCard = message.content?.startsWith("[INTRO_CARD]");
   const timeStr = message.createdAt
@@ -42,72 +38,108 @@ export function ChatMessageRow({
 
   if (isAdmin) {
     return (
-      <Message align="start" className="flex-col items-center">
-        <Marker variant="default" className="w-auto justify-center">
-          <MarkerIcon className="text-[#626260]">
-            <AlertCircle className="size-4" />
-          </MarkerIcon>
-          <MarkerContent>
-            <span className="inline-flex items-center rounded-full border border-[#d3cec6] bg-white px-3 py-1 font-sans text-[11px] font-medium text-[#626260]">
-              System intervention
-            </span>
-          </MarkerContent>
-        </Marker>
-        <div className="flex w-fit max-w-full flex-col items-center rounded-xl border border-[#d3cec6] bg-white px-3 py-2 font-sans text-sm leading-relaxed text-[#626260]">
-          <p>{message.content}</p>
-        </div>
-        <MessageFooter className="font-sans text-[11px] text-[#7b7b78]">{timeStr}</MessageFooter>
-      </Message>
+      <Stack align="center" gap={6} my="xs">
+        <Badge
+          variant="outline"
+          radius="xl"
+          size="xs"
+          leftSection={<AlertCircle size={12} />}
+          styles={{
+            root: {
+              borderColor: "#E3CDB5",
+              backgroundColor: "#FFFFFF",
+              color: "#6B3F1F",
+              textTransform: "none",
+              fontWeight: 500,
+            },
+          }}
+        >
+          System intervention
+        </Badge>
+        <Box className={workspaceStyles.systemMessageBox} maw="100%">
+          <Text size="sm" c="#2B1608">
+            {message.content}
+          </Text>
+        </Box>
+        <Text fz={12} c="var(--session-muted)">
+          {timeStr}
+        </Text>
+      </Stack>
     );
   }
 
-  return (
-    <Message align={isExpert ? "end" : "start"} className="my-1.5">
-      <MessageAvatar>
-        <Avatar className="size-7 rounded-full border border-[#d3cec6] sm:size-8">
-          <AvatarImage
-            src={isExpert ? expertAvatar || undefined : clientAvatar || undefined}
-            alt={isExpert ? expertName : clientName}
-          />
-          <AvatarFallback
-            className={
-              isExpert
-                ? "bg-[#111111] text-[10px] font-semibold text-white"
-                : "bg-[#ebe7e1] text-[10px] font-semibold text-[#111111]"
-            }
-          >
-            {(isExpert ? expertName : clientName).slice(0, 2).toUpperCase()}
-          </AvatarFallback>
-        </Avatar>
-      </MessageAvatar>
+  const avatarSrc = isExpert ? expertAvatar || undefined : clientAvatar || undefined;
+  const senderLabel = isExpert ? expertName : clientName;
 
-      <MessageContent>
+  return (
+    <Group
+      align="flex-end"
+      justify={isExpert ? "flex-end" : "flex-start"}
+      gap="xs"
+      my={6}
+      wrap="nowrap"
+      style={{ flexDirection: isExpert ? "row-reverse" : "row" }}
+    >
+      <Avatar
+        src={avatarSrc}
+        alt={senderLabel}
+        radius="100%"
+        size="md"
+        styles={{
+          root: { border: "1px solid var(--session-brown-200)", flexShrink: 0 },
+          placeholder: {
+            backgroundColor: "var(--session-orange-100)",
+            color: "var(--session-orange-900)",
+            fontSize: 14,
+            fontWeight: 600,
+          },
+        }}
+      >
+        {senderLabel.slice(0, 2).toUpperCase()}
+      </Avatar>
+
+      <Stack
+        gap={4}
+        align={isExpert ? "flex-end" : "flex-start"}
+        maw="80%"
+        style={{ minWidth: 0 }}
+      >
         {isIntroCard ? (
           <ChatIntroCard content={message.content} />
         ) : (
-          <Bubble
-            variant={isExpert ? "default" : "outline"}
-            align={isExpert ? "end" : "start"}
+          <Box
+            className={
+              isExpert
+                ? workspaceStyles.messageBubbleExpert
+                : workspaceStyles.messageBubbleClient
+            }
           >
-            <BubbleContent className="font-sans">
-              {hasAttachment && attachmentUrl && (
-                <div className="mb-2">
-                  <ChatAttachmentView
-                    url={attachmentUrl}
-                    type={attachmentType}
-                    onPreviewImage={onPreviewImage}
-                  />
-                </div>
-              )}
-              {message.content && !isAttachmentFallbackText(message.content) && (
-                <p className="whitespace-pre-wrap text-sm">{message.content}</p>
-              )}
-            </BubbleContent>
-          </Bubble>
+            {hasAttachment && attachmentUrl && (
+              <Box mb={message.content && !isAttachmentFallbackText(message.content) ? 8 : 0}>
+                <ChatAttachmentView
+                  url={attachmentUrl}
+                  type={attachmentType}
+                  onPreviewImage={onPreviewImage}
+                />
+              </Box>
+            )}
+            {message.content && !isAttachmentFallbackText(message.content) && (
+              <Text
+                size="sm"
+                lh={1.5}
+                c={isExpert ? "#FFFFFF" : "#2B1608"}
+                style={{ whiteSpace: "pre-wrap" }}
+              >
+                {message.content}
+              </Text>
+            )}
+          </Box>
         )}
 
-        <MessageFooter className="font-sans text-[11px] text-[#7b7b78]">{timeStr}</MessageFooter>
-      </MessageContent>
-    </Message>
+        <Text fz={12} c="var(--session-muted)">
+          {timeStr}
+        </Text>
+      </Stack>
+    </Group>
   );
 }

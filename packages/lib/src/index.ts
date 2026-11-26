@@ -99,6 +99,7 @@ export type {
   ExpertReviewsResponse,
   ExpertReviewsStats,
   GetExpertReviewsParams,
+  Review,
 } from "./contracts/expert/reviews-api";
 
 export type {

@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext } from "react";
 import { useExploreExperts } from "../hooks/useExploreExperts";
-import type { Expert } from "@repo/lib";
+import type { IExpert } from "@repo/lib";
 
 export type ExploreExpertsContextType = ReturnType<typeof useExploreExperts>;
 
@@ -12,7 +12,7 @@ const ExploreExpertsContext = createContext<ExploreExpertsContextType | null>(
 
 export interface ExploreExpertsProviderProps {
   children: React.ReactNode;
-  initialExperts?: Expert[];
+  initialExperts?: IExpert[];
   initialTotal?: number;
   initialHasNextPage?: boolean;
 }

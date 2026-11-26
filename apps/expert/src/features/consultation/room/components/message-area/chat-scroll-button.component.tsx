@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionIcon } from "@mantine/core";
 import { ArrowDown } from "@repo/design/lucide";
 
 interface ChatScrollButtonProps {
@@ -8,20 +9,29 @@ interface ChatScrollButtonProps {
 }
 
 /**
- * Floating scroll-to-bottom button for the expert timeline.
- * Waterfall: silent unless the user has scrolled up.
+ * Floating scroll-to-bottom pill CTA for the expert timeline.
  */
 export function ChatScrollButton({ visible, onScrollToBottom }: ChatScrollButtonProps) {
   if (!visible) return null;
 
   return (
-    <button
+    <ActionIcon
       type="button"
       onClick={onScrollToBottom}
       aria-label="Scroll to latest messages"
-      className="absolute bottom-4 left-1/2 z-10 flex size-9 -translate-x-1/2 items-center justify-center rounded-full border border-[#d3cec6] bg-white text-[#111111] shadow-md transition-colors hover:bg-[#f5f1ec]"
+      radius="xl"
+      size="lg"
+      variant="default"
+      className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 shadow-md"
+      styles={{
+        root: {
+          borderColor: "#E3CDB5",
+          backgroundColor: "#FFFFFF",
+          color: "#2B1608",
+        },
+      }}
     >
-      <ArrowDown className="size-4" />
-    </button>
+      <ArrowDown size={16} />
+    </ActionIcon>
   );
 }

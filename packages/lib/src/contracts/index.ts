@@ -8,6 +8,7 @@ export type {
   ExpertReviewsResponse,
   ExpertReviewsStats,
   GetExpertReviewsParams,
+  Review,
 } from "./expert/reviews-api";
 
 export type {
@@ -25,3 +26,9 @@ export type {
   ExpertSpecializationItem,
   ExpertConsultationPricing,
 } from "./expert/account-api";
+
+export type {
+  ExpertListingItem,
+  ExpertListingParams,
+  ExpertListingResponse,
+} from "./expert/listing-api";

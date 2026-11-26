@@ -56,3 +56,16 @@ export interface GetExpertReviewsParams {
   startDate?: string; // ISO date string
   endDate?: string;   // ISO date string
 }
+
+/** Client-facing review type used by expert detail pages. */
+export interface Review {
+  id: string;
+  rating: number;
+  comment: string;
+  createdAt: string; // ISO date string
+  user: {
+    id: string;
+    name: string;
+    avatar?: string;
+  };
+}

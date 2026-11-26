@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { ActionIcon, Avatar, Badge, Group, Paper, Text, ThemeIcon } from "@mantine/core";
 import {
   ChevronDown,
   ChevronUp,
@@ -13,16 +14,13 @@ import {
   Volume2,
   VolumeX,
 } from "@repo/design/lucide";
-import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { cn } from "@/lib/utils";
 import type {
   ClientIntakeProfile,
   ExpertConsultationMetrics,
   ExpertSessionKind,
   ExpertSessionPhase,
-} from  "../types";
-import { formatDuration, getExpertPhaseLabel } from  "../types";
+} from "../types";
+import { formatDuration, getExpertPhaseLabel } from "../types";
 
 export interface ExpertSessionDockProps {
   client: ClientIntakeProfile;
@@ -41,76 +39,57 @@ export interface ExpertSessionDockProps {
   className?: string;
 }
 
-/**
- * Status dot for expert session dock.
- */
 function DockStatusDot({ phase }: { phase: ExpertSessionPhase }) {
   if (phase === "live") {
     return (
-      <span aria-label="Consultation live" className="size-2 shrink-0 rounded-full bg-[#0bdf50]" />
+      <span aria-label="Consultation live" className="size-2 shrink-0 rounded-full bg-emerald-600" />
     );
   }
   if (phase === "reconnecting") {
     return (
       <span
         aria-label="Reconnecting"
-        className="size-2 shrink-0 animate-pulse rounded-full bg-[#c13515]"
+        className="size-2 shrink-0 animate-pulse rounded-full bg-[#C2410C]"
       />
     );
   }
   return (
     <span
       aria-label="Connecting"
-      className="size-2 shrink-0 animate-pulse rounded-full bg-[#7b7b78]"
+      className="size-2 shrink-0 animate-pulse rounded-full bg-[#8A5A33]"
     />
   );
 }
 
-/**
- * Mode icon helper with zero JSX ternaries.
- */
 function DockModeIcon({ kind }: { kind: ExpertSessionKind }) {
-  if (kind === "video") return <Video className="size-4" />;
-  return <Phone className="size-4" />;
+  if (kind === "video") return <Video size={15} />;
+  return <Phone size={15} />;
 }
 
-/**
- * Mic button icon with zero JSX ternaries.
- */
 function MicButtonIcon({ isMuted }: { isMuted: boolean }) {
-  if (isMuted) return <MicOff className="size-3.5" />;
-  return <Mic className="size-3.5" />;
+  if (isMuted) return <MicOff size={15} />;
+  return <Mic size={15} />;
 }
 
-/**
- * Camera button icon with zero JSX ternaries.
- */
 function CamButtonIcon({ isCamOff }: { isCamOff: boolean }) {
-  if (isCamOff) return <VideoOff className="size-3.5" />;
-  return <Video className="size-3.5" />;
+  if (isCamOff) return <VideoOff size={15} />;
+  return <Video size={15} />;
 }
 
-/**
- * Speaker button icon with zero JSX ternaries.
- */
 function SpeakerButtonIcon({ isSpeakerOff }: { isSpeakerOff: boolean }) {
-  if (isSpeakerOff) return <VolumeX className="size-3.5" />;
-  return <Volume2 className="size-3.5" />;
+  if (isSpeakerOff) return <VolumeX size={15} />;
+  return <Volume2 size={15} />;
 }
 
-/**
- * Expand toggle button icon with zero JSX ternaries.
- */
 function ExpandButtonIcon({ expanded }: { expanded: boolean }) {
-  if (expanded) return <ChevronUp className="size-4" />;
-  return <ChevronDown className="size-4" />;
+  if (expanded) return <ChevronUp size={16} />;
+  return <ChevronDown size={16} />;
 }
 
 /**
- * Expert Session Dock.
- * Pinned at the top of the expert chat room or dashboard workspace.
- * Allows the astrologer to consult on voice/video while typing messages,
- * reading horoscope charts, or reviewing past history.
+ * Expert Session Dock (Voice & Video).
+ * Migrated to Mantine 9 with orange primary mode badge, brown surfaces,
+ * rectangular earnings badge, and pill ActionIcon controls.
  */
 export function ExpertSessionDock({
   client,
@@ -158,120 +137,152 @@ export function ExpertSessionDock({
   const initials = client.name ? client.name.slice(0, 2).toUpperCase() : "DV";
 
   return (
-    <div
-      className={cn(
-        "flex shrink-0 items-center justify-between gap-2 border-b border-[#d3cec6] bg-white px-3.5 py-2.5 font-sans sm:px-4",
-        className,
-      )}
+    <Paper
+      radius={0}
+      px={{ base: "sm", sm: "md" }}
+      py="xs"
+      className={className}
+      style={{
+        backgroundColor: "#FFFEFB",
+        borderBottom: "1px solid #C5C0B1",
+        flexShrink: 0,
+      }}
     >
-      {/* Devotee Info + Mode + Phase */}
-      <div className="flex min-w-0 items-center gap-2.5">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#111111] text-white">
-          <DockModeIcon kind={kind} />
-        </span>
+      <Group justify="space-between" align="center" gap="xs" wrap="nowrap">
+        <Group gap="xs" wrap="nowrap" style={{ minWidth: 0 }}>
+          <ThemeIcon radius="xl" size="md" color="orange" variant="filled">
+            <DockModeIcon kind={kind} />
+          </ThemeIcon>
 
-        <div className="flex min-w-0 items-center gap-2">
-          <Avatar className="size-7 shrink-0 rounded-full border border-[#d3cec6]">
-            {client.avatar && <AvatarImage src={client.avatar} alt={client.name} />}
-            <AvatarFallback className="bg-[#ebe7e1] text-[10px] font-bold text-[#111111]">
-              {initials}
-            </AvatarFallback>
+          <Avatar
+            src={client.avatar || undefined}
+            alt={client.name}
+            radius="100%"
+            size="sm"
+            color="brown"
+            styles={{
+              root: { border: "1px solid #C5C0B1" },
+              placeholder: {
+                backgroundColor: "#FFE4D6",
+                color: "#7A2500",
+                fontSize: 12,
+                fontWeight: 600,
+              },
+            }}
+          >
+            {initials}
           </Avatar>
 
-          <span className="truncate text-xs font-semibold text-[#111111] max-w-[100px] sm:max-w-[140px]">
+          <Text size="xs" fw={600} c="#201515" truncate maw={{ base: 100, sm: 140 }}>
             {client.name}
-          </span>
+          </Text>
 
-          <span className="hidden sm:flex items-center gap-1.5">
+          <Group gap={6} visibleFrom="sm" wrap="nowrap">
             <DockStatusDot phase={phase} />
-            <span className="text-xs font-medium text-[#626260]">
+            <Text size="xs" fw={500} c="#605D52">
               {getExpertPhaseLabel(phase, kind)}
-            </span>
-          </span>
+            </Text>
+          </Group>
 
-          <span className="font-mono text-xs font-bold text-[#111111] tabular-nums">
+          <Text size="xs" fw={700} ff="monospace" c="#201515">
             {elapsedText}
-          </span>
+          </Text>
 
-          <span className="hidden md:inline-flex rounded-md bg-[#f5f1ec] px-2 py-0.5 text-[11px] font-bold text-emerald-800 tabular-nums">
+          <Badge
+            visibleFrom="md"
+            variant="light"
+            color="emerald"
+            radius="sm"
+            size="sm"
+            styles={{
+              root: {
+                backgroundColor: "#E6F4EA",
+                color: "#17612E",
+                textTransform: "none",
+              },
+            }}
+          >
             ₹{accruedEarnings} earned
-          </span>
-        </div>
-      </div>
+          </Badge>
+        </Group>
 
-      {/* Dock Controls Cluster */}
-      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-        {/* Mic Toggle */}
-        <Button
-          size="icon"
-          aria-label={isMuted ? "Unmute mic" : "Mute mic"}
-          onClick={toggleMic}
-          className={cn(
-            "size-8 shrink-0 rounded-full transition-all cursor-pointer",
-            isMuted
-              ? "bg-[#111111] text-white hover:bg-black"
-              : "border border-[#d3cec6] bg-white text-[#111111] hover:bg-[#f5f1ec]",
-          )}
-        >
-          <MicButtonIcon isMuted={isMuted} />
-        </Button>
-
-        {/* Camera Toggle (Video Only) */}
-        {kind === "video" && (
-          <Button
-            size="icon"
-            aria-label={isCamOff ? "Turn camera on" : "Turn camera off"}
-            onClick={toggleCamera}
-            className={cn(
-              "size-8 shrink-0 rounded-full transition-all cursor-pointer",
-              isCamOff
-                ? "bg-[#111111] text-white hover:bg-black"
-                : "border border-[#d3cec6] bg-white text-[#111111] hover:bg-[#f5f1ec]",
-            )}
+        <Group gap={6} wrap="nowrap" style={{ flexShrink: 0 }}>
+          <ActionIcon
+            radius="xl"
+            size="md"
+            variant={isMuted ? "filled" : "default"}
+            color={isMuted ? "brown" : undefined}
+            aria-label={isMuted ? "Unmute mic" : "Mute mic"}
+            onClick={toggleMic}
+            styles={
+              isMuted
+                ? undefined
+                : { root: { borderColor: "#E3CDB5", color: "#2B1608", backgroundColor: "#FFFFFF" } }
+            }
           >
-            <CamButtonIcon isCamOff={isCamOff} />
-          </Button>
-        )}
+            <MicButtonIcon isMuted={isMuted} />
+          </ActionIcon>
 
-        {/* Speaker Toggle */}
-        <Button
-          size="icon"
-          aria-label={isSpeakerOff ? "Turn devotee audio on" : "Mute devotee audio"}
-          onClick={toggleSpeaker}
-          className={cn(
-            "size-8 shrink-0 rounded-full transition-all cursor-pointer",
-            isSpeakerOff
-              ? "bg-[#111111] text-white hover:bg-black"
-              : "border border-[#d3cec6] bg-white text-[#111111] hover:bg-[#f5f1ec]",
+          {kind === "video" && (
+            <ActionIcon
+              radius="xl"
+              size="md"
+              variant={isCamOff ? "filled" : "default"}
+              color={isCamOff ? "brown" : undefined}
+              aria-label={isCamOff ? "Turn camera on" : "Turn camera off"}
+              onClick={toggleCamera}
+              styles={
+                isCamOff
+                  ? undefined
+                  : { root: { borderColor: "#E3CDB5", color: "#2B1608", backgroundColor: "#FFFFFF" } }
+              }
+            >
+              <CamButtonIcon isCamOff={isCamOff} />
+            </ActionIcon>
           )}
-        >
-          <SpeakerButtonIcon isSpeakerOff={isSpeakerOff} />
-        </Button>
 
-        {/* Expand / Collapse Panel Toggle */}
-        {onToggleExpand && (
-          <Button
-            size="icon"
-            variant="ghost"
-            aria-label={expanded ? "Collapse stage" : "Expand stage"}
-            onClick={onToggleExpand}
-            className="size-8 shrink-0 rounded-full text-[#111111] hover:bg-[#f5f1ec] cursor-pointer"
+          <ActionIcon
+            radius="xl"
+            size="md"
+            variant={isSpeakerOff ? "filled" : "default"}
+            color={isSpeakerOff ? "brown" : undefined}
+            aria-label={isSpeakerOff ? "Turn devotee audio on" : "Mute devotee audio"}
+            onClick={toggleSpeaker}
+            styles={
+              isSpeakerOff
+                ? undefined
+                : { root: { borderColor: "#E3CDB5", color: "#2B1608", backgroundColor: "#FFFFFF" } }
+            }
           >
-            <ExpandButtonIcon expanded={expanded} />
-          </Button>
-        )}
+            <SpeakerButtonIcon isSpeakerOff={isSpeakerOff} />
+          </ActionIcon>
 
-        {/* End Call Button */}
-        <Button
-          size="icon"
-          aria-label="End consultation"
-          onClick={onEndCall}
-          className="size-8 shrink-0 rounded-full bg-red-600 text-white shadow-xs hover:bg-red-700 active:scale-95 cursor-pointer"
-        >
-          <PhoneOff className="size-3.5" />
-        </Button>
-      </div>
-    </div>
+          {onToggleExpand && (
+            <ActionIcon
+              radius="xl"
+              size="md"
+              variant="subtle"
+              color="brown"
+              aria-label={expanded ? "Collapse stage" : "Expand stage"}
+              onClick={onToggleExpand}
+            >
+              <ExpandButtonIcon expanded={expanded} />
+            </ActionIcon>
+          )}
+
+          <ActionIcon
+            radius="xl"
+            size="md"
+            variant="filled"
+            color="red"
+            aria-label="End consultation"
+            onClick={onEndCall}
+          >
+            <PhoneOff size={15} />
+          </ActionIcon>
+        </Group>
+      </Group>
+    </Paper>
   );
 }
 

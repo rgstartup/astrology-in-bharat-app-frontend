@@ -172,7 +172,7 @@ export function ChatIncomingStack() {
             return next;
           });
           setActiveModalId(null);
-          router.push(`/dashboard/consultations/${consultationId}?mode=${kind}`);
+          router.push(`/session/${consultationId}?mode=${kind}`);
           return;
         }
         // Updater stays pure: no side effects inside it, or React

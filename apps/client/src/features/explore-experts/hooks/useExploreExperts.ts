@@ -184,7 +184,7 @@ export function useExploreExperts(initialExperts?: IExpert[]) {
           return;
         }
 
-        const newItems: IExpert[] = result.data.data || [];
+        const newItems = result.data || [];
         if (newItems.length > 0) {
           const store = usePresenceStore.getState();
           store.batchSetExpertStatus(

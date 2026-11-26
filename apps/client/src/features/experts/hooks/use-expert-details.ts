@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { getExpertReviews, Review } from "@/libs/api-experts";
+import type { Review } from "@repo/lib/contracts/expert/reviews-api";
 import { useExpertPresence } from "@/hooks/useExpertPresence";
 import { toExpertStatus } from "@/realtime/types/presence";
 import { useConsultationPrepStore } from "@/features/consultation-prep/stores/consultationPrepStore";

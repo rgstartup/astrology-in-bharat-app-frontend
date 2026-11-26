@@ -1,6 +1,5 @@
-import { User, MapPin, Calendar, Clock } from "@repo/design/lucide";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Badge, Divider, Group, Paper, SimpleGrid, Stack, Text, ThemeIcon } from "@mantine/core";
+import { Calendar, Clock, MapPin, User } from "@repo/design/lucide";
 import type { IntroCardData } from "@/types/chat";
 
 interface ChatIntroCardProps {
@@ -14,11 +13,17 @@ export function ChatIntroCard({ content }: ChatIntroCardProps) {
     data = JSON.parse(raw);
   } catch {
     return (
-      <Card className="w-full max-w-md rounded-xl border border-[#d3cec6] bg-white shadow-none">
-        <CardContent className="p-4 font-sans text-xs text-[#626260]">
+      <Paper
+        p="md"
+        radius="sm"
+        maw={448}
+        w="100%"
+        style={{ backgroundColor: "#FFFFFF", border: "1px solid #E3CDB5" }}
+      >
+        <Text size="xs" c="#6B3F1F">
           Invalid birth profile card data.
-        </CardContent>
-      </Card>
+        </Text>
+      </Paper>
     );
   }
 
@@ -36,51 +41,107 @@ export function ChatIntroCard({ content }: ChatIntroCardProps) {
       : "N/A";
 
   return (
-    <Card className="w-full max-w-md rounded-xl border border-[#d3cec6] bg-white shadow-none">
-      <CardHeader className="flex-row items-center justify-between border-b border-[#d3cec6] pb-3">
-        <div className="flex items-center gap-2">
-          <div className="flex size-8 items-center justify-center rounded-full bg-[#111111] text-white">
-            <User className="size-4" />
-          </div>
-          <div>
-            <CardTitle className="font-sans text-sm font-semibold text-[#111111]">
-              Birth details
-            </CardTitle>
-            <p className="font-sans text-[13px] font-medium text-[#7b7b78]">Shared profile info</p>
-          </div>
-        </div>
-        <Badge variant="outline" className="rounded-full border border-[#d3cec6] bg-white px-3 py-1 font-sans text-[11px] font-medium text-[#626260]">
-          Client kundli
-        </Badge>
-      </CardHeader>
-      <CardContent className="grid grid-cols-2 gap-3 pt-3 text-xs">
-        <div>
-          <span className="font-sans text-[13px] font-medium text-[#7b7b78]">Name</span>
-          <p className="truncate font-semibold text-[#111111]">{data.name || "N/A"}</p>
-        </div>
-        <div>
-          <span className="font-sans text-[13px] font-medium text-[#7b7b78]">Gender</span>
-          <p className="font-semibold capitalize text-[#111111]">{data.gender || "N/A"}</p>
-        </div>
-        <div>
-          <span className="flex items-center gap-1 font-sans text-[13px] font-medium text-[#7b7b78]">
-            <Calendar className="size-2.5" /> Date of birth
-          </span>
-          <p className="font-semibold text-[#111111]">{formattedDob}</p>
-        </div>
-        <div>
-          <span className="flex items-center gap-1 font-sans text-[13px] font-medium text-[#7b7b78]">
-            <Clock className="size-2.5" /> Time of birth
-          </span>
-          <p className="font-semibold text-[#111111]">{data.tob || "N/A"}</p>
-        </div>
-        <div className="col-span-2 border-t border-[#d3cec6] pt-1">
-          <span className="flex items-center gap-1 font-sans text-[13px] font-medium text-[#7b7b78]">
-            <MapPin className="size-2.5" /> Place of birth
-          </span>
-          <p className="truncate font-semibold text-[#111111]">{data.pob || "N/A"}</p>
-        </div>
-      </CardContent>
-    </Card>
+    <Paper
+      p="md"
+      radius="sm"
+      maw={448}
+      w="100%"
+      style={{ backgroundColor: "#FFFFFF", border: "1px solid #E3CDB5" }}
+    >
+      <Stack gap="sm">
+        <Group justify="space-between" align="center" wrap="nowrap">
+          <Group gap="xs" wrap="nowrap">
+            <ThemeIcon radius="xl" size="md" color="orange" variant="filled">
+              <User size={15} />
+            </ThemeIcon>
+            <Stack gap={0}>
+              <Text size="sm" fw={600} c="#2B1608">
+                Birth details
+              </Text>
+              <Text size="xs" c="#7A5A40">
+                Shared profile info
+              </Text>
+            </Stack>
+          </Group>
+
+          <Badge
+            variant="light"
+            color="brown"
+            radius="sm"
+            size="sm"
+            styles={{
+              root: {
+                backgroundColor: "#F3E7DB",
+                color: "#6B3F1F",
+                border: "1px solid #E3CDB5",
+                textTransform: "none",
+              },
+            }}
+          >
+            Client kundli
+          </Badge>
+        </Group>
+
+        <Divider color="#E3CDB5" />
+
+        <SimpleGrid cols={2} spacing="sm">
+          <Stack gap={2}>
+            <Text size="xs" c="#7A5A40">
+              Name
+            </Text>
+            <Text size="xs" fw={600} c="#2B1608" truncate>
+              {data.name || "N/A"}
+            </Text>
+          </Stack>
+
+          <Stack gap={2}>
+            <Text size="xs" c="#7A5A40">
+              Gender
+            </Text>
+            <Text size="xs" fw={600} c="#2B1608" tt="capitalize">
+              {data.gender || "N/A"}
+            </Text>
+          </Stack>
+
+          <Stack gap={2}>
+            <Group gap={4}>
+              <Calendar size={11} color="#8A5A33" />
+              <Text size="xs" c="#7A5A40">
+                Date of birth
+              </Text>
+            </Group>
+            <Text size="xs" fw={600} c="#2B1608">
+              {formattedDob}
+            </Text>
+          </Stack>
+
+          <Stack gap={2}>
+            <Group gap={4}>
+              <Clock size={11} color="#8A5A33" />
+              <Text size="xs" c="#7A5A40">
+                Time of birth
+              </Text>
+            </Group>
+            <Text size="xs" fw={600} c="#2B1608">
+              {data.tob || "N/A"}
+            </Text>
+          </Stack>
+        </SimpleGrid>
+
+        <Divider color="#E3CDB5" />
+
+        <Stack gap={2}>
+          <Group gap={4}>
+            <MapPin size={11} color="#8A5A33" />
+            <Text size="xs" c="#7A5A40">
+              Place of birth
+            </Text>
+          </Group>
+          <Text size="xs" fw={600} c="#2B1608" truncate>
+            {data.pob || "N/A"}
+          </Text>
+        </Stack>
+      </Stack>
+    </Paper>
   );
 }

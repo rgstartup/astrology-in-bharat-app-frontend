@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { SegmentedControl } from "@mantine/core";
+import { useListState } from "@mantine/hooks";
 import { toast } from "react-toastify";
 import { useAuthStore } from "@/store/useAuthStore";
 import { SummaryModal } from "@/components/common/SummaryModal";
@@ -8,6 +10,19 @@ import { ChatRoomHeader } from "./components/header";
 import { ChatMessageArea } from "./components/message-area";
 import { ChatComposer } from "./components/composer";
 import { ChatImagePreviewDialog } from "./components/modals";
+import {
+  SessionClientDossier,
+  SessionAstrologerTools,
+  workspaceStyles,
+} from "./components/workspace";
+import {
+  addQuickQuestion,
+  getSessionDossier,
+  listQuickQuestions,
+  removeQuickQuestion,
+  type ExpertSessionDossier,
+  type QuickQuestionItem,
+} from "./api/session-workspace.api";
 import { useChatRoomSession } from "./hooks/use-chat-room-session";
 import { useChatRoomComposer } from "./hooks/use-chat-room-composer";
 import { useConsultation } from "@/realtime/hooks/use-consultation";
@@ -27,6 +42,31 @@ interface ChatRoomContentProps {
   sessionId: string;
   newFlowId: number | null;
   mode?: ConsultationMode;
+}
+
+function QuickQuestionChipStrip({
+  questions,
+  onSelect,
+}: {
+  questions: QuickQuestionItem[];
+  onSelect: (text: string) => void;
+}) {
+  if (questions.length === 0) return null;
+
+  return (
+    <div className={workspaceStyles.quickQuestionStrip} aria-label="Quick questions">
+      {questions.map((item) => (
+        <button
+          key={item.id}
+          type="button"
+          className={workspaceStyles.quickQuestionChip}
+          onClick={() => onSelect(item.question)}
+        >
+          {item.question}
+        </button>
+      ))}
+    </div>
+  );
 }
 
 export function ChatRoomContent({
@@ -231,78 +271,214 @@ export function ChatRoomContent({
   const dockKind: ExpertSessionKind = mode === "video" ? "video" : "voice";
   const remainingSeconds = timeLeft > 0 ? timeLeft : undefined;
 
+  const [dossier, setDossier] = useState<ExpertSessionDossier | null>(null);
+  const [dossierLoading, setDossierLoading] = useState(false);
+  const [quickQuestions, qqHandlers] = useListState<QuickQuestionItem>([]);
+  const [mobileTab, setMobileTab] = useState<"client" | "chat" | "tools">("chat");
+
+  useEffect(() => {
+    let cancelled = false;
+    void listQuickQuestions().then((res) => {
+      if (!cancelled && res.ok && res.data) {
+        qqHandlers.setState(res.data);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (newFlowId == null) return;
+    let cancelled = false;
+    setDossierLoading(true);
+    void getSessionDossier(newFlowId).then((res) => {
+      if (cancelled) return;
+      setDossierLoading(false);
+      if (res.ok && res.data) {
+        setDossier(res.data);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [newFlowId]);
+
+  const handleInsertQuickQuestion = (questionText: string) => {
+    const trimmed = questionText.trim();
+    if (!trimmed) return;
+    setInputValue((prev) => (prev.trim() ? `${prev.trimEnd()} ${trimmed}` : trimmed));
+    setMobileTab("chat");
+  };
+
+  const handleAddQuickQuestion = async (questionText: string): Promise<boolean> => {
+    const res = await addQuickQuestion(questionText);
+    if (!res.ok || !res.data) {
+      toast.error("Failed to add quick question");
+      return false;
+    }
+    const added = res.data;
+    if (!quickQuestions.some((q) => q.id === added.id)) {
+      qqHandlers.append(added);
+    }
+    return true;
+  };
+
+  const handleRemoveQuickQuestion = async (id: number) => {
+    const res = await removeQuickQuestion(id);
+    if (!res.ok) {
+      toast.error("Failed to remove quick question");
+      return;
+    }
+    qqHandlers.filter((q) => q.id !== id);
+  };
+
+  const leftColumnClass = [
+    workspaceStyles.panelColumn,
+    workspaceStyles.leftColumn,
+    mobileTab === "client" ? workspaceStyles.panelColumnVisible : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const centerColumnClass = [
+    workspaceStyles.centerColumn,
+    mobileTab !== "chat" ? workspaceStyles.centerColumnHidden : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const rightColumnClass = [
+    workspaceStyles.panelColumn,
+    workspaceStyles.rightColumn,
+    mobileTab === "tools" ? workspaceStyles.panelColumnVisible : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <div className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-[#f5f1ec] font-sans text-[#111111] md:relative md:inset-auto md:z-auto md:h-[calc(100vh-120px)] md:rounded-xl md:border md:border-[#d3cec6] md:bg-white">
-      <ChatRoomHeader
-        clientName={clientName}
-        clientAvatar={clientAvatar}
-        sessionStatus={sessionStatus}
-        elapsedTime={elapsedTime}
-        timeLeft={timeLeft}
-        isActivating={isActivating}
-        isNewFlow={newFlowId != null}
-        onActivate={handleActivate}
-        onEndChat={handleEndChat}
-      />
+    <div className={workspaceStyles.workspaceShell}>
+      <div className={workspaceStyles.mobileTabsBar}>
+        <SegmentedControl
+          fullWidth
+          size="xs"
+          radius="xl"
+          color="orange"
+          value={mobileTab}
+          onChange={(val) => setMobileTab(val as "client" | "chat" | "tools")}
+          data={[
+            { label: "Client", value: "client" },
+            { label: "Chat", value: "chat" },
+            { label: "Notes", value: "tools" },
+          ]}
+        />
+      </div>
 
-      {isVoiceMode && (
-        <MediaControlProvider consultationId={newFlowId ?? null}>
-          <ExpertSessionDock
-            client={{
-              name: clientName || "Client",
-              avatar: clientAvatar ?? undefined,
-            }}
-            kind={dockKind}
-            phase={(voice.voicePhase ?? "connecting") as ExpertSessionPhase}
-            metrics={{
-              elapsedSeconds: elapsedTime,
-              remainingSeconds,
-              ratePerMinute: resolvedRatePerMinute,
-            }}
-            muted={voice.muted}
-            onToggleMute={voice.toggleMic}
-            speakerMuted={voice.speakerMuted}
-            onToggleSpeaker={voice.toggleSpeaker}
-            onEndCall={handleEndChat}
+      <div className={workspaceStyles.workspaceGrid}>
+        <aside aria-label="Client context and Vedic details" className={leftColumnClass}>
+          <SessionClientDossier
+            dossier={dossier}
+            loading={dossierLoading}
+            fallbackName={clientName}
+            fallbackAvatar={clientAvatar}
           />
-        </MediaControlProvider>
-      )}
+        </aside>
 
-      {paused && pauseWaitSeconds !== null && (
-        <div className="flex items-center justify-center gap-2 border-b border-[#d3cec6] bg-white px-4 py-2 font-sans text-sm text-[#626260]">
-          <span>Client balance exhausted — chat paused.</span>
-          <span className="font-semibold text-[#111111]">
-            Waiting for recharge: {Math.floor(pauseWaitSeconds / 60)}:
-            {String(pauseWaitSeconds % 60).padStart(2, "0")}
-          </span>
-        </div>
-      )}
+        <section aria-label="Consultation room" className={centerColumnClass}>
+          <ChatRoomHeader
+            clientName={clientName}
+            clientAvatar={clientAvatar}
+            sessionStatus={sessionStatus}
+            elapsedTime={elapsedTime}
+            timeLeft={timeLeft}
+            isActivating={isActivating}
+            isNewFlow={newFlowId != null}
+            onActivate={handleActivate}
+            onEndChat={handleEndChat}
+          />
 
-      <ChatMessageArea
-        messages={messages}
-        sessionStatus={sessionStatus}
-        isNewFlow={newFlowId != null}
-        clientName={clientName}
-        clientAvatar={clientAvatar}
-        expertAvatar={user?.profilePic || user?.avatar}
-        expertName={user?.name || "Expert"}
-        typingStatus={typingStatus}
-        messagesEndRef={messagesEndRef}
-        onPreviewImage={(url) => setPreviewImageUrl(url)}
-      />
+          {isVoiceMode && (
+            <MediaControlProvider consultationId={newFlowId ?? null}>
+              <ExpertSessionDock
+                client={{
+                  name: clientName || "Client",
+                  avatar: clientAvatar ?? undefined,
+                }}
+                kind={dockKind}
+                phase={(voice.voicePhase ?? "connecting") as ExpertSessionPhase}
+                metrics={{
+                  elapsedSeconds: elapsedTime,
+                  remainingSeconds,
+                  ratePerMinute: resolvedRatePerMinute,
+                }}
+                muted={voice.muted}
+                onToggleMute={voice.toggleMic}
+                speakerMuted={voice.speakerMuted}
+                onToggleSpeaker={voice.toggleSpeaker}
+                onEndCall={handleEndChat}
+              />
+            </MediaControlProvider>
+          )}
 
-      <ChatComposer
-        inputValue={inputValue}
-        onInputChange={setInputValue}
-        onInputTyping={handleInputTyping}
-        onSendMessage={handleSendMessage}
-        onFileUpload={handleFileUpload}
-        fileInputRef={fileInputRef}
-        uploading={uploading}
-        uploadProgress={uploadProgress}
-        pendingAttachment={pendingAttachment}
-        onRemoveAttachment={removePendingAttachment}
-      />
+          {paused && pauseWaitSeconds !== null && (
+            <div className="flex items-center justify-center gap-2 border-b border-[#C5C0B1] bg-[#FFF4EF] px-4 py-2 font-sans text-sm text-[#605D52]">
+              <span>Client balance exhausted — chat paused.</span>
+              <span className="font-semibold text-[#201515]">
+                Waiting for recharge: {Math.floor(pauseWaitSeconds / 60)}:
+                {String(pauseWaitSeconds % 60).padStart(2, "0")}
+              </span>
+            </div>
+          )}
+
+          <ChatMessageArea
+            messages={messages}
+            sessionStatus={sessionStatus}
+            isNewFlow={newFlowId != null}
+            clientName={clientName}
+            clientAvatar={clientAvatar}
+            expertAvatar={user?.profilePic || user?.avatar}
+            expertName={user?.name || "Expert"}
+            typingStatus={typingStatus}
+            messagesEndRef={messagesEndRef}
+            onPreviewImage={(url) => setPreviewImageUrl(url)}
+          />
+
+          {sessionStatus !== "completed" && (
+            <QuickQuestionChipStrip
+              questions={quickQuestions}
+              onSelect={handleInsertQuickQuestion}
+            />
+          )}
+
+          <ChatComposer
+            inputValue={inputValue}
+            onInputChange={setInputValue}
+            onInputTyping={handleInputTyping}
+            onSendMessage={handleSendMessage}
+            onFileUpload={handleFileUpload}
+            fileInputRef={fileInputRef}
+            uploading={uploading}
+            uploadProgress={uploadProgress}
+            pendingAttachment={pendingAttachment}
+            onRemoveAttachment={removePendingAttachment}
+            sessionStatus={sessionStatus}
+          />
+        </section>
+
+        <aside aria-label="Notes, tags, and quick questions" className={rightColumnClass}>
+          <SessionAstrologerTools
+            consultationId={newFlowId}
+            initialNote={dossier?.notes.note ?? ""}
+            initialEntries={dossier?.notes.entries ?? []}
+            initialTags={dossier?.notes.tags ?? []}
+            quickQuestions={quickQuestions}
+            onInsertQuickQuestion={handleInsertQuickQuestion}
+            onAddQuickQuestion={handleAddQuickQuestion}
+            onRemoveQuickQuestion={handleRemoveQuickQuestion}
+          />
+        </aside>
+      </div>
 
       <ChatImagePreviewDialog
         previewImageUrl={previewImageUrl}

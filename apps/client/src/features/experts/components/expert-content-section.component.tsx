@@ -2,8 +2,8 @@
 
 import React, { useState, useCallback, useRef } from "react";
 import Image from "next/image";
-import { Review } from "@/libs/api-experts";
 import type { IExpert as Expert } from "@repo/lib";
+import type { Review } from "@repo/lib/contracts/expert/reviews-api";
 import { renderStars } from "./render-stars.component";
 import { getYoutubeId } from "@/utils/video-utils";
 import {

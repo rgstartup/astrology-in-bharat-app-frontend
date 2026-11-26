@@ -187,7 +187,7 @@ function InteractiveFlowPreview() {
         setCountdown((prev) => {
           if (prev === null || prev <= 1) {
             clearInterval(interval);
-            setStatusMessage(`Redirected to /dashboard/consultations/${activeModalId}`);
+            setStatusMessage(`Redirected to /session/${activeModalId}`);
             setActiveModalId(null);
             return null;
           }

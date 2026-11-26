@@ -2,7 +2,13 @@
 
 import React, { useRef, useState } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { Wallet, ArrowRight, PlusCircle, History, LogIn } from "@repo/design/lucide";
+import {
+  Wallet,
+  ArrowRight,
+  PlusCircle,
+  History,
+  LogIn,
+} from "@repo/design/lucide";
 import { useAuth } from "@/store/authStore";
 import { formatCompactNumber } from "@repo/ui";
 import { PATHS } from "@repo/routes";
@@ -33,21 +39,22 @@ const BalanceIndicator = () => {
     : "0";
 
   return (
-    <div className="wallet-dropdown-container relative flex items-center" ref={dropdownRef}>
+    <div
+      className="wallet-dropdown-container relative flex items-center"
+      ref={dropdownRef}
+    >
       {/* Trigger Button */}
       <button
         type="button"
         onClick={() => setShowWalletDropDown((prev) => !prev)}
         aria-label="User Wallet Balance"
         aria-expanded={showWalletDropDown}
-        className="inline-flex items-center gap-1.5 h-8 px-2.5 sm:px-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-semibold tracking-tight transition-all duration-200 hover:scale-105 active:scale-95 shadow-xs cursor-pointer select-none"
+        className="inline-flex items-center gap-1.5 h-8 px-2.5 sm:px-3 rounded-md bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-semibold tracking-tight transition-all duration-200 hover:scale-105 active:scale-95 shadow-xs cursor-pointer select-none"
       >
         <div className="flex items-center justify-center size-4.5 rounded-full bg-amber-400/20 text-amber-300">
           <Wallet className="size-3 text-amber-300" />
         </div>
-        <span className="text-white font-bold text-xs">
-          ₹{displayBalance}
-        </span>
+        <span className="text-white font-bold text-xs">₹{displayBalance}</span>
       </button>
 
       {/* Wallet Popup (Compact) */}

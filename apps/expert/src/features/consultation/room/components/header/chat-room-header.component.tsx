@@ -1,8 +1,10 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
+"use client";
+
+import { useFormatter, useNow } from "next-intl";
+import { Box, Group, Pill, Stack, Text } from "@mantine/core";
 import { ChatSessionTimer } from "./chat-session-timer.component";
 import { ChatHeaderActions } from "./chat-header-actions.component";
-import type { ChatSessionStatus } from  "../../types";
+import type { ChatSessionStatus } from "../../types";
 
 interface ChatRoomHeaderProps {
   clientName: string;
@@ -17,38 +19,69 @@ interface ChatRoomHeaderProps {
   onEndChat: () => Promise<void>;
 }
 
-const STATUS_PILL_CLASSES =
-  "rounded-full border border-[#d3cec6] bg-white px-3 py-1 font-sans text-[11px] font-medium text-[#626260]";
-
-/**
- * Live status pill for the expert header. Waterfall: one return per state.
- */
 function SessionStatusPill({ sessionStatus }: { sessionStatus: ChatSessionStatus }) {
+  const baseStyle = {
+    fontSize: 12,
+    fontWeight: 600,
+    padding: "4px 10px",
+    height: "auto",
+    lineHeight: 1.2,
+  };
+
   if (sessionStatus === "active") {
     return (
-      <Badge variant="outline" className={STATUS_PILL_CLASSES}>
-        <span className="mr-1.5 inline-block size-1.5 rounded-full bg-emerald-500" aria-hidden />
+      <Pill
+        styles={{
+          root: {
+            ...baseStyle,
+            border: "1px solid #A7F3D0",
+            backgroundColor: "#E6F4EA",
+            color: "#17612E",
+          },
+          label: {
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 6,
+          },
+        }}
+      >
+        <span className="inline-block size-1.5 rounded-full bg-emerald-700" aria-hidden />
         Live session
-      </Badge>
+      </Pill>
     );
   }
   if (sessionStatus === "completed") {
     return (
-      <Badge variant="outline" className={STATUS_PILL_CLASSES}>
+      <Pill
+        styles={{
+          root: {
+            ...baseStyle,
+            border: "1px solid var(--session-brown-200)",
+            backgroundColor: "var(--session-brown-100)",
+            color: "var(--session-brown-600)",
+          },
+        }}
+      >
         Session ended
-      </Badge>
+      </Pill>
     );
   }
   return (
-    <Badge variant="outline" className={STATUS_PILL_CLASSES}>
+    <Pill
+      styles={{
+        root: {
+          ...baseStyle,
+          border: "1px solid #FFC999",
+          backgroundColor: "var(--session-orange-50)",
+          color: "var(--session-orange-700)",
+        },
+      }}
+    >
       Pending start
-    </Badge>
+    </Pill>
   );
 }
 
-/**
- * Session timer slot. Waterfall: timer only renders for a live session.
- */
 function SessionTimerSlot({
   sessionStatus,
   elapsedTime,
@@ -59,12 +92,10 @@ function SessionTimerSlot({
 }
 
 /**
- * Expert chat room header: client identity, live status pill, session timer,
- * and start/end actions on a white hairline bar.
+ * Expert chat room header: reduced to session title, status pill, date, timer,
+ * and actions (avoids duplicating client name/avatar from left dossier).
  */
 export function ChatRoomHeader({
-  clientName,
-  clientAvatar,
   sessionStatus,
   elapsedTime,
   timeLeft,
@@ -73,37 +104,56 @@ export function ChatRoomHeader({
   onActivate,
   onEndChat,
 }: ChatRoomHeaderProps) {
+  const format = useFormatter();
+  const now = useNow({ updateInterval: 1000 * 60 });
+  const sessionDate = format.dateTime(now, { dateStyle: "medium" });
+
   return (
-    <header className="flex items-center justify-between gap-3 border-b border-[#d3cec6] bg-white px-4 py-3.5 sm:px-6">
-      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-        <Avatar className="size-9 shrink-0 rounded-full border border-[#d3cec6] sm:size-10">
-          <AvatarImage src={clientAvatar || undefined} alt={clientName} />
-          <AvatarFallback className="bg-[#ebe7e1] text-xs font-semibold text-[#111111]">
-            {clientName.slice(0, 2).toUpperCase()}
-          </AvatarFallback>
-        </Avatar>
-
-        <div className="flex min-w-0 flex-col justify-center">
-          <h2 className="truncate font-sans text-sm font-semibold leading-tight text-[#111111] sm:text-base">
-            {clientName}
-          </h2>
-          <div className="mt-0.5 flex items-center gap-1.5">
+    <Box
+      component="header"
+      px={{ base: "md", sm: "lg" }}
+      py="sm"
+      style={{
+        backgroundColor: "var(--session-surface)",
+        borderBottom: "1px solid var(--session-brown-200)",
+      }}
+    >
+      <Group justify="space-between" align="center" gap="sm" wrap="nowrap">
+        <Stack gap={4} style={{ minWidth: 0 }}>
+          <Text
+            component="h1"
+            fw={600}
+            fz={{ base: 14, sm: 16 }}
+            lh={1.25}
+            c="var(--session-brown-900)"
+            truncate
+            style={{ margin: 0 }}
+          >
+            Consultation Session
+          </Text>
+          <Group gap="xs" align="center" wrap="nowrap">
             <SessionStatusPill sessionStatus={sessionStatus} />
-          </div>
-        </div>
-      </div>
+            <Text fz={12} fw={500} c="var(--session-brown-600)">
+              {sessionDate}
+            </Text>
+          </Group>
+        </Stack>
 
-      <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-        <SessionTimerSlot sessionStatus={sessionStatus} elapsedTime={elapsedTime} timeLeft={timeLeft} />
-
-        <ChatHeaderActions
-          sessionStatus={sessionStatus}
-          isActivating={isActivating}
-          isNewFlow={isNewFlow}
-          onActivate={onActivate}
-          onEndChat={onEndChat}
-        />
-      </div>
-    </header>
+        <Group gap="md" wrap="nowrap" style={{ flexShrink: 0 }}>
+          <SessionTimerSlot
+            sessionStatus={sessionStatus}
+            elapsedTime={elapsedTime}
+            timeLeft={timeLeft}
+          />
+          <ChatHeaderActions
+            sessionStatus={sessionStatus}
+            isActivating={isActivating}
+            isNewFlow={isNewFlow}
+            onActivate={onActivate}
+            onEndChat={onEndChat}
+          />
+        </Group>
+      </Group>
+    </Box>
   );
 }

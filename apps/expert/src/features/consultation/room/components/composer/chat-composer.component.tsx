@@ -1,24 +1,26 @@
-import type { ChangeEvent, KeyboardEvent, RefObject } from "react";
+import { ActionIcon, Box, Group, Text } from "@mantine/core";
 import { Paperclip, Send } from "@repo/design/lucide";
-import { Button } from "@/components/ui/button";
 import { ChatAttachmentPreview } from "./chat-attachment-preview.component";
-import type { PendingAttachment } from  "../../types";
+import { workspaceStyles } from "../workspace";
+import type { ChatSessionStatus, PendingAttachment } from "../../types";
 
 interface ChatComposerProps {
   inputValue: string;
   onInputChange: (val: string) => void;
   onInputTyping: () => void;
   onSendMessage: () => void;
-  onFileUpload: (e: ChangeEvent<HTMLInputElement>) => Promise<void>;
-  fileInputRef: RefObject<HTMLInputElement | null>;
+  onFileUpload: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  fileInputRef: React.RefObject<HTMLInputElement | null>;
   uploading: boolean;
-  uploadProgress: number | null;
+  uploadProgress?: number | null;
   pendingAttachment: PendingAttachment | null;
   onRemoveAttachment: () => void;
+  sessionStatus?: ChatSessionStatus;
 }
 
 /**
- * Message composer: white hairline shell, cream input well, charcoal send.
+ * Expert chat composer: disables input/attach/send when ended,
+ * uses 44x44px orange (#F97316) Send button with dark brown icon.
  */
 export function ChatComposer({
   inputValue,
@@ -31,75 +33,95 @@ export function ChatComposer({
   uploadProgress,
   pendingAttachment,
   onRemoveAttachment,
+  sessionStatus = "active",
 }: ChatComposerProps) {
-  const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+  const isEnded = sessionStatus === "completed";
+  const canSend = !isEnded && Boolean(inputValue.trim() || pendingAttachment);
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
-      onSendMessage();
+      if (canSend) onSendMessage();
     }
   };
 
-  const canSend = Boolean(inputValue.trim() || pendingAttachment) && !uploading;
-
   return (
-    <div className="border-t border-[#d3cec6] bg-white p-3 sm:p-4">
-      <div className="mx-auto max-w-4xl">
+    <Box className={workspaceStyles.composerSurface} p={{ base: "sm", sm: "md" }}>
+      <Box maw={896} mx="auto">
         <ChatAttachmentPreview
           pendingAttachment={pendingAttachment}
           uploadProgress={uploadProgress}
           onRemove={onRemoveAttachment}
         />
 
-        <div className="flex items-end gap-2 rounded-xl border border-[#d3cec6] bg-white p-1.5 transition-all focus-within:border-[#111111]">
+        <Group
+          gap="xs"
+          align="flex-end"
+          wrap="nowrap"
+          p={6}
+          className={workspaceStyles.composerInputBox}
+        >
           <input
             type="file"
             ref={fileInputRef}
             className="hidden"
+            disabled={isEnded}
             onChange={onFileUpload}
             accept="image/jpeg,image/png,image/webp,image/avif,application/pdf"
           />
 
-          <Button
+          <ActionIcon
             type="button"
-            variant="ghost"
-            size="sm"
-            disabled={uploading}
-            isLoading={uploading}
+            variant="subtle"
+            color="brown"
+            radius="md"
+            size={44}
+            loading={uploading}
+            disabled={isEnded || uploading}
+            aria-label="Attach file"
             onClick={() => fileInputRef.current?.click()}
-            className="size-9 shrink-0 rounded-full p-0 text-[#626260] hover:bg-[#f5f1ec] hover:text-[#111111]"
+            styles={{
+              root: {
+                minWidth: 44,
+                minHeight: 44,
+                color: isEnded ? "var(--session-muted)" : "var(--session-brown-600)",
+              },
+            }}
           >
-            <Paperclip className="size-4" />
-            <span className="sr-only">Attach file</span>
-          </Button>
+            <Paperclip size={18} />
+          </ActionIcon>
 
           <textarea
             rows={1}
             value={inputValue}
-            placeholder="Type your message..."
+            disabled={isEnded}
+            aria-label="Message input"
+            placeholder={isEnded ? "This session has ended" : "Type your message..."}
             onChange={(e) => {
               onInputChange(e.target.value);
               onInputTyping();
             }}
             onKeyDown={handleKeyDown}
-            className="max-h-28 min-h-[36px] flex-1 resize-none border-none bg-transparent px-1 py-2 font-sans text-sm leading-relaxed text-[#111111] outline-none placeholder:text-[#7b7b78]"
+            className={workspaceStyles.composerTextarea}
           />
 
-          <Button
+          <button
             type="button"
             disabled={!canSend}
+            aria-label="Send message"
             onClick={onSendMessage}
-            size="sm"
-            className={`size-9 shrink-0 rounded-full p-0 transition-all ${
-              canSend
-                ? "bg-[#111111] text-white hover:bg-black"
-                : "cursor-not-allowed bg-[#ebe7e1] text-[#9c9fa5]"
-            }`}
+            className={workspaceStyles.sendButton}
           >
-            <Send className="size-4" />
-            <span className="sr-only">Send message</span>
-          </Button>
-        </div>
-      </div>
-    </div>
+            <Send size={18} />
+          </button>
+        </Group>
+
+        {isEnded && (
+          <Text fz={12} fw={500} c="var(--session-brown-600)" mt={6} px={4}>
+            This session has ended
+          </Text>
+        )}
+      </Box>
+    </Box>
   );
 }

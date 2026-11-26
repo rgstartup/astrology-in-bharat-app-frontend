@@ -78,6 +78,7 @@
     "./icons/*": "./src/icons/*.ts",
     "./lenis": "./src/lenis.ts",
     "./lib/*": "./src/lib/*.ts",
+    "./mantine": "./src/mantine/index.ts",
     "./mantine/*": "./src/mantine/*",
     "./cn": "./src/lib/utils.ts",
     "./swiper/css/bundle": "./node_modules/swiper/swiper-bundle.css"
@@ -91,6 +92,7 @@
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@mantine/core": "^9.8.2",
     "@mantine/hooks": "^9.8.2",
+    "@mantine/modals": "9.8.2",
     "@radix-ui/react-alert-dialog": "^1.2.1",
     "@radix-ui/react-dialog": "^1.3.1",
     "@shadcn/react": "^0.3.1",

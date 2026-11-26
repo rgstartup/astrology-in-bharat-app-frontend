@@ -133,7 +133,7 @@ export default function AppointmentsPage() {
           status: currentStatus,
           type: "new",
           reminder: false,
-          meetingLink: isPuja ? `/dashboard/puja-session/${session.id}` : `/dashboard/consultations/${session.consultation_id || session.consultationId || session.id}`,
+          meetingLink: isPuja ? `/dashboard/puja-session/${session.id}` : `/session/${session.consultation_id || session.consultationId || session.id}`,
           sessionId: !isPuja ? session.id : undefined,
           clientId: session.client_id || session.userId || session.clientId,
           expiresAt: session.expires_at || session.expiresAt,

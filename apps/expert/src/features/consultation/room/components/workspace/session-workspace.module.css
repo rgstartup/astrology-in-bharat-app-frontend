@@ -1,0 +1,399 @@
+.workspaceShell {
+  --session-orange-50: #fff4ef;
+  --session-orange-100: #ffe4d6;
+  --session-orange-500: #ff4f00;
+  --session-orange-600: #e04500;
+  --session-orange-700: #c23b00;
+  --session-orange-900: #7a2500;
+  --session-brown-100: #efe9e1;
+  --session-brown-200: #c5c0b1;
+  --session-brown-600: #605d52;
+  --session-brown-700: #36342e;
+  --session-brown-900: #201515;
+  --session-muted: #605d52;
+  --session-bg-cream: #f8f4f0;
+  --session-surface: #fffefb;
+  --radius-input: 6px;
+  --radius-button: 12px;
+  --radius-card: 12px;
+  --radius-pill: 9999px;
+
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--session-bg-cream);
+  color: var(--session-brown-900);
+  font-family: Inter, var(--font-ui), system-ui, -apple-system, sans-serif;
+}
+
+.workspaceShell :is(button, a, [role="button"]):not(:disabled) {
+  cursor: pointer;
+}
+
+.workspaceShell :is(button, a, [tabindex]):not(input):not(textarea):focus-visible {
+  outline: 2px solid var(--session-brown-900);
+  outline-offset: 2px;
+}
+
+.workspaceShell :is(input, textarea):focus-visible {
+  outline: none;
+}
+
+.mobileTabsBar {
+  display: flex;
+  border-bottom: 1px solid var(--session-brown-200);
+  background-color: var(--session-surface);
+  padding: 8px 12px;
+}
+
+.workspaceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panelColumn {
+  display: none;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  background-color: var(--session-bg-cream);
+}
+
+.panelColumnVisible {
+  display: flex;
+}
+
+.centerColumn {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--session-surface);
+}
+
+.centerColumnHidden {
+  display: none;
+}
+
+.editorialHeading {
+  font-family: Inter, var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--session-brown-900);
+}
+
+.panelCard {
+  border: 1px solid var(--session-brown-200);
+  border-radius: var(--radius-card);
+  background-color: var(--session-surface);
+  transition: box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.panelCard:hover {
+  box-shadow: 0 2px 8px rgba(32, 21, 21, 0.06);
+}
+
+.vedicGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vedicGridSpanAll {
+  grid-column: 1 / -1;
+}
+
+.vedicFieldTile {
+  border: 1px solid var(--session-brown-200);
+  background-color: var(--session-surface);
+  border-radius: var(--radius-input);
+  padding: 12px;
+  min-height: 68px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: box-shadow 150ms ease;
+}
+
+.vedicFieldTile:hover {
+  box-shadow: 0 2px 8px rgba(32, 21, 21, 0.06);
+}
+
+.toolsContainer {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100%;
+  padding: 16px;
+  gap: 14px;
+}
+
+.toolsTabs {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.toolsNotesPanel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 12px;
+}
+
+.notesTextarea {
+  width: 100%;
+  flex: 1;
+  min-height: 200px;
+  padding: 14px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--session-brown-200);
+  background-color: var(--session-surface);
+  color: var(--session-brown-900);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color 120ms ease;
+}
+
+.notesTextarea::placeholder {
+  color: var(--session-muted);
+}
+
+.notesTextarea:focus {
+  outline: none;
+  border-color: var(--session-brown-900);
+  box-shadow: 0 0 0 1px var(--session-brown-900);
+}
+
+.addTagGhostButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-button);
+  border: 1.5px solid var(--session-brown-200);
+  background-color: var(--session-surface);
+  color: var(--session-brown-900);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.addTagGhostButton:hover:not(:disabled) {
+  background-color: var(--session-orange-50);
+  border-color: var(--session-orange-500);
+  color: var(--session-orange-700);
+}
+
+.addTagGhostButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.quickQuestionStrip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 16px 6px;
+  border-top: 1px solid var(--session-brown-200);
+  background-color: var(--session-surface);
+  scrollbar-width: none;
+}
+
+.quickQuestionStrip::-webkit-scrollbar {
+  display: none;
+}
+
+.quickQuestionChip {
+  flex-shrink: 0;
+  border: 1px solid var(--session-brown-200);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  background-color: var(--session-bg-cream);
+  color: var(--session-brown-900);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.quickQuestionChip:hover {
+  background-color: var(--session-orange-50);
+  border-color: var(--session-orange-500);
+  color: var(--session-orange-700);
+}
+
+.quickQuestionButton {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--session-brown-200);
+  border-radius: var(--radius-input);
+  padding: 10px 12px;
+  background-color: var(--session-surface);
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.quickQuestionButton:hover {
+  background-color: var(--session-orange-50);
+  border-color: var(--session-orange-500);
+}
+
+.pillTabsList {
+  background-color: var(--session-brown-100);
+  border: 1px solid var(--session-brown-200);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  gap: 4px;
+}
+
+.pillTab {
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--session-brown-600);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.pillTab[data-active] {
+  background-color: var(--session-orange-500);
+  color: var(--session-surface);
+}
+
+.composerSurface {
+  border-top: 1px solid var(--session-brown-200);
+  background-color: var(--session-surface);
+}
+
+.composerInputBox {
+  border: 1px solid var(--session-brown-200);
+  border-radius: var(--radius-input);
+  background-color: var(--session-surface);
+  transition: border-color 120ms ease;
+}
+
+.composerInputBox:focus-within {
+  outline: none;
+  border-color: var(--session-brown-900);
+  box-shadow: 0 0 0 1px var(--session-brown-900);
+}
+
+.composerTextarea {
+  width: 100%;
+  max-height: 112px;
+  min-height: 44px;
+  flex: 1;
+  resize: none;
+  border: none;
+  background: transparent;
+  padding: 10px 4px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--session-brown-900);
+  outline: none;
+}
+
+.composerTextarea::placeholder {
+  color: var(--session-muted);
+}
+
+.composerTextarea:disabled {
+  cursor: not-allowed;
+  color: var(--session-muted);
+}
+
+.sendButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-button);
+  border: none;
+  background-color: var(--session-orange-500);
+  color: var(--session-surface);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 120ms ease;
+}
+
+.sendButton:hover:not(:disabled) {
+  background-color: var(--session-orange-600);
+}
+
+.sendButton:active:not(:disabled) {
+  background-color: var(--session-orange-700);
+}
+
+.sendButton:disabled {
+  background-color: var(--session-brown-100);
+  color: var(--session-muted);
+  cursor: not-allowed;
+}
+
+.messageBubbleExpert {
+  background-color: var(--session-brown-900);
+  color: var(--session-surface);
+  border: 1px solid var(--session-brown-900);
+  border-radius: var(--radius-button);
+  padding: 10px 14px;
+}
+
+.messageBubbleClient {
+  background-color: var(--session-bg-cream);
+  color: var(--session-brown-900);
+  border: 1px solid var(--session-brown-200);
+  border-radius: var(--radius-card);
+  padding: 10px 14px;
+}
+
+.systemMessageBox {
+  background-color: var(--session-brown-100);
+  color: var(--session-brown-900);
+  border: 1px solid var(--session-brown-200);
+  border-radius: var(--radius-button);
+  padding: 8px 12px;
+}
+
+@media (min-width: 1024px) {
+  .mobileTabsBar {
+    display: none;
+  }
+
+  .workspaceGrid {
+    grid-template-columns: 288px minmax(0, 1fr) 336px;
+  }
+
+  .panelColumn {
+    display: flex;
+  }
+
+  .leftColumn {
+    border-right: 1px solid var(--session-brown-200);
+  }
+
+  .rightColumn {
+    border-left: 1px solid var(--session-brown-200);
+  }
+
+  .centerColumnHidden {
+    display: flex;
+  }
+}

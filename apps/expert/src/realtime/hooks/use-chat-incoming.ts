@@ -79,7 +79,7 @@ export const useChatIncoming = () => {
           });
         }
         if (autoRedirect) {
-          router.push(`/dashboard/consultations/${consultationId}`);
+          router.push(`/session/${consultationId}`);
         }
       }
       return ack;

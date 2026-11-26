@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { modals } from "@repo/design/mantine";
 import { toast } from "react-toastify";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getChatSession, getChatHistory, activateChatSession } from "../api/chat-session.api";
@@ -194,7 +195,7 @@ export function useChatRoomSession(sessionId: string, newFlowId: number | null, 
       return;
     }
     if (["rejected", "cancelled", "expired", "missed"].includes(joinedStatus)) {
-      router.push("/dashboard");
+      router.push("/dashboard/consultations");
     }
   }, [newFlowId, joinedStatus, router]);
 
@@ -202,7 +203,7 @@ export function useChatRoomSession(sessionId: string, newFlowId: number | null, 
     if (!endedVerdict) return;
     setSessionStatus("completed");
     toast.info("Session has ended. Redirecting...", { autoClose: 2000 });
-    setTimeout(() => router.push("/dashboard"), 2000);
+    setTimeout(() => router.push("/dashboard/consultations"), 2000);
   }, [endedVerdict, router]);
 
   const isBalanceExhaustionPause =
@@ -331,8 +332,7 @@ export function useChatRoomSession(sessionId: string, newFlowId: number | null, 
     setIsActivating(false);
   };
 
-  const handleEndChat = async (force = false) => {
-    if (!force && !confirm("Are you sure you want to end this consultation?")) return;
+  const performEndChat = async () => {
     if (newFlowId != null) {
       try {
         const ack = await endLiveChat();
@@ -347,6 +347,96 @@ export function useChatRoomSession(sessionId: string, newFlowId: number | null, 
         return;
       }
     }
+  };
+
+  const handleEndChat = async (force = false) => {
+    if (force) {
+      await performEndChat();
+      return;
+    }
+
+    modals.openConfirmModal({
+      title: "End consultation?",
+      centered: true,
+      padding: "lg",
+      radius: "md",
+      children: "Are you sure you want to end this consultation?",
+      labels: { confirm: "End session", cancel: "Keep going" },
+      styles: {
+        content: {
+          backgroundColor: "#FFFEFB",
+          border: "1px solid #C5C0B1",
+          borderRadius: 12,
+          padding: 20,
+          fontFamily: "Inter, var(--font-ui), system-ui, sans-serif",
+          boxShadow: "0 12px 32px rgba(32, 21, 21, 0.14)",
+        },
+        header: {
+          backgroundColor: "#FFFEFB",
+          padding: 0,
+          marginBottom: 10,
+          minHeight: "auto",
+        },
+        title: {
+          color: "#201515",
+          fontWeight: 600,
+          fontSize: 18,
+          fontFamily: "Inter, var(--font-display), system-ui, sans-serif",
+        },
+        body: {
+          padding: 0,
+          color: "#605D52",
+          fontSize: 14,
+          lineHeight: 1.5,
+        },
+        close: {
+          color: "#605D52",
+        },
+      },
+      groupProps: {
+        gap: "sm",
+        mt: "lg",
+        justify: "flex-end",
+      },
+      confirmProps: {
+        color: "red",
+        radius: "md",
+        styles: {
+          root: {
+            backgroundColor: "#C41C1C",
+            color: "#FFFFFF",
+            border: "none",
+            borderRadius: 12,
+            height: 40,
+            paddingInline: 18,
+            fontWeight: 600,
+            fontSize: 14,
+            cursor: "pointer",
+          },
+        },
+      },
+      cancelProps: {
+        variant: "outline",
+        color: "brown",
+        radius: "md",
+        styles: {
+          root: {
+            backgroundColor: "#FFFEFB",
+            border: "1px solid #C5C0B1",
+            color: "#201515",
+            borderRadius: 12,
+            height: 40,
+            paddingInline: 18,
+            fontWeight: 600,
+            fontSize: 14,
+            cursor: "pointer",
+          },
+        },
+      },
+      onConfirm: () => {
+        void performEndChat();
+      },
+    });
   };
 
   return {

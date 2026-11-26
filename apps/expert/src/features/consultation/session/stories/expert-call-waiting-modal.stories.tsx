@@ -118,7 +118,7 @@ function ExpertModalStoryWrapper({
         </div>
         <h4 className="text-base font-bold text-slate-900">Redirected to Consultation Room</h4>
         <p className="text-xs text-slate-600 mt-1 mb-4">
-          SPA navigation initiated: <code className="bg-white px-2 py-0.5 rounded border border-emerald-200 text-emerald-800 font-mono text-[11px]">/dashboard/consultations/101?mode={kind}</code>
+          SPA navigation initiated: <code className="bg-white px-2 py-0.5 rounded border border-emerald-200 text-emerald-800 font-mono text-[11px]">/session/101?mode={kind}</code>
         </p>
         <button
           type="button"

@@ -1,6 +1,6 @@
-import { Power, AlertCircle } from "@repo/design/lucide";
-import { Button } from "@/components/ui/button";
-import type { ChatSessionStatus } from  "../../types";
+import { Button } from "@mantine/core";
+import { AlertCircle, Power } from "@repo/design/lucide";
+import type { ChatSessionStatus } from "../../types";
 
 interface ChatHeaderActionsProps {
   sessionStatus: ChatSessionStatus;
@@ -17,14 +17,29 @@ function StartSessionAction({
 }: Pick<ChatHeaderActionsProps, "isActivating" | "onActivate">) {
   return (
     <Button
-      onClick={onActivate}
-      disabled={isActivating}
-      isLoading={isActivating}
+      type="button"
+      onClick={() => {
+        void onActivate();
+      }}
+      loading={isActivating}
+      radius="md"
       size="sm"
-      className="rounded-full bg-[#111111] px-5 py-2.5 font-sans text-sm font-medium text-white hover:bg-black"
+      leftSection={<Power size={14} />}
+      styles={{
+        root: {
+          backgroundColor: "var(--session-orange-500)",
+          color: "var(--session-surface)",
+          borderRadius: "var(--radius-button)",
+          minHeight: 44,
+          paddingInline: 16,
+          fontWeight: 600,
+        },
+        section: {
+          marginInlineEnd: 6,
+        },
+      }}
     >
-      <Power className="size-3.5" data-icon="inline-start" />
-      <span>{isActivating ? "Starting..." : "Start session"}</span>
+      {isActivating ? "Starting..." : "Start session"}
     </Button>
   );
 }
@@ -34,13 +49,30 @@ function EndSessionAction({
 }: Pick<ChatHeaderActionsProps, "onEndChat">) {
   return (
     <Button
-      onClick={() => onEndChat()}
-      variant="outline"
+      type="button"
+      onClick={() => {
+        void onEndChat();
+      }}
+      radius="md"
       size="sm"
-      className="group rounded-full border border-[#d3cec6] bg-white px-2.5 font-sans text-xs font-medium text-[#111111] hover:border-red-300 hover:bg-red-50 hover:text-red-600 md:text-sm"
+      variant="outline"
+      leftSection={<AlertCircle size={14} />}
+      className="hover:border-red-300 hover:bg-red-50 hover:text-red-700"
+      styles={{
+        root: {
+          borderColor: "var(--session-brown-200)",
+          color: "var(--session-brown-900)",
+          borderRadius: "var(--radius-button)",
+          minHeight: 44,
+          paddingInline: 16,
+          fontWeight: 600,
+        },
+        section: {
+          marginInlineEnd: 6,
+        },
+      }}
     >
-      <AlertCircle className="size-3.5 text-neutral-500 group-hover:text-red-600" data-icon="inline-start" />
-      <span>End session</span>
+      End session
     </Button>
   );
 }
@@ -55,13 +87,11 @@ function NewFlowActions({
 
 /**
  * Start/end session actions. Waterfall: one return per session state.
- * Start is a charcoal pill; end is a quiet outline that warms to red on hover.
- * New-flow rooms never show Start — billing starts on accept + join.
  */
 export function ChatHeaderActions({
   sessionStatus,
   isActivating,
-  isNewFlow,
+  isNewFlow = false,
   onActivate,
   onEndChat,
 }: ChatHeaderActionsProps) {
