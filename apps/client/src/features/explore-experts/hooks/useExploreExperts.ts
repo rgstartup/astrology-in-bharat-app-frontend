@@ -7,7 +7,7 @@ import { ExpertClientStatus, toExpertStatus } from "@/realtime/types/presence";
 import type { IExpert, Specialization } from "@repo/lib";
 import { fetchSpecializations } from "../api/fetch-specializations";
 import { ExploreFilterState, SortOption, ConsultationMode } from "../types";
-import { ExpertListingResponse } from "@repo/lib/contracts/index";
+import { ExpertListingItem } from "@repo/lib/contracts/index";
 
 export const defaultFilters: ExploreFilterState = {
   searchQuery: "",
@@ -170,7 +170,7 @@ export function useExploreExperts(initialExperts?: IExpert[]) {
       setLoading(true);
       try {
         const query = buildQuery(targetPage);
-        const result = await clientAPI.get<ExpertListingResponse>(
+        const result = await clientAPI.get<ExpertListingItem[]>(
           `${API_ROUTES.EXPERTS.LIST}?${query}`,
         );
 
@@ -184,7 +184,7 @@ export function useExploreExperts(initialExperts?: IExpert[]) {
           return;
         }
 
-        const newItems = result.data || [];
+        const newItems = result.data as unknown as IExpert[];
         if (newItems.length > 0) {
           const store = usePresenceStore.getState();
           store.batchSetExpertStatus(
@@ -203,9 +203,10 @@ export function useExploreExperts(initialExperts?: IExpert[]) {
         }
         setExperts((prev) => {
           const updated = append ? [...prev, ...newItems] : newItems;
+          const pagination = result.meta?.pagination;
           const total =
-            result.data.meta?.total !== undefined
-              ? result.data.meta.total
+            pagination?.totalItems !== undefined
+              ? pagination.totalItems
               : updated.length;
           setTotalCount(total);
           const nextListLength = updated.length;

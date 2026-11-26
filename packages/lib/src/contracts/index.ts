@@ -30,5 +30,4 @@ export type {
 export type {
   ExpertListingItem,
   ExpertListingParams,
-  ExpertListingResponse,
 } from "./expert/listing-api";

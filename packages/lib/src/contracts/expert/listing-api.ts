@@ -1,5 +1,3 @@
-import { PaginationMeta } from "../shared/pagination";
-
 export interface ExpertListingPricing {
   chat_price: number | null;
   call_price: number | null;
@@ -51,11 +49,4 @@ export interface ExpertListingParams {
   rating?: number;
   page?: number;
   limit?: number;
-}
-
-export interface ExpertListingResponse {
-  success: boolean;
-  data: ExpertListingItem[];
-  meta: PaginationMeta;
-  message?: string;
 }
