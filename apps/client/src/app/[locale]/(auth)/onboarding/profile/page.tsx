@@ -3,7 +3,7 @@
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useRouter } from "@/i18n/navigation";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { PATHS } from "@repo/routes";
 import { OnboardingFormData } from "@/lib/types";
 import { useAuth } from "@/store/authStore";
@@ -145,7 +145,7 @@ export default function OnboardingProfilePage() {
   const handleNext = async () => {
     const isValid = await trigger(["first_name", "date_of_birth", "gender"]);
     if (!isValid) {
-      toast.error("Please fill in the required details to continue.");
+      notify.error("Please fill in the required details to continue.");
       return;
     }
 

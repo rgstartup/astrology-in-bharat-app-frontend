@@ -1,0 +1,27 @@
+.logoLink {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-right: 0.5rem;
+  width: 130px;
+}
+
+@media (min-width: 640px) {
+  .logoLink {
+    margin-right: 1rem;
+    width: 170px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .logoLink {
+    width: 190px;
+  }
+}
+
+.logoImage {
+  width: 100%;
+  height: auto;
+  max-height: 42px;
+  object-fit: contain;
+}

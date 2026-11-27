@@ -6,7 +6,7 @@ import { Award, CheckCircle2, Play, Heart } from "@repo/design/lucide";
 import { ProfileHeroBannerProps } from "./types";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { useAuthStore } from "@/store/__authStore";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { useRouter, usePathname } from "@/i18n/navigation";
 import { cn } from "@repo/design/cn";
 import { Toggle } from "@repo/design/shadcn";
@@ -44,7 +44,7 @@ export const ProfileHeroBanner: React.FC<ProfileHeroBannerProps> = ({
     if (!expertId) return;
 
     if (!isAuthenticated) {
-      toast.info("Please login to save this astrologer to your favorites.", {
+      notify.info("Please login to save this astrologer to your favorites.", {
         action: {
           label: "Login",
           onClick: () =>
@@ -55,7 +55,6 @@ export const ProfileHeroBanner: React.FC<ProfileHeroBannerProps> = ({
                   (typeof window !== "undefined" ? window.location.pathname : "/"),
               ),
             ),
-          style: { cursor: "pointer" },
         },
       });
       return;
@@ -72,7 +71,7 @@ export const ProfileHeroBanner: React.FC<ProfileHeroBannerProps> = ({
         const res = await toggleExpertFavoriteAction(expertId, !targetState);
 
         if (res?.error) {
-          toast.error(res.error);
+          notify.error(res.error);
           return;
         }
 
@@ -87,7 +86,7 @@ export const ProfileHeroBanner: React.FC<ProfileHeroBannerProps> = ({
               } as any,
             ],
           }));
-          toast.success("Added to your favorites!");
+          notify.success("Added to your favorites!");
         } else {
           useWishlistStore.setState((state) => ({
             expertWishlistItems: state.expertWishlistItems.filter(
@@ -95,10 +94,10 @@ export const ProfileHeroBanner: React.FC<ProfileHeroBannerProps> = ({
                 String(item.expertId || item.expert?.id) !== String(expertId),
             ),
           }));
-          toast.success("Removed from your favorites.");
+          notify.success("Removed from your favorites.");
         }
       } catch (err: any) {
-        toast.error(err?.message || "Failed to update favorites");
+        notify.error(err?.message || "Failed to update favorites");
       }
     });
   };

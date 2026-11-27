@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { useTranslations } from "next-intl";
 import { type IExpert } from "@repo/lib";
 import { useConsultationPrepStore } from "@/features/consultation-prep/stores/consultationPrepStore";
@@ -32,7 +32,7 @@ export function useGoToRoom(expert: Partial<IExpert> | null) {
       sessionId: number,
       consultationId: number,
     ) => {
-      toast.success(t("toastConnecting"));
+      notify.success(t("toastConnecting"));
       useConsultationPrepStore.getState().closeConsultationPrep();
 
       // Room mode + session resolve server-side (history session mode + live

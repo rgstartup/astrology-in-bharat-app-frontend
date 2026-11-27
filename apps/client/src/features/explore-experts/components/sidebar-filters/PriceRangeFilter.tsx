@@ -1,8 +1,17 @@
 "use client";
 
 import React from "react";
-import { Slider } from "@repo/design/shadcn";
+import {
+  Badge,
+  Button,
+  Group,
+  SimpleGrid,
+  Slider,
+  Stack,
+  Title,
+} from "@mantine/core";
 import { useExploreExpertsContext } from "../../context/ExploreExpertsContext";
+import classes from "./SidebarFilters.module.css";
 
 const PRICE_PRESETS = [
   { label: "Under ₹30", max: 30 },
@@ -15,51 +24,53 @@ export function PriceRangeFilter() {
   const { filters, setPriceRange } = useExploreExpertsContext();
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-2">
-        <label className="text-xs font-bold uppercase tracking-wider text-gray-500">
+    <Stack gap="xs">
+      <Group justify="space-between" align="center">
+        <Title order={6} className={classes.sectionTitle}>
           Max Price
-        </label>
-        <span className="text-xs font-black text-orange bg-orange/10 px-2.5 py-0.5 rounded-full border border-orange/20">
+        </Title>
+        <Badge variant="light" color="gray" size="sm" radius="sm">
           ₹{filters.maxPrice}/min
-        </span>
-      </div>
+        </Badge>
+      </Group>
 
       <Slider
         min={10}
         max={1000}
         step={10}
         value={filters.maxPrice}
-        onValueChange={setPriceRange}
-        className="my-3"
+        onChange={setPriceRange}
+        size="xs"
+        color="dark"
+        my="xs"
       />
 
-      <div className="flex items-center justify-between text-[11px] text-gray-400 font-medium mb-3">
-        <span>₹10/min</span>
-        <span>₹500/min</span>
-        <span>₹1000/min</span>
-      </div>
+      <Stack gap="xs">
+        <div className={classes.priceRangeLabels}>
+          <span>₹10/min</span>
+          <span>₹500/min</span>
+          <span>₹1000/min</span>
+        </div>
 
-      {/* Quick Price Preset Chips */}
-      <div className="grid grid-cols-2 gap-1.5">
-        {PRICE_PRESETS.map((preset) => {
-          const active = filters.maxPrice === preset.max;
-          return (
-            <button
-              key={preset.label}
-              type="button"
-              onClick={() => setPriceRange(preset.max)}
-              className={`text-[11px] py-1 px-2 rounded-lg border font-bold transition-all cursor-pointer ${
-                active
-                  ? "bg-orange text-white border-orange shadow-xs"
-                  : "bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100"
-              }`}
-            >
-              {preset.label}
-            </button>
-          );
-        })}
-      </div>
-    </div>
+        <SimpleGrid cols={2} spacing="xs">
+          {PRICE_PRESETS.map((preset) => {
+            const active = filters.maxPrice === preset.max;
+            return (
+              <Button
+                key={preset.label}
+                size="xs"
+                variant={active ? "filled" : "default"}
+                color={active ? "dark" : "gray"}
+                radius="md"
+                onClick={() => setPriceRange(preset.max)}
+                className={classes.pricePresetBtn}
+              >
+                {preset.label}
+              </Button>
+            );
+          })}
+        </SimpleGrid>
+      </Stack>
+    </Stack>
   );
 }

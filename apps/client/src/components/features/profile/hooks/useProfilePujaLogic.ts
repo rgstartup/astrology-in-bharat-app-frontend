@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { getMyPujaAppointments, updatePujaAppointmentStatus } from "@/libs/api-profile";
 import { getErrorMessage } from "@repo/lib";
 
@@ -31,10 +31,10 @@ export const useProfilePujaLogic = (isAuthenticated: boolean, activeTab: string)
     const handleUpdatePujaStatus = async (id: string, status: string, extra: any = {}) => {
         const result = await updatePujaAppointmentStatus(id, { status, ...extra });
         if (!result.ok) {
-            toast.error(getErrorMessage(result.error) || "Failed to update booking");
+            notify.error(getErrorMessage(result.error) || "Failed to update booking");
             return false;
         }
-        toast.success(`Booking ${status} successfully`);
+        notify.success(`Booking ${status} successfully`);
         loadPujaBookings();
         return true;
     };

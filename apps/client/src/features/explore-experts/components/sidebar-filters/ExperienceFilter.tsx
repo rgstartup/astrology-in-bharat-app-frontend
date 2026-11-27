@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Button, Group, Stack, Text } from "@mantine/core";
 import { useExploreExpertsContext } from "../../context/ExploreExpertsContext";
 
 const EXPERIENCE_OPTIONS = [
@@ -14,29 +15,33 @@ export function ExperienceFilter() {
   const { filters, setMinExperience } = useExploreExpertsContext();
 
   return (
-    <div>
-      <label className="text-xs font-bold uppercase tracking-wider text-gray-500 block mb-2.5">
+    <Stack className="space-y-2">
+      <Text size="xs" className="font-bold uppercase tracking-wider text-gray-500">
         Experience
-      </label>
-      <div className="grid grid-cols-2 gap-1.5">
+      </Text>
+
+      <Group wrap="wrap" gap="xs">
         {EXPERIENCE_OPTIONS.map(({ val, label }) => {
           const active = filters.minExperience === val;
           return (
-            <button
+            <Button
               key={val}
-              type="button"
+              size="xs"
+              variant={active ? "filled" : "outline"}
+              color={active ? "saffron" : "gray"}
+              radius="md"
               onClick={() => setMinExperience(val)}
-              className={`py-1.5 px-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+              className={
                 active
-                  ? "bg-orange text-white border-orange shadow-sm font-extrabold"
-                  : "bg-gray-50 border-gray-200 text-gray-700 hover:border-orange/30 hover:bg-orange/5"
-              }`}
+                  ? "bg-saffron text-white border-saffron shadow-sm font-extrabold text-xs py-1.5 px-2"
+                  : "bg-gray-50 border-gray-200 text-gray-700 hover:border-saffron/30 hover:bg-saffron/5 text-xs py-1.5 px-2 font-bold"
+              }
             >
               {label}
-            </button>
+            </Button>
           );
         })}
-      </div>
-    </div>
+      </Group>
+    </Stack>
   );
 }

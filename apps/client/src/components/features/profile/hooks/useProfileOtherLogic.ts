@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import {
   getNotifications,
   markNotificationAsRead,
@@ -120,11 +120,11 @@ export const useProfileOtherLogic = (
       const result = await clearNotifications();
       if (!result.ok) {
         console.error("Failed to clear notifications:", result.error);
-        toast.error("Failed to clear notifications");
+        notify.error("Failed to clear notifications");
         return;
       }
       setNotifications([]);
-      toast.success("All notifications cleared");
+      notify.success("All notifications cleared");
     } catch (error) {
       console.error("Unexpected error clearing notifications:", error);
     }
@@ -178,7 +178,7 @@ export const useProfileOtherLogic = (
     const socket = getNotificationSocket();
 
     const handleOrderUpdate = (data: any) => {
-      toast.success(data.message || "Order status updated");
+      notify.success(data.message || "Order status updated");
       setOrders((prevOrders) =>
         prevOrders.map((order) =>
           order.id === data.orderId

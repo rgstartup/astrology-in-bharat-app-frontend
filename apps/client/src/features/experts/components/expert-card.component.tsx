@@ -7,7 +7,7 @@ import { CloseButton } from "@repo/ui";
 import { useRouter, usePathname, Link } from "@/i18n/navigation";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { useAuthStore } from "@/store/__authStore";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { useWishlist } from "@/hooks/useWishlist";
 import { ExpertCardProps } from "@/lib/types";
 import { useHomeTranslations } from "@/i18n/useHomeTranslations";
@@ -347,7 +347,7 @@ const ExpertCard: React.FC<ExpertCardProps> = ({ expertData, cardClassName = "" 
     e.stopPropagation();
 
     if (!isAuthenticated) {
-      toast.error(
+      notify.error(
         <span>
           Please login to like this expert.{" "}
           <span className="underline font-black">Login now →</span>
@@ -373,7 +373,7 @@ const ExpertCard: React.FC<ExpertCardProps> = ({ expertData, cardClassName = "" 
     e.stopPropagation();
 
     if (!expertProfileId) {
-      toast.error("Expert details not found. Please try again.");
+      notify.error("Expert details not found. Please try again.");
       return;
     }
 
@@ -395,7 +395,7 @@ const ExpertCard: React.FC<ExpertCardProps> = ({ expertData, cardClassName = "" 
     e.stopPropagation();
 
     if (!expertProfileId) {
-      toast.error("Expert details not found. Please try again.");
+      notify.error("Expert details not found. Please try again.");
       return;
     }
 
@@ -417,7 +417,7 @@ const ExpertCard: React.FC<ExpertCardProps> = ({ expertData, cardClassName = "" 
     e.stopPropagation();
 
     if (!expertProfileId) {
-      toast.error("Expert details not found. Please try again.");
+      notify.error("Expert details not found. Please try again.");
       return;
     }
 

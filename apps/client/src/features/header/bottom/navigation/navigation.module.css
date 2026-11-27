@@ -1,0 +1,235 @@
+.desktopNav {
+  display: none;
+  gap: 1rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .desktopNav {
+    display: flex;
+  }
+}
+
+.desktopItem {
+  color: #1f2937;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.desktopItemFocused {
+  color: #4a1d1f;
+}
+
+.desktopTrigger {
+  background: none;
+  border: 0;
+  color: #1f2937;
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  text-align: left;
+  width: auto;
+}
+
+.desktopTriggerFocused {
+  color: #4a1d1f;
+}
+
+.desktopTriggerOpen {
+  color: #ff6b00;
+}
+
+.dropdown {
+  min-width: 260px;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.dropdownAstrology {
+  min-width: 320px;
+}
+
+.dropdownCalculators {
+  min-width: 300px;
+}
+
+.dropdownExperts {
+  min-width: 300px;
+}
+
+.dropdownDevotion {
+  min-width: 260px;
+}
+
+.dropdownInner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dropdownHeader {
+  /* kept for layout reserve; section intro removed per product */
+}
+
+.dropdownSectionTitle {
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: #111827;
+}
+
+.dropdownSectionDesc {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.dropdownGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .dropdownGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  color: #1f2937;
+  text-decoration: none;
+  font-size: 0.8125rem;
+}
+
+.dropdownItemIcon {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dropdownItemContent {
+  min-width: 0;
+  flex: 1;
+}
+
+.dropdownItemTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.dropdownItemTitle {
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdownItemDesc {
+  margin: 0.125rem 0 0;
+  font-size: 0.75rem;
+  color: #6b7280;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.dropdownBadge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dropdownBadgeLive {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+/* -------------------------------------------------------------
+   MOBILE DRAWER
+   ------------------------------------------------------------- */
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.drawerLogoWrap {
+  flex-shrink: 0;
+}
+
+.drawerBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mobileItem {
+  border-radius: 0.625rem;
+  overflow: hidden;
+}
+
+.mobileLink {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.625rem;
+  color: #374151;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.mobileItemIcon {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobileItemTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobileChevron {
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+
+.mobileChevronOpen {
+  transform: rotate(180deg);
+}
+
+.mobileSectionBtn {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-between;
+  border-radius: 0.625rem;
+  padding: 0.5rem 0.75rem;
+}

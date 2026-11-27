@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { WishlistService } from "../services/wishlist.service";
 
 export interface WishlistItem {
@@ -130,20 +130,20 @@ export const wishlistStore = create<WishlistState>((set, get) => ({
 
   addToWishlist: async (productId: string, isAuthenticated: boolean) => {
     if (!isAuthenticated) {
-      toast.error("Please login to use wishlist");
+      notify.error("Please login to use wishlist");
       return;
     }
 
     try {
       await WishlistService.addToWishlist(productId);
-      toast.success("Added to wishlist");
+      notify.success("Added to wishlist");
       await get().fetchWishlist(true);
     } catch (error: any) {
       if (error.status === 409) {
-        toast.info("Already in wishlist");
+        notify.info("Already in wishlist");
         await get().fetchWishlist(true);
       } else {
-        toast.error("Failed to add to wishlist");
+        notify.error("Failed to add to wishlist");
       }
     }
   },
@@ -151,12 +151,12 @@ export const wishlistStore = create<WishlistState>((set, get) => ({
   removeFromWishlist: async (productId: string) => {
     try {
       await WishlistService.removeFromWishlist(productId);
-      toast.success("Removed from wishlist");
+      notify.success("Removed from wishlist");
       set((state) => ({
         wishlistItems: state.wishlistItems.filter((item) => String(item.productId) !== String(productId) && String(item.product?.id) !== String(productId)),
       }));
     } catch {
-      toast.error("Failed to remove from wishlist");
+      notify.error("Failed to remove from wishlist");
     }
   },
 
@@ -167,20 +167,20 @@ export const wishlistStore = create<WishlistState>((set, get) => ({
 
   addExpertToWishlist: async (expertId: string, isAuthenticated: boolean) => {
     if (!isAuthenticated) {
-      toast.error("Please login to use wishlist");
+      notify.error("Please login to use wishlist");
       return;
     }
 
     try {
       await WishlistService.addExpertToWishlist(expertId);
-      toast.success("Added to liked experts");
+      notify.success("Added to liked experts");
       await get().fetchWishlist(true);
     } catch (error: any) {
       if (error.status === 409) {
-        toast.info("Already in liked list");
+        notify.info("Already in liked list");
         await get().fetchWishlist(true);
       } else {
-        toast.error("Failed to add to liked list");
+        notify.error("Failed to add to liked list");
       }
     }
   },
@@ -188,7 +188,7 @@ export const wishlistStore = create<WishlistState>((set, get) => ({
   removeExpertFromWishlist: async (expertId: string) => {
     try {
       await WishlistService.removeExpertFromWishlist(expertId);
-      toast.success("Removed from liked list");
+      notify.success("Removed from liked list");
       set((state) => ({
         expertWishlistItems: state.expertWishlistItems.filter((item) =>
           String(item.expertId) !== String(expertId) &&
@@ -197,7 +197,7 @@ export const wishlistStore = create<WishlistState>((set, get) => ({
         ),
       }));
     } catch {
-      toast.error("Failed to remove from liked list");
+      notify.error("Failed to remove from liked list");
     }
   },
 
@@ -229,14 +229,14 @@ export const wishlistStore = create<WishlistState>((set, get) => ({
   togglePujaWishlist: async (pujaId: string, isAuthenticated: boolean) => {
     const { isPujaInWishlist, fetchWishlist } = get();
     if (!isAuthenticated) {
-      toast.error("Please login to like puja");
+      notify.error("Please login to like puja");
       return;
     }
 
     try {
       if (isPujaInWishlist(pujaId)) {
         await WishlistService.removePujaFromWishlist(pujaId);
-        toast.success("Removed from liked pujas");
+        notify.success("Removed from liked pujas");
         set((state) => ({
           pujaWishlistItems: state.pujaWishlistItems.filter((item: any) =>
             String(item.pujaId) !== String(pujaId) && String(item.puja?.id) !== String(pujaId)
@@ -244,15 +244,15 @@ export const wishlistStore = create<WishlistState>((set, get) => ({
         }));
       } else {
         await WishlistService.addPujaToWishlist(pujaId);
-        toast.success("Added to liked pujas");
+        notify.success("Added to liked pujas");
         await fetchWishlist(true);
       }
     } catch (error: any) {
       if (error.status === 409) {
-        toast.info("Already liked");
+        notify.info("Already liked");
         await fetchWishlist(true);
       } else {
-        toast.error("Failed to update liked pujas");
+        notify.error("Failed to update liked pujas");
       }
     }
   },
@@ -270,20 +270,20 @@ export const wishlistStore = create<WishlistState>((set, get) => ({
 
   addMerchantToWishlist: async (merchantId: string, isAuthenticated: boolean) => {
     if (!isAuthenticated) {
-      toast.error("Please login to like this store");
+      notify.error("Please login to like this store");
       return;
     }
 
     try {
       await WishlistService.addMerchantToWishlist(merchantId);
-      toast.success("Store added to your favorites");
+      notify.success("Store added to your favorites");
       await get().fetchWishlist(true);
     } catch (error: any) {
       if (error.status === 409) {
-        toast.info("Already in your favorites");
+        notify.info("Already in your favorites");
         await get().fetchWishlist(true);
       } else {
-        toast.error("Failed to like store");
+        notify.error("Failed to like store");
       }
     }
   },
@@ -291,7 +291,7 @@ export const wishlistStore = create<WishlistState>((set, get) => ({
   removeMerchantFromWishlist: async (merchantId: string) => {
     try {
       await WishlistService.removeMerchantFromWishlist(merchantId);
-      toast.success("Store removed from favorites");
+      notify.success("Store removed from favorites");
       set((state) => ({
         merchantWishlistItems: state.merchantWishlistItems.filter((item) =>
           String(item.merchantId) !== String(merchantId) &&
@@ -300,7 +300,7 @@ export const wishlistStore = create<WishlistState>((set, get) => ({
         ),
       }));
     } catch {
-      toast.error("Failed to unlike store");
+      notify.error("Failed to unlike store");
     }
   },
 

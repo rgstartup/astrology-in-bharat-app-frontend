@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { AppShell } from "@mantine/core";
 import ProfileImagePreviewModal from "./profile-image-preview.modal";
 import BottomHeader from "./bottom";
 import TopHeader from "./top";
 import { useHeaderScroll } from "@/hooks/use-header-scroll";
-import { cn } from "@repo/design/cn";
+import { cn } from "@repo/design/lib/utils";
+import styles from "./shell.module.css";
 
 const Header: React.FC<{ show: boolean }> = ({ show }) => {
   const headerRef = useRef<HTMLDivElement>(null);
@@ -22,7 +24,7 @@ const Header: React.FC<{ show: boolean }> = ({ show }) => {
         const height = headerRef.current.offsetHeight;
         document.documentElement.style.setProperty(
           "--header-height",
-          `${height}px`
+          `${height}px`,
         );
       }
     };
@@ -47,24 +49,24 @@ const Header: React.FC<{ show: boolean }> = ({ show }) => {
   if (!show) return null;
 
   return (
-    <>
-      <div
-        ref={headerRef}
+    <AppShell>
+      <AppShell.Header
+        ref={headerRef as React.RefObject<HTMLDivElement>}
         className={cn(
-          "sticky top-0 z-50 w-full transition-transform duration-300 ease-in-out",
+          styles.header,
+          "transition-transform duration-300 ease-in-out",
           isVisible ? "translate-y-0" : "-translate-y-full",
-          isScrolled && "shadow-md"
+          isScrolled && "shadow-md",
         )}
       >
         <TopHeader />
         <BottomHeader />
-      </div>
-
-      {/* <SubHeaderSlider /> */}
-
-      {/* Profile Image Preview Modal */}
-      <ProfileImagePreviewModal />
-    </>
+      </AppShell.Header>
+      <AppShell.Main>
+        {/* <SubHeaderSlider /> */}
+        <ProfileImagePreviewModal />
+      </AppShell.Main>
+    </AppShell>
   );
 };
 

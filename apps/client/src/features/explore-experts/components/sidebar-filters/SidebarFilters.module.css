@@ -1,0 +1,85 @@
+.sectionTitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.availabilityCard {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  transition: border-color 150ms ease;
+}
+
+.availabilityTitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.availabilitySubtitle {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.statusDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: #cbd5e1;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.statusDotOnline {
+  background-color: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
+}
+
+.ratingRow {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #334155;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.ratingRow:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.ratingRowActive {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #111111;
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.priceRangeLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.pricePresetBtn {
+  height: auto;
+  min-height: 32px;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.modeBtn {
+  height: auto;
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}

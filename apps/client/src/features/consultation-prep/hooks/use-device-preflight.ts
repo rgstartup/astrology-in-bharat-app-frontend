@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { withPreflight, type PreflightDevice } from "@repo/rtc/devices";
 import { RtcError } from "@repo/rtc";
 import type { ConsultationMode } from "@/features/consultation-prep/stores/consultationPrepStore";
@@ -57,7 +57,7 @@ export function useDevicePreflight() {
       if (mode !== "voice" && mode !== "video") return true;
       if (typeof window !== "undefined" && window.isSecureContext === false) {
         clearDeniedMark();
-        toast.error(
+        notify.error(
           "Microphone requires HTTPS or localhost. Chrome blocks mic prompts on plain HTTP LAN IPs. Enable chrome://flags/#unsafely-treat-insecure-origin-as-secure to test on mobile.",
         );
         return false;
@@ -73,7 +73,7 @@ export function useDevicePreflight() {
         if (error instanceof RtcError && error.code === "DEVICE_NOT_FOUND") {
           setDeviceHint("missing");
         } else if (error instanceof RtcError && error.code === "UNSUPPORTED") {
-          toast.error(error.message);
+          notify.error(error.message);
         } else {
           setDeviceHint("denied");
         }

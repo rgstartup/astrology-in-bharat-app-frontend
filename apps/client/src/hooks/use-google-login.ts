@@ -3,7 +3,7 @@
 import { useEffect, useCallback } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { API_ROUTES } from "@/actions";
 import { useTranslations } from "next-intl";
 import { stripLocale } from "@/utils/getPathnameOrDefault";
@@ -43,7 +43,7 @@ export function useGoogleLogin(options: UseGoogleLoginOptions = {}) {
           ? t("signIn.errors.googleFailed")
           : decodeURIComponent(errorParam);
 
-      const showErrorMessage = onError ?? toast.error;
+      const showErrorMessage = onError ?? notify.error;
 
       showErrorMessage(message);
       // Clean up URL

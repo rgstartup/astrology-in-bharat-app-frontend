@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { Mail, Lock, Eye, EyeOff, Loader2 } from "@repo/design/lucide";
 import { Button } from "@repo/design/shadcn";
 import { loginAction } from "@/features/auth/api";
@@ -64,7 +64,7 @@ const SignInForm: React.FC = () => {
     if (result.error && !result.requiresVerification && !result.isUnverified) {
       throw new Error(result.error);
     }
-    toast.success(t("signUp.otpSent"));
+    notify.success(t("signUp.otpSent"));
   };
 
   // Verifies OTP via the SAME login endpoint with { email, password, otp }.
@@ -96,12 +96,12 @@ const SignInForm: React.FC = () => {
           setUnverifiedEmail(data.email.trim());
           setUnverifiedPassword(data.password);
           setShowOtp(true);
-          toast.success(result.error);
+          notify.success(result.error);
           scrollToTop(1.8);
           return;
         }
 
-        toast.error(result.error);
+        notify.error(result.error);
         return;
       }
 
@@ -112,7 +112,7 @@ const SignInForm: React.FC = () => {
       router.push(callback_url);
       router.refresh();
     } catch {
-      toast.error(t("signIn.errors.unexpected"));
+      notify.error(t("signIn.errors.unexpected"));
     }
   };
 

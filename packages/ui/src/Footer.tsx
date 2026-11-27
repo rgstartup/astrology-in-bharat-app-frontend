@@ -54,7 +54,7 @@ const Footer: React.FC = () => {
             {/* Logo & About Section */}
             <div className="lg:col-span-4 flex flex-col items-center md:items-start text-center md:text-left">
               <img
-                src="/images/web-logo-white.png"
+                src="/images/web-logo.png"
                 alt="Astrology in Bharat Logo"
                 className="mb-4 w-[200px] md:w-full md:max-w-[260px] object-contain"
               />

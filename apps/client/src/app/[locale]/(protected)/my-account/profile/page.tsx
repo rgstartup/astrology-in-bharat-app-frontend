@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useAuthStore } from "@/store/authStore";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { ProfileUpdateForm, type ProfileFormValues } from "@/features/account/profile";
 import { updateCurrentUser } from "@/features/account/profile/actions/update-account";
 import type { Client, Media } from "@repo/lib";
@@ -37,9 +37,9 @@ export default function AccountProfilePage() {
     const result = await updateCurrentUser(payload);
 
     if (!result.ok) {
-      toast.error(result.error?.message || "Failed to update profile. Please try again.");
+      notify.error(result.error?.message || "Failed to update profile. Please try again.");
     } else {
-      toast.success("Profile saved!");
+      notify.success("Profile saved!");
       updateUser({
         first_name: values.first_name,
         last_name: values.last_name || null,

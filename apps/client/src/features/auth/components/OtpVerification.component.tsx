@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, FormEvent } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { verifyOtpAction } from "@/features/auth/api";
 import { PATHS } from "@repo/routes";
 import { useTranslations } from "next-intl";
@@ -83,7 +83,7 @@ export const OtpVerification: React.FC<OtpVerificationProps> = ({
       setCountdown(60);
       setOtp("");
     } catch (err: any) {
-      toast.error(err?.message || t("signUp.errors.unexpected"));
+      notify.error(err?.message || t("signUp.errors.unexpected"));
     } finally {
       setIsResending(false);
     }
@@ -93,7 +93,7 @@ export const OtpVerification: React.FC<OtpVerificationProps> = ({
     e.preventDefault();
 
     if (otp.length !== 6) {
-      toast.error(t("signUp.errors.otpRequired"));
+      notify.error(t("signUp.errors.otpRequired"));
       return;
     }
 
@@ -107,9 +107,9 @@ export const OtpVerification: React.FC<OtpVerificationProps> = ({
           });
 
       if (result.error) {
-        toast.error(result.error);
+        notify.error(result.error);
       } else if (result.success) {
-        toast.success(onVerify ? t("signIn.success") : t("signUp.success"));
+        notify.success(onVerify ? t("signIn.success") : t("signUp.success"));
         // Fetch client profile into Zustand store now that cookies are set
         await init(true);
 
@@ -121,7 +121,7 @@ export const OtpVerification: React.FC<OtpVerificationProps> = ({
         }
       }
     } catch {
-      toast.error(t("signUp.errors.unexpected"));
+      notify.error(t("signUp.errors.unexpected"));
     } finally {
       setIsVerifying(false);
     }

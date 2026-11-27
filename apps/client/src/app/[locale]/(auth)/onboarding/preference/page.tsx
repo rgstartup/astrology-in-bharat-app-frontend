@@ -3,7 +3,7 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { useRouter } from "@/i18n/navigation";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { PATHS } from "@repo/routes";
 import { OnboardingFormData } from "@/lib/types";
 import { useOnboardStore } from "@/store/onboardStore";
@@ -42,7 +42,7 @@ export default function OnboardingPreferencePage() {
   const handleNext = async () => {
     const isValid = await trigger("preferences.languages");
     if (!isValid) {
-      toast.error("Please select at least one language to continue.");
+      notify.error("Please select at least one language to continue.");
       return;
     }
 

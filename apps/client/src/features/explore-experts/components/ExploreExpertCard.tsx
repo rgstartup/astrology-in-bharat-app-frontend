@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
+import React from "react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import {
   Star,
@@ -14,23 +13,135 @@ import {
   Sparkles,
   Award,
 } from "@repo/design/lucide";
-import { Card } from "@repo/design/shadcn";
 import { useAuthStore } from "@/store/authStore";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { useWishlist } from "@/hooks/useWishlist";
 import { isVideoConsultationEnabled } from "@/lib/feature-flags";
-import { toast } from "@repo/design/shadcn";
-import type { IExpert } from "@repo/lib";
-import { extractSpecializationNames } from "@/utils/expert-utils";
+import { notify } from "@/lib/notify";
+import type { ExpertListingItem } from "@repo/lib/contracts/index";
 import { useExpertPresence } from "@/hooks/useExpertPresence";
 import { toExpertStatus } from "@/realtime/types/presence";
 import { requestConsultationPrep } from "@/features/consultation-prep";
 import { useTranslations } from "next-intl";
+import {
+  ActionIcon,
+  Avatar,
+  Badge,
+  Box,
+  Button,
+  Card,
+  Group,
+  SimpleGrid,
+  Stack,
+  Text,
+  Title,
+} from "@mantine/core";
+import classes from "./ExploreExpertCard.module.css";
 
 interface ExploreExpertCardProps {
-  expert: IExpert;
+  expert: ExpertListingItem;
 }
 
+function getInitials(name?: string | null): string {
+  if (!name) return "EX";
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const first = parts[0];
+  const second = parts[1];
+  if (!first) return "EX";
+  if (!second) return first.slice(0, 2).toUpperCase();
+  return `${first.charAt(0)}${second.charAt(0)}`.toUpperCase();
+}
+
+function PresenceBadge({
+  isOnline,
+  isBusy,
+}: {
+  isOnline: boolean;
+  isBusy: boolean;
+}) {
+  if (isBusy) {
+    return (
+      <Badge
+        size="sm"
+        color="teal"
+        variant="filled"
+        leftSection={
+          <Box className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+        }
+      >
+        In Consultation
+      </Badge>
+    );
+  }
+  if (isOnline) {
+    return (
+      <Badge
+        size="sm"
+        color="emerald"
+        variant="filled"
+        leftSection={
+          <Box className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+        }
+      >
+        Online Now
+      </Badge>
+    );
+  }
+  return (
+    <Badge size="sm" color="gray" variant="light">
+      Offline
+    </Badge>
+  );
+}
+
+function TopRatedBadge({ rating }: { rating?: number | null }) {
+  if (!rating || rating < 4.8) return null;
+  return (
+    <Badge
+      size="sm"
+      color="dark"
+      variant="filled"
+      leftSection={<Sparkles className="size-3" />}
+    >
+      Top Rated
+    </Badge>
+  );
+}
+
+function VideoConsultButton({
+  price,
+  onClick,
+}: {
+  price: number;
+  onClick: (e: React.MouseEvent) => void;
+}) {
+  if (!isVideoConsultationEnabled()) return null;
+  return (
+    <Button
+      size="sm"
+      radius="md"
+      variant="filled"
+      onClick={onClick}
+      className={`${classes.ctaButton} ${classes.videoButton}`}
+    >
+      <Stack gap={2} align="center">
+        <span className={classes.ctaLabelRow}>
+          <Video className="size-3.5" />
+          <span>Video</span>
+        </span>
+        <span className={classes.videoPrice}>₹{price}/min</span>
+      </Stack>
+    </Button>
+  );
+}
+
+/**
+ * Displays a verified astrologer summary card with presence, specializations,
+ * rating, and direct Chat/Call consultation triggers.
+ *
+ * @param props - ExploreExpertCardProps containing the ExpertListingItem.
+ * @returns Mantine Card component for the consultant directory and home slider.
+ */
 export function ExploreExpertCard({ expert }: ExploreExpertCardProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -39,42 +150,36 @@ export function ExploreExpertCard({ expert }: ExploreExpertCardProps) {
   const { isExpertInWishlist } = useWishlistStore();
   const { toggleLike } = useWishlist();
 
-  const [currentLikes, setCurrentLikes] = useState(expert.total_likes || 0);
-
   const expertId = expert.id;
   const isLiked = expertId ? isExpertInWishlist(expertId) : false;
 
   const chatPrice =
-    expert.pricing?.chat_price ?? expert.chat_price ?? expert.price ?? 25;
+    expert.pricing?.chat_price ??
+    expert.reservation_requirements?.chat?.price_per_minute ??
+    25;
   const callPrice =
-    expert.pricing?.call_price ?? expert.call_price ?? expert.price ?? 30;
-  const videoPrice =
-    expert.pricing?.video_call_price ??
-    expert.video_call_price ??
-    (chatPrice ? chatPrice * 2 : 50);
+    expert.pricing?.call_price ??
+    expert.reservation_requirements?.voice?.price_per_minute ??
+    30;
+  const videoPrice = expert.pricing?.video_call_price ?? chatPrice * 2;
 
-  const parsedSpecs = extractSpecializationNames(
-    expert.specializations ||
-      expert.specialization ||
-      (expert as any).expertise,
-  );
-  const specializationsList: string[] =
-    parsedSpecs.length > 0 ? parsedSpecs : ["Vedic Astrology"];
+  const specTitles = (expert.specializations ?? [])
+    .map((s) => s.title)
+    .filter(Boolean);
+  const specializationsList =
+    specTitles.length > 0 ? specTitles : ["Vedic Astrology"];
 
-  const languagesDisplay = Array.isArray(expert.languages)
-    ? expert.languages.join(", ")
-    : expert.languages || "Hindi, English";
+  const languagesDisplay = expert.languages || "Hindi, English";
 
   const handleLike = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
 
     if (!isAuthenticated) {
-      toast.error("Please login to like this expert.");
+      notify.error("Please login to like this expert.");
       return;
     }
 
-    setCurrentLikes((prev) => (isLiked ? Math.max(0, prev - 1) : prev + 1));
     toggleLike({ id: String(expertId), type: "expert", isLiked });
   };
 
@@ -86,7 +191,7 @@ export function ExploreExpertCard({ expert }: ExploreExpertCardProps) {
     e.stopPropagation();
 
     if (!expertId) {
-      toast.error("Expert profile not found.");
+      notify.error("Expert profile not found.");
       return;
     }
 
@@ -103,236 +208,176 @@ export function ExploreExpertCard({ expert }: ExploreExpertCardProps) {
     );
   };
 
-  const { isOnline, isBusy, isAvailableForConsultation } = useExpertPresence(
-    Number(expert.id),
-    {
-      initialStatus: toExpertStatus(
-        expert.isAvailableForConsultation ??
-          expert.status ??
-          expert.is_available,
-      ),
-    },
-  );
+  const { isOnline, isBusy } = useExpertPresence(Number(expert.id), {
+    initialStatus: toExpertStatus(
+      expert.isAvailableForConsultation ??
+        expert.status ??
+        expert.is_available,
+    ),
+  });
+
+  const actionCols = isVideoConsultationEnabled() ? 3 : 2;
+  const ratingValue = expert.rating ? Number(expert.rating).toFixed(1) : "4.9";
+  const displayName = expert.name || "Astrology Expert";
 
   return (
-    <Card className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-2 border-gray-300 hover:border-gray-800 bg-white hover:shadow-2xl hover:shadow-black/10 transition-all duration-300">
-      {/* Top Banner Accent with astrological pattern & gradient */}
-      <div className="relative h-20 bg-linear-to-r from-[#301118] via-[#5c1c28] to-[#FF6B00] overflow-hidden p-3 flex items-start justify-between">
-        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:12px_12px]" />
+    <Card padding={0} className={classes.card}>
+      {/* Top Banner Strip */}
+      <Box className={classes.banner}>
+        <Group gap={6} wrap="wrap">
+          <PresenceBadge isOnline={isOnline} isBusy={isBusy} />
+          <TopRatedBadge rating={expert.rating} />
+        </Group>
 
-        {/* Top Badges */}
-        <div className="relative z-10 flex items-center gap-1.5">
-          {isOnline || isBusy ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/90 text-white shadow-sm backdrop-blur-xs">
-              <span className="size-1.5 rounded-full bg-white animate-pulse" />
-              <span>{isBusy ? "In Consultation" : "Online Now"}</span>
-            </span>
-          ) : (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/40 text-gray-200 backdrop-blur-xs">
-              <span>Offline</span>
-            </span>
-          )}
-
-          {expert.rating && expert.rating >= 4.8 && (
-            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#D4AF37] text-black shadow-xs">
-              <Sparkles className="size-2.5" />
-              <span>Top Rated</span>
-            </span>
-          )}
-        </div>
-
-        {/* Wishlist Like Button */}
-        <button
-          type="button"
+        <ActionIcon
+          size="md"
+          radius="xl"
+          variant="default"
           onClick={handleLike}
-          className="relative z-10 size-8 rounded-full bg-white/20 hover:bg-white/35 backdrop-blur-md flex items-center justify-center text-white transition-all active:scale-90"
+          className={classes.likeButton}
+          aria-label={isLiked ? "Unlike" : "Like guru"}
           title={isLiked ? "Unlike" : "Like guru"}
         >
           <Heart
-            className={`size-4 transition-colors ${
-              isLiked ? "fill-red-500 text-red-500" : "text-white"
-            }`}
+            className={
+              isLiked ? "size-4 fill-red-500 text-red-500" : "size-4"
+            }
           />
-        </button>
-      </div>
+        </ActionIcon>
+      </Box>
 
       {/* Card Body */}
-      <Link
-        href={`/consultants/${expertId}`}
-        className="flex-1 px-5 pt-0 pb-4 block cursor-pointer select-none"
-      >
-        {/* Avatar & Floating Verified Badge */}
-        <div className="relative -mt-10 flex items-end justify-between mb-3">
-          <div className="relative">
-            <div className="size-20 rounded-2xl overflow-hidden border-4 border-white shadow-lg bg-amber-50 group-hover:scale-105 transition-transform duration-300">
-              <Image
-                src={expert.avatar || "/images/dummy-expert.jpg"}
-                alt={expert.name}
-                width={80}
-                height={80}
-                className="size-full object-cover"
-                unoptimized
-              />
-            </div>
-            {/* Verified icon on avatar corner */}
-            <div className="absolute -bottom-1 -right-1 size-6 rounded-full bg-linear-to-r from-orange to-amber-500 text-white flex items-center justify-center shadow-md border-2 border-white">
-              <ShieldCheck className="size-3.5 stroke-[2.5]" />
-            </div>
-          </div>
-
-          {/* Rating Badge */}
-          <div className="flex flex-col items-end">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-extrabold text-xs shadow-xs">
-              <Star className="size-3.5 fill-[#FF6B00] text-[#FF6B00]" />
-              <span>
-                {expert.rating ? Number(expert.rating).toFixed(1) : "4.9"}
-              </span>
-              <span className="text-[10px] text-gray-400 font-medium">
-                ({expert.total_reviews || 85})
-              </span>
-            </div>
-            <span className="text-[10px] font-bold text-gray-400 mt-0.5">
-              {currentLikes} {currentLikes === 1 ? "follower" : "followers"}
-            </span>
-          </div>
-        </div>
-
-        {/* Expert Name & Headline */}
-        <div className="mb-3">
-          <h4 className="text-lg font-black text-gray-900 group-hover:text-orange transition-colors font-display tracking-tight flex items-center gap-1.5">
-            <span>{expert.name}</span>
-          </h4>
-
-          {/* <p className="text-xs text-gray-500 font-medium line-clamp-2 mt-0.5 leading-relaxed">
-            {expert.about ||
-              "Celebrated Vedic Astrologer providing profound insights on horoscope, love compatibility, and career."}
-          </p> */}
-        </div>
-
-        {/* Specialization Badges */}
-        {/* <div className="flex flex-wrap gap-1.5 mb-3.5">
-          {specializationsList.slice(0, 3).map((spec, i) => {
-            const variants: Array<"saffron" | "gold" | "emerald" | "purple"> = [
-              "saffron",
-              "gold",
-              "purple",
-              "emerald",
-            ];
-            const variant = variants[i % variants.length];
-            return (
-              <Badge
-                key={spec}
-                variant={variant}
-                className="text-[11px] py-0.5 px-2 font-bold"
+      <Link href={`/consultants/${expertId}`} className={classes.bodyLink}>
+        <Stack gap="xs">
+          {/* Avatar & Rating */}
+          <Group justify="space-between" className={classes.avatarRow}>
+            <Box className={classes.avatarWrap}>
+              <Avatar
+                src={expert.avatar || undefined}
+                size={72}
+                radius="md"
+                alt={displayName}
+                className={classes.avatar}
               >
+                {getInitials(expert.name)}
+              </Avatar>
+              <Box className={classes.verifiedBadge}>
+                <ShieldCheck className="size-3.5" />
+              </Box>
+            </Box>
+
+            <Badge
+              size="md"
+              radius="md"
+              variant="default"
+              className={classes.ratingPill}
+              leftSection={
+                <Star className="size-3.5 fill-amber-400 text-amber-400" />
+              }
+            >
+              {ratingValue}
+            </Badge>
+          </Group>
+
+          {/* Expert Name */}
+          <Title order={5} className={classes.expertName} lineClamp={1}>
+            {displayName}
+          </Title>
+
+          {/* Top Specializations */}
+          <Group gap={6} wrap="wrap">
+            {specializationsList.slice(0, 2).map((spec) => (
+              <Badge key={spec} size="sm" variant="light" color="gray" radius="sm">
                 {spec}
               </Badge>
-            );
-          })}
-          {specializationsList.length > 3 && (
-            <span className="text-[11px] font-bold text-gray-400 self-center">
-              +{specializationsList.length - 3} more
-            </span>
-          )}
-        </div> */}
+            ))}
+          </Group>
 
-        {/* Experience & Languages Info Row */}
-        <div className="flex items-center justify-between text-xs text-gray-600 pt-3 border-t border-gray-200 font-medium">
-          <div className="flex items-center gap-1.5">
-            <Award className="size-3.5 text-orange" />
-            <span className="font-bold text-gray-800">
-              {expert.experience_in_years || 5}+ yrs
-            </span>
-          </div>
-
-          <div className="flex items-center gap-1.5 text-gray-500 max-w-[55%] truncate">
-            <Globe className="size-3.5 text-gray-400 shrink-0" />
-            <span className="truncate">{languagesDisplay}</span>
-          </div>
-        </div>
+          {/* Experience & Languages Info Row */}
+          <Group
+            justify="space-between"
+            wrap="nowrap"
+            gap="xs"
+            className={classes.metaRow}
+          >
+            <Group gap={5} wrap="nowrap" className="shrink-0">
+              <Award className="size-3.5 text-slate-500 shrink-0" />
+              <Text size="xs" fw={600} c="dark">
+                {expert.experience_in_years || 5}+ yrs
+              </Text>
+            </Group>
+            <Group gap={5} wrap="nowrap" className="min-w-0">
+              <Globe className="size-3.5 text-slate-400 shrink-0" />
+              <Text size="xs" c="dimmed" truncate="end">
+                {languagesDisplay}
+              </Text>
+            </Group>
+          </Group>
+        </Stack>
       </Link>
 
       {/* Card Footer: Pricing & Action Buttons */}
-      <div className="p-4 bg-gray-50/80 border-t border-gray-200 rounded-b-3xl">
-        <div className="flex items-center justify-between mb-3">
-          <div>
-            <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider block">
+      <Box className={classes.footer}>
+        <Group justify="space-between" align="center" mb="xs">
+          <Stack gap={0}>
+            <Text className={classes.startsAtLabel}>
               Consultation Starts At
-            </span>
-            <div className="flex items-baseline gap-1">
-              <span className="text-lg font-black text-gray-900">
-                ₹{chatPrice}
-              </span>
-              <span className="text-[11px] font-semibold text-gray-500">
+            </Text>
+            <Group gap={2} align="baseline">
+              <Text className={classes.startsAtPrice}>₹{chatPrice}</Text>
+              <Text size="xs" c="dimmed" fw={500}>
                 /min
-              </span>
-            </div>
-          </div>
+              </Text>
+            </Group>
+          </Stack>
 
           <Link
             href={`/consultants/${expertId}`}
-            className="text-xs font-bold text-orange hover:text-[#e65100] transition-colors underline underline-offset-2"
+            className={classes.viewProfileLink}
           >
             View Profile →
           </Link>
-        </div>
+        </Group>
 
-        {/* Bold Direct Action CTA Buttons */}
-        <div
-          className={
-            isVideoConsultationEnabled()
-              ? "grid grid-cols-3 gap-2"
-              : "grid grid-cols-2 gap-2"
-          }
-        >
-          {/* Chat Button */}
-          <button
-            type="button"
+        <SimpleGrid cols={actionCols} spacing="xs">
+          <Button
+            size="sm"
+            variant="outline"
+            radius="md"
             onClick={(e) => handleConsult(e, "chat")}
-            className="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl bg-orange/5 hover:bg-orange/15 border-2 border-orange/40 hover:border-orange text-orange transition-all active:scale-95 shadow-xs group/btn cursor-pointer"
+            className={`${classes.ctaButton} ${classes.chatButton}`}
           >
-            <div className="flex items-center gap-1 text-orange">
-              <MessageSquare className="size-3.5 stroke-[2.5]" />
-              <span className="text-xs font-black">Chat</span>
-            </div>
-            <span className="text-[11px] font-extrabold text-gray-900 mt-0.5 tracking-tight">
-              ₹{chatPrice}/min
-            </span>
-          </button>
-
-          {/* Audio Call Button */}
-          <button
-            type="button"
-            onClick={(e) => handleConsult(e, "voice")}
-            className="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/70 border-2 border-emerald-500/40 hover:border-emerald-600 text-emerald-700 transition-all active:scale-95 shadow-xs cursor-pointer"
-          >
-            <div className="flex items-center gap-1 text-emerald-700">
-              <Phone className="size-3.5 stroke-[2.5]" />
-              <span className="text-xs font-black">Call</span>
-            </div>
-            <span className="text-[11px] font-extrabold text-gray-900 mt-0.5 tracking-tight">
-              ₹{callPrice}/min
-            </span>
-          </button>
-
-          {/* Video Call Button (feature-flagged) */}
-          {isVideoConsultationEnabled() && (
-            <button
-              type="button"
-              onClick={(e) => handleConsult(e, "video")}
-              className="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl bg-linear-to-r from-orange to-amber-500 hover:from-[#e65100] hover:to-amber-600 text-white font-black shadow-md shadow-orange/20 transition-all active:scale-95 cursor-pointer"
-            >
-              <div className="flex items-center gap-1 text-white">
-                <Video className="size-3.5 stroke-[2.5]" />
-                <span className="text-xs font-black">Video</span>
-              </div>
-              <span className="text-[11px] font-extrabold text-white mt-0.5 tracking-tight drop-shadow-xs">
-                ₹{videoPrice}/min
+            <Stack gap={2} align="center">
+              <span className={classes.ctaLabelRow}>
+                <MessageSquare className="size-3.5" />
+                <span>Chat</span>
               </span>
-            </button>
-          )}
-        </div>
-      </div>
+              <span className={classes.ctaPrice}>₹{chatPrice}/min</span>
+            </Stack>
+          </Button>
+
+          <Button
+            size="sm"
+            variant="outline"
+            radius="md"
+            onClick={(e) => handleConsult(e, "voice")}
+            className={`${classes.ctaButton} ${classes.callButton}`}
+          >
+            <Stack gap={2} align="center">
+              <span className={classes.ctaLabelRow}>
+                <Phone className="size-3.5" />
+                <span>Call</span>
+              </span>
+              <span className={classes.ctaPrice}>₹{callPrice}/min</span>
+            </Stack>
+          </Button>
+
+          <VideoConsultButton
+            price={videoPrice}
+            onClick={(e) => handleConsult(e, "video")}
+          />
+        </SimpleGrid>
+      </Box>
     </Card>
   );
 }

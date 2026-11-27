@@ -212,15 +212,6 @@ export const NAV_ITEMS_CONFIG: NavMenuSectionConfig[] = [
     ],
   },
   {
-    id: "ritualsPuja",
-    titleKey: "ritualsPuja.title",
-    descKey: "ritualsPuja.description",
-    href: PATHS.ONLINE_PUJA,
-    icon: Flower2,
-    iconColor: "text-red-600",
-    iconBg: "bg-red-50",
-  },
-  {
     id: "products",
     titleKey: "products.title",
     descKey: "products.description",

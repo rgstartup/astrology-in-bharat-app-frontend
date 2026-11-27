@@ -8,7 +8,7 @@ import {
   endConsultation,
   switchConsultationToChat,
 } from "@/realtime/topics/consultation";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { useConsultationRoomStore } from "@/features/consultation/stores/consultation-room.store";
 import { useVoiceSessionStore } from "@/features/consultation/stores/voice-session.store";
 
@@ -118,7 +118,7 @@ export function useDirectVoice(
   // Toast on error transitions only
   useEffect(() => {
     if (!rtc.error) return;
-    toast.error(rtc.error);
+    notify.error(rtc.error);
     rtc.clearError();
   }, [rtc.error, rtc.clearError]);
 
@@ -204,7 +204,7 @@ export function useDirectVoice(
       await switchConsultationToChat(consultationId);
     } catch (err) {
       const reason = err instanceof Error ? err.message : "Unknown error";
-      toast.error(`Could not continue over chat: ${reason}`);
+      notify.error(`Could not continue over chat: ${reason}`);
       return false;
     }
     joinedRef.current = null;

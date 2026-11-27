@@ -27,7 +27,7 @@ import PujaDetailSeoContent from "./puja-detail-seo.component";
 import { Loading } from "@repo/ui";
 import { useAuthStore } from "@/store/authStore";
 import { useTranslations } from "next-intl";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { getErrorMessage } from "@repo/lib";
 import { PATHS } from "@repo/routes";
 import { withCallbackUrl } from "@/utils/getPathnameOrDefault";
@@ -84,7 +84,7 @@ function usePujaWishlist(
 
   const handleLikeToggle = async () => {
     if (!isAuthenticated) {
-      toast.error(t("detail.toastLoginLike"));
+      notify.error(t("detail.toastLoginLike"));
       return;
     }
 
@@ -97,14 +97,14 @@ function usePujaWishlist(
       if (!result.ok && result.error?.status !== 409) {
         setLiked(!newLikedState);
         setLikesCount((prev) => (!newLikedState ? prev + 1 : prev - 1));
-        toast.error(getErrorMessage(result.error) || "Failed to add to wishlist");
+        notify.error(getErrorMessage(result.error) || "Failed to add to wishlist");
       }
     } else {
       const result = await clientAPI.delete(`/puja-like/remove/${id}`);
       if (!result.ok && result.error?.status !== 404 && result.error?.status !== 400) {
         setLiked(!newLikedState);
         setLikesCount((prev) => (!newLikedState ? prev + 1 : prev - 1));
-        toast.error(getErrorMessage(result.error) || "Failed to remove from wishlist");
+        notify.error(getErrorMessage(result.error) || "Failed to remove from wishlist");
       }
     }
   };
@@ -1170,7 +1170,7 @@ const PujaDetailPage = () => {
 
   const handleBookingRequest = async () => {
     if (!isAuthenticated) {
-      toast.error(
+      notify.error(
         <span>
           {t("detail.toastLoginBook")}{" "}
           <span className="underline font-black">
@@ -1188,7 +1188,7 @@ const PujaDetailPage = () => {
       return;
     }
     if (!askExpertForDate && (!scheduledDate || !scheduledTime)) {
-      toast.error(t("detail.toastSelectDateTime"));
+      notify.error(t("detail.toastSelectDateTime"));
       return;
     }
     setIsBooking(true);
@@ -1202,9 +1202,9 @@ const PujaDetailPage = () => {
       user_message: userMessage,
     });
     if (!result.ok) {
-      toast.error(getErrorMessage(result.error) || t("detail.toastRequestFailed"));
+      notify.error(getErrorMessage(result.error) || t("detail.toastRequestFailed"));
     } else {
-      toast.success(t("detail.toastRequestSent"));
+      notify.success(t("detail.toastRequestSent"));
       setScheduledDate("");
       setScheduledTime("");
       setAskExpertForDate(false);

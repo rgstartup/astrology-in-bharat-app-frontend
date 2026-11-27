@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { clientAPI } from "@/actions";
 import { getErrorMessage } from "@repo/lib";
 import { getWalletTransactions } from "@/libs/api-profile";
@@ -100,14 +100,14 @@ export const useProfileWalletLogic = (
 
     const handleRecharge = async () => {
         if (rechargeAmount < 100) {
-            toast.error("Minimum recharge amount is ₹100");
+            notify.error("Minimum recharge amount is ₹100");
             return;
         }
 
         setIsProcessing(true);
         const isLoaded = await loadRazorpay();
         if (!isLoaded) {
-            toast.error("Razorpay SDK failed to load.");
+            notify.error("Razorpay SDK failed to load.");
             setIsProcessing(false);
             return;
         }
@@ -119,7 +119,7 @@ export const useProfileWalletLogic = (
 
         if (!orderResult.ok) {
             console.error("Order Creation Error:", orderResult.error);
-            toast.error(getErrorMessage(orderResult.error) || "Failed to create payment order.");
+            notify.error(getErrorMessage(orderResult.error) || "Failed to create payment order.");
             setIsProcessing(false);
             return;
         }
@@ -127,7 +127,7 @@ export const useProfileWalletLogic = (
         const orderPayload: any = (orderResult.data as any)?.data ?? orderResult.data;
         const { id: order_id, amount, currency, key_id } = orderPayload || {};
         if (!order_id || !amount || !currency) {
-            toast.error("Invalid payment order response");
+            notify.error("Invalid payment order response");
             setIsProcessing(false);
             return;
         }
@@ -151,16 +151,16 @@ export const useProfileWalletLogic = (
 
                 if (!verifyResult.ok) {
                     console.error("Verification error:", verifyResult.error);
-                    toast.error(getErrorMessage(verifyResult.error) || "Payment verification failed!");
+                    notify.error(getErrorMessage(verifyResult.error) || "Payment verification failed!");
                 } else {
                     const verifyPayload: any = (verifyResult.data as any)?.data ?? verifyResult.data;
                     if (verifyPayload?.success) {
-                        toast.success(`Successfully recharged ₹${rechargeAmount}!`);
+                        notify.success(`Successfully recharged ₹${rechargeAmount}!`);
                         refreshBalance();
                         loadTransactions();
                         setWalletView("history");
                     } else {
-                        toast.error(getErrorMessage(verifyResult.error) || "Payment verification failed!");
+                        notify.error(getErrorMessage(verifyResult.error) || "Payment verification failed!");
                     }
                 }
                 setIsProcessing(false);

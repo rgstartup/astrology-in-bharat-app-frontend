@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { clientAPI } from "@/actions";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { getErrorMessage } from "@repo/lib";
 import PersonalGuidanceCard from "@/components/features/home/PersonalGuidanceCard";
 import GuidanceCTA from "@/components/features/home/GuidanceCTA";
@@ -152,7 +152,7 @@ const LoveCalculatorPage = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!yourName || !partnerName) {
-      toast.error(t("form.errors.bothNames"));
+      notify.error(t("form.errors.bothNames"));
       return;
     }
     setLoading(true);
@@ -163,12 +163,12 @@ const LoveCalculatorPage = () => {
         partnerName,
       });
       if (!result.ok || !result.data) {
-        toast.error(getErrorMessage(result.error) || t("form.errors.failedScore"));
+        notify.error(getErrorMessage(result.error) || t("form.errors.failedScore"));
       } else if (result.data.success) {
         setResult(result.data.data);
-        toast.success(t("results.success.score"));
+        notify.success(t("results.success.score"));
       } else {
-        toast.error(getErrorMessage(result.data) || t("form.errors.generic"));
+        notify.error(getErrorMessage(result.data) || t("form.errors.generic"));
       }
     } finally {
       setLoading(false);

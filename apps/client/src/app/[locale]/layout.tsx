@@ -1,9 +1,11 @@
 import "@/styles/layer.css";
 import "@mantine/core/styles.layer.css";
+import "@repo/design/mantine/notifications.css";
 import "@repo/design/styles";
 import "@/styles/globals.css";
 
 import { MantineProvider } from "@mantine/core";
+import { Notifications } from "@repo/design/mantine";
 import { clientMantineTheme } from "@/lib/mantine-theme";
 
 import { Metadata } from "next";
@@ -17,7 +19,6 @@ import { RealtimeProvider } from "@/realtime/socket.provider";
 
 import NotificationProvider from "@/providers/NotificationProvider";
 import { SmoothScroll } from "@repo/design/components";
-import { Toaster } from "@repo/design/shadcn";
 import { ConsultationPrepHost } from "@/features/consultation-prep";
 import { ConsultationPrepProvider } from "@/features/consultation-prep/stores/consultationPrepStore";
 import { ConsultationRequestStateProvider } from "@/features/consultation-prep/stores/consultation-request-state.store";
@@ -73,6 +74,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       </head>
       <body className="min-h-screen bg-white text-black font-sans">
         <MantineProvider theme={clientMantineTheme}>
+          <Notifications position="bottom-right" />
           <NextIntlClientProvider>
             <RealtimeProvider>
               <NotificationProvider>
@@ -90,7 +92,6 @@ export default async function LocaleLayout({ children, params }: Props) {
             <AuthInitializer initialUser={initialUser} />
           </NextIntlClientProvider>
         </MantineProvider>
-        <Toaster />
       </body>
     </html>
   );

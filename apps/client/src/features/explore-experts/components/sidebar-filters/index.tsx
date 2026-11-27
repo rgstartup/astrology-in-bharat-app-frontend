@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Separator } from "@repo/design/shadcn";
+import { Stack } from "@mantine/core";
 import { FilterHeader } from "./FilterHeader";
 import { AvailabilityFilter } from "./AvailabilityFilter";
 import { SpecializationsFilter } from "./SpecializationsFilter";
@@ -9,6 +9,7 @@ import { PriceRangeFilter } from "./PriceRangeFilter";
 import { RatingFilter } from "./RatingFilter";
 import { ExperienceFilter } from "./ExperienceFilter";
 import { LanguagesFilter } from "./LanguagesFilter";
+import { ConsultationModeFilter } from "./ConsultationModeFilter";
 
 export * from "./FilterHeader";
 export * from "./AvailabilityFilter";
@@ -21,33 +22,24 @@ export * from "./ConsultationModeFilter";
 
 export interface ExploreSidebarFiltersProps {
   className?: string;
-  // Optional legacy props supported for backwards compatibility
   [key: string]: any;
 }
 
 export function ExploreSidebarFilters({ className }: ExploreSidebarFiltersProps) {
   return (
-    <div
-      className={`w-full bg-white rounded-3xl p-6 border-2 border-gray-200 shadow-xl shadow-black/5 sticky top-24 transition-all ${
-        className || ""
-      }`}
-    >
+    <Stack className={`space-y-4 p-6 rounded-md border-2 border-gray-200 shadow-xl shadow-black/5 bg-white ${className || ""}`}>
       <FilterHeader />
 
-      <div className="space-y-6 pt-5">
+      <Stack className="space-y-4">
         <AvailabilityFilter />
-        <Separator />
         <SpecializationsFilter />
-        <Separator />
         <PriceRangeFilter />
-        <Separator />
         <RatingFilter />
-        <Separator />
         <ExperienceFilter />
-        <Separator />
         <LanguagesFilter />
-      </div>
-    </div>
+        <ConsultationModeFilter />
+      </Stack>
+    </Stack>
   );
 }
 

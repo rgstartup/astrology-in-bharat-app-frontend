@@ -1,12 +1,10 @@
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
+import styles from "./logo.module.css";
 
 const CompanyLogo = () => {
   return (
-    <Link
-      className="flex-shrink-0 mr-2 sm:mr-4 w-[130px] sm:w-[170px] lg:w-[190px] flex items-center"
-      href="/"
-    >
+    <Link className={styles.logoLink} href="/">
       <Image
         src="/images/web-logo.png"
         alt="logo"
@@ -16,8 +14,8 @@ const CompanyLogo = () => {
         priority
         quality={100}
         unoptimized
+        className={styles.logoImage}
         style={{ width: "100%", height: "auto", maxHeight: "42px" }}
-        className="object-contain"
       />
     </Link>
   );

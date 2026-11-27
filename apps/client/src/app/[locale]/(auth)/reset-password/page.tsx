@@ -2,7 +2,7 @@
 
 import React, { useState, FormEvent, Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { useTranslations } from "next-intl";
 import { RiLockPasswordFill, RiEyeLine, RiEyeOffLine } from "@repo/design/react-icons";
 
@@ -26,7 +26,7 @@ const ResetPasswordContent: React.FC = () => {
 
   useEffect(() => {
     if (!token) {
-      toast.error(t("resetPassword.errors.invalidToken"));
+      notify.error(t("resetPassword.errors.invalidToken"));
       router.push("/login");
     }
   }, [token, router]);
@@ -35,17 +35,17 @@ const ResetPasswordContent: React.FC = () => {
     e.preventDefault();
 
     if (!password) {
-      toast.error(t("resetPassword.errors.required"));
+      notify.error(t("resetPassword.errors.required"));
       return;
     }
 
     if (password !== confirmPassword) {
-      toast.error(t("resetPassword.errors.match"));
+      notify.error(t("resetPassword.errors.match"));
       return;
     }
 
     if (password.length < 6) {
-      toast.error(t("resetPassword.errors.length"));
+      notify.error(t("resetPassword.errors.length"));
       return;
     }
 
@@ -58,13 +58,13 @@ const ResetPasswordContent: React.FC = () => {
       .finally(() => setIsLoading(false));
 
     if (!result.ok) {
-      toast.error(
+      notify.error(
         getErrorMessage(result.error) || t("resetPassword.errors.failed"),
       );
       return;
     }
 
-    toast.success(result.data?.message || t("resetPassword.successMessage"));
+    notify.success(result.data?.message || t("resetPassword.successMessage"));
     setIsSuccess(true);
     setTimeout(() => {
       router.push("/login");

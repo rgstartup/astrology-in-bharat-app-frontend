@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { type IExpert } from "@repo/lib";
 import { useExpertPresence } from "@/hooks/useExpertPresence";
 import { toExpertStatus } from "@/realtime/types/presence";
@@ -51,7 +51,7 @@ export function usePrepExpert(expertId: string) {
         if (expertIdRef.current !== expertId) return null;
 
         if (!res.ok) {
-          toast.error(res.error.message || "Failed to fetch expert");
+          notify.error(res.error.message || "Failed to fetch expert");
           return null;
         }
         setExpert(res.data);

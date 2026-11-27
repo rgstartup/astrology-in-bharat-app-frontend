@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Card, Button } from "@/features/account";
 import { Shield, Bell, Globe, Moon, Lock } from "@repo/design/lucide";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 
 export default function SettingsDashboardPage() {
   const [dailyNotifications, setDailyNotifications] = useState(true);
@@ -11,7 +11,7 @@ export default function SettingsDashboardPage() {
   const [language, setLanguage] = useState("en");
 
   const handleSave = () => {
-    toast.success("Preferences updated successfully!");
+    notify.success("Preferences updated successfully!");
   };
 
   return (

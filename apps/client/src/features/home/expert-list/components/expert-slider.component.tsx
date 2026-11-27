@@ -8,6 +8,7 @@ import {
   CarouselPrevious,
   CarouselNext,
 } from "@repo/design/shadcn";
+import type { ExpertListingItem } from "@repo/lib/contracts/index";
 import { ExploreExpertCard } from "@/features/explore-experts/components/ExploreExpertCard";
 import { useExpertListStore } from "@/store/expertListStore";
 
@@ -62,7 +63,7 @@ const ExpertSlider = () => {
                   className="pl-3 sm:pl-4 basis-full sm:basis-1/2 lg:basis-1/3 xl:basis-1/4"
                 >
                   <div className="h-full">
-                    <ExploreExpertCard expert={item} />
+                    <ExploreExpertCard expert={item as unknown as ExpertListingItem} />
                   </div>
                 </CarouselItem>
               ))}

@@ -6,7 +6,7 @@ import { getProductImageUrl } from "@/utils/image-utils";
 import { useLanguageStore } from "@/store/languageStore";
 import { profileTranslations } from "@/lib/translations/profile";
 import { cancelMyOrder } from "@/libs/api-profile";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { SkeletonPulse as Skeleton } from "@repo/design/shadcn";
 
 const NextLink = Link as any;
@@ -326,7 +326,7 @@ const OrdersTab: React.FC<OrdersTabProps> = ({
 
   const confirmCancelOrder = async () => {
     if (!cancelOrderId || !cancelReason.trim()) {
-      toast.error("Please provide a reason for cancellation");
+      notify.error("Please provide a reason for cancellation");
       return;
     }
 
@@ -339,11 +339,11 @@ const OrdersTab: React.FC<OrdersTabProps> = ({
     setCancelReason("");
 
     if (!result.ok) {
-      toast.error(result.error?.message || "Failed to cancel order");
+      notify.error(result.error?.message || "Failed to cancel order");
       return;
     }
 
-    toast.success("Order cancelled successfully");
+    notify.success("Order cancelled successfully");
     setTimeout(() => {
       window.location.reload();
     }, 1500);

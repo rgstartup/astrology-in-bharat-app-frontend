@@ -8,7 +8,7 @@ import { ExpertPuja } from "@/lib/types/puja";
 import { useWishlist } from "@/hooks/useWishlist";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { useAuthStore } from "@/store/authStore";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { useTranslations } from "next-intl";
 import { PATHS } from "@repo/routes";
 import { withCallbackUrl } from "@/utils/getPathnameOrDefault";
@@ -40,7 +40,7 @@ const LikeButton = ({
     e.stopPropagation();
 
     if (!isAuthenticated) {
-      toast.error(
+      notify.error(
         <span>
           {t("card.toastLike")}{" "}
           <span className="underline font-black">Login now →</span>

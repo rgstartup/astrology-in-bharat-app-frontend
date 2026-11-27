@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { useConsultationRoomStore } from "@/features/consultation/stores/consultation-room.store";
 import { useVoiceSessionStore } from "@/features/consultation/stores/voice-session.store";
 import type { ConsultationEndedPayload } from "@/realtime/types/consultation";
@@ -95,7 +95,7 @@ export const useRoomVerdict = ({
           status,
         });
         if (status && status !== "ended" && status !== "ignored") {
-          toast.error("Failed to end chat. Please try again.");
+          notify.error("Failed to end chat. Please try again.");
           return;
         }
         setSessionStatus("completed");
@@ -109,7 +109,7 @@ export const useRoomVerdict = ({
       })
       .catch(() => {
         console.log("[VoiceConsultation] handleEndChat endLiveChat threw");
-        toast.error("Failed to end chat. Please try again.");
+        notify.error("Failed to end chat. Please try again.");
       });
   };
 

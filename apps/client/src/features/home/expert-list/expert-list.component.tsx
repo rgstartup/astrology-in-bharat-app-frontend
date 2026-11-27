@@ -10,7 +10,7 @@ import { useDebounceValue } from "@/hooks/external-hooks";
 import { clientAPI, API_ROUTES } from "@/actions";
 import { usePresenceStore } from "@/store/presenceStore";
 import { toExpertStatus } from "@/realtime/types/presence";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { IExpert, PaginationMeta } from "@repo/lib";
 import { IFetchExpertsResponse } from "./api/fetch-expert";
 
@@ -143,8 +143,8 @@ const ExpertList: React.FC<ExpertListDataProps> = ({
 
   useEffect(() => {
     if (!initialError) return;
-    toast.error(initialError, {
-      toastId: `expert-list-${initialError}`,
+    notify.error(initialError, {
+      id: `expert-list-${initialError}`,
     });
   }, [initialError]);
 

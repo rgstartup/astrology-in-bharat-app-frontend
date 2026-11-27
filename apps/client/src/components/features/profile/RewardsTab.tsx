@@ -1,5 +1,5 @@
 import React from "react";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { useLanguageStore } from "@/store/languageStore";
 import { profileTranslations } from "@/lib/translations/profile";
 import { SkeletonPulse as Skeleton } from "@repo/design/shadcn";
@@ -175,7 +175,7 @@ const RewardsTab: React.FC<RewardsTabProps> = ({ loadingRewards, rewards }) => {
                     onClick={() => {
                       if (!d_isUsed && !isExpired) {
                         navigator.clipboard.writeText(coupon.code);
-                        toast.success(t.copied);
+                        notify.success(t.copied);
                       }
                     }}
                   >

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { registerAction } from "@/features/auth/api";
 import { User, Mail, Lock, Eye, EyeOff, Loader2 } from "@repo/design/lucide";
 import { Button } from "@repo/design/shadcn";
@@ -80,16 +80,16 @@ export const SignUpForm: React.FC = () => {
       });
 
       if (result.error) {
-        toast.error(result.error);
+        notify.error(result.error);
       } else if (result.success) {
-        toast.success(result.message || t("signUp.otpSent"));
+        notify.success(result.message || t("signUp.otpSent"));
         setRegisteredEmail(data.email.trim());
         setStep(2);
         scrollToTop(1.8);
       }
     } catch (err) {
       console.error("[SignUpForm] registerAction error:", err);
-      toast.error(t("signUp.errors.unexpected"));
+      notify.error(t("signUp.errors.unexpected"));
     } finally {
       setIsLoading(false);
     }

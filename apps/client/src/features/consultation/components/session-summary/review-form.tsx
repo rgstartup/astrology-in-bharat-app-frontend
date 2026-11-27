@@ -6,7 +6,7 @@ import { Button } from "@repo/design/shadcn";
 import { Textarea } from "@repo/design/shadcn";
 import { Spinner } from "@repo/design/shadcn";
 import { cn } from "@repo/design/cn";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { submitReview } from "../../api/review-api";
 
 import type { SessionThankYouExpert } from "./session-thank-you";
@@ -163,12 +163,12 @@ export default function ReviewForm({
     if (isSubmitting) return;
 
     if (!sessionId) {
-      toast.error("Invalid Session ID. Cannot submit review.");
+      notify.error("Invalid Session ID. Cannot submit review.");
       return;
     }
 
     if (reviewRating === 0) {
-      toast.warning("Please select a star rating before submitting");
+      notify.warning("Please select a star rating before submitting");
       return;
     }
 
@@ -195,12 +195,12 @@ export default function ReviewForm({
         setReviewSubmitted(true);
         return;
       }
-      toast.error(errMsg || "Failed to submit review. Please try again.");
+      notify.error(errMsg || "Failed to submit review. Please try again.");
       return;
     }
 
     setReviewSubmitted(true);
-    toast.success("Thank you for your feedback!");
+    notify.success("Thank you for your feedback!");
   };
 
   if (reviewSubmitted) {

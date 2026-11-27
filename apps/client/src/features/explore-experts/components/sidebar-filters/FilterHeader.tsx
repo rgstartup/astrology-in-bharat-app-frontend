@@ -2,38 +2,44 @@
 
 import React from "react";
 import { SlidersHorizontal, RotateCcw } from "@repo/design/lucide";
-import { Badge } from "@repo/design/shadcn";
+import { Badge, Box, Button, Divider, Group, Stack, Text, Title } from "@mantine/core";
 import { useExploreExpertsContext } from "../../context/ExploreExpertsContext";
 
 export function FilterHeader() {
   const { activeFiltersCount, resetFilters } = useExploreExpertsContext();
 
   return (
-    <div className="flex items-center justify-between pb-5 border-b border-gray-100">
-      <div className="flex items-center gap-2.5">
-        <div className="size-8 rounded-xl bg-orange/10 flex items-center justify-center text-orange">
-          <SlidersHorizontal className="size-4" />
-        </div>
-        <div>
-          <h3 className="text-base font-black text-gray-900 font-display">
-            Filters
-          </h3>
-          <p className="text-[11px] font-medium text-gray-400">
-            Refine by skills & rate
-          </p>
-        </div>
-      </div>
+    <Stack gap="xs">
+      <Group justify="apart" align="center">
+        <Group gap="xs">
+          <Box className="w-8 h-8 rounded-md bg-orange/10 flex items-center justify-center text-orange-600">
+            <SlidersHorizontal className="size-4" />
+          </Box>
+          <Stack gap={0}>
+            <Title order={5} className="text-base font-black text-gray-900 font-display">
+              Filters
+            </Title>
+            <Text size="xs" className="text-gray-400 font-medium">
+              Refine by skills & rate
+            </Text>
+          </Stack>
+        </Group>
 
-      {activeFiltersCount > 0 && (
-        <button
-          type="button"
-          onClick={resetFilters}
-          className="flex items-center gap-1 text-xs font-bold text-orange hover:text-[#d35400] transition-colors py-1 px-2.5 rounded-lg bg-orange/5 cursor-pointer"
-        >
-          <RotateCcw className="size-3" />
-          <span>Reset ({activeFiltersCount})</span>
-        </button>
-      )}
-    </div>
+        {activeFiltersCount > 0 && (
+          <Button
+            size="xs"
+            variant="outline"
+            color="saffron"
+            onClick={resetFilters}
+            className="font-bold text-xs uppercase tracking-wider"
+            leftSection={<RotateCcw className="size-3" />}
+          >
+            Reset ({activeFiltersCount})
+          </Button>
+        )}
+      </Group>
+
+      <Divider />
+    </Stack>
   );
 }

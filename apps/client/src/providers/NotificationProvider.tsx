@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import {
   connectNotificationSocket,
   getNotificationSocket,
@@ -44,7 +44,7 @@ export default function NotificationProvider({
           ? (data as { notification: INotification }).notification
           : undefined;
 
-      toast.success(
+      notify.success(
         notification?.message ||
           (data as { message?: string })?.message ||
           "You have a new notification",

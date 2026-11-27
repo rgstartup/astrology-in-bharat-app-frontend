@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { useAuthStore } from "@/store/__authStore";
 import {
     getClientProfile,
@@ -113,7 +113,7 @@ export const useProfileBaseLogic = () => {
         } catch (error: any) {
             console.error("❌ Error loading profile:", error);
             if (error?.status !== 404) {
-                toast.error("Failed to load profile data");
+                notify.error("Failed to load profile data");
             }
         } finally {
             setProfileLoading(false);
@@ -301,7 +301,7 @@ export const useProfileBaseLogic = () => {
                     throw err;
                 }
             }
-            toast.success(
+            notify.success(
                 `${section.charAt(0).toUpperCase() + section.slice(1)} updated successfully!`,
             );
 
@@ -322,7 +322,7 @@ export const useProfileBaseLogic = () => {
         } catch (error: any) {
             console.error(`❌ Error updating ${section}:`, error);
             const errMsg = getErrorMessage(error);
-            toast.error(`Failed to update ${section}: ${errMsg}`);
+            notify.error(`Failed to update ${section}: ${errMsg}`);
         } finally {
             setSavingSections((prev) => ({ ...prev, [section]: false }));
         }

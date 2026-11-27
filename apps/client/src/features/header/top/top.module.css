@@ -1,0 +1,86 @@
+.root {
+  background: #4a1d1f;
+  color: rgba(255, 255, 255, 0.9);
+  min-height: 48px;
+  position: relative;
+  z-index: 1001;
+  overflow: visible;
+  padding: 10px 0;
+}
+
+@media (min-width: 640px) {
+  .root {
+    min-height: 44px;
+    padding: 8px 0;
+  }
+}
+
+.container {
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  width: 100%;
+  overflow: visible;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+.wrapper {
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .wrapper {
+    gap: 1rem;
+  }
+}
+
+.mobileOnly {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .mobileOnly {
+    display: none;
+  }
+}
+
+.desktopOnly {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .desktopOnly {
+    display: block;
+  }
+}
+
+.welcome {
+  margin: 0;
+  font-size: 0.78125rem; /* 12.5px */
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

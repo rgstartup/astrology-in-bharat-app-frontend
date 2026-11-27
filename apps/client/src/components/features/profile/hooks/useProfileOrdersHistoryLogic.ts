@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { getErrorMessage } from "@repo/lib";
 import {
     getAllChatSessions,
@@ -93,7 +93,7 @@ export const useProfileOrdersHistoryLogic = (
                 setPage(pageNumber);
             } catch (error) {
                 console.error("Failed to load consultation history:", error);
-                toast.error("Failed to load consultation history");
+                notify.error("Failed to load consultation history");
             } finally {
                 setLoadingHistory(false);
                 setLoadingMore(false);
@@ -191,7 +191,7 @@ export const useProfileOrdersHistoryLogic = (
                 }
             } catch (error: any) {
                 console.error("Failed to load orders:", error);
-                toast.error("Failed to load orders");
+                notify.error("Failed to load orders");
             } finally {
                 setLoadingOrders(false);
                 setLoadingMoreOrders(false);

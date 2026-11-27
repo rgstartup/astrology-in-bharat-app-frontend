@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { uploadOnboardingPictureAction } from "@/actions/onboard";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { Avatar, AvatarFallback, AvatarImage } from "@repo/design/shadcn";
 import { Button } from "@repo/design/shadcn";
 import { Camera, Upload, User, Loader2, Check } from "@repo/design/lucide";
@@ -47,7 +47,7 @@ export const ProfilePicUpload: React.FC<ProfilePicUploadProps> = ({
     if (!file) return;
 
     if (file.size > 5 * 1024 * 1024) {
-      toast.error("Image size should be less than 5MB");
+      notify.error("Image size should be less than 5MB");
       return;
     }
 
@@ -65,7 +65,7 @@ export const ProfilePicUpload: React.FC<ProfilePicUploadProps> = ({
       );
 
       if (result.error) {
-        toast.error(result.error);
+        notify.error(result.error);
       } else if (result.avatar) {
         setPreview(result.avatar);
         if (result.avatar_media?.public_id) {
@@ -74,7 +74,7 @@ export const ProfilePicUpload: React.FC<ProfilePicUploadProps> = ({
         onChange(result.avatar, result.avatar_media);
       }
     } catch {
-      toast.error("Failed to upload image. Please try again.");
+      notify.error("Failed to upload image. Please try again.");
     } finally {
       setIsUploading(false);
     }

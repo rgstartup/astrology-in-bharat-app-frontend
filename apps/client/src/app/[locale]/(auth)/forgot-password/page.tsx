@@ -2,7 +2,7 @@
 
 import { Link } from "@/i18n/navigation";
 import React, { useState, FormEvent, Suspense } from "react";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { clientAPI } from "@/actions";
 import { RiMailSendFill, RiArrowLeftLine } from "@repo/design/react-icons";
 import { BooleanMessage, getErrorMessage } from "@repo/lib";
@@ -19,7 +19,7 @@ const ForgotPasswordContent: React.FC = () => {
     e.preventDefault();
 
     if (!email) {
-      toast.error(t("forgotPassword.errors.required"));
+      notify.error(t("forgotPassword.errors.required"));
       return;
     }
 
@@ -29,11 +29,11 @@ const ForgotPasswordContent: React.FC = () => {
       .finally(() => setIsLoading(false));
 
     if (!result.ok) {
-      toast.error(
+      notify.error(
         getErrorMessage(result.error) || t("forgotPassword.errors.failed"),
       );
     } else {
-      toast.success(result.data?.message || t("forgotPassword.success"));
+      notify.success(result.data?.message || t("forgotPassword.success"));
       setIsSent(true);
     }
   };

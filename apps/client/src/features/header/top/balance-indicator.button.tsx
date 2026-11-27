@@ -15,6 +15,8 @@ import { PATHS } from "@repo/routes";
 import { withCallbackUrl } from "@/utils/getPathnameOrDefault";
 import { useClickOutside } from "@/hooks/use-click-outside";
 import { useScrollClose } from "@/hooks/use-scroll-close";
+import { Button, Box } from "@mantine/core";
+import styles from "./balance-indicator.module.css";
 
 const BalanceIndicator = () => {
   const { balance: currentBalance, isAuthenticated } = useAuth();
@@ -26,9 +28,6 @@ const BalanceIndicator = () => {
 
   const closeDropdown = () => setShowWalletDropDown(false);
 
-  useClickOutside(dropdownRef, closeDropdown, showWalletDropDown);
-  useScrollClose(closeDropdown, showWalletDropDown);
-
   const handleNavigate = (path: string) => {
     closeDropdown();
     router.push(path);
@@ -39,94 +38,96 @@ const BalanceIndicator = () => {
     : "0";
 
   return (
-    <div
-      className="wallet-dropdown-container relative flex items-center"
-      ref={dropdownRef}
-    >
+    <div className={styles.wrapper} ref={dropdownRef}>
       {/* Trigger Button */}
       <button
         type="button"
+        className={styles.trigger}
         onClick={() => setShowWalletDropDown((prev) => !prev)}
         aria-label="User Wallet Balance"
         aria-expanded={showWalletDropDown}
-        className="inline-flex items-center gap-1.5 h-8 px-2.5 sm:px-3 rounded-md bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-semibold tracking-tight transition-all duration-200 hover:scale-105 active:scale-95 shadow-xs cursor-pointer select-none"
       >
-        <div className="flex items-center justify-center size-4.5 rounded-full bg-amber-400/20 text-amber-300">
-          <Wallet className="size-3 text-amber-300" />
-        </div>
-        <span className="text-white font-bold text-xs">₹{displayBalance}</span>
+        <Box component="div" className={styles.walletIcon}>
+          <Wallet className="size-3" />
+        </Box>
+        <span className={styles.balanceText}>₹{displayBalance}</span>
       </button>
 
       {/* Wallet Popup (Compact) */}
       {showWalletDropDown && (
-        <div className="absolute top-[125%] right-0 w-56 sm:w-60 rounded-xl bg-white text-gray-900 shadow-[0_10px_25px_rgba(0,0,0,0.12)] border border-gray-100 overflow-hidden z-[1100] animate-in fade-in-0 zoom-in-95 duration-100 flex flex-col">
+        <Box component="div" className={styles.popup}>
           {isAuthenticated ? (
-            <div>
+            <>
               {/* Header Balance Banner */}
-              <div className="bg-gradient-to-r from-amber-600 to-amber-700 text-white px-3 py-2 flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] text-amber-100 uppercase font-semibold tracking-wider block">
-                    Available Balance
-                  </span>
-                  <span className="text-sm font-bold text-white">
+              <Box component="div" className={styles.banner}>
+                <Box component="div" className={styles.bannerLeft}>
+                  <span className={styles.bannerLabel}>Available Balance</span>
+                  <span className={styles.bannerValue}>
                     ₹{currentBalance?.toLocaleString() ?? 0}
                   </span>
-                </div>
-                <div className="size-7 rounded-full bg-white/20 flex items-center justify-center text-white">
+                </Box>
+                <Box component="div" className={styles.bannerWallet}>
                   <Wallet className="size-3.5" />
-                </div>
-              </div>
+                </Box>
+              </Box>
 
               {/* Quick Actions */}
-              <div className="p-2 space-y-1">
-                <button
+              <Box component="div" className={styles.actions}>
+                <Button
+                  component="button"
                   type="button"
+                  variant="filled"
+                  color="orange"
+                  size="xs"
+                  className={styles.rechargeBtn}
                   onClick={() => handleNavigate(`${PATHS.PROFILE}?tab=wallet`)}
-                  className="w-full h-7.5 bg-orange hover:bg-[#e04b00] text-white text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-colors cursor-pointer border-0 shadow-xs"
+                  leftSection={<PlusCircle className="size-3.5" />}
                 >
-                  <PlusCircle className="size-3.5" />
-                  <span>Recharge Wallet</span>
-                </button>
+                  Recharge Wallet
+                </Button>
 
-                <button
+                <Button
+                  component="button"
                   type="button"
+                  variant="subtle"
+                  size="xs"
+                  className={styles.historyBtn}
                   onClick={() => handleNavigate(`${PATHS.PROFILE}?tab=wallet`)}
-                  className="w-full px-2 py-1.5 rounded-lg hover:bg-gray-50 text-gray-700 text-[11px] font-medium flex items-center justify-between transition-colors cursor-pointer border-0 bg-transparent"
+                  leftSection={<History className="size-3" />}
+                  rightSection={<ArrowRight className="size-3" />}
                 >
-                  <span className="flex items-center gap-1.5">
-                    <History className="size-3 text-gray-500" />
-                    <span>Transaction History</span>
-                  </span>
-                  <ArrowRight className="size-3 text-gray-400" />
-                </button>
-              </div>
-            </div>
+                  Transaction History
+                </Button>
+              </Box>
+            </>
           ) : (
-            <div className="p-2.5 text-center">
-              <div className="size-8 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-1.5 border border-amber-100">
+            <Box component="div" className={styles.unauth}>
+              <Box component="div" className={styles.unauthIcon}>
                 <Wallet className="size-4" />
-              </div>
-              <p className="text-xs font-semibold text-gray-800">
-                Wallet Balance: ₹0
-              </p>
-              <p className="text-[10.5px] text-gray-500 mt-0.5 mb-2 leading-tight">
+              </Box>
+              <p className={styles.unauthBalance}>Wallet Balance: ₹0</p>
+              <p className={styles.unauthHint}>
                 Sign in to recharge and manage your balance
               </p>
-              <button
+              <Button
+                component="button"
                 type="button"
+                variant="filled"
+                color="orange"
+                size="xs"
+                className={styles.signInBtn}
                 onClick={() =>
                   handleNavigate(
                     withCallbackUrl(PATHS.LOGIN, `${PATHS.PROFILE}?tab=wallet`),
                   )
                 }
-                className="w-full h-7.5 bg-[#FF5500] hover:bg-[#e04b00] text-white text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-colors cursor-pointer border-0 shadow-xs"
+                leftSection={<LogIn className="size-3" />}
               >
-                <LogIn className="size-3" />
-                <span>Sign In to Recharge</span>
-              </button>
-            </div>
+                Sign In to Recharge
+              </Button>
+            </Box>
           )}
-        </div>
+        </Box>
       )}
     </div>
   );

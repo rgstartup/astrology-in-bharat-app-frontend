@@ -1,7 +1,7 @@
 "use client";
 
 import { create } from "zustand";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { CartService } from "../services/cart.service";
 import { getErrorMessage, type CartItem } from "@repo/lib";
 import { authStore } from "./authStore";
@@ -73,7 +73,7 @@ export const cartStore = create<CartState>((set, get) => ({
     const { isAuthenticated } = authStore.getState();
 
     if (!isAuthenticated) {
-      toast.error("Please login to add items to cart");
+      notify.error("Please login to add items to cart");
       return;
     }
 
@@ -82,14 +82,14 @@ export const cartStore = create<CartState>((set, get) => ({
       const result = await CartService.addToCart(productId, quantity);
       if (!result.ok) throw result.error;
 
-      toast.success("Added to cart! Click to view", {
+      notify.success("Added to cart! Click to view", {
         onClick: () => (window.location.href = "/cart"),
         autoClose: 3000,
         style: { cursor: "pointer" },
       });
     } catch (error: any) {
       console.error("Add to cart error:", error);
-      toast.error(getFormattedError(error, "Failed to add to cart"));
+      notify.error(getFormattedError(error, "Failed to add to cart"));
     } finally {
       set({ isLoading: false });
     }
@@ -127,7 +127,7 @@ export const cartStore = create<CartState>((set, get) => ({
         if (!result.ok) throw result.error;
       } catch (error: any) {
         console.error("Update quantity error:", error);
-        toast.error(getFormattedError(error, "Failed to update quantity"));
+        notify.error(getFormattedError(error, "Failed to update quantity"));
         await fetchCart();
       } finally {
         delete debounceTimeouts[productId];
@@ -140,7 +140,7 @@ export const cartStore = create<CartState>((set, get) => ({
       const result = await CartService.removeFromCart(productId);
 
       if (!result.ok) throw result.error;
-      toast.success("Item removed");
+      notify.success("Item removed");
 
       set((state) => {
         const newItems = state.cartItems.filter(
@@ -151,7 +151,7 @@ export const cartStore = create<CartState>((set, get) => ({
       });
     } catch (error: any) {
       console.error("Remove item error:", error);
-      toast.error(getFormattedError(error, "Failed to remove item"));
+      notify.error(getFormattedError(error, "Failed to remove item"));
     }
   },
 

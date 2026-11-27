@@ -1,8 +1,29 @@
 "use client";
 
 import React from "react";
-import { Search, X, SlidersHorizontal, ArrowUpDown } from "@repo/design/lucide";
+import {
+  ActionIcon,
+  Badge,
+  Box,
+  Button,
+  Group,
+  Select,
+  Text,
+  TextInput,
+  Title,
+} from "@mantine/core";
+import { Search, X, ArrowUpDown, SlidersHorizontal } from "@repo/design/lucide";
 import { ExploreFilterState, SortOption } from "../types";
+import classes from "./ExploreHeader.module.css";
+
+const SORT_OPTIONS = [
+  { value: "recommended", label: "Recommended" },
+  { value: "rating_desc", label: "Highest Rated" },
+  { value: "price_asc", label: "Price: Low to High" },
+  { value: "price_desc", label: "Price: High to Low" },
+  { value: "experience_desc", label: "Experience" },
+  { value: "newest", label: "Newest" },
+];
 
 interface ExploreHeaderProps {
   filters: ExploreFilterState;
@@ -13,6 +34,98 @@ interface ExploreHeaderProps {
   onResetFilters: () => void;
   onSortChange: (sort: SortOption) => void;
   onOpenMobileFilters: () => void;
+}
+
+function ActiveCountBadge({ count }: { count: number }) {
+  if (count <= 0) return null;
+  return (
+    <Badge size="sm" variant="light" color="gray" radius="sm">
+      {count} active
+    </Badge>
+  );
+}
+
+function MobileFilterCountBadge({ count }: { count: number }) {
+  if (count <= 0) return null;
+  return (
+    <Badge size="xs" color="dark" variant="filled" ml={6}>
+      {count}
+    </Badge>
+  );
+}
+
+function ActiveFilterStrip({
+  filters,
+  activeFiltersCount,
+  onToggleSpecialization,
+  onResetFilters,
+}: {
+  filters: ExploreFilterState;
+  activeFiltersCount: number;
+  onToggleSpecialization: (spec: string) => void;
+  onResetFilters: () => void;
+}) {
+  if (activeFiltersCount <= 0) return null;
+
+  return (
+    <Box className={classes.activeFiltersBar}>
+      <Text size="xs" c="dimmed" fw={500}>
+        Applied:
+      </Text>
+
+      {filters.onlyOnline && (
+        <Badge
+          color="emerald"
+          size="sm"
+          variant="light"
+          leftSection={<span className="size-1.5 rounded-full bg-emerald-500" />}
+        >
+          Online
+        </Badge>
+      )}
+
+      {filters.selectedSpecializations.map((spec) => (
+        <Badge
+          key={spec}
+          color="gray"
+          size="sm"
+          variant="light"
+          className="cursor-pointer"
+          rightSection={<X className="size-3" />}
+          onClick={() => onToggleSpecialization(spec)}
+        >
+          {spec}
+        </Badge>
+      ))}
+
+      {filters.minRating > 0 && (
+        <Badge color="gray" size="sm" variant="light">
+          {filters.minRating}★ & above
+        </Badge>
+      )}
+
+      {filters.maxPrice < 1000 && (
+        <Badge color="gray" size="sm" variant="light">
+          Max ₹{filters.maxPrice}/min
+        </Badge>
+      )}
+
+      {filters.languages.map((lang) => (
+        <Badge key={lang} color="gray" size="sm" variant="light">
+          {lang}
+        </Badge>
+      ))}
+
+      <Button
+        size="xs"
+        variant="subtle"
+        color="gray"
+        onClick={onResetFilters}
+      >
+        Clear all
+      </Button>
+    </Box>
+  );
 }
 
 export function ExploreHeader({
@@ -42,137 +155,76 @@ export function ExploreHeader({
     onSearchChange("");
   };
 
-  return (
-    <div className="w-full pb-5 mb-6 border-b border-gray-200">
-      {/* Main Bar: Count on Left, Toolbar (Search + Sort + Mobile Filters) on Right */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        {/* Left: Count */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-gray-900">
-            Total {totalCount} {totalCount === 1 ? "Consultant" : "Consultants"}
-          </h1>
-          {activeFiltersCount > 0 && (
-            <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 border border-gray-200">
-              {activeFiltersCount} active
-            </span>
-          )}
-        </div>
+  const clearAction = localQuery ? (
+    <ActionIcon
+      size="sm"
+      variant="subtle"
+      color="gray"
+      onClick={handleClearSearch}
+      aria-label="Clear search"
+    >
+      <X className="size-3.5" />
+    </ActionIcon>
+  ) : null;
 
-        {/* Right: Search + Sort + Mobile Filter Toolbar */}
-        <div className="flex items-center gap-3 flex-wrap sm:flex-nowrap w-full md:w-auto justify-end">
-          {/* Search Input */}
-          <div className="relative flex items-center h-11 w-full sm:w-80 md:w-96 lg:w-[440px] xl:w-[480px] bg-white border border-gray-200 rounded-xl px-3.5 hover:border-gray-300 focus-within:border-gray-900 focus-within:ring-1 focus-within:ring-gray-900 transition-all shadow-xs">
-            <Search className="size-4.5 text-gray-400 shrink-0 mr-2.5" />
-            <input
-              type="text"
+  return (
+    <Box className={classes.headerRoot}>
+      <Box className={classes.toolbarRow}>
+        <Group gap="xs" wrap="nowrap" className="shrink-0">
+          <Title order={1} className={classes.heading}>
+            Total {totalCount} {totalCount === 1 ? "Consultant" : "Consultants"}
+          </Title>
+          <ActiveCountBadge count={activeFiltersCount} />
+        </Group>
+
+        <Box className={classes.controlsGroup}>
+          <Box className={classes.searchWrap}>
+            <TextInput
               value={localQuery}
               onChange={handleInputChange}
               placeholder="Search by name, skill, specialization..."
-              className="w-full text-sm sm:text-base text-gray-900 placeholder:text-gray-400 bg-transparent focus:outline-none min-w-0"
+              leftSection={<Search className="size-4 text-slate-400" />}
+              rightSection={clearAction}
+              radius="md"
+              size="sm"
             />
-            {localQuery && (
-              <button
-                type="button"
-                onClick={handleClearSearch}
-                className="p-1 text-gray-400 hover:text-gray-700 transition-colors cursor-pointer rounded-full hover:bg-gray-100"
-                title="Clear search"
-                aria-label="Clear search"
-              >
-                <X className="size-4" />
-              </button>
-            )}
-          </div>
+          </Box>
 
-          {/* Sort Dropdown */}
-          <div className="relative flex items-center h-11 bg-white border border-gray-200 rounded-xl px-3 hover:border-gray-300 focus-within:border-gray-900 focus-within:ring-1 focus-within:ring-gray-900 transition-all shadow-xs shrink-0">
-            <ArrowUpDown className="size-3.5 text-gray-400 mr-2 shrink-0" />
-            <select
+          <Box className={classes.mobileActions}>
+            <Select
+              placeholder="Sort"
+              data={SORT_OPTIONS}
               value={filters.sortBy}
-              onChange={(e) => onSortChange(e.target.value as SortOption)}
-              className="bg-transparent text-sm font-medium text-gray-700 focus:outline-none cursor-pointer pr-1 h-full"
-              aria-label="Sort astrologers"
+              onChange={(value) => {
+                if (value) onSortChange(value as SortOption);
+              }}
+              rightSection={<ArrowUpDown className="size-3.5 text-slate-400" />}
+              radius="md"
+              size="sm"
+              className={classes.sortSelect}
+            />
+
+            <Button
+              size="sm"
+              variant="default"
+              radius="md"
+              onClick={onOpenMobileFilters}
+              className="lg:hidden shrink-0"
+              leftSection={<SlidersHorizontal className="size-3.5 text-slate-600" />}
             >
-              <option value="recommended">Recommended</option>
-              <option value="rating_desc">Highest Rated</option>
-              <option value="price_asc">Price: Low to High</option>
-              <option value="price_desc">Price: High to Low</option>
-              <option value="experience_desc">Experience</option>
-              <option value="newest">Newest</option>
-            </select>
-          </div>
+              Filters
+              <MobileFilterCountBadge count={activeFiltersCount} />
+            </Button>
+          </Box>
+        </Box>
+      </Box>
 
-          {/* Mobile Filter Trigger Button (hidden on lg screens) */}
-          <button
-            type="button"
-            onClick={onOpenMobileFilters}
-            className="lg:hidden flex items-center gap-1.5 h-11 px-3.5 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-colors shrink-0 cursor-pointer shadow-xs"
-            aria-label="Open filters"
-          >
-            <SlidersHorizontal className="size-3.5 text-gray-500" />
-            <span>Filters</span>
-            {activeFiltersCount > 0 && (
-              <span className="ml-1 px-1.5 py-0.5 rounded-full bg-gray-900 text-white text-[11px] font-semibold">
-                {activeFiltersCount}
-              </span>
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Active Filter Badges */}
-      {activeFiltersCount > 0 && (
-        <div className="flex flex-wrap items-center gap-2 mt-3 pt-3 border-t border-gray-100 text-xs">
-          <span className="text-gray-400 font-medium">Applied:</span>
-
-          {filters.onlyOnline && (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">
-              <span className="size-1.5 rounded-full bg-emerald-500" />
-              Online
-            </span>
-          )}
-
-          {filters.selectedSpecializations.map((spec) => (
-            <button
-              key={spec}
-              type="button"
-              onClick={() => onToggleSpecialization(spec)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium transition-colors cursor-pointer"
-            >
-              <span>{spec}</span>
-              <X className="size-3 text-gray-400 hover:text-gray-700" />
-            </button>
-          ))}
-
-          {filters.minRating > 0 && (
-            <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-medium">
-              {filters.minRating}★ & above
-            </span>
-          )}
-
-          {filters.maxPrice < 1000 && (
-            <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-gray-100 text-gray-700 font-medium">
-              Max ₹{filters.maxPrice}/min
-            </span>
-          )}
-
-          {filters.languages.map((lang) => (
-            <span
-              key={lang}
-              className="inline-flex items-center px-2.5 py-1 rounded-md bg-gray-100 text-gray-700 font-medium"
-            >
-              {lang}
-            </span>
-          ))}
-
-          <button
-            type="button"
-            onClick={onResetFilters}
-            className="text-xs font-medium text-gray-500 hover:text-gray-900 underline underline-offset-2 ml-1 cursor-pointer transition-colors"
-          >
-            Clear all
-          </button>
-        </div>
-      )}
-    </div>
+      <ActiveFilterStrip
+        filters={filters}
+        activeFiltersCount={activeFiltersCount}
+        onToggleSpecialization={onToggleSpecialization}
+        onResetFilters={onResetFilters}
+      />
+    </Box>
   );
 }

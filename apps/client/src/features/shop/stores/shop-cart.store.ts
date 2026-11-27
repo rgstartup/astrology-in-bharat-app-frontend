@@ -1,7 +1,7 @@
 "use client";
 
 import { create } from "zustand";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { ShopCartService } from "../services/shop-cart.service";
 import { getErrorMessage, type CartItem } from "@repo/lib";
 import { authStore } from "@/store/authStore";
@@ -63,7 +63,7 @@ export const useShopCartStore = create<ShopCartState>((set, get) => ({
   addToCart: async (productId: string, quantity: number = 1) => {
     const { isAuthenticated } = authStore.getState();
     if (!isAuthenticated) {
-      toast.error("Please sign in to add items to bag");
+      notify.error("Please sign in to add items to bag");
       return;
     }
 
@@ -72,7 +72,7 @@ export const useShopCartStore = create<ShopCartState>((set, get) => ({
       const [_, error] = await ShopCartService.addToCart(productId, quantity);
       if (error) throw error;
 
-      toast.success("Added to shopping bag", {
+      notify.success("Added to shopping bag", {
         onClick: () => {
           if (typeof window !== "undefined") {
             window.location.href = "/shop/cart";
@@ -83,7 +83,7 @@ export const useShopCartStore = create<ShopCartState>((set, get) => ({
       });
       await get().fetchCart();
     } catch (error: any) {
-      toast.error(getErrorMessage(error) || "Failed to add to bag");
+      notify.error(getErrorMessage(error) || "Failed to add to bag");
     } finally {
       set({ isLoading: false });
     }
@@ -120,7 +120,7 @@ export const useShopCartStore = create<ShopCartState>((set, get) => ({
         );
         if (error || !res) throw error;
       } catch (error: any) {
-        toast.error(getErrorMessage(error) || "Failed to update quantity");
+        notify.error(getErrorMessage(error) || "Failed to update quantity");
         await fetchCart();
       } finally {
         delete debounceTimeouts[productId];
@@ -132,7 +132,7 @@ export const useShopCartStore = create<ShopCartState>((set, get) => ({
     try {
       const [_, error] = await ShopCartService.removeFromCart(productId);
       if (error) throw error;
-      toast.info("Item removed from bag");
+      notify.info("Item removed from bag");
 
       set((state) => {
         const newItems = state.cartItems.filter(
@@ -142,7 +142,7 @@ export const useShopCartStore = create<ShopCartState>((set, get) => ({
         return { cartItems: newItems, cartCount: count, cartTotal: total };
       });
     } catch (error: any) {
-      toast.error(getErrorMessage(error) || "Failed to remove item");
+      notify.error(getErrorMessage(error) || "Failed to remove item");
     }
   },
 

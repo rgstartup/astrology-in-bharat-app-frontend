@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter, usePathname } from "@/i18n/navigation";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { PATHS } from "@repo/routes";
 import { useTranslations } from "next-intl";
 import type { ConsultationMode } from "@/features/consultation-prep/stores/consultationPrepStore";
@@ -78,11 +78,11 @@ export function useConsultationPrep(
 
   const proceedToConsultation = async () => {
     if (!isAuthenticated) {
-      const id = toast.warning(t("toastLogin"), {
+      const id = notify.warning(t("toastLogin"), {
         action: {
           label: t("loginNow"),
           onClick: () => {
-            toast.dismiss(id);
+            notify.dismiss(id);
             router.push(withCallbackUrl(PATHS.LOGIN, pathname));
           },
         },
@@ -104,11 +104,11 @@ export function useConsultationPrep(
 
   const handleStartConsultation = () => {
     if (!isAuthenticated) {
-      const id = toast.warning(t("toastLogin"), {
+      const id = notify.warning(t("toastLogin"), {
         action: {
           label: t("loginNow"),
           onClick: () => {
-            toast.dismiss(id);
+            notify.dismiss(id);
             router.push(withCallbackUrl(PATHS.LOGIN, pathname));
           },
         },

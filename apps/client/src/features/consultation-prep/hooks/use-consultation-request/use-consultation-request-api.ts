@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { ConsultationErrorCode } from "@repo/lib";
 import { clientAPI, API_ROUTES } from "@/actions";
 import type {
@@ -101,7 +101,7 @@ export function useConsultationRequestApi({
           if (
             result.code === ConsultationErrorCode.EXPERT_BUSY_IN_CONSULTATION
           ) {
-            toast.error(
+            notify.error(
               "Expert is busy in a consultation. Please try again later.",
             );
             return null;
@@ -113,16 +113,16 @@ export function useConsultationRequestApi({
           if (result.code === ConsultationErrorCode.PRICE_NOT_FOUND) {
             const label =
               mode === "voice" ? "voice consultations" : "chat consultations";
-            toast.error(`This expert does not offer ${label}.`);
+            notify.error(`This expert does not offer ${label}.`);
             return null;
           }
           if (result.code === ConsultationErrorCode.EXPERT_UNAVAILABLE) {
-            toast.error(
+            notify.error(
               "This expert is currently unavailable. Please try again later.",
             );
             return null;
           }
-          toast.error(
+          notify.error(
             result.message || "Failed to start consultation. Please try again.",
           );
           return null;

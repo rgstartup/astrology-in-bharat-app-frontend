@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Button, Group, Stack, Text, Title } from "@mantine/core";
 import { useExploreExpertsContext } from "../../context/ExploreExpertsContext";
 
 const POPULAR_LANGUAGES = [
@@ -19,37 +20,40 @@ export function LanguagesFilter() {
   const { filters, toggleLanguage } = useExploreExpertsContext();
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-2.5">
-        <label className="text-xs font-bold uppercase tracking-wider text-gray-500">
+    <Stack className="space-y-2">
+      <Group justify="apart">
+        <Title order={6} className="text-xs font-bold uppercase tracking-wider text-gray-500">
           Languages
-        </label>
+        </Title>
         {filters.languages.length > 0 && (
-          <span className="text-[10px] font-bold text-orange">
+          <Text size="xs" className="font-bold text-saffron">
             {filters.languages.length} chosen
-          </span>
+          </Text>
         )}
-      </div>
+      </Group>
 
-      <div className="flex flex-wrap gap-1.5">
+      <Group wrap="wrap" gap="xs">
         {POPULAR_LANGUAGES.map((lang) => {
           const isSelected = filters.languages.includes(lang);
           return (
-            <button
+            <Button
               key={lang}
-              type="button"
+              size="xs"
+              variant={isSelected ? "filled" : "outline"}
+              color={isSelected ? "saffron" : "gray"}
+              radius="md"
               onClick={() => toggleLanguage(lang)}
-              className={`text-xs px-2.5 py-1 rounded-lg border font-semibold transition-all cursor-pointer ${
+              className={
                 isSelected
-                  ? "bg-orange text-white border-orange shadow-xs font-bold"
-                  : "bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100"
-              }`}
+                  ? "bg-saffron text-white border-saffron shadow-xs font-bold text-xs px-2.5 py-1"
+                  : "bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100 text-xs px-2.5 py-1 font-semibold"
+              }
             >
               {lang}
-            </button>
+            </Button>
           );
         })}
-      </div>
-    </div>
+      </Group>
+    </Stack>
   );
 }

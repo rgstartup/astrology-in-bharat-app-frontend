@@ -14,7 +14,7 @@ import {
 import { useShopStore } from "@/features/shop";
 import { ShopProductService } from "@/features/shop/services/shop-product.service";
 import { useAuthStore } from "@/store/authStore";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import type { Product } from "@repo/lib";
 import {
   getProductPrice,
@@ -91,7 +91,7 @@ export default function ShopProductDetailPage({ params }: ProductPageProps) {
 
   const handleAddToCart = async () => {
     if (!isAuthenticated) {
-      toast.error("Please sign in to add items to bag");
+      notify.error("Please sign in to add items to bag");
       router.push("/login");
       return;
     }
@@ -103,7 +103,7 @@ export default function ShopProductDetailPage({ params }: ProductPageProps) {
 
   const handleBuyNow = () => {
     if (!isAuthenticated) {
-      toast.error("Please sign in to buy items");
+      notify.error("Please sign in to buy items");
       router.push("/login");
       return;
     }

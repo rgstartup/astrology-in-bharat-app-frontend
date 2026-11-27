@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useCartStore } from "@/store/cartStore";
 import { CartService } from "../services/cart.service";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { getErrorMessage } from "@repo/lib";
 
 export const useCart = () => {
@@ -30,8 +30,8 @@ const error = result.ok ? null : result.error;
       // Snapshot the previous value
       const previousState = useCartStore.getState();
 
-      // Show instant success toast
-      toast.success("Added to cart! Click to view", {
+      // Show instant success notification
+      notify.success("Added to cart! Click to view", {
         onClick: () => (window.location.href = "/cart"),
         autoClose: 3000,
         style: { cursor: "pointer" },
@@ -70,7 +70,7 @@ const error = result.ok ? null : result.error;
       if (context?.previousState) {
         useCartStore.setState(context.previousState);
       }
-      toast.error(getErrorMessage(err) || "Failed to add item to cart");
+      notify.error(getErrorMessage(err) || "Failed to add item to cart");
     },
     onSuccess: () => {
       // Success handled optimistically in onMutate

@@ -6,7 +6,7 @@ import {
   sendChatAttachment,
   toChatMessageFromAttachment,
 } from "../api/chat-attachments.api";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { getErrorMessage, uuidv7 } from "@repo/lib";
 import { useChatComposer } from "@repo/chat";
 import type { PendingAttachment } from "@repo/chat";
@@ -51,7 +51,7 @@ export const useRoomComposer = ({
     },
     onAttachmentSent,
     onError: (error) => {
-      toast.error(
+      notify.error(
         getErrorMessage(error) || "Failed to send. Please try again.",
       );
     },

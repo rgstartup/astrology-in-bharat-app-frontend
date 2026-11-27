@@ -11,7 +11,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { ConsultPersonDetails, AdvancedMatchResults } from "@/lib/types";
 import { useAuthStore } from "@/store/authStore";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 
 const KundaliMatchingByNamePage = () => {
   const router = useRouter();
@@ -97,7 +97,7 @@ const KundaliMatchingByNamePage = () => {
     }
 
     if (!isAuthenticated) {
-      toast.error(t("form.loginRequired"), {
+      notify.error(t("form.loginRequired"), {
         onClick: () => router.push("/login"),
         autoClose: 3000,
         style: { cursor: "pointer" },

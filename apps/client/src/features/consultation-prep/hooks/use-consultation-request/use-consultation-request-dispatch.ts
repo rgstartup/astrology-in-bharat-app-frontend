@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { requestConsultation } from "@/realtime/topics/consultation";
 import { CHAT_STATUS } from "@/realtime/types/chat";
 import type { ConsultationMode } from "@/features/consultation-prep/stores/consultationPrepStore";
@@ -68,12 +68,12 @@ export function useConsultationRequestDispatch({
           ack.status !== "requested" &&
           ack.status !== CHAT_STATUS.REQUESTED
         ) {
-          toast.error("Expert did not receive your request. Please try again.");
+          notify.error("Expert did not receive your request. Please try again.");
           setIsWaiting(false);
           return null;
         }
       } catch {
-        toast.error(
+        notify.error(
           "Could not reach the expert. Please check your connection and try again.",
         );
         setIsWaiting(false);

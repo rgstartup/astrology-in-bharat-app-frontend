@@ -6,7 +6,7 @@ import Link from "next/link";
 import { FaComments, FaPhone, FaVideo, FaStar, FaArrowRight, FaCalendarTimes, FaCircle } from "@repo/design/react-icons";
 import { HiOutlineSparkles } from "@repo/design/react-icons";
 import { clientAPI } from "@/actions";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { getErrorMessage } from "@repo/lib";
 
 function formatDateTime(dateStr: string) {
@@ -346,7 +346,7 @@ const SessionHistory = () => {
         );
 
         if (!apiResult.ok) {
-          toast.error(getErrorMessage(apiResult.error) || "Failed to load session history");
+          notify.error(getErrorMessage(apiResult.error) || "Failed to load session history");
           return;
         }
 

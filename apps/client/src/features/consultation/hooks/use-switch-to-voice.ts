@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { VoicePhase } from "../types/voice-phase";
 import { useVoiceSession } from "./use-voice-session";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import {
   checkVoiceEligibilityAction,
   initiateConsultationAction,
@@ -149,7 +149,7 @@ export function useSwitchToVoice(
   // hook result and re-ran the check every render.
   useEffect(() => {
     if (!error) return;
-    toast.error(error);
+    notify.error(error);
     clearError();
   }, [error, clearError]);
 

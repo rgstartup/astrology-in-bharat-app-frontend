@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import {
   fetchStates,
   fetchDistricts,
@@ -209,7 +209,7 @@ const FamousPlacesSearch: React.FC<FamousPlacesSearchProps> = ({
     e.preventDefault();
 
     if (!query.trim() && !state && !district && !city) {
-      toast.warning(tx.toastWarning);
+      notify.warning(tx.toastWarning);
       return;
     }
 

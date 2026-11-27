@@ -4,10 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { clientAPI, API_ROUTES } from "@/actions";
 import { usePresenceStore } from "@/store/presenceStore";
 import { ExpertClientStatus, toExpertStatus } from "@/realtime/types/presence";
-import type { IExpert, Specialization } from "@repo/lib";
+import type { Specialization } from "@repo/lib";
 import { fetchSpecializations } from "../api/fetch-specializations";
 import { ExploreFilterState, SortOption, ConsultationMode } from "../types";
-import { ExpertListingItem } from "@repo/lib/contracts/index";
+import type { ExpertListingItem } from "@repo/lib/contracts/index";
 
 export const defaultFilters: ExploreFilterState = {
   searchQuery: "",
@@ -22,10 +22,10 @@ export const defaultFilters: ExploreFilterState = {
   sortBy: "recommended",
 };
 
-export function useExploreExperts(initialExperts?: IExpert[]) {
+export function useExploreExperts(initialExperts?: ExpertListingItem[]) {
   const [filters, setFilters] = useState<ExploreFilterState>(defaultFilters);
   const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [experts, setExperts] = useState<IExpert[]>(
+  const [experts, setExperts] = useState<ExpertListingItem[]>(
     initialExperts && initialExperts.length > 0 ? initialExperts : [],
   );
   const [loading, setLoading] = useState<boolean>(
@@ -46,6 +46,7 @@ export function useExploreExperts(initialExperts?: IExpert[]) {
   useEffect(() => {
     if (!initialExperts || initialExperts.length === 0) return;
     const store = usePresenceStore.getState();
+
     store.batchSetExpertStatus(
       initialExperts.map((item) => ({
         expertId: Number(item.id),
@@ -130,33 +131,42 @@ export function useExploreExperts(initialExperts?: IExpert[]) {
     if (currentSearch) {
       params.append("q", currentSearch);
     }
+
     if (currentFilters.selectedSpecializations.length > 0) {
       params.append(
         "specializations",
         currentFilters.selectedSpecializations.join(","),
       );
     }
+
     if (currentFilters.onlyOnline) {
       params.append("online", "true");
     }
+
     if (currentFilters.minRating > 0) {
       params.append("minRating", String(currentFilters.minRating));
     }
+
     if (currentFilters.minExperience > 0) {
       params.append("minExperience", String(currentFilters.minExperience));
     }
+
     if (currentFilters.minPrice > 0) {
       params.append("minPrice", String(currentFilters.minPrice));
     }
+
     if (currentFilters.maxPrice < 1000) {
       params.append("maxPrice", String(currentFilters.maxPrice));
     }
+
     if (currentFilters.languages.length > 0) {
       params.append("languages", currentFilters.languages.join(","));
     }
+
     if (currentFilters.serviceType !== "all") {
       params.append("service", currentFilters.serviceType);
     }
+
     if (currentFilters.sortBy !== "recommended") {
       params.append("sort", currentFilters.sortBy);
     }
@@ -184,7 +194,7 @@ export function useExploreExperts(initialExperts?: IExpert[]) {
           return;
         }
 
-        const newItems = result.data as unknown as IExpert[];
+        const newItems = result.data;
         if (newItems.length > 0) {
           const store = usePresenceStore.getState();
           store.batchSetExpertStatus(

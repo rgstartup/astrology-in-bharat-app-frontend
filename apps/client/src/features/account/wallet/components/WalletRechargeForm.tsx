@@ -7,7 +7,7 @@ import { clientAPI, API_ROUTES } from "@/actions";
 import { loadRazorpay } from "@/libs/razorpay";
 import { getErrorMessage, IClientRechargeInitiateResponse } from "@repo/lib";
 import { PlusCircle, ShieldCheck, Sparkles } from "@repo/design/lucide";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 
 interface WalletRechargeFormProps {
   defaultAmount?: number;
@@ -36,7 +36,7 @@ export function WalletRechargeForm({
 
   const handleRecharge = async () => {
     if (!rechargeAmount || rechargeAmount < 50) {
-      toast.error("Please enter a minimum recharge amount of ₹50");
+      notify.error("Please enter a minimum recharge amount of ₹50");
       return;
     }
 
@@ -44,7 +44,7 @@ export function WalletRechargeForm({
       setIsProcessing(true);
       const isLoaded = await loadRazorpay();
       if (!isLoaded) {
-        toast.error("Razorpay SDK failed to load. Please try again.");
+        notify.error("Razorpay SDK failed to load. Please try again.");
         setIsProcessing(false);
         return;
       }
@@ -57,7 +57,7 @@ export function WalletRechargeForm({
       );
 
       if (!orderResult.ok || !orderResult.data) {
-        toast.error(
+        notify.error(
           getErrorMessage(orderResult.error) || "Failed to create payment order.",
         );
 
@@ -91,18 +91,18 @@ export function WalletRechargeForm({
             );
 
             if (!verifyResult.ok || !verifyResult.data) {
-              toast.error(
+              notify.error(
                 getErrorMessage(verifyResult.error) || "Payment verification failed!",
               );
               return;
             }
 
             updateBalance(verifyResult.data.balance);
-            toast.success(`Successfully recharged ₹${rechargeAmount}!`);
+            notify.success(`Successfully recharged ₹${rechargeAmount}!`);
 
             onSuccess();
           } catch {
-            toast.error("Payment verification failed!");
+            notify.error("Payment verification failed!");
           } finally {
             setIsProcessing(false);
           }
@@ -121,7 +121,7 @@ export function WalletRechargeForm({
       const rzp1 = new (window as any).Razorpay(options);
       rzp1.open();
     } catch {
-      toast.error("Something went wrong with recharge.");
+      notify.error("Something went wrong with recharge.");
       setIsProcessing(false);
     }
   };

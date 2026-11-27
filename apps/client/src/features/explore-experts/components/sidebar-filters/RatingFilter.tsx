@@ -1,8 +1,17 @@
 "use client";
 
 import React from "react";
-import { Star, Check } from "@repo/design/lucide";
+import {
+  Badge,
+  Checkbox,
+  Group,
+  Rating,
+  Stack,
+  Text,
+  Title,
+} from "@mantine/core";
 import { useExploreExpertsContext } from "../../context/ExploreExpertsContext";
+import classes from "./SidebarFilters.module.css";
 
 const RATING_OPTIONS = [
   { val: 4.5, label: "4.5 & above" },
@@ -11,72 +20,62 @@ const RATING_OPTIONS = [
   { val: 0, label: "All Ratings" },
 ];
 
+function RatingPreview({ val }: { val: number }) {
+  if (val <= 0) {
+    return (
+      <Text span size="xs" fw={600} c="dimmed">
+        ★
+      </Text>
+    );
+  }
+  return <Rating value={val} fractions={2} readOnly size="xs" />;
+}
+
+function ActiveRatingBadge({ minRating }: { minRating: number }) {
+  if (minRating <= 0) return null;
+  return (
+    <Badge size="xs" variant="light" color="gray">
+      {minRating}★ & above
+    </Badge>
+  );
+}
+
 export function RatingFilter() {
   const { filters, setMinRating } = useExploreExpertsContext();
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-2.5">
-        <label className="text-xs font-bold uppercase tracking-wider text-gray-500">
+    <Stack gap="xs">
+      <Group justify="space-between" align="center">
+        <Title order={6} className={classes.sectionTitle}>
           Customer Rating
-        </label>
-        {filters.minRating > 0 && (
-          <span className="text-[10px] font-bold text-orange">
-            {filters.minRating}★ & above
-          </span>
-        )}
-      </div>
+        </Title>
+        <ActiveRatingBadge minRating={filters.minRating} />
+      </Group>
 
-      <div className="space-y-1.5">
+      <Stack gap="xs">
         {RATING_OPTIONS.map(({ val, label }) => {
           const active = filters.minRating === val;
           return (
-            <button
+            <Checkbox
               key={val}
-              type="button"
-              onClick={() => setMinRating(val)}
-              className={`w-full flex items-center justify-between py-2 px-3 rounded-xl border text-xs transition-all cursor-pointer select-none ${
-                active
-                  ? "bg-orange/10 border-orange/50 text-orange font-bold shadow-xs"
-                  : "bg-white border-gray-200/80 hover:bg-gray-50 text-gray-700 hover:border-gray-300"
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                {val > 0 ? (
-                  <div className="flex items-center gap-0.5">
-                    {[1, 2, 3, 4, 5].map((s) => (
-                      <Star
-                        key={s}
-                        className={`size-3.5 ${
-                          s <= Math.floor(val)
-                            ? "fill-amber-400 text-amber-400"
-                            : s === 5 && val === 4.5
-                              ? "fill-amber-400/40 text-amber-400"
-                              : "fill-gray-200 text-gray-200"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  <span className="text-xs font-semibold text-gray-400">★</span>
-                )}
-
-                <span className="text-xs">{label}</span>
-              </div>
-
-              <div
-                className={`size-4 rounded-full border flex items-center justify-center transition-all ${
-                  active
-                    ? "border-orange bg-orange text-white"
-                    : "border-gray-300 bg-white"
-                }`}
-              >
-                {active && <Check className="size-2.5 stroke-[3]" />}
-              </div>
-            </button>
+              checked={active}
+              onChange={() => setMinRating(val)}
+              size="xs"
+              color="dark"
+              radius="xl"
+              label={
+                <Group gap={6} wrap="nowrap">
+                  <RatingPreview val={val} />
+                  <Text size="xs" fw={active ? 600 : 500}>
+                    {label}
+                  </Text>
+                </Group>
+              }
+              className={active ? classes.ratingRowActive : classes.ratingRow}
+            />
           );
         })}
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Box, Group, Text } from "@mantine/core";
 import { useTranslations } from "next-intl";
 
 import NotificationComponent from "@/features/notification";
@@ -8,51 +9,42 @@ import UserProfileDropdown from "@/features/profile";
 
 import LanguageSwitcherDropdown from "./language-switcher.button";
 import BalanceIndicator from "./balance-indicator.button";
+import styles from "./top.module.css";
 
 const TopHeader = () => {
   const t = useTranslations("Header");
 
   return (
-    <header
-      className="bg-brown text-white shadow-xs relative z-[1001] overflow-visible flex items-center py-2.5 sm:py-2 min-h-[48px] sm:min-h-[44px]"
-      style={{ scrollbarWidth: "none" }}
-    >
-      <div
-        className="max-w-[1320px] mx-auto px-3 sm:px-4 md:px-8 lg:px-16 w-full"
-        style={{ overflow: "visible" }}
-      >
-        <div className="flex items-center justify-between w-full gap-2 sm:gap-4">
+    <div className={styles.root} style={{ scrollbarWidth: "none" }}>
+      <div className={styles.container} style={{ overflow: "visible" }}>
+        <Group
+          className={styles.wrapper}
+          justify="space-between"
+          gap="sm"
+          wrap="nowrap"
+        >
           {/* Left section: Language Switcher on mobile/tablet, Welcome Text on desktop */}
-          <div className="flex items-center">
-            <div className="block lg:hidden">
+          <Group gap="sm">
+            <Box component="div" className={styles.mobileOnly}>
               <LanguageSwitcherDropdown />
-            </div>
-            <div className="hidden lg:block truncate">
-              <p className="m-0 text-white/90 text-[12.5px] font-medium truncate">
-                {t("welcomeText")}
-              </p>
-            </div>
-          </div>
+            </Box>
+            <Box component="div" className={styles.desktopOnly}>
+              <Text className={styles.welcome}>{t("welcomeText")}</Text>
+            </Box>
+          </Group>
 
           {/* Right section: Actions (Language on desktop, Wallet, Cart, Notification, Avatar) */}
-          <div className="flex items-center justify-end gap-2 sm:gap-3 md:gap-3.5 ml-auto">
-            {/* Language Switcher (desktop) */}
-            <div className="hidden lg:block">
+          <Group gap="sm">
+            <Box component="div" className={styles.desktopOnly}>
               <LanguageSwitcherDropdown />
-            </div>
-
-            {/* Wallet Balance Indicator */}
+            </Box>
             <BalanceIndicator />
-
-            {/* Notifications (renders when authenticated) */}
             <NotificationComponent />
-
-            {/* User Profile / Guest Avatar Dropdown */}
             <UserProfileDropdown />
-          </div>
-        </div>
+          </Group>
+        </Group>
       </div>
-    </header>
+    </div>
   );
 };
 

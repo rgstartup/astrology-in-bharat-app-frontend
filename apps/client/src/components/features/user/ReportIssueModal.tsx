@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { clientAPI } from "@/actions";
 import { getErrorMessage } from "@repo/lib";
 
@@ -110,7 +110,7 @@ export default function ReportIssueModal({
 
     const handleSubmit = async (isChat: boolean = false) => {
         if (!category || !issue.trim()) {
-            toast.error("Please select a category and describe your issue");
+            notify.error("Please select a category and describe your issue");
             return;
         }
 
@@ -165,7 +165,7 @@ export default function ReportIssueModal({
 
         if (!result.ok) {
             console.error("Error reporting issue:", result.error);
-            toast.error(getErrorMessage(result.error) || "Failed to report issue. Please try again.");
+            notify.error(getErrorMessage(result.error) || "Failed to report issue. Please try again.");
             setLoading(false);
             setSubmittingWithChat(false);
             return;
@@ -180,7 +180,7 @@ export default function ReportIssueModal({
             newDispute.id = newDispute.disputeId || resBody.id;
         }
 
-        toast.success("Issue reported successfully!");
+        notify.success("Issue reported successfully!");
 
         if (isChat && newDispute?.id) {
             const orderId = itemDetails.orderId || String(itemDetails.id).slice(0, 8).toUpperCase();

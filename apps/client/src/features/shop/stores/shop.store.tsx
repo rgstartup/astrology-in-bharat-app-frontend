@@ -2,7 +2,7 @@
 
 import React from "react";
 import { createScopedStore } from "@/store/utils";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { ShopCartService } from "../services/shop-cart.service";
 import { ShopWishlistService } from "../services/shop-wishlist.service";
 import { ShopProductService } from "../services/shop-product.service";
@@ -99,7 +99,7 @@ export const {
   addToCart: async (productId: string, quantity: number = 1) => {
     const { isAuthenticated } = authStore.getState();
     if (!isAuthenticated) {
-      toast.error("Please sign in to add items to bag");
+      notify.error("Please sign in to add items to bag");
       return;
     }
 
@@ -108,7 +108,7 @@ export const {
       const [_, error] = await ShopCartService.addToCart(productId, quantity);
       if (error) throw error;
 
-      toast.success("Added to shopping bag", {
+      notify.success("Added to shopping bag", {
         onClick: () => {
           if (typeof window !== "undefined") {
             window.location.href = "/shop/cart";
@@ -119,7 +119,7 @@ export const {
       });
       await get().fetchCart();
     } catch (error: any) {
-      toast.error(getErrorMessage(error) || "Failed to add to bag");
+      notify.error(getErrorMessage(error) || "Failed to add to bag");
     } finally {
       set({ isCartLoading: false });
     }
@@ -156,7 +156,7 @@ export const {
         );
         if (error || !res) throw error;
       } catch (error: any) {
-        toast.error(getErrorMessage(error) || "Failed to update quantity");
+        notify.error(getErrorMessage(error) || "Failed to update quantity");
         await fetchCart();
       } finally {
         delete debounceTimeouts[productId];
@@ -168,7 +168,7 @@ export const {
     try {
       const [_, error] = await ShopCartService.removeFromCart(productId);
       if (error) throw error;
-      toast.info("Item removed from bag");
+      notify.info("Item removed from bag");
 
       set((state) => {
         const newItems = state.cartItems.filter(
@@ -178,7 +178,7 @@ export const {
         return { cartItems: newItems, cartCount: count, cartTotal: total };
       });
     } catch (error: any) {
-      toast.error(getErrorMessage(error) || "Failed to remove item");
+      notify.error(getErrorMessage(error) || "Failed to remove item");
     }
   },
 
@@ -211,19 +211,19 @@ export const {
   addToWishlist: async (productId: string) => {
     const { isAuthenticated } = authStore.getState();
     if (!isAuthenticated) {
-      toast.error("Please sign in to save items");
+      notify.error("Please sign in to save items");
       return;
     }
 
     try {
       await ShopWishlistService.addToWishlist(productId);
-      toast.success("Saved to wishlist");
+      notify.success("Saved to wishlist");
       await get().fetchWishlist();
     } catch (err: any) {
       if (err?.status === 409) {
-        toast.info("Already in wishlist");
+        notify.info("Already in wishlist");
       } else {
-        toast.error("Failed to add to wishlist");
+        notify.error("Failed to add to wishlist");
       }
     }
   },
@@ -231,7 +231,7 @@ export const {
   removeFromWishlist: async (productId: string) => {
     try {
       await ShopWishlistService.removeFromWishlist(productId);
-      toast.info("Removed from wishlist");
+      notify.info("Removed from wishlist");
       set((state) => ({
         wishlistItems: state.wishlistItems.filter(
           (i) =>
@@ -240,7 +240,7 @@ export const {
         ),
       }));
     } catch {
-      toast.error("Failed to remove item");
+      notify.error("Failed to remove item");
     }
   },
 

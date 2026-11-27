@@ -5,19 +5,18 @@ import HamburgerButton from "./navigation/mobile/hamburger.menu";
 import { useState } from "react";
 import AskExpertCTA from "./ask-expert.cta";
 import NavigationMenu from "./navigation";
+import { Box, Group } from "@mantine/core";
+import styles from "./bottom.module.css";
 
 const BottomHeaderComponent = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <header
-      className="main-head bg-white border-b border-[#FF6B002e] shadow-[0_8px_11px_#0000000d]"
-      style={{ backdropFilter: "saturate(160%) blur(8px)" }}
-    >
-      <div className="max-w-[1320px] mx-auto px-2 sm:px-4 md:px-8 lg:px-16 py-1.5 sm:py-2">
-        <div className="flex items-center justify-between">
+    <div className={styles.root}>
+      <div className={styles.container} style={{ backdropFilter: "saturate(160%) blur(8px)" }}>
+        <Group align="center" justify="space-between" className={styles.wrapper}>
           {/* Logo + Nav — takes most of the space */}
-          <div className="flex-1">
+          <Box component="div" className={styles.logoSide}>
             <nav className="flex items-center">
               {/* Logo */}
               <CompanyLogo />
@@ -34,13 +33,13 @@ const BottomHeaderComponent = () => {
                 setIsMobileMenuOpen={setIsMobileMenuOpen}
               />
             </nav>
-          </div>
+          </Box>
 
           {/* Ask Expert CTA */}
           <AskExpertCTA />
-        </div>
+        </Group>
       </div>
-    </header>
+    </div>
   );
 };
 

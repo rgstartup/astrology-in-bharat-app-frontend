@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useRouter } from "@/i18n/navigation";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { PATHS } from "@repo/routes";
 import { OnboardingFormData } from "@/lib/types";
 import { saveOnboardingAction } from "@/actions/onboard";
@@ -65,13 +65,13 @@ export default function OnboardingSpecializationPage() {
       const result = await saveOnboardingAction(payload);
 
       if (result.error) {
-        toast.error(result.error);
+        notify.error(result.error);
       } else {
         resetOnboard();
         window.location.href = PATHS.DASHBOARD.ROOT;
       }
     } catch {
-      toast.error("An unexpected error occurred. Please try again.");
+      notify.error("An unexpected error occurred. Please try again.");
     } finally {
       setIsSubmitting(false);
     }

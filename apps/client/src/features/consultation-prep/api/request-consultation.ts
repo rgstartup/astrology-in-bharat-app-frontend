@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { PATHS } from "@repo/routes";
 import { withCallbackUrl } from "@/utils/getPathnameOrDefault";
 import {
@@ -45,11 +45,11 @@ export function requestConsultationPrep(
 
   useConsultationPrepStore.getState().setPendingExpert(expertId, effectiveMode);
   const returnTo = pathname === "/" ? "/#our-experts" : pathname;
-  const id = toast.warning(loginTitle, {
+  const id = notify.warning(loginTitle, {
     action: {
       label: loginActionLabel,
       onClick: () => {
-        toast.dismiss(id);
+        notify.dismiss(id);
         push(withCallbackUrl(PATHS.LOGIN, returnTo));
       },
     },

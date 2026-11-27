@@ -12,7 +12,7 @@ import {
   Download,
   AlertCircle,
 } from "@repo/design/lucide";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { getErrorMessage } from "@repo/lib";
 import { getSupportSocket } from "@repo/ui/sockets";
 import { useAuthStore } from "@/store/__authStore"; // Changed import
@@ -181,7 +181,7 @@ export default function UserDisputeChatModal({
       setNewMessage("");
     } catch (error) {
       console.error("Send error:", error);
-      toast.error(getErrorMessage(error) || "Failed to send message");
+      notify.error(getErrorMessage(error) || "Failed to send message");
     } finally {
       setLoading(false);
     }
@@ -192,7 +192,7 @@ export default function UserDisputeChatModal({
     if (!file) return;
 
     if (file.size > 5 * 1024 * 1024) {
-      toast.error("File size must be less than 5MB");
+      notify.error("File size must be less than 5MB");
       return;
     }
 
@@ -215,11 +215,11 @@ export default function UserDisputeChatModal({
         } else {
           fetchMessages();
         }
-        toast.success("File sent!");
+        notify.success("File sent!");
       }
     } catch (error) {
       console.error("Upload error:", error);
-      toast.error(getErrorMessage(error) || "Upload failed");
+      notify.error(getErrorMessage(error) || "Upload failed");
     } finally {
       setUploading(false);
     }
@@ -232,7 +232,7 @@ export default function UserDisputeChatModal({
         disputeId,
         userId: user?.profile || user?.id,
       });
-      toast.info("End chat request sent to admin");
+      notify.info("End chat request sent to admin");
     }
   };
 

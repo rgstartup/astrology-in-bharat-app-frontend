@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "@/i18n";
 import { useSearchParams } from "next/navigation";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import { getClientProfile } from "@/libs/api-profile";
 import { loadRazorpay } from "@/libs/razorpay";
 import { useAuthStore } from "@/store/authStore";
@@ -164,7 +164,7 @@ export const useShopCheckout = () => {
 
   const handleApplyCoupon = async () => {
     if (!couponCode) {
-      toast.warning("Please enter a coupon code");
+      notify.warning("Please enter a coupon code");
       return;
     }
 
@@ -175,7 +175,7 @@ export const useShopCheckout = () => {
     );
 
     if (error) {
-      toast.error(getErrorMessage(error) || "Failed to apply coupon");
+      notify.error(getErrorMessage(error) || "Failed to apply coupon");
       setIsApplying(false);
       return;
     }
@@ -185,9 +185,9 @@ export const useShopCheckout = () => {
     if (data.success && disc !== undefined) {
       setDiscountAmount(Number(disc));
       setAppliedCoupon(data.coupon || { code: couponCode });
-      toast.success(data.message || `Coupon applied! Saved ₹${disc}`);
+      notify.success(data.message || `Coupon applied! Saved ₹${disc}`);
     } else {
-      toast.error(
+      notify.error(
         data.message || "This coupon cannot be applied to this order.",
       );
     }
@@ -198,7 +198,7 @@ export const useShopCheckout = () => {
     setCouponCode("");
     setDiscountAmount(0);
     setAppliedCoupon(null);
-    toast.info("Coupon removed");
+    notify.info("Coupon removed");
   };
 
   const handleQuantityChange = (newQty: number) => {
@@ -220,7 +220,7 @@ export const useShopCheckout = () => {
       !address.zip_code ||
       !address.phone
     ) {
-      toast.error("Please fill in all required shipping address fields");
+      notify.error("Please fill in all required shipping address fields");
       return;
     }
 
@@ -229,7 +229,7 @@ export const useShopCheckout = () => {
     try {
       const isLoaded = await loadRazorpay();
       if (!isLoaded) {
-        toast.error("Razorpay SDK failed to load. Please check connection.");
+        notify.error("Razorpay SDK failed to load. Please check connection.");
         setIsProcessing(false);
         return;
       }
@@ -246,7 +246,7 @@ export const useShopCheckout = () => {
         await ShopOrderService.createOrder(orderPayload);
 
       if (createError) {
-        toast.error(getErrorMessage(createError) || "Failed to create order.");
+        notify.error(getErrorMessage(createError) || "Failed to create order.");
         setIsProcessing(false);
         return;
       }
@@ -268,7 +268,7 @@ export const useShopCheckout = () => {
       });
 
       if (orderError) {
-        toast.error(getErrorMessage(orderError) || "Payment initiation failed.");
+        notify.error(getErrorMessage(orderError) || "Payment initiation failed.");
         setIsProcessing(false);
         return;
       }
@@ -299,7 +299,7 @@ export const useShopCheckout = () => {
               });
 
             if (verifyError) {
-              toast.error(
+              notify.error(
                 getErrorMessage(verifyError) || "Verification failed!",
               );
               setIsProcessing(false);
@@ -308,14 +308,14 @@ export const useShopCheckout = () => {
 
             const verifyPayload: any = (verifyRes as any)?.data ?? verifyRes;
             if (verifyPayload?.success) {
-              toast.success("Order placed successfully!");
+              notify.success("Order placed successfully!");
               if (!buyNowInfo) resetCart();
               router.push("/shop/orders");
             } else {
-              toast.error("Payment verification failed!");
+              notify.error("Payment verification failed!");
             }
           } catch {
-            toast.error("Error verifying payment.");
+            notify.error("Error verifying payment.");
           } finally {
             setIsProcessing(false);
           }
@@ -338,7 +338,7 @@ export const useShopCheckout = () => {
       const rzp = new (window as any).Razorpay(options);
       rzp.open();
     } catch (err: any) {
-      toast.error(err.message || "Something went wrong during checkout.");
+      notify.error(err.message || "Something went wrong during checkout.");
       setIsProcessing(false);
     }
   };

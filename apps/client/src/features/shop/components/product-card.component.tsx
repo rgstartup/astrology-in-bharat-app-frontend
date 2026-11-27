@@ -6,7 +6,7 @@ import { useRouter } from "@/i18n";
 import { Heart, Star } from "@repo/design/lucide";
 import { useShopStore } from "../stores/shop.store";
 import { useAuthStore } from "@/store/authStore";
-import { toast } from "@repo/design/shadcn";
+import { notify } from "@/lib/notify";
 import type { Product } from "@repo/lib";
 import {
   getProductPrice,
@@ -49,7 +49,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     e.stopPropagation();
 
     if (!isAuthenticated) {
-      toast.error("Please sign in to add items to bag");
+      notify.error("Please sign in to add items to bag");
       router.push("/login");
       return;
     }
@@ -64,7 +64,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     e.stopPropagation();
 
     if (!isAuthenticated) {
-      toast.error("Please sign in to proceed with purchase");
+      notify.error("Please sign in to proceed with purchase");
       router.push("/login");
       return;
     }
