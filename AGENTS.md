@@ -529,6 +529,10 @@ Before implementing frontend UI changes:
 - Do not sacrifice accessibility for styling convenience.
 - Do not delete or move existing files as part of migration without explicit authorization.
 
+### 14.12 Mantine-First Rule
+
+Before writing any custom UI component or form control, check whether Mantine already provides it. Use the Mantine MCP (`tools.mantine.get_item_doc`, `tools.mantine.get_api`) or the installed `@mantine/*` package to verify an equivalent component exists before building from scratch. Prefer Mantine's built-in components (e.g. `PinInput` for OTP/pin entry, `Select`/`Autocomplete` for dropdowns, `DatePicker` for date inputs) over custom implementations. Only build custom components on top of Mantine primitives when no suitable built-in component exists.
+
 ## 15. Mantine Skills & MCP Documentation
 
 - Installed skills (in `.agents/skills/`): `mantine-combobox`, `mantine-form`, `mantine-custom-components`.

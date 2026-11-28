@@ -108,13 +108,13 @@
   color: var(--app-text);
 }
 
-.otpInputWrapper {
+.pinRoot {
   display: flex;
   gap: 8px;
   justify-content: center;
 }
 
-.otpInput {
+.pinInput {
   width: 48px !important;
   height: 48px !important;
   padding: 0 !important;
@@ -133,12 +133,11 @@
     transform 100ms ease;
 }
 
-.otpInput:hover:not(:disabled) {
+.pinInput:hover:not(:disabled) {
   border-color: #c3ccc6;
 }
 
-.otpInput:focus,
-.otpInput[data-focus="true"] {
+.pinInput:focus {
   border-color: var(--app-primary) !important;
   box-shadow: 0 0 0 3px rgba(110, 5, 5, 0.1) !important;
   outline: none;
@@ -146,35 +145,34 @@
   z-index: 1;
 }
 
-.otpInput[data-state="filled"]:not(:focus):not([data-focus="true"]) {
+.pinInput[data-state="filled"]:not(:focus) {
   border-color: var(--app-primary) !important;
   background-color: rgba(110, 5, 5, 0.04) !important;
   color: var(--app-primary) !important;
 }
 
-.otpInput[data-state="success"]:not(:focus):not([data-focus="true"]) {
+.pinInput[data-state="success"]:not(:focus) {
   border-color: var(--app-success) !important;
   background-color: rgba(38, 115, 77, 0.08) !important;
   color: var(--app-success) !important;
 }
 
-.otpInput[data-state="error"]:not(:focus):not([data-focus="true"]) {
+.pinInput[data-state="error"]:not(:focus) {
   border-color: var(--app-error) !important;
   background-color: rgba(180, 35, 24, 0.06) !important;
   color: var(--app-error) !important;
 }
 
-.otpInput::placeholder {
+.pinInput::placeholder {
   color: var(--app-text-muted);
   font-weight: 400;
 }
 
-.otpInputError {
+.pinInputError {
   border-color: var(--app-error) !important;
 }
 
-.otpInputError:focus,
-.otpInputError[data-focus="true"] {
+.pinInputError:focus {
   box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.1) !important;
 }
 
