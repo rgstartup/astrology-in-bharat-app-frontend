@@ -25,7 +25,6 @@ export { default as SignUpForm, default as RegisterForm } from "./components/sig
 export { LoginForm } from "./components/login";
 
 export { default as TopExpertsSection } from "./components/TopExpertsSection";
-export { ShowcaseCard } from "./components/ShowcaseCard";
 export { AuthHeader } from "./components/AuthHeader";
 
 export { useGoogleLogin } from "@/hooks/use-google-login";

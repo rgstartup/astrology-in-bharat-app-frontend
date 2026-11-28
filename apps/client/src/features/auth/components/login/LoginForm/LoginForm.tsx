@@ -13,7 +13,7 @@ import { useAuthStore } from "@/store/authStore";
 import { notify } from "@/lib/notify";
 import { OtpVerification } from "@/features/auth/components/OtpVerification.component";
 import { GoogleLoginButton } from "@/features/auth/components/GoogleLoginButton.component";
-import styles from "./LoginForm.module.css";
+import styles from "../../auth-form.module.css";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),

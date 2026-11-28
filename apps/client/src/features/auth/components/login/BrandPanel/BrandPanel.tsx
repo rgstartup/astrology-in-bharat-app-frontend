@@ -5,7 +5,17 @@ import { useTranslations } from "next-intl";
 import { CelestialChart } from "../CelestialChart/CelestialChart";
 import styles from "./BrandPanel.module.css";
 
-export const BrandPanel: React.FC<{ className?: string }> = ({ className }) => {
+interface BrandPanelProps {
+  className?: string;
+  headline?: string;
+  description?: string;
+}
+
+export const BrandPanel: React.FC<BrandPanelProps> = ({
+  className,
+  headline,
+  description,
+}) => {
   const t = useTranslations("Auth");
 
   return (
@@ -13,8 +23,12 @@ export const BrandPanel: React.FC<{ className?: string }> = ({ className }) => {
       <div className={styles.inner}>
         <CelestialChart className={styles.chart} />
         <div className={styles.copy}>
-          <h2 className={styles.headline}>{t("signIn.brandHeadline")}</h2>
-          <p className={styles.description}>{t("signIn.brandDescription")}</p>
+          <h2 className={styles.headline}>
+            {headline ?? t("signIn.brandHeadline")}
+          </h2>
+          <p className={styles.description}>
+            {description ?? t("signIn.brandDescription")}
+          </p>
         </div>
       </div>
     </aside>

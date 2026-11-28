@@ -1,3 +1,5 @@
+/* Shared form shell for the auth surfaces (login, register). */
+
 .root {
   width: 100%;
 }
@@ -82,6 +84,12 @@
   gap: 7px;
 }
 
+.nameRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
 .labelRow {
   display: flex;
   align-items: baseline;
@@ -164,5 +172,11 @@
 
   .subheading {
     margin-bottom: 28px;
+  }
+}
+
+@media (max-width: 479px) {
+  .nameRow {
+    grid-template-columns: 1fr;
   }
 }

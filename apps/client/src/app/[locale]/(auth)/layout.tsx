@@ -1,5 +1,5 @@
 import React, { Suspense } from "react";
-import { Footer } from "@repo/ui";
+import Footer from "@/components/layout/Footer";
 
 export default function AuthLayout({
   children,
