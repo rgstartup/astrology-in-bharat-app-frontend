@@ -1,46 +1,91 @@
 .seoSection {
-  background-color: #ffffff;
-  border-top: 1px solid #e2e8f0;
-  padding: 48px 0 64px;
-  margin-top: 32px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--mantine-radius-lg);
+  padding-block: 3rem;
 }
 
 .sectionTitle {
-  font-size: 1.375rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--app-text);
   letter-spacing: -0.015em;
 }
 
 .leadText {
   font-size: 0.9375rem;
+  color: var(--app-text-secondary);
   line-height: 1.65;
-  color: #475569;
+  max-width: 48rem;
 }
 
-.trustCard {
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+.trustGrid {
+  padding-top: 0.5rem;
 }
 
-.expertiseCard {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  transition: border-color 150ms ease;
+.trustItem {
+  padding-block: 0.75rem;
 }
 
-.expertiseCard:hover {
-  border-color: #cbd5e1;
+.trustTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+.trustCopy {
+  font-size: 0.875rem;
+  color: var(--app-text-secondary);
+  line-height: 1.6;
+}
+
+.subSection {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--app-border);
+}
+
+.subSectionTitle {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--app-text);
+  letter-spacing: -0.01em;
+}
+
+.expertiseItem {
+  padding-top: 1rem;
+  border-top: 1px solid var(--app-border);
 }
 
 .expertiseTitle {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #0f172a;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--app-text);
 }
 
-.expertiseBody {
+.expertiseCopy {
   font-size: 0.875rem;
+  color: var(--app-text-secondary);
   line-height: 1.6;
-  color: #475569;
+}
+
+.faqAccordion {
+  border-top: 1px solid var(--app-border);
+}
+
+.faqItem {
+  border-bottom: 1px solid var(--app-border);
+}
+
+.faqControl {
+  padding-inline: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+.faqPanel {
+  padding-inline: 0;
+  font-size: 0.875rem;
+  color: var(--app-text-secondary);
+  line-height: 1.6;
 }

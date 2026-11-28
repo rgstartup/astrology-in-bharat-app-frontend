@@ -1,26 +1,33 @@
+"use client";
+
+import { Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import { BellOff } from "@repo/design/lucide";
 import { useTranslations } from "next-intl";
 
 interface EmptyNotificationProps {
   show: boolean;
 }
 
-const EmptyNotification = (props: EmptyNotificationProps) => {
-  if (!props.show) return null;
-
+/**
+ * Empty state shown when the user has no notifications.
+ */
+const EmptyNotification = ({ show }: EmptyNotificationProps) => {
   const t = useTranslations("Header");
 
+  if (!show) return null;
+
   return (
-    <div className="flex flex-col items-center justify-center px-4 py-12 text-center">
-      <div className="w-16 h-16 bg-orange/5 rounded-full flex items-center justify-center mb-4 border border-orange/10 shadow-inner">
-        <i className="fa-solid fa-bell-slash text-2xl text-orange/60"></i>
-      </div>
-      <h6 className="font-bold text-gray-900 text-base mb-2">
+    <Stack align="center" justify="center" px="md" py="xl" ta="center" gap="xs">
+      <ThemeIcon size={56} radius="xl" color="garnet" variant="light" mb={4}>
+        <BellOff size={24} />
+      </ThemeIcon>
+      <Title order={5} fz="md" fw={700} c="var(--app-text)">
         {t("noNotificationsYet")}
-      </h6>
-      <p className="text-gray-500 text-sm max-w-[250px] m-0 mx-auto leading-relaxed">
+      </Title>
+      <Text fz="sm" c="var(--app-text-secondary)" maw={250} lh={1.5}>
         {t("noNotificationsDesc")}
-      </p>
-    </div>
+      </Text>
+    </Stack>
   );
 };
 

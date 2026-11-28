@@ -1,42 +1,61 @@
 "use client";
 
+import React from "react";
+import { Box, Burger, Group } from "@mantine/core";
+import NotificationComponent from "@/features/notification";
+import UserProfileDropdown from "@/features/profile";
+import BalanceIndicator from "../top/balance-indicator.button";
+import LanguageSwitcherDropdown from "../top/language-switcher.button";
 import CompanyLogo from "./company-logo";
-import HamburgerButton from "./navigation/mobile/hamburger.menu";
-import { useState } from "react";
-import AskExpertCTA from "./ask-expert.cta";
 import NavigationMenu from "./navigation";
-import { Box, Group } from "@mantine/core";
 import styles from "./bottom.module.css";
 
-const BottomHeaderComponent = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+interface BottomHeaderProps {
+  /** Current open state of the mobile AppShell.Navbar. */
+  isMobileMenuOpen: boolean;
+  /** Toggles the mobile AppShell.Navbar open/closed. */
+  onToggleMobileMenu: () => void;
+}
 
+/**
+ * Single unified header bar containing mobile Burger trigger, CompanyLogo,
+ * desktop NavigationMenu, and right-aligned utility actions (Language, Wallet, Notifications, Profile).
+ */
+const BottomHeaderComponent: React.FC<BottomHeaderProps> = ({
+  isMobileMenuOpen,
+  onToggleMobileMenu,
+}) => {
   return (
     <div className={styles.root}>
-      <div className={styles.container} style={{ backdropFilter: "saturate(160%) blur(8px)" }}>
+      <div
+        className={styles.container}
+        style={{ backdropFilter: "saturate(160%) blur(8px)" }}
+      >
         <Group align="center" justify="space-between" className={styles.wrapper}>
-          {/* Logo + Nav — takes most of the space */}
           <Box component="div" className={styles.logoSide}>
-            <nav className="flex items-center">
-              {/* Logo */}
+            <nav className="flex items-center gap-2">
+              <Burger
+                opened={isMobileMenuOpen}
+                onClick={onToggleMobileMenu}
+                hiddenFrom="lg"
+                size="sm"
+                aria-label="Toggle navigation"
+              />
+
               <CompanyLogo />
 
-              {/* Hamburger — mobile only */}
-              <HamburgerButton
-                isMenuOpen={isMobileMenuOpen}
-                setIsMenuOpen={setIsMobileMenuOpen}
-              />
-
-              {/* Nav links */}
-              <NavigationMenu
-                isMobileMenuOpen={isMobileMenuOpen}
-                setIsMobileMenuOpen={setIsMobileMenuOpen}
-              />
+              <NavigationMenu />
             </nav>
           </Box>
 
-          {/* Ask Expert CTA */}
-          <AskExpertCTA />
+          <Group gap="xs" wrap="nowrap" className={styles.actionsSide}>
+            <Box visibleFrom="lg">
+              <LanguageSwitcherDropdown />
+            </Box>
+            <BalanceIndicator />
+            <NotificationComponent />
+            <UserProfileDropdown />
+          </Group>
         </Group>
       </div>
     </div>

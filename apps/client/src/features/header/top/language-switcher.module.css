@@ -1,39 +1,17 @@
-.wrapper {
-  display: inline-flex;
-  align-items: center;
-  position: relative;
+.trigger {
+  color: var(--app-text);
+  border-color: var(--app-border);
+  background-color: var(--app-surface);
+  font-weight: 500;
 }
 
-.popup {
-  position: absolute;
-  top: 125%;
-  left: 0;
-  z-index: 1002;
-  width: 110px;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.75rem;
-  background: #ffffff;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+.trigger:hover {
+  background-color: var(--app-surface-secondary);
+  border-color: var(--app-primary);
 }
 
-@media (min-width: 1024px) {
-  .popup {
-    left: auto;
-    right: 0;
-  }
-}
-
-.langOptionActive {
+.activeItem {
   font-weight: 600;
-}
-
-.chevron {
-  transition: transform 0.2s ease;
-}
-
-.chevronOpen {
-  transform: rotate(180deg);
+  color: var(--app-primary);
+  background-color: var(--mantine-color-garnet-0);
 }

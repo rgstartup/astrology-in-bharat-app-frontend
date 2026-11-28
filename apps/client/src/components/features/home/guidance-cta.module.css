@@ -1,0 +1,24 @@
+.banner {
+  background-color: var(--mantine-color-garnet-8);
+  border: 1px solid var(--mantine-color-garnet-7);
+  border-radius: var(--mantine-radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.5rem 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .banner {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .banner {
+    flex-direction: row;
+    padding-block: 2.5rem;
+  }
+}

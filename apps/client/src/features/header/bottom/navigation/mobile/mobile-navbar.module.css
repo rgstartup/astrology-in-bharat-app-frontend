@@ -1,0 +1,38 @@
+.navbarRoot {
+  background-color: var(--mantine-color-white);
+  border-right: 1px solid var(--mantine-color-gray-2);
+}
+
+.navLink {
+  border-radius: var(--mantine-radius-md);
+  min-height: 44px;
+  font-weight: 500;
+}
+
+.subNavLink {
+  border-radius: var(--mantine-radius-md);
+  min-height: 44px;
+}
+
+.profileCard {
+  border: 1px solid var(--mantine-color-gray-2);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.profileCard:hover {
+  background-color: var(--mantine-color-gray-0);
+  border-color: var(--mantine-color-gray-3);
+}
+
+.guestCard {
+  background: linear-gradient(
+    135deg,
+    var(--mantine-color-garnet-7),
+    var(--mantine-color-garnet-6)
+  );
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.guestCard:hover {
+  box-shadow: var(--mantine-shadow-md);
+}

@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Footer } from "@repo/ui";
+import Footer from "@/components/layout/Footer";
 import Header from "@/features/header";
 
 export default function ClientLayout({
@@ -8,13 +8,11 @@ export default function ClientLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header show={true} />
-
+    <Header show={true}>
       <main className="flex-1">
         <Suspense>{children}</Suspense>
       </main>
       <Footer />
-    </div>
+    </Header>
   );
 }

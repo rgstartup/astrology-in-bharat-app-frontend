@@ -1,0 +1,83 @@
+.section {
+  background-color: var(--app-background);
+  overflow-x: hidden;
+}
+
+.inner {
+  padding-block: var(--mantine-spacing-xl);
+}
+
+.heroCard {
+  padding: 1.25rem;
+  overflow: visible;
+}
+
+.contentCol {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.illustrationWrap {
+  position: relative;
+  height: 250px;
+  overflow: visible;
+}
+
+@media (min-width: 768px) {
+  .illustrationWrap {
+    height: 300px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .illustrationWrap {
+    height: 400px;
+  }
+}
+
+.wheelWrap {
+  position: absolute;
+  width: 90%;
+  left: 5%;
+  top: -40px;
+  bottom: 0;
+  z-index: 5;
+}
+
+@media (min-width: 1024px) {
+  .wheelWrap {
+    left: 10%;
+    top: -160px;
+  }
+}
+
+.wheelSpin {
+  object-fit: contain;
+  transform-origin: center center;
+  animation: spin 30s linear infinite;
+}
+
+.expertImg {
+  object-fit: contain;
+  transform-origin: bottom;
+  transform: translate(-1rem, 1.5rem) scale(1.1);
+  pointer-events: none;
+  z-index: 6;
+}
+
+@media (min-width: 1024px) {
+  .expertImg {
+    transform: translate(-0.5rem, 4rem) scale(1.4);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

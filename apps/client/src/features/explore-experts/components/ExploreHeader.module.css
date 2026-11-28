@@ -1,88 +1,116 @@
-.headerRoot {
-  width: 100%;
-  padding-bottom: 20px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid #e2e8f0;
+.toolbarWrapper {
+  background-color: var(--app-surface);
+  border-bottom: 1px solid var(--app-border);
 }
 
-.heading {
-  font-size: 1.5rem;
+.toolbarInner {
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 1rem;
+}
+
+@media (min-width: 768px) {
+  .toolbarInner {
+    padding: 1rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .toolbarInner {
+    padding: 1rem 3rem;
+  }
+}
+
+.primaryRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .primaryRow {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.primaryControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.availabilityToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3125rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--app-border);
+  background-color: var(--app-surface-secondary);
+}
+
+.sortSelect {
+  width: 176px;
+}
+
+.secondaryRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--app-border);
+}
+
+.pillItem {
+  height: 1.875rem;
+  padding: 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  border: 1px solid var(--app-border);
+  background-color: var(--app-surface);
+  color: var(--app-text-secondary);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.pillItem:hover {
+  background-color: var(--app-surface-secondary);
+  border-color: var(--mantine-color-jet-2);
+  color: var(--app-text);
+}
+
+.pillItemActive {
+  border-color: var(--app-primary);
+  background-color: var(--mantine-color-garnet-0);
+  color: var(--app-primary);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #0f172a;
 }
 
-.toolbarRow {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.controlsGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-}
-
-.searchWrap {
-  width: 100%;
-}
-
-.mobileActions {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-  width: 100%;
+.pillItemActive:hover {
+  background-color: var(--mantine-color-garnet-0);
+  border-color: var(--app-primary);
+  color: var(--app-primary);
 }
 
 .activeFiltersBar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #f1f5f9;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--app-border);
 }
 
-@media (min-width: 640px) {
-  .controlsGroup {
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-end;
-  }
-
-  .searchWrap {
-    flex: 1;
-    max-width: 420px;
-  }
-
-  .mobileActions {
-    display: flex;
-    align-items: center;
-    width: auto;
-    gap: 10px;
-  }
-
-  .sortSelect {
-    width: 190px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .toolbarRow {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .controlsGroup {
-    flex: 1;
-    justify-content: flex-end;
-  }
-
-  .searchWrap {
-    max-width: 440px;
-  }
+.countText {
+  font-variant-numeric: tabular-nums;
 }

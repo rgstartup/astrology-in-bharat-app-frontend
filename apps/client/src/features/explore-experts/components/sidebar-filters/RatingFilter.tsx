@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import {
   Badge,
   Checkbox,
@@ -10,6 +9,7 @@ import {
   Text,
   Title,
 } from "@mantine/core";
+import { cx } from "@repo/design/cn";
 import { useExploreExpertsContext } from "../../context/ExploreExpertsContext";
 import classes from "./SidebarFilters.module.css";
 
@@ -23,23 +23,26 @@ const RATING_OPTIONS = [
 function RatingPreview({ val }: { val: number }) {
   if (val <= 0) {
     return (
-      <Text span size="xs" fw={600} c="dimmed">
+      <Text span fz="xs" fw={600} c="jet.4">
         ★
       </Text>
     );
   }
-  return <Rating value={val} fractions={2} readOnly size="xs" />;
+  return <Rating value={val} fractions={2} readOnly size="xs" color="carrot" />;
 }
 
 function ActiveRatingBadge({ minRating }: { minRating: number }) {
   if (minRating <= 0) return null;
   return (
-    <Badge size="xs" variant="light" color="gray">
-      {minRating}★ & above
+    <Badge size="xs" variant="light" color="garnet" radius="xl">
+      {minRating}★ &amp; above
     </Badge>
   );
 }
 
+/**
+ * Customer rating filter using unified `garnet` active states.
+ */
 export function RatingFilter() {
   const { filters, setMinRating } = useExploreExpertsContext();
 
@@ -55,23 +58,25 @@ export function RatingFilter() {
       <Stack gap="xs">
         {RATING_OPTIONS.map(({ val, label }) => {
           const active = filters.minRating === val;
+          const fontWeight = active ? 600 : 500;
+
           return (
             <Checkbox
               key={val}
               checked={active}
               onChange={() => setMinRating(val)}
               size="xs"
-              color="dark"
+              color="garnet"
               radius="xl"
               label={
                 <Group gap={6} wrap="nowrap">
                   <RatingPreview val={val} />
-                  <Text size="xs" fw={active ? 600 : 500}>
+                  <Text fz="xs" fw={fontWeight}>
                     {label}
                   </Text>
                 </Group>
               }
-              className={active ? classes.ratingRowActive : classes.ratingRow}
+              className={cx(classes.ratingRow, active && classes.ratingRowActive)}
             />
           );
         })}

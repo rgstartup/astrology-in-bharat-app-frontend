@@ -18,7 +18,7 @@ export {
 export {
   OtpVerification,
   type OtpVerificationProps,
-} from "./components/OtpVerification.component";
+} from "./components/OtpVerification";
 
 export { default as SignInForm } from "./components/signin";
 export { default as SignUpForm, default as RegisterForm } from "./components/signup";

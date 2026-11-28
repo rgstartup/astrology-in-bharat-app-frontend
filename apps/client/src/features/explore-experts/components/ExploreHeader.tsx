@@ -6,15 +6,17 @@ import {
   Badge,
   Box,
   Button,
-  Group,
+  Indicator,
   Select,
+  Switch,
   Text,
-  TextInput,
-  Title,
 } from "@mantine/core";
-import { Search, X, ArrowUpDown, SlidersHorizontal } from "@repo/design/lucide";
-import { ExploreFilterState, SortOption } from "../types";
+import { cx } from "@repo/design/cn";
+import { ArrowUpDown, SlidersHorizontal, X } from "@repo/design/lucide";
+import { useExploreExpertsContext } from "../context/ExploreExpertsContext";
+import type { ExploreFilterState, SortOption } from "../types";
 import classes from "./ExploreHeader.module.css";
+import { ExploreHeroHeader } from "./ExploreHeroHeader";
 
 const SORT_OPTIONS = [
   { value: "recommended", label: "Recommended" },
@@ -36,21 +38,23 @@ interface ExploreHeaderProps {
   onOpenMobileFilters: () => void;
 }
 
-function ActiveCountBadge({ count }: { count: number }) {
-  if (count <= 0) return null;
+function DismissIcon({
+  onRemove,
+  label,
+}: {
+  onRemove: () => void;
+  label: string;
+}) {
   return (
-    <Badge size="sm" variant="light" color="gray" radius="sm">
-      {count} active
-    </Badge>
-  );
-}
-
-function MobileFilterCountBadge({ count }: { count: number }) {
-  if (count <= 0) return null;
-  return (
-    <Badge size="xs" color="dark" variant="filled" ml={6}>
-      {count}
-    </Badge>
+    <ActionIcon
+      size="xs"
+      variant="transparent"
+      color="garnet"
+      onClick={onRemove}
+      aria-label={`Remove ${label} filter`}
+    >
+      <X className="w-3 h-3" />
+    </ActionIcon>
   );
 }
 
@@ -65,53 +69,94 @@ function ActiveFilterStrip({
   onToggleSpecialization: (spec: string) => void;
   onResetFilters: () => void;
 }) {
+  const { setOnlyOnline, setMinRating, setPriceRange, toggleLanguage } =
+    useExploreExpertsContext();
+
   if (activeFiltersCount <= 0) return null;
 
   return (
     <Box className={classes.activeFiltersBar}>
-      <Text size="xs" c="dimmed" fw={500}>
-        Applied:
+      <Text fz="xs" c="jet.4" fw={600}>
+        Active filters:
       </Text>
 
-      {filters.onlyOnline && (
+      {filters.onlyOnline ? (
         <Badge
-          color="emerald"
+          color="teal.7"
           size="sm"
           variant="light"
-          leftSection={<span className="size-1.5 rounded-full bg-emerald-500" />}
+          radius="xl"
+          rightSection={
+            <DismissIcon onRemove={() => setOnlyOnline(false)} label="Online" />
+          }
         >
-          Online
+          Online Now
         </Badge>
-      )}
+      ) : null}
 
       {filters.selectedSpecializations.map((spec) => (
         <Badge
           key={spec}
-          color="gray"
+          color="garnet"
           size="sm"
           variant="light"
-          className="cursor-pointer"
-          rightSection={<X className="size-3" />}
-          onClick={() => onToggleSpecialization(spec)}
+          radius="xl"
+          rightSection={
+            <DismissIcon
+              onRemove={() => onToggleSpecialization(spec)}
+              label={spec}
+            />
+          }
         >
           {spec}
         </Badge>
       ))}
 
-      {filters.minRating > 0 && (
-        <Badge color="gray" size="sm" variant="light">
-          {filters.minRating}★ & above
+      {filters.minRating > 0 ? (
+        <Badge
+          color="garnet"
+          size="sm"
+          variant="light"
+          radius="xl"
+          rightSection={
+            <DismissIcon
+              onRemove={() => setMinRating(0)}
+              label={`${filters.minRating}+ rating`}
+            />
+          }
+        >
+          {filters.minRating}★ &amp; above
         </Badge>
-      )}
+      ) : null}
 
-      {filters.maxPrice < 1000 && (
-        <Badge color="gray" size="sm" variant="light">
+      {filters.maxPrice < 1000 ? (
+        <Badge
+          color="garnet"
+          size="sm"
+          variant="light"
+          radius="xl"
+          rightSection={
+            <DismissIcon
+              onRemove={() => setPriceRange(1000)}
+              label="Max price"
+            />
+          }
+        >
           Max ₹{filters.maxPrice}/min
         </Badge>
-      )}
+      ) : null}
 
       {filters.languages.map((lang) => (
-        <Badge key={lang} color="gray" size="sm" variant="light">
+        <Badge
+          key={lang}
+          color="garnet"
+          size="sm"
+          variant="light"
+          radius="xl"
+          rightSection={
+            <DismissIcon onRemove={() => toggleLanguage(lang)} label={lang} />
+          }
+        >
           {lang}
         </Badge>
       ))}
@@ -119,7 +164,8 @@ function ActiveFilterStrip({
       <Button
         size="xs"
         variant="subtle"
-        color="gray"
+        color="garnet"
+        radius="xl"
         onClick={onResetFilters}
       >
         Clear all
@@ -128,6 +174,9 @@ function ActiveFilterStrip({
   );
 }
 
+/**
+ * Compact hero + clean primary/secondary filter hierarchy for `/consultants`.
+ */
 export function ExploreHeader({
   filters,
   totalCount,
@@ -138,6 +187,7 @@ export function ExploreHeader({
   onSortChange,
   onOpenMobileFilters,
 }: ExploreHeaderProps) {
+  const { specializationsList = [], setOnlyOnline } = useExploreExpertsContext();
   const [localQuery, setLocalQuery] = React.useState(filters.searchQuery);
 
   React.useEffect(() => {
@@ -155,76 +205,113 @@ export function ExploreHeader({
     onSearchChange("");
   };
 
-  const clearAction = localQuery ? (
-    <ActionIcon
-      size="sm"
-      variant="subtle"
-      color="gray"
-      onClick={handleClearSearch}
-      aria-label="Clear search"
-    >
-      <X className="size-3.5" />
-    </ActionIcon>
-  ) : null;
+  const specTitles = Array.from(
+    new Set(
+      specializationsList
+        .map((s) => s.title)
+        .filter((title): title is string => Boolean(title)),
+    ),
+  );
+
+  const countLabel = totalCount === 1 ? "consultant" : "consultants";
 
   return (
-    <Box className={classes.headerRoot}>
-      <Box className={classes.toolbarRow}>
-        <Group gap="xs" wrap="nowrap" className="shrink-0">
-          <Title order={1} className={classes.heading}>
-            Total {totalCount} {totalCount === 1 ? "Consultant" : "Consultants"}
-          </Title>
-          <ActiveCountBadge count={activeFiltersCount} />
-        </Group>
+    <Box>
+      <ExploreHeroHeader
+        searchQuery={localQuery}
+        onSearchChange={handleInputChange}
+        onClearSearch={handleClearSearch}
+      />
 
-        <Box className={classes.controlsGroup}>
-          <Box className={classes.searchWrap}>
-            <TextInput
-              value={localQuery}
-              onChange={handleInputChange}
-              placeholder="Search by name, skill, specialization..."
-              leftSection={<Search className="size-4 text-slate-400" />}
-              rightSection={clearAction}
-              radius="md"
-              size="sm"
-            />
+      <Box className={classes.toolbarWrapper}>
+        <Box className={classes.toolbarInner}>
+          <Box className={classes.primaryRow}>
+            <Text fz="sm" fw={600} c="jet.7" className={classes.countText}>
+              {totalCount} {countLabel}
+            </Text>
+
+            <Box className={classes.primaryControls}>
+              <Box className={classes.availabilityToggle}>
+                <Text fz="xs" fw={600} c="jet.7">
+                  Available Now
+                </Text>
+                <Switch
+                  checked={filters.onlyOnline}
+                  onChange={(e) => setOnlyOnline(e.currentTarget.checked)}
+                  color="teal.7"
+                  size="xs"
+                  aria-label="Show online gurus only"
+                />
+              </Box>
+
+              <Indicator
+                inline
+                label={activeFiltersCount}
+                showZero={false}
+                maxValue={9}
+                color="garnet"
+                size={18}
+                offset={4}
+              >
+                <Button
+                  variant="default"
+                  size="xs"
+                  radius="xl"
+                  onClick={onOpenMobileFilters}
+                  leftSection={<SlidersHorizontal className="w-3.5 h-3.5" />}
+                >
+                  All Filters
+                </Button>
+              </Indicator>
+
+              <Select
+                value={filters.sortBy}
+                onChange={(val) => {
+                  if (val) onSortChange(val as SortOption);
+                }}
+                data={SORT_OPTIONS}
+                size="xs"
+                radius="xl"
+                allowDeselect={false}
+                leftSection={<ArrowUpDown className="w-3.5 h-3.5 text-[#58665F]" />}
+                className={classes.sortSelect}
+                aria-label="Sort consultants"
+              />
+            </Box>
           </Box>
 
-          <Box className={classes.mobileActions}>
-            <Select
-              placeholder="Sort"
-              data={SORT_OPTIONS}
-              value={filters.sortBy}
-              onChange={(value) => {
-                if (value) onSortChange(value as SortOption);
-              }}
-              rightSection={<ArrowUpDown className="size-3.5 text-slate-400" />}
-              radius="md"
-              size="sm"
-              className={classes.sortSelect}
-            />
+          {specTitles.length > 0 ? (
+            <Box className={classes.secondaryRow}>
+              <Text fz="xs" fw={600} c="jet.4" mr={4}>
+                Specialties:
+              </Text>
+              {specTitles.map((title) => {
+                const active = filters.selectedSpecializations.includes(title);
+                return (
+                  <button
+                    key={title}
+                    type="button"
+                    onClick={() => onToggleSpecialization(title)}
+                    className={cx(
+                      classes.pillItem,
+                      active && classes.pillItemActive,
+                    )}
+                  >
+                    {title}
+                  </button>
+                );
+              })}
+            </Box>
+          ) : null}
 
-            <Button
-              size="sm"
-              variant="default"
-              radius="md"
-              onClick={onOpenMobileFilters}
-              className="lg:hidden shrink-0"
-              leftSection={<SlidersHorizontal className="size-3.5 text-slate-600" />}
-            >
-              Filters
-              <MobileFilterCountBadge count={activeFiltersCount} />
-            </Button>
-          </Box>
+          <ActiveFilterStrip
+            filters={filters}
+            activeFiltersCount={activeFiltersCount}
+            onToggleSpecialization={onToggleSpecialization}
+            onResetFilters={onResetFilters}
+          />
         </Box>
       </Box>
-
-      <ActiveFilterStrip
-        filters={filters}
-        activeFiltersCount={activeFiltersCount}
-        onToggleSpecialization={onToggleSpecialization}
-        onResetFilters={onResetFilters}
-      />
     </Box>
   );
 }

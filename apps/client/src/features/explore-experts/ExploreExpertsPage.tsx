@@ -1,15 +1,14 @@
 "use client";
 
-import React from "react";
 import type { ExpertListingItem as Expert } from "@repo/lib/contracts/index";
+import { ExploreExpertGrid } from "./components/ExploreExpertGrid";
+import { ExploreHeader } from "./components/ExploreHeader";
+import { ExploreMobileFiltersDrawer } from "./components/ExploreMobileFiltersDrawer";
+import classes from "./components/ExplorePage.module.css";
 import {
   ExploreExpertsProvider,
   useExploreExpertsContext,
 } from "./context/ExploreExpertsContext";
-import { ExploreHeader } from "./components/ExploreHeader";
-import { ExploreSidebarFilters } from "./components/sidebar-filters";
-import { ExploreMobileFiltersDrawer } from "./components/ExploreMobileFiltersDrawer";
-import { ExploreExpertGrid } from "./components/ExploreExpertGrid";
 
 export interface ExploreExpertsPageProps {
   initialExperts?: Expert[];
@@ -35,49 +34,41 @@ function ExploreExpertsContent() {
   } = useExploreExpertsContext();
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-gray-900 pb-20">
-      <div className="max-w-[1320px] mx-auto px-4 md:px-8 lg:px-16 pt-4">
-        {/* Top Header with Search Bar & Control Bar */}
-        <ExploreHeader
-          filters={filters}
-          totalCount={totalCount}
-          activeFiltersCount={activeFiltersCount}
-          onSearchChange={setSearchQuery}
-          onToggleSpecialization={toggleSpecialization}
-          onResetFilters={resetFilters}
-          onSortChange={setSortBy}
-          onOpenMobileFilters={() => setIsMobileFiltersOpen(true)}
-        />
+    <div className={classes.pageRoot}>
+      <ExploreHeader
+        filters={filters}
+        totalCount={totalCount}
+        activeFiltersCount={activeFiltersCount}
+        onSearchChange={setSearchQuery}
+        onToggleSpecialization={toggleSpecialization}
+        onResetFilters={resetFilters}
+        onSortChange={setSortBy}
+        onOpenMobileFilters={() => setIsMobileFiltersOpen(true)}
+      />
 
-        {/* Main Two-Column Explore Layout */}
-        <div className="flex flex-col lg:flex-row items-start gap-8">
-          {/* Left Column: Desktop Sticky Filter Sidebar (Zero Props!) */}
-          <aside className="hidden lg:block w-[300px] shrink-0">
-            <ExploreSidebarFilters />
-          </aside>
-
-          {/* Right Column: Expert List Grid */}
-          <main className="flex-1 w-full min-w-0">
-            <ExploreExpertGrid
-              experts={experts}
-              loading={loading}
-              hasMore={hasMore}
-              onLoadMore={handleLoadMore}
-              onResetFilters={resetFilters}
-            />
-          </main>
-        </div>
-
-        {/* Mobile Filters Drawer (Zero Filter Props!) */}
-        <ExploreMobileFiltersDrawer
-          isOpen={isMobileFiltersOpen}
-          onClose={() => setIsMobileFiltersOpen(false)}
-        />
+      <div className={classes.gridContainer}>
+        <main className={classes.mainGrid}>
+          <ExploreExpertGrid
+            experts={experts}
+            loading={loading}
+            hasMore={hasMore}
+            onLoadMore={handleLoadMore}
+            onResetFilters={resetFilters}
+          />
+        </main>
       </div>
+
+      <ExploreMobileFiltersDrawer
+        isOpen={isMobileFiltersOpen}
+        onClose={() => setIsMobileFiltersOpen(false)}
+      />
     </div>
   );
 }
 
+/**
+ * Full-width `/consultants` directory page entry.
+ */
 export function ExploreExpertsPage({
   initialExperts,
   initialTotal,

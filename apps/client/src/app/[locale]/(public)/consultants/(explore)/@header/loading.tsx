@@ -1,23 +1,45 @@
-import React from "react";
-import { Skeleton } from "@repo/design/shadcn";
+import { Box, Group, Skeleton, Stack } from "@mantine/core";
+import heroClasses from "@/features/explore-experts/components/ExploreHeroHeader.module.css";
+import toolbarClasses from "@/features/explore-experts/components/ExploreHeader.module.css";
 
+/**
+ * Loading skeleton for the `@header` parallel route slot on `/consultants`.
+ */
 export default function HeaderLoading() {
   return (
-    <div className="w-full pb-5 mb-6 border-b border-gray-200 animate-pulse">
-      {/* Main Toolbar: Count on Left, Search + Sort on Right */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        {/* Left: Heading Count Skeleton */}
-        <div className="flex items-center gap-2.5">
-          <Skeleton className="w-56 sm:w-72 h-8 rounded-lg" />
-        </div>
+    <Box>
+      <Box className={heroClasses.heroBand}>
+        <Box className={heroClasses.heroInner}>
+          <Stack gap="xs">
+            <Skeleton height={34} width="48%" radius="sm" />
+            <Skeleton height={16} width="38%" radius="sm" />
+          </Stack>
+          <Box mt="lg" className={heroClasses.searchWrap}>
+            <Skeleton height={44} width="100%" radius="xl" />
+          </Box>
+        </Box>
+      </Box>
 
-        {/* Right: Search & Sort Skeletons */}
-        <div className="flex items-center gap-3 flex-wrap sm:flex-nowrap w-full md:w-auto justify-end">
-          <Skeleton className="h-11 w-full sm:w-80 md:w-96 lg:w-[440px] xl:w-[480px] rounded-xl" />
-          <Skeleton className="h-11 w-36 rounded-xl shrink-0" />
-          <Skeleton className="lg:hidden h-11 w-24 rounded-xl shrink-0" />
-        </div>
-      </div>
-    </div>
+      <Box className={toolbarClasses.toolbarWrapper}>
+        <Box className={toolbarClasses.toolbarInner}>
+          <Stack gap="sm">
+            <Group justify="space-between" gap="md">
+              <Skeleton height={16} width={110} radius="sm" />
+              <Group gap="xs">
+                <Skeleton height={30} width={120} radius="xl" />
+                <Skeleton height={30} width={96} radius="xl" />
+                <Skeleton height={30} width={160} radius="xl" />
+              </Group>
+            </Group>
+            <Group gap="xs">
+              <Skeleton height={28} width={96} radius="xl" />
+              <Skeleton height={28} width={108} radius="xl" />
+              <Skeleton height={28} width={88} radius="xl" />
+              <Skeleton height={28} width={114} radius="xl" />
+            </Group>
+          </Stack>
+        </Box>
+      </Box>
+    </Box>
   );
 }

@@ -11,7 +11,7 @@ import { z } from "zod";
 import { loginAction } from "@/features/auth/api";
 import { useAuthStore } from "@/store/authStore";
 import { notify } from "@/lib/notify";
-import { OtpVerification } from "@/features/auth/components/OtpVerification.component";
+import { OtpVerification } from "@/features/auth/components/OtpVerification";
 import { GoogleLoginButton } from "@/features/auth/components/GoogleLoginButton.component";
 import styles from "../../auth-form.module.css";
 

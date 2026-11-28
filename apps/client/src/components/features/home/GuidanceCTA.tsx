@@ -1,6 +1,7 @@
 import React from "react";
+import { Button, Paper, Text, Title } from "@mantine/core";
 import Link from "next/link";
-import Image from "next/image";
+import styles from "./guidance-cta.module.css";
 
 interface GuidanceCTAProps {
   subtitle?: string;
@@ -22,28 +23,39 @@ const GuidanceCTA: React.FC<GuidanceCTAProps> = ({
   className = "",
 }) => {
   return (
-    <section className={`bg-[#1a0b0b] rounded-3xl px-5 py-6 sm:px-8 sm:py-8 md:py-10 flex flex-col md:flex-row items-center justify-between gap-5 relative overflow-hidden ${className}`}>
-      <div className="absolute inset-0 opacity-10 pointer-events-none">
-        <Image src="/images/horoscope-round2.png" alt="" fill className="object-cover" />
-      </div>
-      <div className="relative z-10 w-full text-center md:text-left">
+    <Paper radius="lg" className={`${styles.banner} ${className}`.trim()}>
+      <div className="w-full text-center md:text-left">
         {subtitle && (
-          <p className="text-[#F26500] font-bold text-[13px] sm:text-sm mb-1">{subtitle}</p>
+          <Text c="carrot.6" fw={700} fz={{ base: 13, sm: "sm" }} mb={4}>
+            {subtitle}
+          </Text>
         )}
-        <h3 className="text-white text-[15px] sm:text-[19px] md:text-2xl font-black leading-snug md:leading-normal text-balance mx-auto md:mx-0">
+        <Title
+          order={3}
+          c="white"
+          fz={{ base: 15, sm: 19, md: 24 }}
+          fw={700}
+          lh={1.35}
+        >
           {title}
-        </h3>
-        <p className="text-white/60 text-sm mt-1 max-w-2xl">
+        </Title>
+        <Text c="garnet.1" fz="sm" mt={4} maw={672}>
           {description}
-        </p>
+        </Text>
       </div>
-      <Link
-        href={buttonLink}
-        className="relative z-10 flex-shrink-0 bg-[#F26500] hover:bg-[#D95A00] text-white font-black px-8 py-3 rounded-xl flex items-center gap-2 transition-colors text-sm no-underline"
-      >
-        <i className={buttonIcon} /> {buttonText}
+      <Link href={buttonLink} className="no-underline flex-shrink-0">
+        <Button
+          component="span"
+          size="md"
+          radius="md"
+          color="carrot"
+          c="jet.7"
+          leftSection={<i className={buttonIcon} />}
+        >
+          {buttonText}
+        </Button>
       </Link>
-    </section>
+    </Paper>
   );
 };
 

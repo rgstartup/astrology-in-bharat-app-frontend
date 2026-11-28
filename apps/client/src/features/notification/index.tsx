@@ -1,26 +1,26 @@
 "use client";
 
+import { useCallback, useEffect, useState } from "react";
+import { ActionIcon, Indicator, Menu } from "@mantine/core";
 import { Bell } from "@repo/design/lucide";
-import NotificationCountIndicator from "./notification-indicator";
 import { useNotification } from "@/store/notificationStore";
-import { useCallback, useEffect, useRef, useState } from "react";
-import NotificationDropDown from "./notification-dropdown";
+import { useAuthStore } from "@/store/authStore";
 import {
   clearNotifications,
   getNotifications,
   getUnreadNotificationsCount,
   markNotificationAsRead as markNotificationAsReadApi,
 } from "./api/notification-api";
-import NotificationSkeleton from "./notification-skeleton";
+import NotificationDropDown from "./notification-dropdown";
 import EmptyNotification from "./notification-empty";
 import NotificationList from "./notification-list";
-import { useClickOutside } from "@/hooks/use-click-outside";
-import { useScrollClose } from "@/hooks/use-scroll-close";
-import { useAuthStore } from "@/store/authStore";
+import NotificationSkeleton from "./notification-skeleton";
+import styles from "./notification.module.css";
 
+/**
+ * Header notification bell trigger and Mantine Menu dropdown.
+ */
 const NotificationComponent = () => {
-  const notificationRef = useRef<HTMLDivElement>(null);
-
   const { isAuthenticated } = useAuthStore();
   const {
     unread_count,
@@ -33,8 +33,7 @@ const NotificationComponent = () => {
     setLoading,
   } = useNotification();
 
-  const [showNotificationDropDown, setShowNotificationDropDown] =
-    useState(false);
+  const [opened, setOpened] = useState(false);
 
   const fetchNotificationsFn = useCallback(async () => {
     setLoading(true);
@@ -47,7 +46,7 @@ const NotificationComponent = () => {
     } finally {
       setLoading(false);
     }
-  }, [setNotifications]);
+  }, [setLoading, setNotifications]);
 
   const handleClearAll = useCallback(async () => {
     setLoading(true);
@@ -60,7 +59,7 @@ const NotificationComponent = () => {
     } finally {
       setLoading(false);
     }
-  }, [reset]);
+  }, [reset, setLoading]);
 
   const markNotificationReadFn = useCallback(
     async (id: string) => {
@@ -68,7 +67,6 @@ const NotificationComponent = () => {
       try {
         const res = await markNotificationAsReadApi(id);
         if (!res.ok) throw res.error;
-
         markNotificationAsRead(id);
       } catch (err) {
         console.error("Failed to mark as read", err);
@@ -76,7 +74,7 @@ const NotificationComponent = () => {
         setLoading(false);
       }
     },
-    [markNotificationAsRead],
+    [markNotificationAsRead, setLoading],
   );
 
   const fetchUnreadCountFn = useCallback(async () => {
@@ -84,14 +82,13 @@ const NotificationComponent = () => {
     try {
       const res = await getUnreadNotificationsCount();
       if (!res.ok) throw res.error;
-
       setUnreadCount(res.data?.count ?? 0);
     } catch (error) {
       console.error("Failed to fetch unread notifications count", error);
     } finally {
       setLoading(false);
     }
-  }, [setUnreadCount]);
+  }, [setLoading, setUnreadCount]);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -100,61 +97,60 @@ const NotificationComponent = () => {
   }, [isAuthenticated, fetchUnreadCountFn]);
 
   useEffect(() => {
-    if (showNotificationDropDown && isAuthenticated) {
+    if (opened && isAuthenticated) {
       fetchNotificationsFn();
     }
-  }, [showNotificationDropDown, isAuthenticated, fetchNotificationsFn]);
-
-  useClickOutside(
-    notificationRef,
-    () => setShowNotificationDropDown(false),
-    showNotificationDropDown && isAuthenticated,
-  );
-
-  useScrollClose(
-    () => setShowNotificationDropDown(false),
-    showNotificationDropDown && isAuthenticated,
-  );
+  }, [opened, isAuthenticated, fetchNotificationsFn]);
 
   if (!isAuthenticated) return null;
 
+  const unreadLabel = unread_count > 99 ? "99+" : String(unread_count);
+
   return (
-    <div
-      className="notification-dropdown-container relative"
-      ref={notificationRef}
+    <Menu
+      opened={opened}
+      onChange={setOpened}
+      position="bottom-end"
+      width={360}
+      radius="lg"
+      shadow="md"
+      offset={10}
+      withinPortal
     >
-      <div
-        className="cursor-pointer relative size-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 border border-white/15 shadow-xs shrink-0"
-        onClick={() => setShowNotificationDropDown(!showNotificationDropDown)}
-      >
-        <Bell className="size-4 text-white" />
-        <NotificationCountIndicator unreadCount={unread_count} />
-      </div>
+      <Menu.Target>
+        <Indicator
+          color="garnet"
+          size={18}
+          offset={4}
+          label={unreadLabel}
+          disabled={unread_count < 1}
+        >
+          <ActionIcon
+            variant="default"
+            size={36}
+            radius="xl"
+            className={styles.trigger}
+            aria-label="Notifications"
+          >
+            <Bell size={16} />
+          </ActionIcon>
+        </Indicator>
+      </Menu.Target>
 
       <NotificationDropDown
-        showNotificationDropDown={showNotificationDropDown}
-        setShowNotificationDropDown={setShowNotificationDropDown}
+        closeDropdown={() => setOpened(false)}
         handleClearAll={handleClearAll}
         notifications={notifications}
       >
         <NotificationSkeleton show={isLoading} />
         <EmptyNotification show={!isLoading && notifications.length === 0} />
-        {/*     notificationsHasMore && // notifications.length greater than 0 && //
-         !loadingNotifications &&
-        <LoadMoreNotification
-          show={
-            notificationsHasMore &&
-            notifications.length > 0 &&
-            !loadingNotifications
-          }
-        />  */}
         <NotificationList
           notifications={notifications}
           show={!isLoading && notifications.length > 0}
           markNotificationAsRead={markNotificationReadFn}
         />
       </NotificationDropDown>
-    </div>
+    </Menu>
   );
 };
 

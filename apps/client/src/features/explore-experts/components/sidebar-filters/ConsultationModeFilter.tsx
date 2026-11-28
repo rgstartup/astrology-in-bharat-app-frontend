@@ -1,18 +1,17 @@
 "use client";
 
-import React from "react";
-import { Sparkles, MessageSquare, Phone, Video } from "@repo/design/lucide";
-import { ConsultationMode } from "../../types";
-import { useExploreExpertsContext } from "../../context/ExploreExpertsContext";
-import { isVideoConsultationEnabled } from "@/lib/feature-flags";
 import { Button, Group, Stack, Title } from "@mantine/core";
+import { MessageSquare, Phone, Sparkles, Video } from "@repo/design/lucide";
+import { isVideoConsultationEnabled } from "@/lib/feature-flags";
+import { useExploreExpertsContext } from "../../context/ExploreExpertsContext";
+import type { ConsultationMode } from "../../types";
 import classes from "./SidebarFilters.module.css";
 
 const MODES = [
   { id: "all", label: "All Modes", icon: Sparkles },
   { id: "chat", label: "Chat", icon: MessageSquare },
-  { id: "audio", label: "Audio Call", icon: Phone },
-  { id: "video", label: "Video Call", icon: Video },
+  { id: "audio", label: "Voice", icon: Phone },
+  { id: "video", label: "Video", icon: Video },
 ] as const;
 
 function getAvailableModes(): (typeof MODES)[number][] {
@@ -22,6 +21,10 @@ function getAvailableModes(): (typeof MODES)[number][] {
   return [...MODES];
 }
 
+/**
+ * Consultation mode filter buttons (`chat`, `voice`, feature-gated `video`)
+ * using unified `garnet` active states.
+ */
 export function ConsultationModeFilter() {
   const { filters, setServiceType } = useExploreExpertsContext();
   const modes = getAvailableModes();
@@ -35,14 +38,17 @@ export function ConsultationModeFilter() {
       <Group wrap="wrap" gap="xs">
         {modes.map(({ id, label, icon: Icon }) => {
           const active = filters.serviceType === id;
+          const variant = active ? "filled" : "default";
+          const color = active ? "garnet" : "gray";
+
           return (
             <Button
               key={id}
               size="xs"
-              variant={active ? "filled" : "default"}
-              color={active ? "dark" : "gray"}
+              variant={variant}
+              color={color}
               radius="md"
-              leftSection={<Icon className="size-3.5" />}
+              leftSection={<Icon className="w-3.5 h-3.5" />}
               onClick={() => setServiceType(id as ConsultationMode)}
               className={classes.modeBtn}
             >

@@ -1,98 +1,63 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React from "react";
 import { useLocale } from "next-intl";
-import { ChevronDown } from "@repo/design/lucide";
-import { useClickOutside } from "@/hooks/use-click-outside";
-import { useScrollClose } from "@/hooks/use-scroll-close";
+import { Button, Menu } from "@mantine/core";
+import { Check, ChevronDown } from "@repo/design/lucide";
 import type { AppLocale } from "@/i18n/routing";
-import { useRouter, usePathname } from "@/i18n/navigation";
-import { Button, Box } from "@mantine/core";
-import { cn } from "@repo/design/lib/utils";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import styles from "./language-switcher.module.css";
 
-interface LanguageButtonProps {
-  changeLanguage: (language: AppLocale) => void;
-  closeLanguageDropdown: () => void;
-  lang: AppLocale;
-  showLanguageDropDown: boolean;
-}
+const LOCALE_OPTIONS: Array<{ code: AppLocale; label: string }> = [
+  { code: "en", label: "English" },
+  { code: "hi", label: "हिंदी" },
+];
 
-const LanguageButtons = (props: LanguageButtonProps) => {
-  if (!props.showLanguageDropDown) return null;
-
-  return (
-    <Box component="div" className={styles.popup}>
-      {(["en", "hi"] as AppLocale[]).map((lang) => (
-        <Button
-          key={lang}
-          component="button"
-          type="button"
-          variant="subtle"
-          size="xs"
-          className={cn(
-            styles.langOption,
-            props.lang === lang && styles.langOptionActive
-          )}
-          onClick={() => {
-            props.changeLanguage(lang);
-            props.closeLanguageDropdown();
-          }}
-        >
-          {lang === "en" ? "English" : "हिंदी"}
-        </Button>
-      ))}
-    </Box>
-  );
-};
-
+/**
+ * Header language switcher migrated to Mantine Menu + CSS Modules.
+ */
 const LanguageSwitcherDropdown = () => {
   const router = useRouter();
   const pathname = usePathname();
   const activeLanguage = useLocale();
 
-  const [showLanguageDropDown, setShowLanguageDropDown] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  const closeLanguageDropdown = () => setShowLanguageDropDown(false);
-
-  const changeLanguage = async (language: AppLocale) => {
+  const changeLanguage = (language: AppLocale) => {
     router.replace(pathname, { locale: language });
     router.refresh();
   };
 
-  useClickOutside(ref, closeLanguageDropdown, showLanguageDropDown);
-  useScrollClose(closeLanguageDropdown, showLanguageDropDown);
-
   return (
-    <div className={styles.wrapper} ref={ref}>
-      <Button
-        type="button"
-        variant="subtle"
-        size="xs"
-        className={styles.trigger}
-        onClick={() => setShowLanguageDropDown(!showLanguageDropDown)}
-        aria-label="Toggle language menu"
-        leftSection={
-          <span>{activeLanguage === "hi" ? "हिंदी" : "EN"}</span>
-        }
-        rightSection={
-          <ChevronDown
-            className={cn(
-              styles.chevron,
-              showLanguageDropDown && styles.chevronOpen
-            )}
-          />
-        }
-      />
+    <Menu position="bottom-end" width={140} radius="md" shadow="md" withinPortal>
+      <Menu.Target>
+        <Button
+          type="button"
+          variant="default"
+          size="xs"
+          radius="xl"
+          className={styles.trigger}
+          aria-label="Toggle language menu"
+          rightSection={<ChevronDown size={14} />}
+        >
+          {activeLanguage === "hi" ? "हिंदी" : "EN"}
+        </Button>
+      </Menu.Target>
 
-      <LanguageButtons
-        closeLanguageDropdown={closeLanguageDropdown}
-        changeLanguage={changeLanguage}
-        lang={activeLanguage}
-        showLanguageDropDown={showLanguageDropDown}
-      />
-    </div>
+      <Menu.Dropdown p={4}>
+        {LOCALE_OPTIONS.map((option) => {
+          const isActive = activeLanguage === option.code;
+          return (
+            <Menu.Item
+              key={option.code}
+              className={isActive ? styles.activeItem : undefined}
+              onClick={() => changeLanguage(option.code)}
+              rightSection={isActive ? <Check size={14} /> : null}
+            >
+              {option.label}
+            </Menu.Item>
+          );
+        })}
+      </Menu.Dropdown>
+    </Menu>
   );
 };
 

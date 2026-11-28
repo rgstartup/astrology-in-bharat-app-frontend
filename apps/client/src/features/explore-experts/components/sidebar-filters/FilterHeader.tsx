@@ -1,45 +1,67 @@
 "use client";
 
-import React from "react";
-import { SlidersHorizontal, RotateCcw } from "@repo/design/lucide";
-import { Badge, Box, Button, Divider, Group, Stack, Text, Title } from "@mantine/core";
+import {
+  Box,
+  Button,
+  Divider,
+  Group,
+  Indicator,
+  Stack,
+  Text,
+  Title,
+} from "@mantine/core";
+import { RotateCcw, SlidersHorizontal } from "@repo/design/lucide";
 import { useExploreExpertsContext } from "../../context/ExploreExpertsContext";
+import classes from "./SidebarFilters.module.css";
 
+/**
+ * Header row for the `/consultants` sidebar filter panel with unconditional
+ * active filter Indicator and reset action.
+ */
 export function FilterHeader() {
   const { activeFiltersCount, resetFilters } = useExploreExpertsContext();
 
   return (
     <Stack gap="xs">
-      <Group justify="apart" align="center">
-        <Group gap="xs">
-          <Box className="w-8 h-8 rounded-md bg-orange/10 flex items-center justify-center text-orange-600">
-            <SlidersHorizontal className="size-4" />
-          </Box>
+      <Group justify="space-between" align="center" wrap="nowrap">
+        <Group gap="xs" wrap="nowrap">
+          <Indicator
+            inline
+            label={activeFiltersCount}
+            showZero={false}
+            maxValue={9}
+            color="garnet"
+            size={18}
+            offset={2}
+          >
+            <Box className={classes.filterIconBadge}>
+              <SlidersHorizontal className="w-4 h-4" />
+            </Box>
+          </Indicator>
           <Stack gap={0}>
-            <Title order={5} className="text-base font-black text-gray-900 font-display">
+            <Title order={5} fz="sm" fw={700} c="jet.7">
               Filters
             </Title>
-            <Text size="xs" className="text-gray-400 font-medium">
-              Refine by skills & rate
+            <Text fz="xs" c="jet.4" fw={500}>
+              Refine by skills &amp; rate
             </Text>
           </Stack>
         </Group>
 
-        {activeFiltersCount > 0 && (
-          <Button
-            size="xs"
-            variant="outline"
-            color="saffron"
-            onClick={resetFilters}
-            className="font-bold text-xs uppercase tracking-wider"
-            leftSection={<RotateCcw className="size-3" />}
-          >
-            Reset ({activeFiltersCount})
-          </Button>
-        )}
+        <Button
+          size="xs"
+          variant="light"
+          color="garnet"
+          radius="xl"
+          disabled={activeFiltersCount === 0}
+          onClick={resetFilters}
+          leftSection={<RotateCcw className="w-3 h-3" />}
+        >
+          Reset
+        </Button>
       </Group>
 
-      <Divider />
+      <Divider color="var(--app-border)" />
     </Stack>
   );
 }

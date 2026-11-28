@@ -8,8 +8,7 @@ import { Footer } from "@repo/ui";
 
 export default function NotFound() {
   return (
-    <>
-      <Header show={true} />
+    <Header show={true}>
       <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-center px-6 relative overflow-hidden">
         {/* Mystical Background */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-500/10 rounded-full blur-[140px] pointer-events-none z-0"></div>
@@ -76,6 +75,6 @@ export default function NotFound() {
         </div>
       </div>
       <Footer />
-    </>
+    </Header>
   );
 }

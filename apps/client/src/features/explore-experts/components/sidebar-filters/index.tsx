@@ -1,44 +1,39 @@
 "use client";
 
-import React from "react";
-import { Stack } from "@mantine/core";
-import { FilterHeader } from "./FilterHeader";
+import { Divider, Stack } from "@mantine/core";
 import { AvailabilityFilter } from "./AvailabilityFilter";
-import { SpecializationsFilter } from "./SpecializationsFilter";
-import { PriceRangeFilter } from "./PriceRangeFilter";
-import { RatingFilter } from "./RatingFilter";
+import { ConsultationModeFilter } from "./ConsultationModeFilter";
 import { ExperienceFilter } from "./ExperienceFilter";
 import { LanguagesFilter } from "./LanguagesFilter";
-import { ConsultationModeFilter } from "./ConsultationModeFilter";
-
-export * from "./FilterHeader";
-export * from "./AvailabilityFilter";
-export * from "./SpecializationsFilter";
-export * from "./PriceRangeFilter";
-export * from "./RatingFilter";
-export * from "./ExperienceFilter";
-export * from "./LanguagesFilter";
-export * from "./ConsultationModeFilter";
+import { PriceRangeFilter } from "./PriceRangeFilter";
+import { RatingFilter } from "./RatingFilter";
+import { SpecializationsFilter } from "./SpecializationsFilter";
 
 export interface ExploreSidebarFiltersProps {
   className?: string;
-  [key: string]: any;
 }
 
-export function ExploreSidebarFilters({ className }: ExploreSidebarFiltersProps) {
+/**
+ * Clean vertical list of multi-facet filter groups inside the `/consultants` drawer.
+ */
+export function ExploreSidebarFilters({
+  className,
+}: ExploreSidebarFiltersProps) {
   return (
-    <Stack className={`space-y-4 p-6 rounded-md border-2 border-gray-200 shadow-xl shadow-black/5 bg-white ${className || ""}`}>
-      <FilterHeader />
-
-      <Stack className="space-y-4">
-        <AvailabilityFilter />
-        <SpecializationsFilter />
-        <PriceRangeFilter />
-        <RatingFilter />
-        <ExperienceFilter />
-        <LanguagesFilter />
-        <ConsultationModeFilter />
-      </Stack>
+    <Stack gap="lg" className={className}>
+      <AvailabilityFilter />
+      <Divider color="var(--app-border)" />
+      <SpecializationsFilter />
+      <Divider color="var(--app-border)" />
+      <PriceRangeFilter />
+      <Divider color="var(--app-border)" />
+      <RatingFilter />
+      <Divider color="var(--app-border)" />
+      <ExperienceFilter />
+      <Divider color="var(--app-border)" />
+      <LanguagesFilter />
+      <Divider color="var(--app-border)" />
+      <ConsultationModeFilter />
     </Stack>
   );
 }

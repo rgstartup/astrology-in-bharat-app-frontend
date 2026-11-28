@@ -1,18 +1,9 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import {
-  ActionIcon,
-  Avatar,
-  Badge,
-  Box,
-  Card,
-  Group,
-  Stack,
-  Text,
-  Title,
-} from "@mantine/core";
-import { Award, Globe, Heart, ShieldCheck, Star } from "@repo/design/lucide";
+import { ActionIcon, Avatar, Box, Card, Text, Title } from "@mantine/core";
+import { cx } from "@repo/design/cn";
+import { ArrowRight, Award, Globe, Heart, Star } from "@repo/design/lucide";
 import type { ExpertListingItem } from "@repo/lib/contracts/index";
 import { useTranslations } from "next-intl";
 import { requestConsultationPrep } from "@/features/consultation-prep";
@@ -24,7 +15,7 @@ import { toExpertStatus } from "@/realtime/types/presence";
 import { useAuthStore } from "@/store/authStore";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { ExpertCardActions } from "./expert-card-actions";
-import { PresenceBadge, TopRatedBadge } from "./expert-card-badges";
+import { PresenceBadge } from "./expert-card-badges";
 import classes from "./expert-card.module.css";
 
 export interface ExploreExpertCardProps {
@@ -41,9 +32,28 @@ function getInitials(name?: string | null): string {
   return `${first.charAt(0)}${second.charAt(0)}`.toUpperCase();
 }
 
+function formatPriceAmount(value: number | null | undefined): string {
+  if (value == null || Number.isNaN(value)) {
+    return "—";
+  }
+  return `₹${value}`;
+}
+
+function RatingDisplay({ rating }: { rating: number | null | undefined }) {
+  if (rating == null || Number(rating) <= 0) {
+    return <span className={classes.ratingMuted}>New</span>;
+  }
+
+  return (
+    <span className={classes.ratingRow}>
+      <Star className={classes.starIcon} />
+      <span>{Number(rating).toFixed(1)}</span>
+    </span>
+  );
+}
+
 /**
- * Shared expert summary card for both the home Featured Experts slider
- * and the `/consultants` directory grid.
+ * Shared consultant listing card following Identity → Credentials → Pricing → Actions hierarchy.
  */
 export function ExploreExpertCard({ expert }: ExploreExpertCardProps) {
   const router = useRouter();
@@ -56,26 +66,29 @@ export function ExploreExpertCard({ expert }: ExploreExpertCardProps) {
   const expertId = expert.id;
   const isLiked = expertId ? isExpertInWishlist(expertId) : false;
 
-  const chatPrice =
+  const rawChatPrice =
     expert.pricing?.chat_price ??
-    expert.reservation_requirements?.chat?.price_per_minute ??
-    25;
-  const callPrice =
+    expert.reservation_requirements?.chat?.price_per_minute;
+  const rawCallPrice =
     expert.pricing?.call_price ??
-    expert.reservation_requirements?.voice?.price_per_minute ??
-    30;
+    expert.reservation_requirements?.voice?.price_per_minute;
+
+  const chatAmount = formatPriceAmount(rawChatPrice);
+  const callAmount = formatPriceAmount(rawCallPrice);
+  const hasChatPrice = rawChatPrice != null && !Number.isNaN(rawChatPrice);
+  const hasCallPrice = rawCallPrice != null && !Number.isNaN(rawCallPrice);
 
   const specTitles = (expert.specializations ?? [])
     .map((s) => s.title)
     .filter(Boolean);
-  const specializationsList =
-    specTitles.length > 0 ? specTitles : ["Vedic Astrology"];
+  const specializationsDisplay =
+    specTitles.length > 0 ? specTitles.slice(0, 2).join(" · ") : "Vedic Astrology";
 
-  const languagesDisplay = expert.languages || "Hindi, English";
-  const ratingValue = expert.rating ? Number(expert.rating).toFixed(1) : "4.9";
-  const displayName = expert.name || "Astrology Expert";
-  const likeLabel = isLiked ? "Unlike" : "Like guru";
-  const heartClass = isLiked ? "w-4 h-4 fill-red-600 text-red-600" : "w-4 h-4";
+  const languagesDisplay = expert.languages?.trim() || "Hindi, English";
+  const experienceYears = expert.experience_in_years;
+  const hasExperience = experienceYears != null && experienceYears > 0;
+  const displayName = expert.name?.trim() || "Astrology Expert";
+  const likeLabel = isLiked ? "Remove from favourites" : "Save to favourites";
 
   const { isOnline, isBusy } = useExpertPresence(Number(expert.id), {
     initialStatus: toExpertStatus(
@@ -90,7 +103,7 @@ export function ExploreExpertCard({ expert }: ExploreExpertCardProps) {
     e.stopPropagation();
 
     if (!isAuthenticated) {
-      notify.error("Please login to like this expert.");
+      notify.error("Please login to save this consultant.");
       return;
     }
 
@@ -121,118 +134,110 @@ export function ExploreExpertCard({ expert }: ExploreExpertCardProps) {
 
   return (
     <Card padding={0} className={classes.card}>
-      <Box className={classes.banner}>
-        <Group gap={6} wrap="wrap">
-          <PresenceBadge isOnline={isOnline} isBusy={isBusy} />
-          <TopRatedBadge rating={expert.rating} />
-        </Group>
-
-        <ActionIcon
-          size="md"
-          radius="xl"
-          variant="default"
-          onClick={handleLike}
-          className={classes.likeButton}
-          aria-label={likeLabel}
-          title={likeLabel}
+      {/* A. Identity: Avatar + Name/Favourite + Specialization + Availability/Rating */}
+      <Box className={classes.identitySection}>
+        <Avatar
+          src={expert.avatar ?? undefined}
+          alt={displayName}
+          size={68}
+          radius="md"
+          className={classes.avatar}
         >
-          <Heart className={heartClass} />
-        </ActionIcon>
+          {getInitials(expert.name)}
+        </Avatar>
+
+        <Box className={classes.identityBody}>
+          <Box className={classes.nameRow}>
+            <Link href={`/consultants/${expert.id}`} className={classes.nameLink}>
+              <Title order={3} lineClamp={1} className={classes.name}>
+                {displayName}
+              </Title>
+            </Link>
+
+            <ActionIcon
+              variant="subtle"
+              radius="xl"
+              size="md"
+              onClick={handleLike}
+              aria-label={likeLabel}
+              className={classes.heartButton}
+            >
+              <Heart
+                className={cx(classes.heartIcon, isLiked && classes.heartIconLiked)}
+              />
+            </ActionIcon>
+          </Box>
+
+          <Text lineClamp={1} className={classes.specialization}>
+            {specializationsDisplay}
+          </Text>
+
+          <Box className={classes.statusRatingRow}>
+            <PresenceBadge isOnline={isOnline} isBusy={isBusy} />
+            <span className={classes.statusDivider} aria-hidden="true" />
+            <RatingDisplay rating={expert.rating} />
+          </Box>
+        </Box>
       </Box>
 
-      <Link href={`/consultants/${expertId}`} className={classes.bodyLink}>
-        <Stack gap="xs">
-          <Group justify="space-between" className={classes.avatarRow}>
-            <Box className={classes.avatarWrap}>
-              <Avatar
-                src={expert.avatar || undefined}
-                size={72}
-                radius="md"
-                alt={displayName}
-                className={classes.avatar}
-              >
-                {getInitials(expert.name)}
-              </Avatar>
-              <Box className={classes.verifiedBadge}>
-                <ShieldCheck className="w-3.5 h-3.5" />
-              </Box>
+      {/* B. Credentials: Experience | Languages */}
+      <Box className={classes.credentialsSection}>
+        <Box className={cx(classes.credentialGroup, classes.credentialExperience)}>
+          <Award className={classes.credentialIcon} />
+          {hasExperience ? (
+            <span>
+              <span className={classes.credentialValue}>{experienceYears} yrs</span>{" "}
+              exp
+            </span>
+          ) : (
+            <span>Experienced</span>
+          )}
+        </Box>
+
+        <span className={classes.credentialDivider} aria-hidden="true" />
+
+        <Box className={cx(classes.credentialGroup, classes.credentialLanguages)}>
+          <Globe className={classes.credentialIcon} />
+          <span>{languagesDisplay}</span>
+        </Box>
+      </Box>
+
+      {/* C. Pricing: Chat & Call rates + View Profile */}
+      <Box className={classes.pricingSection}>
+        <Box className={classes.pricingBox}>
+          <Box className={classes.pricingPairs}>
+            <Box className={classes.priceGroup}>
+              <span className={classes.priceLabel}>Chat</span>
+              <span className={classes.priceValueRow}>
+                <span className={classes.priceAmount}>{chatAmount}</span>
+                {hasChatPrice ? (
+                  <span className={classes.priceUnit}>/min</span>
+                ) : null}
+              </span>
             </Box>
 
-            <Badge
-              size="md"
-              radius="md"
-              variant="default"
-              className={classes.ratingPill}
-              leftSection={
-                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-              }
-            >
-              {ratingValue}
-            </Badge>
-          </Group>
+            <span className={classes.pricingDivider} aria-hidden="true" />
 
-          <Title order={5} className={classes.expertName} lineClamp={1}>
-            {displayName}
-          </Title>
+            <Box className={classes.priceGroup}>
+              <span className={classes.priceLabel}>Call</span>
+              <span className={classes.priceValueRow}>
+                <span className={classes.priceAmount}>{callAmount}</span>
+                {hasCallPrice ? (
+                  <span className={classes.priceUnit}>/min</span>
+                ) : null}
+              </span>
+            </Box>
+          </Box>
 
-          <Group gap={6} wrap="wrap">
-            {specializationsList.slice(0, 2).map((spec) => (
-              <Badge key={spec} size="sm" variant="light" color="gray" radius="sm">
-                {spec}
-              </Badge>
-            ))}
-          </Group>
-
-          <Group
-            justify="space-between"
-            wrap="nowrap"
-            gap="xs"
-            className={classes.metaRow}
-          >
-            <Group gap={5} wrap="nowrap" style={{ flexShrink: 0 }}>
-              <Award className="w-3.5 h-3.5 text-[#58665F]" />
-              <Text fz="xs" fw={600} c="jet.7">
-                {expert.experience_in_years || 5}+ yrs
-              </Text>
-            </Group>
-            <Group gap={5} wrap="nowrap" miw={0}>
-              <Globe className="w-3.5 h-3.5 text-[#7D8983] shrink-0" />
-              <Text fz="xs" c="jet.4" truncate="end">
-                {languagesDisplay}
-              </Text>
-            </Group>
-          </Group>
-        </Stack>
-      </Link>
-
-      <Box className={classes.footer}>
-        <Group justify="space-between" align="center" mb="xs">
-          <Stack gap={0}>
-            <Text className={classes.startsAtLabel}>
-              Consultation Starts At
-            </Text>
-            <Group gap={2} align="baseline">
-              <Text className={classes.startsAtPrice}>₹{chatPrice}</Text>
-              <Text fz="xs" c="jet.4" fw={500}>
-                /min
-              </Text>
-            </Group>
-          </Stack>
-
-          <Link
-            href={`/consultants/${expertId}`}
-            className={classes.viewProfileLink}
-          >
-            View Profile →
+          <Link href={`/consultants/${expert.id}`} className={classes.profileLink}>
+            <span>View Profile</span>
+            <ArrowRight size={13} />
           </Link>
-        </Group>
-
-        <ExpertCardActions
-          chatPrice={chatPrice}
-          callPrice={callPrice}
-          onConsult={handleConsult}
-        />
+        </Box>
       </Box>
+
+      {/* D. Actions: Chat (outline) & Call (filled garnet) */}
+      <ExpertCardActions onConsult={handleConsult} />
     </Card>
   );
 }

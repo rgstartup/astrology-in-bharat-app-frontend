@@ -1,35 +1,150 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { useState } from "react";
 import {
-  Wallet,
+  Button,
+  Group,
+  Menu,
+  Stack,
+  Text,
+  ThemeIcon,
+  UnstyledButton,
+} from "@mantine/core";
+import {
   ArrowRight,
-  PlusCircle,
   History,
   LogIn,
+  PlusCircle,
+  Wallet,
 } from "@repo/design/lucide";
-import { useAuth } from "@/store/authStore";
-import { formatCompactNumber } from "@repo/ui";
 import { PATHS } from "@repo/routes";
+import { formatCompactNumber } from "@repo/ui";
+import { useRouter } from "@/i18n/navigation";
+import { useAuth } from "@/store/authStore";
 import { withCallbackUrl } from "@/utils/getPathnameOrDefault";
-import { useClickOutside } from "@/hooks/use-click-outside";
-import { useScrollClose } from "@/hooks/use-scroll-close";
-import { Button, Box } from "@mantine/core";
 import styles from "./balance-indicator.module.css";
 
+function AuthenticatedWalletContent({
+  currentBalance,
+  onNavigate,
+}: {
+  currentBalance: number | undefined;
+  onNavigate: (path: string) => void;
+}) {
+  return (
+    <>
+      <Group justify="space-between" className={styles.banner}>
+        <Stack gap={2}>
+          <Text size="xs" fw={600} tt="uppercase" lts={0.5} c="var(--app-text-secondary)">
+            Available Balance
+          </Text>
+          <Text size="lg" fw={700} c="var(--app-text)">
+            ₹{currentBalance?.toLocaleString() ?? 0}
+          </Text>
+        </Stack>
+        <ThemeIcon size={32} radius="xl" color="carrot" variant="light">
+          <Wallet size={16} />
+        </ThemeIcon>
+      </Group>
+
+      <Stack gap="xs" className={styles.actions}>
+        <Button
+          type="button"
+          variant="filled"
+          color="garnet"
+          size="xs"
+          fullWidth
+          onClick={() => onNavigate(`${PATHS.PROFILE}?tab=wallet`)}
+          leftSection={<PlusCircle size={14} />}
+        >
+          Recharge Wallet
+        </Button>
+
+        <Button
+          type="button"
+          variant="subtle"
+          color="jet"
+          size="xs"
+          fullWidth
+          justify="space-between"
+          onClick={() => onNavigate(`${PATHS.PROFILE}?tab=wallet`)}
+          leftSection={<History size={14} />}
+          rightSection={<ArrowRight size={14} />}
+        >
+          Transaction History
+        </Button>
+      </Stack>
+    </>
+  );
+}
+
+function GuestWalletContent({
+  onNavigate,
+}: {
+  onNavigate: (path: string) => void;
+}) {
+  return (
+    <Stack align="center" gap="xs" className={styles.unauth}>
+      <ThemeIcon size={36} radius="xl" color="carrot" variant="light">
+        <Wallet size={18} />
+      </ThemeIcon>
+      <Text size="sm" fw={600} c="var(--app-text)">
+        Wallet Balance: ₹0
+      </Text>
+      <Text size="xs" c="var(--app-text-secondary)">
+        Sign in to recharge and manage your balance
+      </Text>
+      <Button
+        type="button"
+        variant="filled"
+        color="garnet"
+        size="xs"
+        fullWidth
+        mt={4}
+        onClick={() =>
+          onNavigate(
+            withCallbackUrl(PATHS.LOGIN, `${PATHS.PROFILE}?tab=wallet`),
+          )
+        }
+        leftSection={<LogIn size={14} />}
+      >
+        Sign In to Recharge
+      </Button>
+    </Stack>
+  );
+}
+
+function WalletDropdownContent({
+  isAuthenticated,
+  currentBalance,
+  onNavigate,
+}: {
+  isAuthenticated: boolean;
+  currentBalance: number | undefined;
+  onNavigate: (path: string) => void;
+}) {
+  if (!isAuthenticated) {
+    return <GuestWalletContent onNavigate={onNavigate} />;
+  }
+
+  return (
+    <AuthenticatedWalletContent
+      currentBalance={currentBalance}
+      onNavigate={onNavigate}
+    />
+  );
+}
+
+/**
+ * Header wallet balance pill and Mantine Menu dropdown.
+ */
 const BalanceIndicator = () => {
   const { balance: currentBalance, isAuthenticated } = useAuth();
   const router = useRouter();
-  const pathname = usePathname();
-
-  const [showWalletDropDown, setShowWalletDropDown] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  const closeDropdown = () => setShowWalletDropDown(false);
+  const [opened, setOpened] = useState(false);
 
   const handleNavigate = (path: string) => {
-    closeDropdown();
+    setOpened(false);
     router.push(path);
   };
 
@@ -38,98 +153,38 @@ const BalanceIndicator = () => {
     : "0";
 
   return (
-    <div className={styles.wrapper} ref={dropdownRef}>
-      {/* Trigger Button */}
-      <button
-        type="button"
-        className={styles.trigger}
-        onClick={() => setShowWalletDropDown((prev) => !prev)}
-        aria-label="User Wallet Balance"
-        aria-expanded={showWalletDropDown}
-      >
-        <Box component="div" className={styles.walletIcon}>
-          <Wallet className="size-3" />
-        </Box>
-        <span className={styles.balanceText}>₹{displayBalance}</span>
-      </button>
+    <Menu
+      opened={opened}
+      onChange={setOpened}
+      position="bottom-end"
+      width={260}
+      radius="lg"
+      shadow="md"
+      offset={10}
+      withinPortal
+    >
+      <Menu.Target>
+        <UnstyledButton
+          className={styles.trigger}
+          aria-label="User Wallet Balance"
+        >
+          <ThemeIcon size={22} radius="xl" color="carrot" variant="light">
+            <Wallet size={12} />
+          </ThemeIcon>
+          <Text component="span" size="xs" fw={600} c="var(--app-text)">
+            ₹{displayBalance}
+          </Text>
+        </UnstyledButton>
+      </Menu.Target>
 
-      {/* Wallet Popup (Compact) */}
-      {showWalletDropDown && (
-        <Box component="div" className={styles.popup}>
-          {isAuthenticated ? (
-            <>
-              {/* Header Balance Banner */}
-              <Box component="div" className={styles.banner}>
-                <Box component="div" className={styles.bannerLeft}>
-                  <span className={styles.bannerLabel}>Available Balance</span>
-                  <span className={styles.bannerValue}>
-                    ₹{currentBalance?.toLocaleString() ?? 0}
-                  </span>
-                </Box>
-                <Box component="div" className={styles.bannerWallet}>
-                  <Wallet className="size-3.5" />
-                </Box>
-              </Box>
-
-              {/* Quick Actions */}
-              <Box component="div" className={styles.actions}>
-                <Button
-                  component="button"
-                  type="button"
-                  variant="filled"
-                  color="orange"
-                  size="xs"
-                  className={styles.rechargeBtn}
-                  onClick={() => handleNavigate(`${PATHS.PROFILE}?tab=wallet`)}
-                  leftSection={<PlusCircle className="size-3.5" />}
-                >
-                  Recharge Wallet
-                </Button>
-
-                <Button
-                  component="button"
-                  type="button"
-                  variant="subtle"
-                  size="xs"
-                  className={styles.historyBtn}
-                  onClick={() => handleNavigate(`${PATHS.PROFILE}?tab=wallet`)}
-                  leftSection={<History className="size-3" />}
-                  rightSection={<ArrowRight className="size-3" />}
-                >
-                  Transaction History
-                </Button>
-              </Box>
-            </>
-          ) : (
-            <Box component="div" className={styles.unauth}>
-              <Box component="div" className={styles.unauthIcon}>
-                <Wallet className="size-4" />
-              </Box>
-              <p className={styles.unauthBalance}>Wallet Balance: ₹0</p>
-              <p className={styles.unauthHint}>
-                Sign in to recharge and manage your balance
-              </p>
-              <Button
-                component="button"
-                type="button"
-                variant="filled"
-                color="orange"
-                size="xs"
-                className={styles.signInBtn}
-                onClick={() =>
-                  handleNavigate(
-                    withCallbackUrl(PATHS.LOGIN, `${PATHS.PROFILE}?tab=wallet`),
-                  )
-                }
-                leftSection={<LogIn className="size-3" />}
-              >
-                Sign In to Recharge
-              </Button>
-            </Box>
-          )}
-        </Box>
-      )}
-    </div>
+      <Menu.Dropdown p={0} style={{ overflow: "hidden" }}>
+        <WalletDropdownContent
+          isAuthenticated={isAuthenticated}
+          currentBalance={currentBalance}
+          onNavigate={handleNavigate}
+        />
+      </Menu.Dropdown>
+    </Menu>
   );
 };
 

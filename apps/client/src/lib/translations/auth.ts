@@ -60,7 +60,11 @@ export const authTranslations = {
       resendOtp: "Resend OTP",
       resendIn: "Resend code in",
       changeEmail: "Wrong email? Edit details",
+      otpSentTitle: "Verification Code Sent",
       otpSent: "OTP has been sent to your email.",
+      didntReceive: "Didn't receive the code?",
+      resendingOtp: "Resending...",
+      verified: "Verified!",
       errors: {
         allFields: "All fields marked * are required.",
         firstNameRequired: "First name is required.",
@@ -189,7 +193,11 @@ export const authTranslations = {
       resendOtp: "ओटीपी पुनः भेजें",
       resendIn: "कोड पुनः भेजें",
       changeEmail: "गलत ईमेल? विवरण संपादित करें",
+      otpSentTitle: "सत्यापन कोड भेजा गया",
       otpSent: "आपके ईमेल पर ओटीपी भेज दिया गया है।",
+      didntReceive: "कोड नहीं मिला?",
+      resendingOtp: "पुनः भेजा जा रहा है...",
+      verified: "सत्यापित!",
       errors: {
         allFields: "* मार्क वाले सभी फ़ील्ड आवश्यक हैं।",
         firstNameRequired: "पहला नाम आवश्यक है।",

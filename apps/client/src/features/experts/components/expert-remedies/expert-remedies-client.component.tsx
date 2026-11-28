@@ -317,7 +317,7 @@ export const ExpertRemediesClient: React.FC<ExpertRemediesClientProps> = ({
         className={cn(
           "sticky z-20 w-full bg-white/95 backdrop-blur-md border-y border-slate-200/80 shadow-2xs py-2.5 mb-8 transition-[top] duration-300 ease-in-out",
           isHeaderVisible
-            ? "top-[var(--header-height,96px)]"
+            ? "top-[var(--app-shell-header-height,68px)]"
             : "top-0"
         )}
       >

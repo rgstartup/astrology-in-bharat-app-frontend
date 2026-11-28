@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import {
   Badge,
   Button,
@@ -20,6 +19,9 @@ const PRICE_PRESETS = [
   { label: "Any", max: 1000 },
 ];
 
+/**
+ * Max price slider and preset buttons using `maroonTheme` `garnet` tokens.
+ */
 export function PriceRangeFilter() {
   const { filters, setPriceRange } = useExploreExpertsContext();
 
@@ -29,7 +31,7 @@ export function PriceRangeFilter() {
         <Title order={6} className={classes.sectionTitle}>
           Max Price
         </Title>
-        <Badge variant="light" color="gray" size="sm" radius="sm">
+        <Badge variant="light" color="garnet" size="sm" radius="xl">
           ₹{filters.maxPrice}/min
         </Badge>
       </Group>
@@ -41,7 +43,7 @@ export function PriceRangeFilter() {
         value={filters.maxPrice}
         onChange={setPriceRange}
         size="xs"
-        color="dark"
+        color="garnet"
         my="xs"
       />
 
@@ -55,12 +57,15 @@ export function PriceRangeFilter() {
         <SimpleGrid cols={2} spacing="xs">
           {PRICE_PRESETS.map((preset) => {
             const active = filters.maxPrice === preset.max;
+            const variant = active ? "filled" : "default";
+            const color = active ? "garnet" : "gray";
+
             return (
               <Button
                 key={preset.label}
                 size="xs"
-                variant={active ? "filled" : "default"}
-                color={active ? "dark" : "gray"}
+                variant={variant}
+                color={color}
                 radius="md"
                 onClick={() => setPriceRange(preset.max)}
                 className={classes.pricePresetBtn}

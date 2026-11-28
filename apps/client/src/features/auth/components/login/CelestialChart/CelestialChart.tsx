@@ -14,8 +14,8 @@ const CHART_MAX = 419;
 const polar = (radius: number, degrees: number) => {
   const angle = ((degrees - 90) * Math.PI) / 180;
   return {
-    x: CENTER + radius * Math.cos(angle),
-    y: CENTER + radius * Math.sin(angle),
+    x: Math.round((CENTER + radius * Math.cos(angle)) * 100) / 100,
+    y: Math.round((CENTER + radius * Math.sin(angle)) * 100) / 100,
   };
 };
 

@@ -1,20 +1,31 @@
+"use client";
+
+import { Box, Group, Skeleton, Stack } from "@mantine/core";
+
+/**
+ * Loading skeleton for the header notification dropdown list.
+ */
 const NotificationSkeleton = ({ show }: { show: boolean }) => {
   if (!show) return null;
 
   return (
-    <div className="divide-y divide-gray-100">
+    <Stack gap={0}>
       {[1, 2, 3].map((i) => (
-        <div key={i} className="px-4 py-4 animate-pulse">
-          <div className="flex justify-between mb-2">
-            <div className="h-4 bg-gray-200 rounded w-1/2"></div>
-            <div className="h-2 bg-gray-100 rounded w-4"></div>
-          </div>
-          <div className="h-3 bg-gray-100 rounded w-full mb-1"></div>
-          <div className="h-3 bg-gray-100 rounded w-3/4"></div>
-          <div className="h-2 bg-orange-50 rounded w-1/4 mt-3"></div>
-        </div>
+        <Box
+          key={i}
+          p="md"
+          style={{ borderBottom: "1px solid var(--app-border)" }}
+        >
+          <Group justify="space-between" mb="xs">
+            <Skeleton height={14} width="50%" radius="sm" />
+            <Skeleton height={8} width={16} radius="xl" />
+          </Group>
+          <Skeleton height={11} width="100%" radius="sm" mb={6} />
+          <Skeleton height={11} width="75%" radius="sm" />
+          <Skeleton height={9} width="28%" radius="sm" mt="sm" />
+        </Box>
       ))}
-    </div>
+    </Stack>
   );
 };
 

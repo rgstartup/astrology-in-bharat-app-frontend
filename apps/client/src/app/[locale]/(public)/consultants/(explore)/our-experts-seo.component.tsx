@@ -1,11 +1,10 @@
 "use client";
 
-import React from "react";
 import {
   Accordion,
+  Box,
   Container,
   Group,
-  Paper,
   SimpleGrid,
   Stack,
   Text,
@@ -43,7 +42,7 @@ const FAQ_ITEMS = [
     value: "choose-astrologer",
     question: "How do I choose the best astrologer for my problem?",
     answer:
-      "Use the sidebar filters on this page to narrow by Specializations (such as Vedic Astrology, Kundli Reading, or Tarot Card Reading), Languages (Hindi, English, Tamil, etc.), and Customer Rating to find the right match.",
+      "Use the filters on this page to narrow by Specializations (such as Vedic Astrology, Kundli Reading, or Tarot Card Reading), Languages (Hindi, English, Tamil, etc.), and Customer Rating to find the right match.",
   },
   {
     value: "chat-vs-call",
@@ -53,12 +52,15 @@ const FAQ_ITEMS = [
   },
 ];
 
+/**
+ * Borderless editorial trust, expertise, and FAQ section below the consultant grid.
+ */
 export default function OurExpertsSeoContent() {
   return (
     <section className={classes.seoSection}>
       <Container size={1320} px={{ base: "md", md: "xl" }}>
         <Stack gap="xl">
-          <Stack gap="sm">
+          <Stack gap="xs">
             <Title order={2} className={classes.sectionTitle}>
               Connect with India&apos;s Most Trusted Astrologers
             </Title>
@@ -70,85 +72,91 @@ export default function OurExpertsSeoContent() {
             </Text>
           </Stack>
 
-          <SimpleGrid cols={{ base: 1, md: 2 }} spacing="md">
-            <Paper withBorder radius="md" p="lg" className={classes.trustCard}>
-              <Group gap="sm" align="flex-start" wrap="nowrap">
-                <ThemeIcon size="lg" radius="md" color="dark" variant="light">
-                  <ShieldCheck className="size-4" />
-                </ThemeIcon>
-                <Stack gap={4}>
-                  <Title order={4} size="h5">
-                    Our Rigorous 3-Step Verification Process
-                  </Title>
-                  <Text size="sm" c="dimmed" lh={1.6}>
-                    Every expert on this page passes academic credential checks,
-                    live predictive accuracy interviews, and an empathy-focused
-                    counseling evaluation.
-                  </Text>
-                </Stack>
-              </Group>
-            </Paper>
+          <SimpleGrid
+            cols={{ base: 1, md: 2 }}
+            spacing="xl"
+            className={classes.trustGrid}
+          >
+            <Group
+              gap="md"
+              align="flex-start"
+              wrap="nowrap"
+              className={classes.trustItem}
+            >
+              <ThemeIcon size="lg" radius="md" color="garnet" variant="light">
+                <ShieldCheck size={18} />
+              </ThemeIcon>
+              <Stack gap={4}>
+                <Title order={3} className={classes.trustTitle}>
+                  Rigorous 3-Step Verification
+                </Title>
+                <Text className={classes.trustCopy}>
+                  Every expert on this page passes academic credential checks,
+                  live predictive accuracy interviews, and an empathy-focused
+                  counseling evaluation.
+                </Text>
+              </Stack>
+            </Group>
 
-            <Paper withBorder radius="md" p="lg" className={classes.trustCard}>
-              <Group gap="sm" align="flex-start" wrap="nowrap">
-                <ThemeIcon size="lg" radius="md" color="dark" variant="light">
-                  <Star className="size-4" />
-                </ThemeIcon>
-                <Stack gap={4}>
-                  <Title order={4} size="h5">
-                    Real Reviews &amp; Transparent Ratings
-                  </Title>
-                  <Text size="sm" c="dimmed" lh={1.6}>
-                    Ratings and reviews on each profile come from verified users
-                    who completed paid consultations. Filter by Customer Rating,
-                    Experience, or Max Price to match your budget.
-                  </Text>
-                </Stack>
-              </Group>
-            </Paper>
+            <Group
+              gap="md"
+              align="flex-start"
+              wrap="nowrap"
+              className={classes.trustItem}
+            >
+              <ThemeIcon size="lg" radius="md" color="carrot" variant="light">
+                <Star size={18} />
+              </ThemeIcon>
+              <Stack gap={4}>
+                <Title order={3} className={classes.trustTitle}>
+                  Real Reviews &amp; Transparent Ratings
+                </Title>
+                <Text className={classes.trustCopy}>
+                  Ratings come directly from verified consultation sessions so
+                  you can compare experience, languages, and pricing before
+                  starting a chat or call.
+                </Text>
+              </Stack>
+            </Group>
           </SimpleGrid>
 
-          <Stack gap="md">
-            <Title order={3} className={classes.sectionTitle}>
-              Explore Diverse Areas of Expertise
+          <Stack gap="md" className={classes.subSection}>
+            <Title order={3} className={classes.subSectionTitle}>
+              Explore Specialties
             </Title>
-            <SimpleGrid cols={{ base: 1, md: 2 }} spacing="md">
+            <SimpleGrid cols={{ base: 1, md: 2 }} spacing="lg">
               {EXPERTISE_AREAS.map((area) => (
-                <Paper
-                  key={area.title}
-                  withBorder
-                  radius="md"
-                  p="lg"
-                  className={classes.expertiseCard}
-                >
-                  <Title order={4} className={classes.expertiseTitle} mb={6}>
-                    {area.title}
-                  </Title>
-                  <Text className={classes.expertiseBody}>
-                    {area.description}
-                  </Text>
-                </Paper>
+                <Box key={area.title} className={classes.expertiseItem}>
+                  <Stack gap={6}>
+                    <Title order={4} className={classes.expertiseTitle}>
+                      {area.title}
+                    </Title>
+                    <Text className={classes.expertiseCopy}>
+                      {area.description}
+                    </Text>
+                  </Stack>
+                </Box>
               ))}
             </SimpleGrid>
           </Stack>
 
-          <Stack gap="md">
-            <Title order={3} className={classes.sectionTitle}>
+          <Stack gap="md" className={classes.subSection}>
+            <Title order={3} className={classes.subSectionTitle}>
               Frequently Asked Questions
             </Title>
-            <Accordion variant="separated" radius="md">
+            <Accordion
+              variant="default"
+              classNames={{
+                root: classes.faqAccordion,
+                item: classes.faqItem,
+                control: classes.faqControl,
+                panel: classes.faqPanel,
+              }}
+            >
               {FAQ_ITEMS.map((item) => (
                 <Accordion.Item key={item.value} value={item.value}>
-                  <Accordion.Control>
-                    <Text fw={600} size="sm">
-                      {item.question}
-                    </Text>
-                  </Accordion.Control>
-                  <Accordion.Panel>
-                    <Text size="sm" c="dimmed" lh={1.6}>
-                      {item.answer}
-                    </Text>
-                  </Accordion.Panel>
+                  <Accordion.Control>{item.question}</Accordion.Control>
+                  <Accordion.Panel>{item.answer}</Accordion.Panel>
                 </Accordion.Item>
               ))}
             </Accordion>

@@ -1,71 +1,67 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect } from "react";
 import { AppShell } from "@mantine/core";
+import { useDisclosure, useHeadroom, useWindowScroll } from "@mantine/hooks";
 import ProfileImagePreviewModal from "./profile-image-preview.modal";
 import BottomHeader from "./bottom";
-import TopHeader from "./top";
-import { useHeaderScroll } from "@/hooks/use-header-scroll";
+import AskExpertCTA from "./bottom/ask-expert.cta";
+import { MobileNavbar } from "./bottom/navigation/mobile/mobile-navbar.root";
+import { usePathname } from "@/i18n/navigation";
 import { cn } from "@repo/design/lib/utils";
 import styles from "./shell.module.css";
 
-const Header: React.FC<{ show: boolean }> = ({ show }) => {
-  const headerRef = useRef<HTMLDivElement>(null);
-  const { isVisible, isScrolled } = useHeaderScroll();
+interface HeaderProps {
+  /** Whether to render the global header and mobile navbar shell. */
+  show: boolean;
+  /** Page content and footer rendered inside AppShell.Main. */
+  children?: React.ReactNode;
+}
+
+/**
+ * Global application shell wrapping single-row AppShell.Header, collapsible mobile
+ * AppShell.Navbar, AppShell.Main page content, and floating AskExpertCTA.
+ * @param props.show Controls header/navbar visibility; when false, renders children directly.
+ * @param props.children Page content rendered inside AppShell.Main.
+ */
+const Header: React.FC<HeaderProps> = ({ show, children }) => {
+  const pathname = usePathname();
+  const pinned = useHeadroom({ fixedAt: 120 });
+  const [{ y }] = useWindowScroll();
+  const [opened, { toggle, close }] = useDisclosure(false);
+  const isScrolled = y > 10;
 
   useEffect(() => {
-    if (!show) {
-      document.documentElement.style.setProperty("--header-height", "0px");
-      return;
-    }
+    close();
+  }, [pathname, close]);
 
-    const updateHeaderHeight = () => {
-      if (headerRef.current) {
-        const height = headerRef.current.offsetHeight;
-        document.documentElement.style.setProperty(
-          "--header-height",
-          `${height}px`,
-        );
-      }
-    };
-
-    updateHeaderHeight();
-
-    const resizeObserver = new ResizeObserver(() => {
-      updateHeaderHeight();
-    });
-
-    if (headerRef.current) {
-      resizeObserver.observe(headerRef.current);
-    }
-
-    window.addEventListener("resize", updateHeaderHeight);
-    return () => {
-      resizeObserver.disconnect();
-      window.removeEventListener("resize", updateHeaderHeight);
-    };
-  }, [show]);
-
-  if (!show) return null;
+  if (!show) {
+    return <>{children}</>;
+  }
 
   return (
-    <AppShell>
+    <AppShell
+      header={{ height: { base: 64, lg: 68 }, collapsed: !pinned }}
+      navbar={{
+        width: 300,
+        breakpoint: "lg",
+        collapsed: { mobile: !opened, desktop: true },
+      }}
+      padding={0}
+    >
       <AppShell.Header
-        ref={headerRef as React.RefObject<HTMLDivElement>}
-        className={cn(
-          styles.header,
-          "transition-transform duration-300 ease-in-out",
-          isVisible ? "translate-y-0" : "-translate-y-full",
-          isScrolled && "shadow-md",
-        )}
+        withBorder={false}
+        className={cn(styles.header, isScrolled && styles.scrolled)}
       >
-        <TopHeader />
-        <BottomHeader />
+        <BottomHeader isMobileMenuOpen={opened} onToggleMobileMenu={toggle} />
       </AppShell.Header>
-      <AppShell.Main>
-        {/* <SubHeaderSlider /> */}
-        <ProfileImagePreviewModal />
-      </AppShell.Main>
+
+      <MobileNavbar onClose={close} />
+
+      <AppShell.Main className={styles.main}>{children}</AppShell.Main>
+
+      <AskExpertCTA />
+      <ProfileImagePreviewModal />
     </AppShell>
   );
 };

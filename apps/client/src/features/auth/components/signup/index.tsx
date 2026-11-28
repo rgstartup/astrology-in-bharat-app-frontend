@@ -12,7 +12,7 @@ import { notify } from "@/lib/notify";
 import { registerAction } from "@/features/auth/api";
 import { withCallbackUrl } from "@/utils/getPathnameOrDefault";
 import { GoogleLoginButton } from "@/features/auth/components/GoogleLoginButton.component";
-import { OtpVerification } from "@/features/auth/components/OtpVerification.component";
+import { OtpVerification } from "@/features/auth/components/OtpVerification";
 import styles from "../auth-form.module.css";
 
 interface SignUpFormInputs {

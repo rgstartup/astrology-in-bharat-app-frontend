@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
-import { Button, Group, Stack, Text } from "@mantine/core";
+import { Button, Group, Stack, Title } from "@mantine/core";
 import { useExploreExpertsContext } from "../../context/ExploreExpertsContext";
+import classes from "./SidebarFilters.module.css";
 
 const EXPERIENCE_OPTIONS = [
   { val: 0, label: "All Years" },
@@ -11,31 +11,32 @@ const EXPERIENCE_OPTIONS = [
   { val: 15, label: "15+ Years" },
 ];
 
+/**
+ * Experience filter chips using unified `garnet` active states.
+ */
 export function ExperienceFilter() {
   const { filters, setMinExperience } = useExploreExpertsContext();
 
   return (
-    <Stack className="space-y-2">
-      <Text size="xs" className="font-bold uppercase tracking-wider text-gray-500">
+    <Stack gap="xs">
+      <Title order={6} className={classes.sectionTitle}>
         Experience
-      </Text>
+      </Title>
 
       <Group wrap="wrap" gap="xs">
         {EXPERIENCE_OPTIONS.map(({ val, label }) => {
           const active = filters.minExperience === val;
+          const variant = active ? "filled" : "default";
+          const color = active ? "garnet" : "gray";
+
           return (
             <Button
               key={val}
               size="xs"
-              variant={active ? "filled" : "outline"}
-              color={active ? "saffron" : "gray"}
+              variant={variant}
+              color={color}
               radius="md"
               onClick={() => setMinExperience(val)}
-              className={
-                active
-                  ? "bg-saffron text-white border-saffron shadow-sm font-extrabold text-xs py-1.5 px-2"
-                  : "bg-gray-50 border-gray-200 text-gray-700 hover:border-saffron/30 hover:bg-saffron/5 text-xs py-1.5 px-2 font-bold"
-              }
             >
               {label}
             </Button>

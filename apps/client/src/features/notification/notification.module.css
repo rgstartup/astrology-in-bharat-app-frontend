@@ -1,0 +1,62 @@
+.trigger {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  color: var(--app-text);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.trigger:hover {
+  background-color: var(--app-surface-secondary);
+  border-color: var(--app-primary);
+}
+
+.dropdownHeader {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--app-border);
+  background-color: var(--app-surface-secondary);
+}
+
+.dropdownFooter {
+  padding: 0.625rem 1rem;
+  border-top: 1px solid var(--app-border);
+  background-color: var(--app-surface-secondary);
+  text-align: center;
+}
+
+.item {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--app-border);
+  text-align: left;
+  transition: background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.item:hover {
+  background-color: var(--app-surface-secondary);
+}
+
+.itemRead {
+  opacity: 0.75;
+}
+
+.itemUnread {
+  background-color: var(--mantine-color-garnet-0);
+}
+
+.itemUnread:hover {
+  background-color: var(--mantine-color-garnet-1);
+}
+
+.unreadDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--app-primary);
+  flex-shrink: 0;
+  margin-top: 6px;
+}

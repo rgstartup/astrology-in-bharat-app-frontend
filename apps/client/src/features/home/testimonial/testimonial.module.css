@@ -1,0 +1,68 @@
+.section {
+  background-color: var(--app-background);
+  padding-block: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 4rem;
+  }
+}
+
+.wrapperPaper {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+}
+
+.heading {
+  position: relative;
+  padding-bottom: 0.9375rem;
+  margin-bottom: 2.1875rem;
+  color: var(--app-text);
+}
+
+.heading::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--app-border);
+}
+
+.headingAccent {
+  position: relative;
+}
+
+.headingAccent::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -15px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--app-primary);
+  z-index: 1;
+}
+
+.card {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--mantine-radius-lg);
+  height: 100%;
+  margin-inline: 4px;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.card:hover {
+  border-color: var(--app-primary);
+  background-color: var(--app-surface-secondary);
+  transform: translateY(-4px);
+}

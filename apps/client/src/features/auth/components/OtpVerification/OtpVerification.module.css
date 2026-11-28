@@ -1,0 +1,329 @@
+/* OTP Verification Form — matches auth-form.module.css design language */
+
+.root {
+  width: 100%;
+}
+
+.successBar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--app-surface);
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.successBar[data-success="true"] {
+  background-color: rgba(38, 115, 77, 0.05);
+  border-color: rgba(38, 115, 77, 0.2);
+}
+
+.successIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--mantine-radius-sm);
+  background-color: rgba(38, 115, 77, 0.1);
+  color: var(--app-success);
+  border: 1px solid rgba(38, 115, 77, 0.2);
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.successIcon[data-success="true"] {
+  background-color: rgba(38, 115, 77, 0.15);
+  border-color: rgba(38, 115, 77, 0.3);
+}
+
+.successText {
+  flex: 1;
+  min-width: 0;
+}
+
+.successTitle {
+  margin: 0 0 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--app-text);
+  line-height: 1.4;
+}
+
+.successEmail {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--app-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.editLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--app-text-secondary);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.editLink:hover,
+.editLink:focus-visible {
+  color: var(--app-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* OTP Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.otpField {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 96px;
+}
+
+.label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--app-text);
+}
+
+.otpInputWrapper {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.otpInput {
+  width: 48px !important;
+  height: 48px !important;
+  padding: 0 !important;
+  text-align: center;
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--app-border) !important;
+  border-radius: var(--mantine-radius-sm) !important;
+  background-color: var(--app-surface) !important;
+  color: var(--app-text) !important;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease,
+    transform 100ms ease;
+}
+
+.otpInput:hover:not(:disabled) {
+  border-color: #c3ccc6;
+}
+
+.otpInput:focus,
+.otpInput[data-focus="true"] {
+  border-color: var(--app-primary) !important;
+  box-shadow: 0 0 0 3px rgba(110, 5, 5, 0.1) !important;
+  outline: none;
+  transform: scale(1.02);
+  z-index: 1;
+}
+
+.otpInput[data-state="filled"]:not(:focus):not([data-focus="true"]) {
+  border-color: var(--app-primary) !important;
+  background-color: rgba(110, 5, 5, 0.04) !important;
+  color: var(--app-primary) !important;
+}
+
+.otpInput[data-state="success"]:not(:focus):not([data-focus="true"]) {
+  border-color: var(--app-success) !important;
+  background-color: rgba(38, 115, 77, 0.08) !important;
+  color: var(--app-success) !important;
+}
+
+.otpInput[data-state="error"]:not(:focus):not([data-focus="true"]) {
+  border-color: var(--app-error) !important;
+  background-color: rgba(180, 35, 24, 0.06) !important;
+  color: var(--app-error) !important;
+}
+
+.otpInput::placeholder {
+  color: var(--app-text-muted);
+  font-weight: 400;
+}
+
+.otpInputError {
+  border-color: var(--app-error) !important;
+}
+
+.otpInputError:focus,
+.otpInputError[data-focus="true"] {
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.1) !important;
+}
+
+.errorText {
+  display: flex;
+  align-items: center;
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: var(--app-error);
+  line-height: 1.4;
+}
+
+.submit {
+  height: 48px;
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.submit:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+/* Resend Section */
+.resend {
+  text-align: center;
+}
+
+.resendCountdown {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--app-text-secondary);
+}
+
+.countdownValue {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-weight: 700;
+  color: var(--app-primary);
+}
+
+.resendLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--app-text-secondary);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.resendLink:hover:not(:disabled),
+.resendLink:focus-visible:not(:disabled) {
+  color: var(--app-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.resendLink:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.resendSpinner {
+  color: var(--app-primary);
+}
+
+.resendAction {
+  color: var(--app-primary);
+  font-weight: 600;
+}
+
+.resendAction:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Support Link */
+.support {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--app-border);
+  text-align: center;
+}
+
+.support p {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--app-text-secondary);
+}
+
+.supportLink {
+  font-weight: 600;
+  color: var(--app-primary);
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: color 150ms ease;
+}
+
+.supportLink:hover {
+  color: var(--app-primary-hover);
+  text-decoration: underline;
+}
+
+/* Mobile adjustments */
+@media (max-width: 767px) {
+  .otpInput {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 1.25rem !important;
+  }
+
+  .otpInputWrapper {
+    gap: 6px;
+  }
+
+  .successBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .editLink {
+    align-self: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .otpInput,
+  .successBar,
+  .successIcon,
+  .successText,
+  .editLink,
+  .submit,
+  .resendLink,
+  .resendAction,
+  .supportLink {
+    transition-duration: 0.01ms !important;
+  }
+
+  .resendSpinner {
+    animation-duration: 2.4s;
+  }
+}

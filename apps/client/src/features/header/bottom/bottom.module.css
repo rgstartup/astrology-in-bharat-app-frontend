@@ -1,18 +1,18 @@
 .root {
   background: #ffffff;
   position: relative;
-  border-bottom: 1px solid #ff6b004d;
-  box-shadow: 0 8px 11px rgba(0, 0, 0, 0.08);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--mantine-color-gray-2);
 }
 
 .container {
   max-width: 1320px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
-  padding-top: 0.375rem;
-  padding-bottom: 0.375rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
   width: 100%;
 }
 
@@ -20,8 +20,6 @@
   .container {
     padding-left: 1rem;
     padding-right: 1rem;
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
   }
 }
 
@@ -40,10 +38,14 @@
 }
 
 .wrapper {
-  gap: 0;
+  gap: 0.75rem;
 }
 
 .logoSide {
   flex: 1;
   min-width: 0;
+}
+
+.actionsSide {
+  flex-shrink: 0;
 }

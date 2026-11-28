@@ -1,26 +1,29 @@
 "use client";
 
-import React, { useEffect } from "react";
-import { X, SlidersHorizontal, RotateCcw } from "@repo/design/lucide";
 import {
-  Badge,
   Box,
   Button,
   Drawer,
   Group,
+  Indicator,
   Stack,
   Text,
   Title,
 } from "@mantine/core";
+import { RotateCcw, SlidersHorizontal, X } from "@repo/design/lucide";
 import { useExploreExpertsContext } from "../context/ExploreExpertsContext";
 import { ExploreSidebarFilters } from "./sidebar-filters";
+import classes from "./sidebar-filters/SidebarFilters.module.css";
 
 export interface ExploreMobileFiltersDrawerProps {
   isOpen: boolean;
   onClose: () => void;
-  [key: string]: any;
 }
 
+/**
+ * Mobile filter drawer for `/consultants` using `maroonTheme` tokens
+ * and a sticky bottom action bar.
+ */
 export function ExploreMobileFiltersDrawer({
   isOpen,
   onClose,
@@ -28,18 +31,7 @@ export function ExploreMobileFiltersDrawer({
   const { activeFiltersCount, totalCount, resetFilters } =
     useExploreExpertsContext();
 
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen]);
-
-  if (!isOpen) return null;
+  const countLabel = totalCount === 1 ? "astrologer" : "astrologers";
 
   return (
     <Drawer
@@ -47,69 +39,84 @@ export function ExploreMobileFiltersDrawer({
       onClose={onClose}
       position="right"
       size="400px"
-      withCloseButton
-      padding="xl"
-      className="rounded-lg border-2 border-[#d3cec6] shadow-none"
+      radius={0}
+      withCloseButton={false}
+      padding="lg"
+      styles={{
+        content: {
+          display: "flex",
+          flexDirection: "column",
+        },
+        body: {
+          display: "flex",
+          flexDirection: "column",
+          flex: 1,
+          minHeight: 0,
+        },
+      }}
     >
-      <Box className="border-b border-[#ebe7e1] pb-4">
-        <Group>
-          <Group gap="xs">
-            <Box
-              className="w-8 h-8 rounded-lg bg-saffron/10 flex items-center justify-center text-saffron"
+      <Box className={classes.drawerHeader}>
+        <Group justify="space-between" align="center" wrap="nowrap">
+          <Group gap="xs" wrap="nowrap">
+            <Indicator
+              inline
+              label={activeFiltersCount}
+              showZero={false}
+              maxValue={9}
+              color="garnet"
+              size={18}
+              offset={2}
             >
-              <SlidersHorizontal className="size-4" />
-            </Box>
+              <Box className={classes.filterIconBadge}>
+                <SlidersHorizontal className="w-4 h-4" />
+              </Box>
+            </Indicator>
             <Stack gap={0}>
-              <Title
-                order={5}
-                className="text-md font-black font-family-inter line-height-1.3 text-black"
-              >
+              <Title order={5} fz="md" fw={700} c="jet.7">
                 Filters
               </Title>
-              <Text size="xs" className="text-dimmed font-medium">
-                {totalCount} {totalCount === 1 ? "astrologer" : "astrologers"} found
+              <Text fz="xs" c="jet.4" fw={500}>
+                {totalCount} {countLabel} found
               </Text>
             </Stack>
           </Group>
 
           <Group gap="xs">
-            {activeFiltersCount > 0 && (
-              <Button
-                size="xs"
-                variant="outline"
-                color="saffron"
-                onClick={resetFilters}
-                leftSection={<RotateCcw className="size-3" />}
-              >
-                Reset ({activeFiltersCount})
-              </Button>
-            )}
             <Button
               size="xs"
-              variant="outline"
-              color="gray"
-              onClick={onClose}
-              rightSection={<X className="size-4" />}
+              variant="light"
+              color="garnet"
+              radius="xl"
+              disabled={activeFiltersCount === 0}
+              onClick={resetFilters}
+              leftSection={<RotateCcw className="w-3 h-3" />}
             >
-              Close
+              Reset
+            </Button>
+            <Button
+              size="xs"
+              variant="default"
+              radius="xl"
+              onClick={onClose}
+              aria-label="Close filters"
+            >
+              <X className="w-4 h-4" />
             </Button>
           </Group>
         </Group>
       </Box>
 
-      <Box className="flex-1 overflow-y-auto">
-        <ExploreSidebarFilters
-          className="border-0 shadow-none sticky-none rounded-none p-0"
-        />
+      <Box flex={1} py="md" style={{ overflowY: "auto" }}>
+        <ExploreSidebarFilters />
       </Box>
 
-      <Box className="border-t border-[#ebe7e1] pt-4">
+      <Box className={classes.drawerFooter}>
         <Button
           fullWidth
           size="md"
-          color="saffron"
+          color="garnet"
+          radius="xl"
           onClick={onClose}
-          className="font-bold text-sm"
         >
           Show Results ({totalCount})
         </Button>

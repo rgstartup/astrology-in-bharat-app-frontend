@@ -1,3 +1,4 @@
+import { Container } from "@mantine/core";
 import GuidanceCTA from "@/components/features/home/GuidanceCTA";
 import { getTranslations } from "next-intl/server";
 
@@ -5,7 +6,7 @@ const CTA = async () => {
   const t = await getTranslations("Home.cta");
   return (
     <section className="py-12 md:py-16 bg-white">
-      <div className="max-w-[1320px] mx-auto px-4 md:px-8 lg:px-16">
+      <Container px={{ base: "md", md: "xl", lg: 64 }}>
         <GuidanceCTA
           subtitle=""
           title={t("title")}
@@ -14,7 +15,7 @@ const CTA = async () => {
           buttonLink="/our-experts"
           buttonIcon="fa-solid fa-comments"
         />
-      </div>
+      </Container>
     </section>
   );
 };

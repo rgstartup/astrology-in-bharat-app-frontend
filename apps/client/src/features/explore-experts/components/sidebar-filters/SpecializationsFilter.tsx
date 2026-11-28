@@ -1,32 +1,24 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
-import { Search } from "@repo/design/lucide";
+import { useMemo, useState } from "react";
 import {
+  Badge,
   Checkbox,
+  EmptyState,
   Group,
   Stack,
   Text,
   TextInput,
   Title,
 } from "@mantine/core";
+import { cx } from "@repo/design/cn";
+import { Search } from "@repo/design/lucide";
 import { useExploreExpertsContext } from "../../context/ExploreExpertsContext";
+import classes from "./SidebarFilters.module.css";
 
-const DEFAULT_SPECIALIZATIONS = [
-  "Vedic Astrology",
-  "Tarot Reading",
-  "Kundli / Horoscope",
-  "Numerology",
-  "Vastu Shastra",
-  "Palmistry",
-  "Nadi Astrology",
-  "Lal Kitab",
-  "Prashna Kundli",
-  "KP Astrology",
-  "Face Reading",
-  "Gemology",
-];
-
+/**
+ * Searchable specialization checkbox list populated from backend specializations.
+ */
 export function SpecializationsFilter() {
   const {
     filters,
@@ -38,85 +30,98 @@ export function SpecializationsFilter() {
   const [showAllSpecs, setShowAllSpecs] = useState(false);
 
   const allSpecializations = useMemo(() => {
-    if (specializationsList && specializationsList.length > 0) {
-      const titles = specializationsList.map((s) => s.title);
-      return Array.from(new Set([...titles, ...DEFAULT_SPECIALIZATIONS]));
-    }
-    return DEFAULT_SPECIALIZATIONS;
+    return Array.from(
+      new Set(
+        specializationsList
+          .map((s) => s.title)
+          .filter((title): title is string => Boolean(title)),
+      ),
+    );
   }, [specializationsList]);
 
   const filteredSpecs = allSpecializations.filter((s) =>
-    s.toLowerCase().includes(specSearch.toLowerCase())
+    s.toLowerCase().includes(specSearch.toLowerCase()),
   );
 
-  const displayedSpecs = specSearch
-    ? filteredSpecs
-    : showAllSpecs
-      ? filteredSpecs
-      : filteredSpecs.slice(0, 6);
+  const displayedSpecs = useMemo(() => {
+    if (specSearch || showAllSpecs) {
+      return filteredSpecs;
+    }
+    return filteredSpecs.slice(0, 6);
+  }, [filteredSpecs, showAllSpecs, specSearch]);
 
   const hasMore = !specSearch && filteredSpecs.length > 6;
+  const toggleLabel = showAllSpecs
+    ? "Show less"
+    : `+${filteredSpecs.length - 6} more`;
 
   return (
-    <Stack className="space-y-2">
-      <Group justify="apart">
-        <Title order={6} className="text-xs font-bold uppercase tracking-wider text-gray-500">
+    <Stack gap="xs">
+      <Group justify="space-between" align="center">
+        <Title order={6} className={classes.sectionTitle}>
           Specializations
         </Title>
-        {filters.selectedSpecializations.length > 0 && (
-          <Text size="xs" className="text-saffron font-bold">
+        {filters.selectedSpecializations.length > 0 ? (
+          <Badge size="xs" variant="light" color="garnet" radius="xl">
             {filters.selectedSpecializations.length} selected
-          </Text>
-        )}
+          </Badge>
+        ) : null}
       </Group>
 
-      <Stack className="space-y-2">
+      <Stack gap="xs">
         <TextInput
-          leftSection={<Search size={14} className="text-gray-400" />}
+          leftSection={<Search className="w-3.5 h-3.5 text-[#7D8983]" />}
           placeholder="Search skill (e.g. Tarot)"
           value={specSearch}
-          onChange={(e) => setSpecSearch(e.target.value)}
+          onChange={(e) => setSpecSearch(e.currentTarget.value)}
           size="xs"
           radius="md"
-          className="text-xs bg-gray-50 border border-gray-200 focus:border-saffron"
         />
 
-        <Stack className="max-h-[240px] overflow-y-auto pr-1 space-y-2">
-          {displayedSpecs.map((spec) => {
-            const isChecked = filters.selectedSpecializations.includes(spec);
-            return (
-              <Checkbox
-                key={spec}
-                checked={isChecked}
-                onChange={() => toggleSpecialization(spec)}
-                size="sm"
-                radius="md"
-                label={
-                  <Group justify="apart">
-                    <Text size="xs" className="text-gray-700">
+        {displayedSpecs.length === 0 ? (
+          <EmptyState
+            size="xs"
+            py="xs"
+            description="No specializations available."
+          />
+        ) : (
+          <Stack gap="xs" mah={240} pr={4} style={{ overflowY: "auto" }}>
+            {displayedSpecs.map((spec) => {
+              const isChecked = filters.selectedSpecializations.includes(spec);
+              const fontWeight = isChecked ? 600 : 500;
+
+              return (
+                <Checkbox
+                  key={spec}
+                  checked={isChecked}
+                  onChange={() => toggleSpecialization(spec)}
+                  size="xs"
+                  color="garnet"
+                  radius="sm"
+                  label={
+                    <Text fz="xs" fw={fontWeight}>
                       {spec}
                     </Text>
-                  </Group>
-                }
-                className={
-                  isChecked
-                    ? "bg-orange/10 border-orange/40 text-orange font-bold"
-                    : "bg-white border-gray-100 hover:border-gray-200 text-gray-700 hover:bg-gray-50"
-                }
-              />
-            );
-          })}
-        </Stack>
+                  }
+                  className={cx(
+                    classes.ratingRow,
+                    isChecked && classes.ratingRowActive,
+                  )}
+                />
+              );
+            })}
+          </Stack>
+        )}
 
-        {hasMore && (
+        {hasMore ? (
           <button
             type="button"
             onClick={() => setShowAllSpecs(!showAllSpecs)}
-            className="w-full text-center py-1.5 text-xs font-bold text-saffron hover:text-[#d35400] transition-colors cursor-pointer mt-1"
+            className={classes.showMoreBtn}
           >
-            {showAllSpecs ? "▲ Show less" : `▼ +${filteredSpecs.length - 6} more`}
+            {toggleLabel}
           </button>
-        )}
+        ) : null}
       </Stack>
     </Stack>
   );

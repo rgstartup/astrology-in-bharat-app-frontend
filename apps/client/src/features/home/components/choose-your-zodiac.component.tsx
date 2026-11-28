@@ -1,6 +1,8 @@
 import React from "react";
+import { SimpleGrid, Text, Title } from "@mantine/core";
 import { ZodiacSignsData } from "@/components/features/services/homePagaData";
 import { Link } from "@/i18n/navigation";
+import styles from "./choose-your-zodiac.module.css";
 import {
   TbZodiacAries,
   TbZodiacTaurus,
@@ -86,85 +88,60 @@ const ChooseYourZodiac: React.FC<ChooseYourZodiacProps> = async ({
   const authT = await getTranslations("Auth");
 
   return (
-    <section
-      className={`pt-6 md:pt-10 pb-10 md:pb-16 relative ${isDark ? "bg-fixed bg-cover bg-center text-white" : "bg-[#FAF8F5] text-[#2D1B15]"}`}
-      style={
-        isDark
-          ? {
-              backgroundImage: "url('/images/cosmic/media__1782217293850.jpg')",
-            }
-          : {}
-      }
-    >
-      {isDark && (
-        <div className="absolute inset-0 bg-[#3B1C0A]/85 backdrop-blur-[2px] z-0"></div>
-      )}
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12 lg:px-20 relative z-10">
-        <div
-          className="mb-12"
-          style={
-            isDark
-              ? ({ "--heading-border-color": "rgba(255,255,255,0.2)" } as any)
-              : {}
-          }
-        >
+    <section className={styles.section}>
+      <div className={styles.container}>
+        <div className="mb-12">
           <h2 className="section-heading-premium">
             <span>{t("chooseYourZodiacSign")}</span>
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 lg:gap-5">
+        <SimpleGrid cols={{ base: 2, md: 4, lg: 6 }} spacing={{ base: "md", lg: "lg" }}>
           {ZodiacSignsData.map((sign) => {
             const isSelected =
               selectedSignId === sign.id ||
               (selectedSignIds && selectedSignIds.includes(sign.id as number));
             const hiData = ZODIAC_HI_MAP[sign.title];
             const displayTitle = hiData ? hiData.title : authT("signIn.title");
-            const displayDate = hiData ? hiData.title : sign.date;
+            const displayDate = hiData ? hiData.date : sign.date;
+
+            const cardClass = isSelected
+              ? `${styles.card} ${styles.cardSelected}`
+              : styles.card;
 
             const cardContent = (
-              <div
-                className={`flex flex-col items-center justify-center pt-6 pb-5 px-2 rounded-xl transition-all duration-300 cursor-pointer ${
-                  isSelected
-                    ? "bg-[#F26500] border-2 border-[#F26500] shadow-lg scale-[1.02]"
-                    : "border-2 border-[#F26500] bg-white hover:bg-slate-50 hover:-translate-y-1 hover:shadow-md"
-                }`}
-              >
-                <div
-                  className={`w-16 h-16 mb-4 relative flex items-center justify-center rounded-full border transition-colors ${isSelected ? "border-white" : "border-[#F26500]"}`}
-                >
-                  <div
-                    className={`absolute top-1 right-2 w-1 h-1 rounded-full z-10 ${isSelected ? "bg-white" : "bg-[#F26500]"}`}
-                  ></div>
-                  <div
-                    className={`absolute bottom-1 left-2 w-1 h-1 rounded-full z-10 ${isSelected ? "bg-white" : "bg-[#F26500]"}`}
-                  ></div>
-                  <div
-                    className={`absolute top-4 left-0 w-[2px] h-[2px] rounded-full z-10 ${isSelected ? "bg-white" : "bg-[#F26500]"}`}
-                  ></div>
-
-                  <ZodiacIcon
-                    title={sign.title}
-                    className={`w-10 h-10 transition-colors ${isSelected ? "text-white" : "text-[#F26500]"}`}
-                  />
+              <div className={cardClass}>
+                <div className={styles.iconRing}>
+                  <div className={`${styles.dot} ${styles.dotTopRight}`} />
+                  <div className={`${styles.dot} ${styles.dotBottomLeft}`} />
+                  <div className={`${styles.dot} ${styles.dotMidLeft}`} />
+                  <ZodiacIcon title={sign.title} className="w-10 h-10" />
                 </div>
-                <div className="text-center space-y-0.5">
-                  <h3
-                    className={`text-[14px] font-bold transition-colors ${isSelected ? "text-white" : "text-black"}`}
+                <div className="text-center">
+                  <Title
+                    order={3}
+                    fz={14}
+                    fw={700}
+                    c={isSelected ? "#FFFFFF" : "var(--app-text)"}
                   >
                     {displayTitle}
-                  </h3>
-                  <p
-                    className={`text-[12px] transition-colors ${isSelected ? "text-white/90" : "text-black"}`}
+                  </Title>
+                  <Text
+                    fz={12}
+                    c={isSelected ? "rgba(255,255,255,0.9)" : "var(--app-text-secondary)"}
                   >
                     ({sign.title})
-                  </p>
+                  </Text>
                 </div>
-                <p
-                  className={`text-[10px] font-medium mt-2 text-center transition-colors ${isSelected ? "text-white/80" : "text-black"}`}
+                <Text
+                  fz={10}
+                  fw={500}
+                  mt="xs"
+                  ta="center"
+                  c={isSelected ? "rgba(255,255,255,0.85)" : "var(--app-text-secondary)"}
                 >
                   {displayDate}
-                </p>
+                </Text>
               </div>
             );
 
@@ -180,13 +157,13 @@ const ChooseYourZodiac: React.FC<ChooseYourZodiacProps> = async ({
               <Link
                 href={`/astrology/horoscope/${sign.title.toLowerCase()}`}
                 key={sign.id}
-                className="block no-underline"
+                className={styles.signLink}
               >
                 {cardContent}
               </Link>
             );
           })}
-        </div>
+        </SimpleGrid>
       </div>
     </section>
   );

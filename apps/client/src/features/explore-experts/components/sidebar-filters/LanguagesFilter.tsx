@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
-import { Button, Group, Stack, Text, Title } from "@mantine/core";
+import { Badge, Button, Group, Stack, Title } from "@mantine/core";
 import { useExploreExpertsContext } from "../../context/ExploreExpertsContext";
+import classes from "./SidebarFilters.module.css";
 
 const POPULAR_LANGUAGES = [
   "Hindi",
@@ -16,38 +16,39 @@ const POPULAR_LANGUAGES = [
   "Punjabi",
 ];
 
+/**
+ * Language filter chips using unified `garnet` active states.
+ */
 export function LanguagesFilter() {
   const { filters, toggleLanguage } = useExploreExpertsContext();
 
   return (
-    <Stack className="space-y-2">
-      <Group justify="apart">
-        <Title order={6} className="text-xs font-bold uppercase tracking-wider text-gray-500">
+    <Stack gap="xs">
+      <Group justify="space-between" align="center">
+        <Title order={6} className={classes.sectionTitle}>
           Languages
         </Title>
-        {filters.languages.length > 0 && (
-          <Text size="xs" className="font-bold text-saffron">
+        {filters.languages.length > 0 ? (
+          <Badge size="xs" variant="light" color="garnet" radius="xl">
             {filters.languages.length} chosen
-          </Text>
-        )}
+          </Badge>
+        ) : null}
       </Group>
 
       <Group wrap="wrap" gap="xs">
         {POPULAR_LANGUAGES.map((lang) => {
           const isSelected = filters.languages.includes(lang);
+          const variant = isSelected ? "filled" : "default";
+          const color = isSelected ? "garnet" : "gray";
+
           return (
             <Button
               key={lang}
               size="xs"
-              variant={isSelected ? "filled" : "outline"}
-              color={isSelected ? "saffron" : "gray"}
+              variant={variant}
+              color={color}
               radius="md"
               onClick={() => toggleLanguage(lang)}
-              className={
-                isSelected
-                  ? "bg-saffron text-white border-saffron shadow-xs font-bold text-xs px-2.5 py-1"
-                  : "bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100 text-xs px-2.5 py-1 font-semibold"
-              }
             >
               {lang}
             </Button>

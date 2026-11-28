@@ -17,7 +17,7 @@ import {
 } from "@repo/design/shadcn";
 import GoogleLoginButton from "../GoogleLoginButton.component";
 import { AuthHeader } from "../AuthHeader";
-import { OtpVerification } from "../OtpVerification.component";
+import { OtpVerification } from "@/features/auth/components/OtpVerification";
 import { useWindowScroll } from "@mantine/hooks";
 import { useTranslations } from "next-intl";
 import { PATHS } from "@repo/routes";

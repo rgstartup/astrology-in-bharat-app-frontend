@@ -1,5 +1,4 @@
-import { Badge, Box } from "@mantine/core";
-import { Sparkles } from "@repo/design/lucide";
+import { cx } from "@repo/design/cn";
 import classes from "./expert-card.module.css";
 
 interface PresenceBadgeProps {
@@ -8,59 +7,31 @@ interface PresenceBadgeProps {
 }
 
 /**
- * Displays live expert availability status using Mantine Badge tokens.
+ * Calm inline presence indicator for online, busy, and offline consultant states.
  */
 export function PresenceBadge({ isOnline, isBusy }: PresenceBadgeProps) {
-  if (isBusy) {
-    return (
-      <Badge
-        size="sm"
-        color="carrot"
-        c="jet.9"
-        variant="filled"
-        leftSection={<Box className={classes.presenceDot} />}
-      >
-        In Consultation
-      </Badge>
-    );
-  }
-
   if (isOnline) {
     return (
-      <Badge
-        size="sm"
-        color="teal.7"
-        variant="filled"
-        leftSection={<Box className={classes.presenceDot} />}
-      >
-        Online Now
-      </Badge>
+      <span className={cx(classes.presenceRow, classes.presenceOnline)}>
+        <span className={cx(classes.presenceDot, classes.dotOnline)} />
+        <span>Online</span>
+      </span>
+    );
+  }
+
+  if (isBusy) {
+    return (
+      <span className={cx(classes.presenceRow, classes.presenceBusy)}>
+        <span className={cx(classes.presenceDot, classes.dotBusy)} />
+        <span>Busy</span>
+      </span>
     );
   }
 
   return (
-    <Badge size="sm" color="gray" variant="light">
-      Offline
-    </Badge>
-  );
-}
-
-/**
- * Displays a Top Rated badge for experts with rating >= 4.8.
- */
-export function TopRatedBadge({ rating }: { rating?: number | null }) {
-  if (!rating || rating < 4.8) {
-    return null;
-  }
-
-  return (
-    <Badge
-      size="sm"
-      color="jet.7"
-      variant="filled"
-      leftSection={<Sparkles className="w-3 h-3" />}
-    >
-      Top Rated
-    </Badge>
+    <span className={cx(classes.presenceRow, classes.presenceOffline)}>
+      <span className={cx(classes.presenceDot, classes.dotOffline)} />
+      <span>Offline</span>
+    </span>
   );
 }
