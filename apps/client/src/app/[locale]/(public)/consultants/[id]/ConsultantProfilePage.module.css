@@ -2,10 +2,29 @@
   min-height: 100vh;
   background-color: var(--app-surface-secondary);
   color: var(--app-text);
+  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1200px) {
+  .pageRoot {
+    padding-bottom: 0;
+  }
+}
+
+.heroBand {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    var(--mantine-color-garnet-9, #260101) 0%,
+    var(--app-primary, #6e0505) 100%
+  );
+  color: #ffffff;
+  padding-block: 2.25rem 2.5rem;
 }
 
 .contentContainer {
-  padding-top: 1.75rem;
+  padding-top: 2rem;
   padding-bottom: 3.5rem;
 }
 

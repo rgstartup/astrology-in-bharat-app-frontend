@@ -15,6 +15,7 @@ export {
   Ban,
   Bell,
   BellOff,
+  BellRing,
   Binary,
   BookOpen,
   Briefcase,

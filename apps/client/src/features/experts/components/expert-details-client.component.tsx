@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect } from "react";
-import { Box, Container, LoadingOverlay, Stack } from "@mantine/core";
+import { Box, Container, LoadingOverlay } from "@mantine/core";
 import type { IExpert } from "@repo/lib";
 import pageClasses from "@/app/[locale]/(public)/consultants/[id]/ConsultantProfilePage.module.css";
 import { useConsultantBreadcrumbStore } from "@/store/consultantBreadcrumbStore";
 import { useExpertDetails } from "../hooks/use-expert-details";
-import { ExpertBookingRail } from "./expert-booking-rail.component";
+import {
+  ExpertBookingRail,
+  MobileConsultationBar,
+} from "./expert-booking-rail.component";
 import ExpertContentSection from "./expert-content-section.component";
 import { ExpertIdentityHeader } from "./expert-identity-header.component";
 import ExpertMediaModals from "./expert-media-modals.component";
@@ -18,7 +21,7 @@ interface ExpertWithUserRef {
 }
 
 /**
- * Client orchestrator for `/consultants/[id]` with an 8/4 editorial profile and sticky booking rail.
+ * Client orchestrator for `/consultants/[id]` with full-bleed garnet hero, 8/4 body, and mobile sticky CTA.
  */
 export default function ExpertDetailsClient({ expert }: { expert: IExpert }) {
   const setConsultantName = useConsultantBreadcrumbStore(
@@ -71,41 +74,30 @@ export default function ExpertDetailsClient({ expert }: { expert: IExpert }) {
         overlayProps={{ radius: "sm", blur: 2 }}
       />
 
+      <ExpertIdentityHeader
+        expert={expert}
+        isAvailable={isAvailable}
+        isBusy={isBusy}
+        totalReviews={totalReviews}
+        onVideoClick={(url) => setSelectedVideo(url)}
+      />
+
       <Container
         size={1320}
         px={{ base: "md", md: "xl" }}
         className={pageClasses.contentContainer}
       >
         <Box className={pageClasses.profileGrid}>
-          <Stack gap="lg">
-            <ExpertIdentityHeader
-              expert={expert}
-              isAvailable={isAvailable}
-              isBusy={isBusy}
-              onVideoClick={(url) => setSelectedVideo(url)}
-            />
-
-            <Box hiddenFrom="lg">
-              <ExpertBookingRail
-                expert={expert}
-                isAvailable={isAvailable}
-                isBusy={isBusy}
-                onChatClick={handleChatClick}
-                onCallClick={handleCallClick}
-              />
-            </Box>
-
-            <ExpertContentSection
-              expert={expert}
-              activeTab={activeTab}
-              setActiveTab={setActiveTab}
-              reviews={reviews}
-              loadingReviews={loadingReviews}
-              totalReviews={totalReviews}
-              onImageClick={(url) => setSelectedImage(url)}
-              onVideoClick={(url) => setSelectedVideo(url)}
-            />
-          </Stack>
+          <ExpertContentSection
+            expert={expert}
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+            reviews={reviews}
+            loadingReviews={loadingReviews}
+            totalReviews={totalReviews}
+            onImageClick={(url) => setSelectedImage(url)}
+            onVideoClick={(url) => setSelectedVideo(url)}
+          />
 
           <Box visibleFrom="lg">
             <ExpertBookingRail
@@ -118,6 +110,12 @@ export default function ExpertDetailsClient({ expert }: { expert: IExpert }) {
           </Box>
         </Box>
       </Container>
+
+      <MobileConsultationBar
+        expert={expert}
+        onChatClick={handleChatClick}
+        onCallClick={handleCallClick}
+      />
 
       <ExpertMediaModals
         expertName={expertName}

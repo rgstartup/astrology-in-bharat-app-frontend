@@ -1,6 +1,7 @@
 "use client";
 
 import { Box, Button, Paper, Stack, Text, Title } from "@mantine/core";
+import { cx } from "@repo/design/cn";
 import { MessageSquare, Phone, ShieldCheck } from "@repo/design/lucide";
 import type { IExpert } from "@repo/lib";
 import classes from "./ExpertProfile.module.css";
@@ -46,16 +47,43 @@ function resolveChannelPrices(expert: ExpertPricingLike) {
   };
 }
 
-function getStatusNote(isAvailable: boolean, isBusy: boolean): string {
-  if (isAvailable) return "Available now for live consultation";
-  if (isBusy) return "Currently in session";
-  return "Currently offline";
+function RailStatus({
+  isAvailable,
+  isBusy,
+}: {
+  isAvailable: boolean;
+  isBusy: boolean;
+}) {
+  if (isAvailable) {
+    return (
+      <span className={cx(classes.railStatusRow, classes.railStatusOnline)}>
+        <span className={cx(classes.railStatusDot, classes.railDotOnline)} />
+        <span>Available now for live consultation</span>
+      </span>
+    );
+  }
+
+  if (isBusy) {
+    return (
+      <span className={cx(classes.railStatusRow, classes.railStatusBusy)}>
+        <span className={cx(classes.railStatusDot, classes.railDotBusy)} />
+        <span>Currently in session</span>
+      </span>
+    );
+  }
+
+  return (
+    <span className={cx(classes.railStatusRow, classes.railStatusOffline)}>
+      <span className={cx(classes.railStatusDot, classes.railDotOffline)} />
+      <span>Currently offline</span>
+    </span>
+  );
 }
 
 function PriceDisplay({ amount }: { amount: number | null }) {
   if (amount == null) {
     return (
-      <Text size="sm" c="dimmed" fw={500}>
+      <Text size="sm" c="dimmed" fw={600}>
         Unavailable
       </Text>
     );
@@ -70,7 +98,7 @@ function PriceDisplay({ amount }: { amount: number | null }) {
 }
 
 /**
- * Sticky desktop / inline mobile consultation booking rail for Chat and Audio Call.
+ * High-contrast sticky desktop consultation booking rail for Chat and Audio Call.
  */
 export function ExpertBookingRail({
   expert,
@@ -82,20 +110,17 @@ export function ExpertBookingRail({
   const { chatPrice, callPrice } = resolveChannelPrices(
     expert as unknown as ExpertPricingLike,
   );
-  const statusNote = getStatusNote(isAvailable, isBusy);
 
   return (
     <Paper className={classes.bookingRail}>
-      <Stack gap="md">
-        <Stack gap={2}>
-          <Title order={2} size="h5">
-            Start a Consultation
-          </Title>
-          <Text size="xs" c="dimmed">
-            {statusNote}
-          </Text>
-        </Stack>
+      <Box className={classes.railHeader}>
+        <Title order={2} size="h5" c="white">
+          Start a Consultation
+        </Title>
+        <RailStatus isAvailable={isAvailable} isBusy={isBusy} />
+      </Box>
 
+      <Stack gap="md" className={classes.railBody}>
         <Stack gap="sm">
           <Box className={classes.channelBox}>
             <Stack gap={2}>
@@ -108,6 +133,7 @@ export function ExpertBookingRail({
               variant="outline"
               color="garnet"
               size="sm"
+              disabled={chatPrice == null}
               leftSection={<MessageSquare size={15} />}
               onClick={onChatClick}
             >
@@ -126,6 +152,7 @@ export function ExpertBookingRail({
               variant="filled"
               color="garnet"
               size="sm"
+              disabled={callPrice == null}
               leftSection={<Phone size={15} />}
               onClick={onCallClick}
             >
@@ -135,10 +162,68 @@ export function ExpertBookingRail({
         </Stack>
 
         <Box className={classes.trustFooter}>
-          <ShieldCheck size={15} color="var(--app-primary)" />
+          <ShieldCheck size={15} color="var(--app-success, #26734d)" />
           <span>Private session · Transparent per-minute billing</span>
         </Box>
       </Stack>
     </Paper>
+  );
+}
+
+/**
+ * Persistent sticky bottom consultation bar for mobile viewports (`< lg`).
+ */
+export function MobileConsultationBar({
+  expert,
+  onChatClick,
+  onCallClick,
+}: Pick<ExpertBookingRailProps, "expert" | "onChatClick" | "onCallClick">) {
+  const { chatPrice, callPrice } = resolveChannelPrices(
+    expert as unknown as ExpertPricingLike,
+  );
+
+  return (
+    <Box
+      hiddenFrom="lg"
+      className={classes.mobileStickyBar}
+      role="region"
+      aria-label="Quick consultation actions"
+    >
+      <Box className={classes.mobileStickyInner}>
+        <Button
+          variant="outline"
+          color="garnet"
+          radius="md"
+          disabled={chatPrice == null}
+          leftSection={<MessageSquare size={16} />}
+          onClick={onChatClick}
+          className={classes.mobileCtaButton}
+        >
+          <span className={classes.mobileCtaContent}>
+            <span>Chat</span>
+            <span className={classes.mobileCtaRate}>
+              {chatPrice != null ? `₹${chatPrice}/min` : "Unavailable"}
+            </span>
+          </span>
+        </Button>
+
+        <Button
+          variant="filled"
+          color="garnet"
+          radius="md"
+          disabled={callPrice == null}
+          leftSection={<Phone size={16} />}
+          onClick={onCallClick}
+          className={classes.mobileCtaButton}
+        >
+          <span className={classes.mobileCtaContent}>
+            <span>Call</span>
+            <span className={classes.mobileCtaRate}>
+              {callPrice != null ? `₹${callPrice}/min` : "Unavailable"}
+            </span>
+          </span>
+        </Button>
+      </Box>
+    </Box>
   );
 }
