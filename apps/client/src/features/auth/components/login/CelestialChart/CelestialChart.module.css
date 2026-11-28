@@ -1,0 +1,28 @@
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.glow {
+  transform-origin: 280px 280px;
+  animation: breathe 11s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow {
+    animation: none;
+  }
+}

@@ -20,8 +20,9 @@ export {
   type OtpVerificationProps,
 } from "./components/OtpVerification.component";
 
-export { default as SignInForm, default as LoginForm } from "./components/signin";
+export { default as SignInForm } from "./components/signin";
 export { default as SignUpForm, default as RegisterForm } from "./components/signup";
+export { LoginForm } from "./components/login";
 
 export { default as TopExpertsSection } from "./components/TopExpertsSection";
 export { ShowcaseCard } from "./components/ShowcaseCard";

@@ -1,0 +1,89 @@
+.panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px clamp(32px, 5vw, 88px);
+  background-color: var(--app-primary);
+  background-image: radial-gradient(
+    120% 85% at 50% 6%,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0) 62%
+  );
+  overflow: hidden;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+}
+
+.chart {
+  width: 100%;
+  max-width: 440px;
+  margin-bottom: clamp(32px, 5vh, 56px);
+}
+
+.copy {
+  width: 100%;
+}
+
+.headline {
+  margin: 0 0 18px;
+  font-size: clamp(1.625rem, 2.3vw, 2.375rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  white-space: pre-line;
+  text-wrap: balance;
+}
+
+.description {
+  margin: 0 auto;
+  max-width: 40ch;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Tablet: a compact horizontal band under the form. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .panel {
+    padding: 52px 40px;
+  }
+
+  .inner {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(32px, 5vw, 56px);
+    max-width: 720px;
+    text-align: left;
+  }
+
+  .chart {
+    flex: 0 0 200px;
+    width: 200px;
+    margin-bottom: 0;
+  }
+
+  .headline {
+    font-size: 1.625rem;
+    margin-bottom: 12px;
+  }
+
+  .description {
+    margin: 0;
+    max-width: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .panel {
+    display: none;
+  }
+}

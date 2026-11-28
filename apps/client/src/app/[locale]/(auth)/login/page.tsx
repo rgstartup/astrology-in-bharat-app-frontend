@@ -1,47 +1,36 @@
-import { Metadata } from "next";
-import { SignInForm } from "@/features/auth";
+"use client";
+
 import { Suspense } from "react";
-import ShowcaseCard from "./ShowcaseCard";
+import { useTranslations } from "next-intl";
+import { LoginForm, BrandPanel } from "@/features/auth/components/login";
 import BackButton from "@/components/common/BackButton";
+import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Login - Astrology Bharat",
-  description:
-    "Login to your account and unlock personalized astrology insights.",
-};
+export default function LoginPage() {
+  const t = useTranslations("Auth");
 
-export default async function LoginPage() {
   return (
-    <section className="relative flex-1 flex items-start lg:items-center justify-center pt-6 pb-8 sm:pt-8 sm:pb-10 lg:py-8 w-full min-h-[calc(100vh-140px)]">
-      <div className="w-full max-w-[1140px] mx-auto px-4 md:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-16 items-start">
-          {/* Left Section: Back Button + Form */}
-          <div className="w-full flex justify-center lg:justify-start">
-            <div className="w-full max-w-[460px] sm:max-w-[480px]">
-              <div className="mb-7 sm:mb-8">
-                <BackButton />
+    <div className={styles.page}>
+      <section className={styles.auth}>
+        <div className={styles.authInner}>
+          <div className={styles.topRow}>
+            <span className={styles.wordmark}>{t("signIn.brandName")}</span>
+            <BackButton className={styles.back} />
+          </div>
+
+          <Suspense
+            fallback={
+              <div className={styles.loading}>
+                <span className={styles.spinner} />
               </div>
-
-              <Suspense
-                fallback={
-                  <div className="flex items-center justify-center p-12">
-                    <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-orange" />
-                  </div>
-                }
-              >
-                <SignInForm />
-              </Suspense>
-            </div>
-          </div>
-
-          {/* Right Section: The showcase card */}
-          <div className="hidden lg:flex w-full justify-end">
-            <div className="w-full max-w-[500px] bg-white rounded-3xl p-7 sm:p-8 border border-stone-200/90 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] overflow-hidden">
-              <ShowcaseCard />
-            </div>
-          </div>
+            }
+          >
+            <LoginForm />
+          </Suspense>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <BrandPanel className={styles.brand} />
+    </div>
   );
 }
