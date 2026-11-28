@@ -1,0 +1,244 @@
+.section {
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+  background: linear-gradient(
+    180deg,
+    var(--mantine-color-garnet-9) 0%,
+    #1b0101 100%
+  );
+  color: var(--mantine-color-white);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-top: 4rem;
+    padding-bottom: 5rem;
+  }
+}
+
+.headerRoot {
+  width: 100%;
+  margin-bottom: 1.75rem;
+}
+
+.topBar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .topBar {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.headerTitle {
+  color: var(--mantine-color-white);
+  --heading-border-color: rgba(255, 255, 255, 0.22);
+}
+
+.controlsBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .controlsBar {
+    width: auto;
+  }
+}
+
+.searchInputWrap {
+  flex: 1;
+  min-width: 220px;
+}
+
+@media (min-width: 768px) {
+  .searchInputWrap {
+    width: 280px;
+    flex: none;
+  }
+}
+
+.pillsBar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pillsScroll {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-block: 0.25rem;
+  flex: 1;
+}
+
+.pillsScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.pillArrow {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--mantine-color-white);
+  flex-shrink: 0;
+}
+
+.pillArrow:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: var(--mantine-color-white);
+}
+
+.pillButton {
+  flex-shrink: 0;
+  height: 1.875rem;
+  padding: 0 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--mantine-color-white);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.pillButton:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.38);
+  color: var(--mantine-color-white);
+}
+
+.pillButtonActive {
+  flex-shrink: 0;
+  height: 1.875rem;
+  padding: 0 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: var(--mantine-color-carrot-6);
+  border: 1px solid var(--mantine-color-carrot-6);
+  color: var(--mantine-color-jet-9);
+}
+
+.pillButtonActive:hover {
+  background-color: var(--mantine-color-carrot-5);
+  border-color: var(--mantine-color-carrot-5);
+  color: var(--mantine-color-jet-9);
+}
+
+.sliderShell {
+  position: relative;
+  margin-top: 1.25rem;
+}
+
+.sliderTrack {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-block: 0.5rem;
+}
+
+.sliderTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.sliderSlide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .sliderSlide {
+    flex: 0 0 calc((100% - 1rem) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sliderSlide {
+    flex: 0 0 calc((100% - 2rem) / 3);
+  }
+}
+
+@media (min-width: 1280px) {
+  .sliderSlide {
+    flex: 0 0 calc((100% - 3rem) / 4);
+  }
+}
+
+.navPrev,
+.navNext {
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  background-color: var(--app-surface);
+  color: var(--app-text);
+  border: 1px solid var(--app-border);
+  box-shadow: 0 8px 20px rgba(10, 0, 0, 0.28);
+}
+
+.navPrev:hover,
+.navNext:hover {
+  background-color: var(--app-surface-secondary);
+}
+
+@media (min-width: 768px) {
+  .navPrev,
+  .navNext {
+    display: flex;
+  }
+}
+
+.navPrev {
+  left: -18px;
+}
+
+.navNext {
+  right: -18px;
+}
+
+.skeletonCard {
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--mantine-radius-lg);
+}
+
+.skeletonCard :global(.mantine-Skeleton-root)::before {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.skeletonCard :global(.mantine-Skeleton-root)::after {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.ctaWrap {
+  margin-top: 2.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+.ctaLink {
+  text-decoration: none;
+}

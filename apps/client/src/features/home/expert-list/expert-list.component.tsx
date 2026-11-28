@@ -1,18 +1,20 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useCallback } from "react";
+import React, { useCallback, useEffect, useMemo, useRef } from "react";
+import { Button, Container } from "@mantine/core";
+import { ArrowRight } from "@repo/design/lucide";
+import type { IExpert, PaginationMeta } from "@repo/lib";
 import { useTranslations } from "next-intl";
+import { API_ROUTES, clientAPI } from "@/actions";
+import { useDebounceValue } from "@/hooks/external-hooks";
 import { Link } from "@/i18n/navigation";
+import { notify } from "@/lib/notify";
+import { toExpertStatus } from "@/realtime/types/presence";
+import { useExpertListStore } from "@/store/expertListStore";
+import { usePresenceStore } from "@/store/presenceStore";
 import ExpertListHeader from "./components/expert-list-header.component";
 import ExpertSlider from "./components/expert-slider.component";
-import { useExpertListStore } from "@/store/expertListStore";
-import { useDebounceValue } from "@/hooks/external-hooks";
-import { clientAPI, API_ROUTES } from "@/actions";
-import { usePresenceStore } from "@/store/presenceStore";
-import { toExpertStatus } from "@/realtime/types/presence";
-import { notify } from "@/lib/notify";
-import { IExpert, PaginationMeta } from "@repo/lib";
-import { IFetchExpertsResponse } from "./api/fetch-expert";
+import styles from "./expert-list.module.css";
 
 export interface ExpertListDataProps {
   initialExperts: IExpert[];
@@ -56,7 +58,6 @@ const ExpertList: React.FC<ExpertListDataProps> = ({
 
   const defaultList = useMemo(() => initialExperts, [initialExperts]);
 
-  // Live filter / fetch handler
   const fetchFilteredExperts = useCallback(async () => {
     setLoading(true);
     try {
@@ -68,37 +69,17 @@ const ExpertList: React.FC<ExpertListDataProps> = ({
         .finally(() => setLoading(false));
 
       if (!result.ok) {
-        // If API fails or backend is unreachable, filter fallback locally
-        let filtered = [...defaultList];
-        if (debouncedSearch) {
-          filtered = filtered.filter((e) =>
-            e.name.toLowerCase().includes(debouncedSearch.toLowerCase()),
-          );
-        }
-        if (filterState.onlyOnline) {
-          filtered = filtered.filter(
-            (e) => e.isAvailableForConsultation ?? e.status === "online",
-          );
-        }
-        if (filterState.minRating > 0) {
-          filtered = filtered.filter(
-            (e) => (e.rating || 5) >= filterState.minRating,
-          );
-        }
-        if (filterState.language) {
-          filtered = filtered.filter((e) =>
-            String(e.languages)
-              .toLowerCase()
-              .includes(filterState.language.toLowerCase()),
-          );
-        }
-        setExperts(filtered.length > 0 ? filtered : defaultList);
+        setExperts(defaultList);
         return;
       }
 
       const list = result.data || [];
       setExperts(list.length > 0 ? list : defaultList);
-      setHasMore(Boolean((result.meta?.pagination as PaginationMeta | undefined)?.hasNextPage));
+      setHasMore(
+        Boolean(
+          (result.meta?.pagination as PaginationMeta | undefined)?.hasNextPage,
+        ),
+      );
     } catch {
       setLoading(false);
       setExperts(defaultList);
@@ -107,16 +88,13 @@ const ExpertList: React.FC<ExpertListDataProps> = ({
     buildFetchParams,
     debouncedSearch,
     defaultList,
-    filterState,
     setExperts,
     setHasMore,
     setLoading,
   ]);
 
-  // Handle live search / filter changes
   useEffect(() => {
     if (previousQuerySignature.current === null) {
-      // First mount: set initial experts
       previousQuerySignature.current = querySignature;
       setExperts(defaultList);
       setHasMore(initialPagination?.hasNextPage ?? false);
@@ -148,9 +126,6 @@ const ExpertList: React.FC<ExpertListDataProps> = ({
     });
   }, [initialError]);
 
-  // The SSR snapshot seeds the store but joins no presence rooms; without
-  // this the cards never receive `presence:updated` (the backend fans out
-  // room-only) and stay stale until a reload or profile visit.
   useEffect(() => {
     if (initialExperts.length === 0) return;
     const presenceStore = usePresenceStore.getState();
@@ -169,36 +144,25 @@ const ExpertList: React.FC<ExpertListDataProps> = ({
   }, [initialExperts]);
 
   return (
-    <section
-      id="our-experts"
-      className="pt-6 pb-12 relative overflow-hidden"
-      style={{
-        backgroundColor: "#301118",
-        backgroundImage: "url(/images/bg-dark.png)",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundAttachment: "fixed",
-        backgroundRepeat: "no-repeat",
-      }}
-    >
-      <div className="max-w-[1360px] mx-auto px-4 md:px-8 lg:px-12">
-        {/* Redesigned Top Filter Menu */}
+    <section id="our-experts" className={styles.section}>
+      <Container px={{ base: "md", md: "xl" }}>
         <ExpertListHeader title={title} />
-        {/* Carousel Content */}
         <ExpertSlider />
-        {/* View all link */}
-        <div className="view-all mt-6 md:mt-8 text-center">
-          <Link
-            href="/consultants"
-            className="btn-primary rounded-full px-8 py-3.5 text-sm font-bold shadow-xl shadow-orange/20 transition-all inline-flex items-center gap-2.5"
-          >
-            <i className="fa-regular fa-user" />
-            <span>
+        <div className={styles.ctaWrap}>
+          <Link href="/consultants" className={styles.ctaLink}>
+            <Button
+              component="span"
+              radius="xl"
+              size="md"
+              color="carrot"
+              c="jet.9"
+              rightSection={<ArrowRight className="w-4 h-4" />}
+            >
               {t("expertSection.viewAllExperts") || "Explore All Experts"}
-            </span>
+            </Button>
           </Link>
         </div>
-      </div>
+      </Container>
     </section>
   );
 };

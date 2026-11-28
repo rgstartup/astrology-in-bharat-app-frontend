@@ -1,10 +1,15 @@
-import { API_ROUTES, clientAPI } from "@/actions";
+import {
+  type IExpert,
+  normalizeSearchParams,
+  type PaginationMeta,
+  type ResolvedSearchParams,
+} from "@repo/lib";
+import { API_ROUTES, serverAPI } from "@/actions/server-api";
 import allowedParams from "./data/allowed-params";
-import ExpertList, { ExpertListDataProps } from "./expert-list.component";
-import { IExpert, PaginationMeta } from "@repo/lib";
+import ExpertList, { type ExpertListDataProps } from "./expert-list.component";
 
 export interface ExpertListProps {
-  searchParams: Record<string, string | string[] | undefined>;
+  searchParams: ResolvedSearchParams;
   title?: string;
 }
 
@@ -12,28 +17,22 @@ async function getInitialExpertListProps({
   searchParams,
   title,
 }: ExpertListProps): Promise<ExpertListDataProps> {
-  const filteredParams = Object.keys(searchParams)
-    .filter((key) => allowedParams.includes(key))
-    .reduce(
-      (obj, key) => {
-        obj[key] = searchParams[key];
-        return obj;
-      },
-      {} as Record<string, string | string[] | undefined>,
-    );
+  const normalized = normalizeSearchParams(searchParams);
+  const filteredParams: Record<string, string> = {};
 
-  const queryParams = {
+  for (const key of Object.keys(normalized)) {
+    if (allowedParams.includes(key) && normalized[key]) {
+      filteredParams[key] = normalized[key];
+    }
+  }
+
+  const params = new URLSearchParams({
     limit: "20",
     page: "1",
     ...filteredParams,
-  };
-  const params = new URLSearchParams(
-    Object.entries(queryParams).filter((entry): entry is [string, string] =>
-      Boolean(entry[1]),
-    ),
-  ).toString();
+  }).toString();
 
-  const result = await clientAPI.get<IExpert[]>(
+  const result = await serverAPI.get<IExpert[]>(
     `${API_ROUTES.EXPERTS.LIST}?${params}`,
   );
 
@@ -51,14 +50,24 @@ async function getInitialExpertListProps({
 
   listProps.initialExperts = result.data || [];
   listProps.initialPagination = result.meta?.pagination as
-    PaginationMeta | undefined;
-  listProps.title = title;
-
+    | PaginationMeta
+    | undefined;
   return listProps;
 }
 
-export async function ExpertSliderList(props: ExpertListProps) {
-  const listProps = await getInitialExpertListProps(props);
+/**
+ * Server Component entry for the home Featured Experts section.
+ */
+export async function ExpertSliderList({
+  searchParams,
+  title,
+}: ExpertListProps) {
+  const initialProps = await getInitialExpertListProps({
+    searchParams,
+    title,
+  });
 
-  return <ExpertList {...listProps} />;
+  return <ExpertList {...initialProps} />;
 }
+
+export default ExpertSliderList;
