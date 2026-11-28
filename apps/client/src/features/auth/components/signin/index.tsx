@@ -18,7 +18,7 @@ import {
 import GoogleLoginButton from "../GoogleLoginButton.component";
 import { AuthHeader } from "../AuthHeader";
 import { OtpVerification } from "../OtpVerification.component";
-import { scrollToTop } from "@/utils/scroll";
+import { useWindowScroll } from "@mantine/hooks";
 import { useTranslations } from "next-intl";
 import { PATHS } from "@repo/routes";
 import { withCallbackUrl } from "@/utils/getPathnameOrDefault";
@@ -36,6 +36,7 @@ const SignInForm: React.FC = () => {
   const init = useAuthStore((state) => state.init);
 
   const t = useTranslations("Auth");
+  const [, scrollTo] = useWindowScroll();
 
   const [showPassword, setShowPassword] = useState(false);
   const [showOtp, setShowOtp] = useState(false);
@@ -97,7 +98,7 @@ const SignInForm: React.FC = () => {
           setUnverifiedPassword(data.password);
           setShowOtp(true);
           notify.success(result.error);
-          scrollToTop(1.8);
+          scrollTo({ y: 0 });
           return;
         }
 
@@ -126,7 +127,7 @@ const SignInForm: React.FC = () => {
         redirectUrl={callback_url}
         onBack={() => {
           setShowOtp(false);
-          scrollToTop(1.8);
+          scrollTo({ y: 0 });
         }}
         onResend={handleResendOtp}
         onVerify={handleVerifyLoginOtp}

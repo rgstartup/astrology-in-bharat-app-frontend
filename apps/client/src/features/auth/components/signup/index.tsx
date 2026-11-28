@@ -19,7 +19,7 @@ import {
 import GoogleLoginButton from "../GoogleLoginButton.component";
 import { AuthHeader } from "../AuthHeader";
 import { OtpVerification } from "../OtpVerification.component";
-import { scrollToTop } from "@/utils/scroll";
+import { useWindowScroll } from "@mantine/hooks";
 import { useTranslations } from "next-intl";
 import { PATHS } from "@repo/routes";
 import { withCallbackUrl } from "@/utils/getPathnameOrDefault";
@@ -34,6 +34,7 @@ interface SignUpFormInputs {
 
 export const SignUpForm: React.FC = () => {
   const t = useTranslations("Auth");
+  const [, scrollTo] = useWindowScroll();
   const searchParams = useSearchParams();
   const callback_url =
     searchParams.get("callback_url") ||
@@ -85,7 +86,7 @@ export const SignUpForm: React.FC = () => {
         notify.success(result.message || t("signUp.otpSent"));
         setRegisteredEmail(data.email.trim());
         setStep(2);
-        scrollToTop(1.8);
+        scrollTo({ y: 0 });
       }
     } catch (err) {
       console.error("[SignUpForm] registerAction error:", err);
@@ -119,7 +120,7 @@ export const SignUpForm: React.FC = () => {
         redirectUrl={callback_url}
         onBack={() => {
           setStep(1);
-          scrollToTop(1.8);
+          scrollTo({ y: 0 });
         }}
         onResend={handleResendOtp}
       />

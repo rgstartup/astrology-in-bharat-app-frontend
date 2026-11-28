@@ -4,6 +4,15 @@ export { uuidv7 } from "./utils/uuid";
 export { ValidationError } from "./utils/validation.error";
 export { decodeToken, type IBaseJWT } from "./utils/jwt-decode";
 export {
+  normalizeSearchParam,
+  normalizeSearchParams,
+} from "./utils/search-params";
+export type {
+  ResolvedSearchParams,
+  SearchParams,
+  SearchParamValue,
+} from "./types/search-params";
+export {
   ConsultationErrorCode,
   isConsultationErrorCode,
   ExpertAuthErrorCode,

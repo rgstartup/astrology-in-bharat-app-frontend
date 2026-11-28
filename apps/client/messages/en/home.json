@@ -163,6 +163,34 @@
     "desc": "Unlock the secrets of your future by exploring your unique zodiac personality and daily cosmic guidance."
   },
   "chooseYourZodiacSign": "Choose Your Zodiac Sign",
+  "dailyHoroscope": {
+    "title": "Today's Horoscope",
+    "subtitle": "Daily cosmic snapshot for your sign",
+    "changeSign": "Sign",
+    "selectSignLabel": "Pick a zodiac sign",
+    "todayBadge": "Today",
+    "elementLabel": "{element} Element",
+    "overallEnergy": "Overall Cosmic Score",
+    "forecastHeading": "Today's Forecast",
+    "readFullHoroscope": "Read Full {sign} Horoscope",
+    "fallbackSummary": "A balanced day encouraging clarity, steady focus, and thoughtful connections.",
+    "errorTitle": "Unable to load today's horoscope",
+    "errorSubtitle": "Please retry or browse all zodiac signs on the horoscope page.",
+    "retry": "Retry",
+    "viewAllHoroscopes": "All Horoscopes",
+    "aspects": {
+      "love": "Love",
+      "career": "Career",
+      "health": "Health",
+      "wealth": "Wealth"
+    },
+    "aspectFallbacks": {
+      "love": "Warm conversations deepen emotional trust today.",
+      "career": "Steady focus brings clarity to key priorities.",
+      "health": "Balanced rest and hydration keep energy steady.",
+      "wealth": "Mindful planning supports long-term stability."
+    }
+  },
   "testimonials": {
     "title": "What Our Users Say",
     "list": [

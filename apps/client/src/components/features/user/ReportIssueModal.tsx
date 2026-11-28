@@ -56,17 +56,11 @@ export default function ReportIssueModal({
     useEffect(() => {
         if (isOpen) {
             document.body.style.overflow = "hidden";
-            document.documentElement.classList.add("lenis-stopped");
-            window.dispatchEvent(new Event('pause-lenis'));
         } else {
             document.body.style.overflow = "unset";
-            document.documentElement.classList.remove("lenis-stopped");
-            window.dispatchEvent(new Event('resume-lenis'));
         }
         return () => {
             document.body.style.overflow = "unset";
-            document.documentElement.classList.remove("lenis-stopped");
-            window.dispatchEvent(new Event('resume-lenis'));
         };
     }, [isOpen]);
 

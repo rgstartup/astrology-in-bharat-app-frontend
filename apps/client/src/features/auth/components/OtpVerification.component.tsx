@@ -18,8 +18,8 @@ import {
 import { REGEXP_ONLY_DIGITS } from "@repo/design/shadcn/input-otp";
 import { MailCheck, Loader2 } from "@repo/design/lucide";
 import { Button } from "@repo/design/shadcn";
+import { useWindowScroll } from "@mantine/hooks";
 import { AuthHeader } from "./AuthHeader";
-import { scrollToTop } from "@/utils/scroll";
 
 export interface OtpVerificationProps {
   email: string;
@@ -58,10 +58,12 @@ export const OtpVerification: React.FC<OtpVerificationProps> = ({
   const [isResending, setIsResending] = useState(false);
   const [countdown, setCountdown] = useState(initialCountdown);
 
+  const [, scrollTo] = useWindowScroll();
+
   // Scroll to top on mount (especially useful on mobile)
   useEffect(() => {
-    scrollToTop(1.8);
-  }, []);
+    scrollTo({ y: 0 });
+  }, [scrollTo]);
 
   // Countdown timer for resending OTP
   useEffect(() => {

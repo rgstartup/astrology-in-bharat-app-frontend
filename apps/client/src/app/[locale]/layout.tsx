@@ -4,9 +4,8 @@ import "@repo/design/mantine/notifications.css";
 import "@repo/design/styles";
 import "@/styles/globals.css";
 
-import { MantineProvider } from "@mantine/core";
 import { Notifications } from "@repo/design/mantine";
-import { clientMantineTheme } from "@/lib/mantine-theme";
+import { MantineThemeProvider } from "@/providers/MantineThemeProvider";
 
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -18,12 +17,10 @@ import { AuthInitializer } from "@/components/layout/AuthInitializer";
 import { RealtimeProvider } from "@/realtime/socket.provider";
 
 import NotificationProvider from "@/providers/NotificationProvider";
-import { SmoothScroll } from "@repo/design/components";
 import { ConsultationPrepHost } from "@/features/consultation-prep";
 import { ConsultationPrepProvider } from "@/features/consultation-prep/stores/consultationPrepStore";
 import { ConsultationRequestStateProvider } from "@/features/consultation-prep/stores/consultation-request-state.store";
 import ConsultationTrackerHost from "@/features/consultation-tracker/consultation-tracker-host.component";
-import QueryProvider from "@/providers/QueryProvider";
 import { getMeAction } from "@/actions/auth";
 
 export const metadata: Metadata = {
@@ -56,7 +53,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html
       lang={locale}
-      data-theme="bharat"
+      data-mantine-color-scheme="light"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
@@ -68,30 +65,28 @@ export default async function LocaleLayout({ children, params }: Props) {
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800;900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-white text-black font-sans">
-        <MantineProvider theme={clientMantineTheme}>
+      <body className="min-h-screen">
+        <MantineThemeProvider>
           <Notifications position="bottom-right" />
           <NextIntlClientProvider>
             <RealtimeProvider>
               <NotificationProvider>
-                <QueryProvider>
-                  <ConsultationPrepProvider>
-                    <ConsultationRequestStateProvider>
-                      <SmoothScroll>{children}</SmoothScroll>
-                      <ConsultationPrepHost />
-                      <ConsultationTrackerHost />
-                    </ConsultationRequestStateProvider>
-                  </ConsultationPrepProvider>
-                </QueryProvider>
+                <ConsultationPrepProvider>
+                  <ConsultationRequestStateProvider>
+                    {children}
+                    <ConsultationPrepHost />
+                    <ConsultationTrackerHost />
+                  </ConsultationRequestStateProvider>
+                </ConsultationPrepProvider>
               </NotificationProvider>
             </RealtimeProvider>
             <AuthInitializer initialUser={initialUser} />
           </NextIntlClientProvider>
-        </MantineProvider>
+        </MantineThemeProvider>
       </body>
     </html>
   );
