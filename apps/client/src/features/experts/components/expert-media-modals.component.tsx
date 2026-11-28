@@ -1,12 +1,8 @@
 "use client";
 
-import React from "react";
-import NextImage from "next/image";
-
-const Image = NextImage as any;
-
-import { CloseButton } from "@repo/ui";
-import { getYoutubeId, getYoutubeEmbedUrl } from "@/utils/video-utils";
+import Image from "next/image";
+import { AspectRatio, Box, Modal, Text } from "@mantine/core";
+import { getYoutubeEmbedUrl, getYoutubeId } from "@/utils/video-utils";
 
 interface ExpertMediaModalsProps {
   expertName: string;
@@ -16,80 +12,77 @@ interface ExpertMediaModalsProps {
   setSelectedImage: (url: string | null) => void;
 }
 
-const ExpertMediaModals: React.FC<ExpertMediaModalsProps> = ({
+/**
+ * Lightbox modals for consultant introduction/advisory videos and gallery photos.
+ */
+export default function ExpertMediaModals({
   expertName,
   selectedVideo,
   setSelectedVideo,
   selectedImage,
   setSelectedImage,
-}) => {
+}: ExpertMediaModalsProps) {
+  const youtubeId = selectedVideo ? getYoutubeId(selectedVideo) : null;
+
   return (
     <>
-      {selectedVideo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-4xl animate-in zoom-in-95 duration-200 flex flex-col">
-            <CloseButton
-              onClick={() => setSelectedVideo(null)}
-              className="absolute -top-3 -right-3 z-50 shadow-lg"
-            />
-            <div className="relative w-full bg-black rounded-t-2xl shadow-2xl overflow-hidden aspect-video flex items-center justify-center">
-              {getYoutubeId(selectedVideo) ? (
-                <iframe
-                  src={`${getYoutubeEmbedUrl(selectedVideo)}?autoplay=1`}
-                  className="w-full h-full max-h-[80vh]"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
-              ) : (
-                <video
-                  src={selectedVideo}
-                  controls
-                  autoPlay
-                  className="w-full h-full max-h-[80vh]"
-                  controlsList="nodownload"
-                >
-                  Your browser does not support the video tag.
-                </video>
-              )}
-            </div>
-            <div className="bg-white p-4 flex items-center justify-between border-t border-slate-100 rounded-b-2xl shadow-2xl">
-              <h4 className="text-base font-bold text-slate-900">Playing Video</h4>
-              <span className="text-xs text-slate-500">Expert {expertName}</span>
-            </div>
-          </div>
-          <div
-            className="absolute inset-0 -z-10"
-            onClick={() => setSelectedVideo(null)}
-            aria-hidden="true"
-          ></div>
-        </div>
-      )}
-
-      {selectedImage && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-4xl max-h-[90vh] flex items-center justify-center animate-in zoom-in-95 duration-200">
-            <div className="absolute -top-12 right-0 z-50">
-              <CloseButton onClick={() => setSelectedImage(null)} />
-            </div>
-            <div className="relative w-full h-[80vh] rounded-lg overflow-hidden">
-              <Image
-                src={selectedImage}
-                alt="Full view"
-                fill
-                sizes="100vw"
-                className="object-contain"
+      <Modal
+        opened={Boolean(selectedVideo)}
+        onClose={() => setSelectedVideo(null)}
+        title={`Video — ${expertName}`}
+        size="xl"
+        centered
+        radius="md"
+      >
+        {selectedVideo ? (
+          <AspectRatio ratio={16 / 9}>
+            {youtubeId ? (
+              <iframe
+                src={`${getYoutubeEmbedUrl(selectedVideo)}?autoplay=1`}
+                title={`${expertName} video`}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                style={{ border: 0, width: "100%", height: "100%" }}
               />
-            </div>
-          </div>
-          <div
-            className="absolute inset-0 -z-10"
-            onClick={() => setSelectedImage(null)}
-            aria-hidden="true"
-          ></div>
-        </div>
-      )}
+            ) : (
+              <video
+                src={selectedVideo}
+                controls
+                autoPlay
+                controlsList="nodownload"
+                style={{ width: "100%", height: "100%", backgroundColor: "#000" }}
+              >
+                Your browser does not support the video tag.
+              </video>
+            )}
+          </AspectRatio>
+        ) : (
+          <Text size="sm" c="dimmed">
+            Video unavailable.
+          </Text>
+        )}
+      </Modal>
+
+      <Modal
+        opened={Boolean(selectedImage)}
+        onClose={() => setSelectedImage(null)}
+        title={expertName}
+        size="lg"
+        centered
+        radius="md"
+      >
+        {selectedImage ? (
+          <Box style={{ position: "relative", width: "100%", height: "65vh" }}>
+            <Image
+              src={selectedImage}
+              alt={`${expertName} gallery preview`}
+              fill
+              sizes="90vw"
+              style={{ objectFit: "contain" }}
+            />
+          </Box>
+        ) : null}
+      </Modal>
     </>
   );
-};
-
-export default ExpertMediaModals;
+}

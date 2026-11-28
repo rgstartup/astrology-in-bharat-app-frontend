@@ -1,21 +1,32 @@
 "use client";
 
-import React from "react";
-import ExpertProfileCard from "./expert-profile-card";
-import ExpertContentSection from "./expert-content-section.component";
-import ExpertMediaModals from "./expert-media-modals.component";
-import { useExpertDetails } from "../hooks/use-expert-details";
+import { useEffect } from "react";
+import { Box, Container, LoadingOverlay, Stack } from "@mantine/core";
 import type { IExpert } from "@repo/lib";
-import { Loading } from "@repo/ui";
+import pageClasses from "@/app/[locale]/(public)/consultants/[id]/ConsultantProfilePage.module.css";
 import { useConsultantBreadcrumbStore } from "@/store/consultantBreadcrumbStore";
+import { useExpertDetails } from "../hooks/use-expert-details";
+import { ExpertBookingRail } from "./expert-booking-rail.component";
+import ExpertContentSection from "./expert-content-section.component";
+import { ExpertIdentityHeader } from "./expert-identity-header.component";
+import ExpertMediaModals from "./expert-media-modals.component";
 
+interface ExpertWithUserRef {
+  userId?: string | number;
+  user_id?: string | number;
+  user?: { id?: string | number };
+}
+
+/**
+ * Client orchestrator for `/consultants/[id]` with an 8/4 editorial profile and sticky booking rail.
+ */
 export default function ExpertDetailsClient({ expert }: { expert: IExpert }) {
-  const setConsultantName = useConsultantBreadcrumbStore((s) => s.setConsultantName);
-
+  const setConsultantName = useConsultantBreadcrumbStore(
+    (s) => s.setConsultantName,
+  );
   const expertName = expert.name || "Astrologer";
 
-  // Synchronize consultant name to the root breadcrumb
-  React.useEffect(() => {
+  useEffect(() => {
     if (expertName) {
       setConsultantName(expertName);
     }
@@ -24,8 +35,8 @@ export default function ExpertDetailsClient({ expert }: { expert: IExpert }) {
     };
   }, [expertName, setConsultantName]);
 
-  const expertUserId =
-    (expert as any).userId || (expert as any).user_id || (expert as any).user?.id || "";
+  const userRef = expert as unknown as ExpertWithUserRef;
+  const expertUserId = userRef.userId || userRef.user_id || userRef.user?.id || "";
 
   const {
     selectedVideo,
@@ -39,7 +50,6 @@ export default function ExpertDetailsClient({ expert }: { expert: IExpert }) {
     totalReviews,
     handleChatClick,
     handleCallClick,
-    handleVideoCallClick,
     isAvailable,
     isBusy,
     isNavigating,
@@ -48,31 +58,45 @@ export default function ExpertDetailsClient({ expert }: { expert: IExpert }) {
     String(expertUserId),
     Boolean(
       expert.isAvailableForConsultation ??
-        (expert.status === "online") ??
-        expert.is_available,
+        (expert.status === "online" || expert.is_available),
     ),
     Boolean(expert.is_busy ?? expert.status === "busy"),
   );
 
   return (
-    <>
-      <div className="bg-slate-50/70 min-h-screen pb-12">
-        <div className="max-w-[1320px] mx-auto px-4 md:px-8 lg:px-16 pt-6">
-          {/* Main Layout: Top Horizontal Profile Card + Bottom Rich Content Section */}
-          <div className="flex flex-col gap-8">
-            <ExpertProfileCard
+    <Box pos="relative">
+      <LoadingOverlay
+        visible={isNavigating}
+        zIndex={1000}
+        overlayProps={{ radius: "sm", blur: 2 }}
+      />
+
+      <Container
+        size={1320}
+        px={{ base: "md", md: "xl" }}
+        className={pageClasses.contentContainer}
+      >
+        <Box className={pageClasses.profileGrid}>
+          <Stack gap="lg">
+            <ExpertIdentityHeader
               expert={expert}
               isAvailable={isAvailable}
               isBusy={isBusy}
-              onChatClick={handleChatClick}
-              onCallClick={handleCallClick}
-              onVideoCallClick={handleVideoCallClick}
               onVideoClick={(url) => setSelectedVideo(url)}
             />
 
+            <Box hiddenFrom="lg">
+              <ExpertBookingRail
+                expert={expert}
+                isAvailable={isAvailable}
+                isBusy={isBusy}
+                onChatClick={handleChatClick}
+                onCallClick={handleCallClick}
+              />
+            </Box>
+
             <ExpertContentSection
               expert={expert}
-              isAvailable={isAvailable}
               activeTab={activeTab}
               setActiveTab={setActiveTab}
               reviews={reviews}
@@ -81,9 +105,19 @@ export default function ExpertDetailsClient({ expert }: { expert: IExpert }) {
               onImageClick={(url) => setSelectedImage(url)}
               onVideoClick={(url) => setSelectedVideo(url)}
             />
-          </div>
-        </div>
-      </div>
+          </Stack>
+
+          <Box visibleFrom="lg">
+            <ExpertBookingRail
+              expert={expert}
+              isAvailable={isAvailable}
+              isBusy={isBusy}
+              onChatClick={handleChatClick}
+              onCallClick={handleCallClick}
+            />
+          </Box>
+        </Box>
+      </Container>
 
       <ExpertMediaModals
         expertName={expertName}
@@ -92,8 +126,6 @@ export default function ExpertDetailsClient({ expert }: { expert: IExpert }) {
         selectedImage={selectedImage}
         setSelectedImage={setSelectedImage}
       />
-
-      {isNavigating && <Loading fullScreen />}
-    </>
+    </Box>
   );
 }

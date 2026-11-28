@@ -1,24 +1,21 @@
 import React from "react";
+import classes from "./ConsultantProfilePage.module.css";
 
 interface ConsultantLayoutProps {
   children: React.ReactNode;
   profile: React.ReactNode;
-  products: React.ReactNode;
 }
 
+/**
+ * Route shell for `/consultants/[id]` combining the profile slot and editorial SEO section.
+ */
 export default function ConsultantLayout({
   children,
   profile,
 }: ConsultantLayoutProps) {
   return (
-    <main className="min-h-screen bg-slate-50">
-      {/* 1. Profile Slot (Expert profile card, experience, reviews, videos, etc.) */}
+    <main className={classes.pageRoot}>
       {profile}
-
-      {/* 2. Products / Remedies Slot (Reports loaded by default, on-demand tabs for ritual, item, session) */}
-      {/* {products} */}
-
-      {/* 3. Children Slot (SEO Content, Structured Schema, FAQs) */}
       {children}
     </main>
   );

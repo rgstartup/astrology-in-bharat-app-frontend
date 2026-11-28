@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, FormEvent } from "react";
+import React, { useState, useEffect, SubmitEvent } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { notify } from "@/lib/notify";
 import { verifyOtpAction } from "@/features/auth/api";
@@ -9,7 +9,12 @@ import { User } from "@/lib/types";
 import { AuthActionResponse } from "@/lib/types/auth";
 import { useAuthStore } from "@/store/authStore";
 import { Button, PinInput, Transition } from "@mantine/core";
-import { Loader2, MailCheck, ArrowLeft, CheckCircle2, AlertCircle } from "@repo/design/lucide";
+import {
+  MailCheck,
+  ArrowLeft,
+  CheckCircle2,
+  AlertCircle,
+} from "@repo/design/lucide";
 import { useWindowScroll } from "@mantine/hooks";
 import css from "./OtpVerification.module.css";
 
@@ -130,12 +135,16 @@ export const OtpVerification: React.FC<OtpVerificationProps> = ({
     verifyOtp(value);
   };
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     verifyOtp(otp);
   };
 
-  const isSubmitDisabled = verifyStatus === "verifying" || isResending || otp.length !== 6 || verifyStatus === "success";
+  const isSubmitDisabled =
+    verifyStatus === "verifying" ||
+    isResending ||
+    otp.length !== 6 ||
+    verifyStatus === "success";
 
   return (
     <div className={css.root}>
@@ -149,9 +158,18 @@ export const OtpVerification: React.FC<OtpVerificationProps> = ({
                   className={css.successIcon}
                   style={{
                     ...iconStyles,
-                    backgroundColor: verifyStatus === "success" ? "rgba(38, 115, 77, 0.1)" : "rgba(38, 115, 77, 0.1)",
-                    borderColor: verifyStatus === "success" ? "rgba(38, 115, 77, 0.3)" : "rgba(38, 115, 77, 0.2)",
-                    color: verifyStatus === "success" ? "var(--app-success)" : "var(--app-success)",
+                    backgroundColor:
+                      verifyStatus === "success"
+                        ? "rgba(38, 115, 77, 0.1)"
+                        : "rgba(38, 115, 77, 0.1)",
+                    borderColor:
+                      verifyStatus === "success"
+                        ? "rgba(38, 115, 77, 0.3)"
+                        : "rgba(38, 115, 77, 0.2)",
+                    color:
+                      verifyStatus === "success"
+                        ? "var(--app-success)"
+                        : "var(--app-success)",
                   }}
                 >
                   {verifyStatus === "success" ? (
@@ -166,7 +184,9 @@ export const OtpVerification: React.FC<OtpVerificationProps> = ({
               {(textStyles) => (
                 <div className={css.successText} style={textStyles}>
                   <p className={css.successTitle}>
-                    {verifyStatus === "success" ? t("signUp.verified") : t("signUp.otpSentTitle")}
+                    {verifyStatus === "success"
+                      ? t("signUp.verified")
+                      : t("signUp.otpSentTitle")}
                   </p>
                   <p className={css.successEmail}>{email}</p>
                 </div>
@@ -207,17 +227,36 @@ export const OtpVerification: React.FC<OtpVerificationProps> = ({
                 onComplete={handleComplete}
                 autoFocus
                 manageFocus
-                disabled={verifyStatus === "success" || verifyStatus === "verifying"}
+                disabled={
+                  verifyStatus === "success" || verifyStatus === "verifying"
+                }
                 classNames={{
                   input: css.pinInput,
                   root: css.pinRoot,
                 }}
               />
               {serverError && (
-                <Transition mounted transition="fade" duration={200} keepMounted>
+                <Transition
+                  mounted
+                  transition="fade"
+                  duration={200}
+                  keepMounted
+                >
                   {(errorStyles) => (
-                    <p className={css.errorText} role="alert" style={errorStyles}>
-                      <AlertCircle size={12} aria-hidden="true" style={{ display: "inline-block", marginRight: "4px", verticalAlign: "middle" }} />
+                    <p
+                      className={css.errorText}
+                      role="alert"
+                      style={errorStyles}
+                    >
+                      <AlertCircle
+                        size={12}
+                        aria-hidden="true"
+                        style={{
+                          display: "inline-block",
+                          marginRight: "4px",
+                          verticalAlign: "middle",
+                        }}
+                      />
                       {serverError}
                     </p>
                   )}
@@ -238,7 +277,9 @@ export const OtpVerification: React.FC<OtpVerificationProps> = ({
               radius="sm"
               style={btnStyles}
             >
-              {verifyStatus === "success" ? t("signUp.verified") : t("signUp.verifyOtp")}
+              {verifyStatus === "success"
+                ? t("signUp.verified")
+                : t("signUp.verifyOtp")}
             </Button>
           )}
         </Transition>
@@ -253,24 +294,26 @@ export const OtpVerification: React.FC<OtpVerificationProps> = ({
                   <span className={css.countdownValue}>{countdown}s</span>
                 </p>
               ) : (
-                <button
+                <Button
                   type="button"
                   onClick={handleResend}
-                  disabled={isResending || verifyStatus === "verifying"}
+                  loading={isResending}
+                  disabled={verifyStatus === "verifying"}
                   className={css.resendLink}
                 >
                   {isResending ? (
                     <>
-                      <Loader2 className={css.resendSpinner} size={14} aria-hidden="true" />
                       <span>{t("signUp.resendingOtp") || "Resending..."}</span>
                     </>
                   ) : (
                     <>
                       <span>{t("signUp.didntReceive")}</span>
-                      <span className={css.resendAction}>{t("signUp.resendOtp")}</span>
+                      <span className={css.resendAction}>
+                        {t("signUp.resendOtp")}
+                      </span>
                     </>
                   )}
-                </button>
+                </Button>
               )}
             </div>
           )}

@@ -1,0 +1,57 @@
+.pageRoot {
+  min-height: 100vh;
+  background-color: var(--app-surface-secondary);
+  color: var(--app-text);
+}
+
+.contentContainer {
+  padding-top: 1.75rem;
+  padding-bottom: 3.5rem;
+}
+
+.profileGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1200px) {
+  .profileGrid {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+}
+
+.cardSurface {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--mantine-radius-lg, 14px);
+}
+
+.errorContainer {
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+.errorCard {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--mantine-radius-lg, 14px);
+  padding: 2rem;
+}
+
+.seoSection {
+  background-color: var(--app-surface);
+  border-top: 1px solid var(--app-border);
+  padding-block: 3.25rem;
+}
+
+.seoSubSection {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--app-border);
+}
+
+.seoItem {
+  padding-top: 1rem;
+  border-top: 1px solid var(--app-border);
+}
