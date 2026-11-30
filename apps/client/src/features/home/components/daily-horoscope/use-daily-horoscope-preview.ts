@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
-import { HoroscopeService } from "@/services/horoscope.service";
+import { fetchDailyHoroscope } from "../../api";
 import {
   extractHoroscopeSummary,
   getDeterministicAspectScores,
@@ -36,7 +36,7 @@ export function useDailyHoroscopePreview({
   const loadHoroscope = useCallback(
     async (sign: string, active: { cancelled: boolean }) => {
       setIsLoading(true);
-      const result = await HoroscopeService.getDailyHoroscope(sign, locale);
+      const result = await fetchDailyHoroscope({ sign, lang: locale });
 
       if (active.cancelled) {
         return;

@@ -3,7 +3,7 @@ import { Container, SimpleGrid, Skeleton, Title } from "@mantine/core";
 import { getTranslations } from "next-intl/server";
 
 import type HomeMessages from "@messages/en/home.json";
-import { clientAPI } from "@/actions";
+import { fetchTestimonials } from "../api";
 
 import TestimonialCarousel, {
   type TestimonialReview,
@@ -36,9 +36,7 @@ async function TestimonialContent() {
     text: review.text,
   }));
 
-  const result = await clientAPI.get<TestimonialReview[]>(
-    "/reviews/platform/approved?limit=6",
-  );
+  const result = await fetchTestimonials();
   const displayedReviews =
     result.ok && Array.isArray(result.data) && result.data.length > 0
       ? result.data

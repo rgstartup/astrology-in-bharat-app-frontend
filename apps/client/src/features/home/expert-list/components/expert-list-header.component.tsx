@@ -6,7 +6,7 @@ import { Search, X } from "@repo/design/lucide";
 import type { Specialization } from "@repo/lib";
 import { useTranslations } from "next-intl";
 import { useExpertListStore } from "@/store/expertListStore";
-import { fetchSpecializations } from "../api/fetch-specializations";
+import { fetchSpecializations } from "../../api";
 import styles from "../expert-list.module.css";
 import { ExpertFilterMenu } from "./expert-filter-menu";
 import { ExpertSpecializationPills } from "./expert-specialization-pills";

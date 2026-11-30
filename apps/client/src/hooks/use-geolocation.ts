@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import type {
   GeolocationResult,
@@ -125,13 +125,19 @@ export function useGeolocation(options: UseGeolocationOptions = {}): UseGeolocat
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
 
-  // Initialize permission state on mount; guard against StrictMode double-run
-  const initializedRef = useRef(false);
-
-  if (!initializedRef.current && isBrowser()) {
-    initializedRef.current = true;
-    getPermissionState().then(setPermissionState);
-  }
+  // Initialize permission state on mount
+  useEffect(() => {
+    if (!isBrowser()) return;
+    let active = true;
+    void getPermissionState().then((state) => {
+      if (active) {
+        setPermissionState(state);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const getLocation = useCallback(async (): Promise<GeolocationResult> => {
     setIsLoading(true);

@@ -1,0 +1,86 @@
+.card {
+  width: 100%;
+  background-color: var(--app-surface-secondary);
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+@media (min-width: 992px) {
+  .card {
+    max-width: 420px;
+  }
+}
+
+.locationButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--app-border);
+  background-color: var(--app-surface);
+  color: var(--app-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.locationButton:hover {
+  border-color: var(--mantine-color-garnet-3);
+}
+
+.locationButton:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+.metaSplit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-block: 12px;
+  border-top: 1px solid var(--app-border);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.metaCellRight {
+  padding-left: 16px;
+  border-left: 1px solid var(--app-border);
+}
+
+.upperLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--app-text-secondary);
+  line-height: 1.2;
+}
+
+.daylightSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+}
+
+.windowRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--mantine-radius-sm);
+}
+
+.windowGood {
+  background-color: rgba(38, 115, 77, 0.1);
+  color: var(--app-success);
+}
+
+.windowAvoid {
+  background-color: rgba(180, 35, 24, 0.08);
+  color: var(--app-error);
+}

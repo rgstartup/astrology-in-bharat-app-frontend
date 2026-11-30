@@ -89,7 +89,6 @@ export function HoroscopeAspectCard({
                 variant="subtle"
                 color="garnet"
                 size="compact-xs"
-                px={0}
                 rightSection={
                   expanded ? (
                     <ChevronUp size={13} aria-hidden="true" />

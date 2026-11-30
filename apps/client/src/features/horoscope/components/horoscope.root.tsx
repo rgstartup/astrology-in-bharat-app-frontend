@@ -470,6 +470,7 @@ export function HoroscopeRoot({
 
             <HoroscopeRail
               initialPanchang={initialPanchang}
+              activeSign={activeSign}
               locale={locale}
             />
           </Box>
