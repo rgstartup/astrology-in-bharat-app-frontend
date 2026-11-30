@@ -7,3 +7,6 @@ export { default as fetchSpecializations } from "./fetch-specializations";
 
 export { default as fetchDailyHoroscope } from "./fetch-daily-horoscope";
 export type { DailyHoroscopeParams } from "./fetch-daily-horoscope";
+
+export { fetchDailyPanchangClient } from "./fetch-daily-panchang-client";
+export type { FetchDailyPanchangClientParams } from "./fetch-daily-panchang-client";

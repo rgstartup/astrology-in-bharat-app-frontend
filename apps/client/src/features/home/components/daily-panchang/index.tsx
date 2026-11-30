@@ -1,14 +1,20 @@
-import { Box, Container, Group, Stack, Text } from "@mantine/core";
+"use client";
+
+import { useCallback } from "react";
+import { Box, Button, Container, Group, Stack, Text } from "@mantine/core";
 import {
   Ban,
   Calendar,
   CheckCircle2,
   MapPin,
+  RefreshCw,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
 } from "@repo/design/lucide";
 import type { AstrologyPanchangData } from "@repo/lib/contracts/index";
+import { cx } from "@repo/design/cn";
+import { useFormatter } from "next-intl";
 import {
   MoonriseSvg,
   MoonsetSvg,
@@ -21,9 +27,8 @@ import {
   deriveGoodForToday,
   findPeriodWindow,
   formatIsoWindow,
-  formatIstTime,
-  formatPanchangDate,
 } from "./panchang-helpers.util";
+import { usePanchangGeolocation } from "./use-panchang-geolocation";
 
 export interface DailyPanchangSectionProps {
   panchang: AstrologyPanchangData;
@@ -57,13 +62,44 @@ function SolarArcDecoration() {
  * focal stage (crisp inline geometric SVGs) and an icon-led Shubh / Ashubh timing board.
  */
 export function DailyPanchangSection({
-  panchang,
+  panchang: initialPanchang,
   locale,
 }: DailyPanchangSectionProps) {
-  const dateLabel = formatPanchangDate(new Date(), locale);
+  const format = useFormatter();
+  const { panchang, locationLabel, timeZone, isUpdating, refreshLocation } =
+    usePanchangGeolocation({
+      initialPanchang,
+      locale,
+    });
+
+  const formatLocalTime = useCallback(
+    (iso?: string | null): string => {
+      if (!iso) return "—";
+      const date = new Date(iso);
+      if (Number.isNaN(date.getTime())) return "—";
+      return format.dateTime(date, {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+        timeZone,
+      });
+    },
+    [format, timeZone],
+  );
+
+  const dateLabel = format.dateTime(new Date(), {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone,
+  });
   const auspiciousPeriods = panchang.auspicious_period ?? [];
   const inauspiciousPeriods = panchang.inauspicious_period ?? [];
-  const favorableActivities = deriveGoodForToday(auspiciousPeriods);
+  const favorableActivities = deriveGoodForToday(
+    auspiciousPeriods,
+    formatLocalTime,
+  );
 
   const primaryTithi = panchang.tithi?.[0];
   const primaryNakshatra = panchang.nakshatra?.[0];
@@ -79,22 +115,22 @@ export function DailyPanchangSection({
   const celestialTiles = [
     {
       label: "Sunrise",
-      time: formatIstTime(panchang.sunrise),
+      time: formatLocalTime(panchang.sunrise),
       icon: <SunriseSvg />,
     },
     {
       label: "Sunset",
-      time: formatIstTime(panchang.sunset),
+      time: formatLocalTime(panchang.sunset),
       icon: <SunsetSvg />,
     },
     {
       label: "Moonrise",
-      time: formatIstTime(panchang.moonrise),
+      time: formatLocalTime(panchang.moonrise),
       icon: <MoonriseSvg />,
     },
     {
       label: "Moonset",
-      time: formatIstTime(panchang.moonset),
+      time: formatLocalTime(panchang.moonset),
       icon: <MoonsetSvg />,
     },
   ];
@@ -118,10 +154,29 @@ export function DailyPanchangSection({
                 <Calendar size={15} color="var(--app-primary)" />
                 <span>{dateLabel}</span>
               </span>
-              <span className={classes.metaItem}>
-                <MapPin size={15} color="var(--app-primary)" />
-                <span>New Delhi (IST)</span>
-              </span>
+              <Button
+                variant="subtle"
+                color="gray"
+                size="compact-xs"
+                leftSection={<MapPin size={14} color="var(--app-primary)" />}
+                rightSection={
+                  <RefreshCw
+                    size={12}
+                    aria-hidden="true"
+                    className={cx(isUpdating && classes.refreshSpin)}
+                  />
+                }
+                aria-busy={isUpdating}
+                onClick={() => {
+                  if (!isUpdating) {
+                    void refreshLocation();
+                  }
+                }}
+                className={classes.locationButton}
+                aria-label="Refresh Panchang for your location"
+              >
+                {locationLabel}
+              </Button>
             </Box>
           </div>
 
@@ -196,7 +251,7 @@ export function DailyPanchangSection({
                     <span>{item.name}</span>
                   </span>
                   <span className={classes.timeValue}>
-                    {formatIsoWindow(item.period?.[0])}
+                    {formatIsoWindow(item.period?.[0], formatLocalTime)}
                   </span>
                 </Box>
               ))}
@@ -256,7 +311,11 @@ export function DailyPanchangSection({
                     <span>Rahu Kalam</span>
                   </span>
                   <span className={classes.timeValue}>
-                    {findPeriodWindow(inauspiciousPeriods, "Rahu")}
+                    {findPeriodWindow(
+                      inauspiciousPeriods,
+                      "Rahu",
+                      formatLocalTime,
+                    )}
                   </span>
                 </Box>
 
@@ -266,7 +325,11 @@ export function DailyPanchangSection({
                     <span>Yamaganda</span>
                   </span>
                   <span className={classes.timeValue}>
-                    {findPeriodWindow(inauspiciousPeriods, "Yamaganda")}
+                    {findPeriodWindow(
+                      inauspiciousPeriods,
+                      "Yamaganda",
+                      formatLocalTime,
+                    )}
                   </span>
                 </Box>
               </Stack>
