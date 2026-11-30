@@ -3,8 +3,8 @@
   padding-bottom: 4rem;
   background: linear-gradient(
     180deg,
-    var(--mantine-color-garnet-9) 0%,
-    #1b0101 100%
+    var(--mantine-color-garnet-8) 0%,
+    var(--mantine-color-garnet-9) 100%
   );
   color: var(--mantine-color-white);
   overflow: hidden;
@@ -41,6 +41,10 @@
 .headerTitle {
   color: var(--mantine-color-white);
   --heading-border-color: rgba(255, 255, 255, 0.22);
+}
+
+.headerTitle > span::after {
+  background-color: var(--mantine-color-carrot-6);
 }
 
 .controlsBar {
