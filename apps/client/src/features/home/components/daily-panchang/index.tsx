@@ -4,12 +4,17 @@ import {
   Calendar,
   CheckCircle2,
   MapPin,
-  Moon,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
 } from "@repo/design/lucide";
 import type { AstrologyPanchangData } from "@repo/lib/contracts/index";
+import {
+  MoonriseSvg,
+  MoonsetSvg,
+  SunriseSvg,
+  SunsetSvg,
+} from "./celestial-svgs.component";
 import classes from "./daily-panchang.module.css";
 import { FullPanchangLink } from "./full-panchang-link";
 import {
@@ -19,7 +24,6 @@ import {
   formatIstTime,
   formatPanchangDate,
 } from "./panchang-helpers.util";
-import { SunriseIcon, SunsetIcon } from "./solar-icons.component";
 
 export interface DailyPanchangSectionProps {
   panchang: AstrologyPanchangData;
@@ -50,7 +54,7 @@ function SolarArcDecoration() {
 
 /**
  * Bold editorial homepage Today's Panchang section with a Jet-Forest solar/lunar
- * focal stage and an icon-led Shubh / Ashubh timing board.
+ * focal stage (crisp inline geometric SVGs) and an icon-led Shubh / Ashubh timing board.
  */
 export function DailyPanchangSection({
   panchang,
@@ -71,6 +75,29 @@ export function DailyPanchangSection({
   const nakshatraLabel = primaryNakshatra
     ? `${primaryNakshatra.name}${primaryNakshatra.lord?.vedic_name ? ` (${primaryNakshatra.lord.vedic_name})` : ""}`
     : "—";
+
+  const celestialTiles = [
+    {
+      label: "Sunrise",
+      time: formatIstTime(panchang.sunrise),
+      icon: <SunriseSvg />,
+    },
+    {
+      label: "Sunset",
+      time: formatIstTime(panchang.sunset),
+      icon: <SunsetSvg />,
+    },
+    {
+      label: "Moonrise",
+      time: formatIstTime(panchang.moonrise),
+      icon: <MoonriseSvg />,
+    },
+    {
+      label: "Moonset",
+      time: formatIstTime(panchang.moonset),
+      icon: <MoonsetSvg />,
+    },
+  ];
 
   return (
     <section className={classes.section}>
@@ -102,7 +129,7 @@ export function DailyPanchangSection({
         </Group>
 
         <Box className={classes.board}>
-          {/* Left Focal Stage: Jet-Forest + Saffron Solar/Lunar Almanac */}
+          {/* Left Focal Stage: Jet-Forest + Celestial Geometric SVGs */}
           <Box className={classes.focalStage}>
             <SolarArcDecoration />
 
@@ -139,36 +166,16 @@ export function DailyPanchangSection({
               </Box>
             </Box>
 
-            <Box>
-              <Box className={classes.solarGrid}>
-                <Box className={classes.solarCard}>
-                  <SunriseIcon className={classes.solarIcon} />
-                  <Box>
-                    <div className={classes.solarLabel}>Sunrise</div>
-                    <div className={classes.solarTime}>
-                      {formatIstTime(panchang.sunrise)}
-                    </div>
+            <Box className={classes.solarGrid}>
+              {celestialTiles.map((tile) => (
+                <Box key={tile.label} className={classes.solarItem}>
+                  <span className={classes.celestialIcon}>{tile.icon}</span>
+                  <Box style={{ minWidth: 0 }}>
+                    <div className={classes.solarLabel}>{tile.label}</div>
+                    <div className={classes.solarTime}>{tile.time}</div>
                   </Box>
                 </Box>
-
-                <Box className={classes.solarCard}>
-                  <SunsetIcon className={classes.solarIcon} />
-                  <Box>
-                    <div className={classes.solarLabel}>Sunset</div>
-                    <div className={classes.solarTime}>
-                      {formatIstTime(panchang.sunset)}
-                    </div>
-                  </Box>
-                </Box>
-              </Box>
-
-              <Box className={classes.moonRow}>
-                <Moon size={13} color="var(--app-accent, #f9a03f)" />
-                <span>
-                  Moonrise {formatIstTime(panchang.moonrise)} · Moonset{" "}
-                  {formatIstTime(panchang.moonset)}
-                </span>
-              </Box>
+              ))}
             </Box>
           </Box>
 
