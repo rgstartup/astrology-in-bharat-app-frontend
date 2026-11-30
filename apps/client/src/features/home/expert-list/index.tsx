@@ -4,7 +4,7 @@ import {
   type PaginationMeta,
   type ResolvedSearchParams,
 } from "@repo/lib";
-import { API_ROUTES, serverAPI } from "@/actions/server-api";
+import { fetchExpertsServer } from "../api/fetch-experts";
 import allowedParams from "./data/allowed-params";
 import ExpertList, { type ExpertListDataProps } from "./expert-list.component";
 
@@ -32,9 +32,7 @@ async function getInitialExpertListProps({
     ...filteredParams,
   }).toString();
 
-  const result = await serverAPI.get<IExpert[]>(
-    `${API_ROUTES.EXPERTS.LIST}?${params}`,
-  );
+  const result = await fetchExpertsServer(params);
 
   const listProps: ExpertListDataProps = {
     initialExperts: [] as IExpert[],

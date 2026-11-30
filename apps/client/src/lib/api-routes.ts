@@ -88,4 +88,7 @@ export const API_ROUTES = {
   },
   QUOTES: "/quotes",
   PRODUCTS: "/products",
+  CALENDAR: {
+    PANCHANG_DAILY: "/calendar/panchang/daily",
+  },
 } as const;

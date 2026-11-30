@@ -5,15 +5,15 @@ import CTA from "@/features/home/components/cta.component";
 import ClientLayout from "@/components/layout/ClientLayout";
 
 export default function HomeLayout({
-  children,
   experts,
   horoscope,
+  panchang,
   testimonials,
 }: {
   children: React.ReactNode;
   experts: React.ReactNode;
-  services: React.ReactNode;
   horoscope: React.ReactNode;
+  panchang: React.ReactNode;
   testimonials: React.ReactNode;
 }) {
   return (
@@ -21,6 +21,7 @@ export default function HomeLayout({
       <HeroSection />
       {experts}
       {horoscope}
+      {panchang}
       <WhyChooseUs />
       {testimonials}
       <CTA />

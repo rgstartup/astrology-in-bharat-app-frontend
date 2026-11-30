@@ -1,22 +1,13 @@
-import { clientAPI } from "@/actions";
-import { getErrorMessage } from '@repo/lib';
+import { clientAPI, API_ROUTES } from "@/actions";
+import { getErrorMessage } from "@repo/lib";
+import type { DailyPanchangResponse } from "@repo/lib/contracts/index";
+
+export type PanchangData = DailyPanchangResponse;
 
 export interface CalendarDay {
   date: string;       // ISO format: YYYY-MM-DD
   dayName: string;    // Monday, Tuesday, etc.
   festivals?: string[]; // Array of vrat/festival names, if any
-}
-
-export interface PanchangData {
-  tithi: { name: string; start: string; end: string };
-  nakshatra: { name: string; start: string; end: string };
-  karana: { name: string; start: string; end: string };
-  yoga: { name: string; start: string; end: string };
-  shubhMuhurat: { abhijit?: { start: string; end: string }; brahma?: { start: string; end: string } };
-  ashubhMuhurat: { rahuKalam: { start: string; end: string }; yamaganda: { start: string; end: string } };
-  sunrise: string;
-  sunset: string;
-  moonrise: string;
 }
 
 export interface FestivalItem {
@@ -63,14 +54,22 @@ export const getDailyPanchang = async (
 ): Promise<{ success: boolean; data: PanchangData | null; error?: string }> => {
   try {
     const query = new URLSearchParams({ date, lat, lon, lang });
-    const result = await clientAPI.get<any>(`/calendar/panchang/daily?${query.toString()}`, { cache: 'no-store' } as any);
+    const result = await clientAPI.get<DailyPanchangResponse | { data?: DailyPanchangResponse }>(
+      `${API_ROUTES.CALENDAR.PANCHANG_DAILY}?${query.toString()}`,
+      { cache: "no-store" },
+    );
 
     if (!result.ok) {
       console.warn(`[API Calendar] Fetch daily panchang warning:`, getErrorMessage(result.error));
-      return { success: false, data: null, error: 'failed_to_fetch' };
+      return { success: false, data: null, error: "failed_to_fetch" };
     }
 
-    return { success: true, data: result.data?.data || result.data || null };
+    const payload =
+      result.data && "data" in result.data && result.data.data
+        ? result.data.data
+        : (result.data as DailyPanchangResponse | null);
+
+    return { success: true, data: payload ?? null };
   } catch (error: any) {
     console.error(`[API Calendar] Fetch daily panchang error:`, error);
     return { success: false, data: null, error: 'failed_to_fetch' };

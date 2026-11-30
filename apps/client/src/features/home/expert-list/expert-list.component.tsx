@@ -5,7 +5,8 @@ import { Button, Container } from "@mantine/core";
 import { ArrowRight } from "@repo/design/lucide";
 import type { IExpert, PaginationMeta } from "@repo/lib";
 import { useTranslations } from "next-intl";
-import { API_ROUTES, clientAPI } from "@/actions";
+import { API_ROUTES } from "@/actions";
+import { fetchExpertsClient } from "../api/fetch-experts-client";
 import { useDebounceValue } from "@/hooks/external-hooks";
 import { Link } from "@/i18n/navigation";
 import { notify } from "@/lib/notify";
@@ -64,8 +65,7 @@ const ExpertList: React.FC<ExpertListDataProps> = ({
       const params = buildFetchParams(1, debouncedSearch);
       const query = new URLSearchParams(params).toString();
 
-      const result = await clientAPI
-        .get<IExpert[]>(`${API_ROUTES.EXPERTS.LIST}?${query}`)
+      const result = await fetchExpertsClient(query)
         .finally(() => setLoading(false));
 
       if (!result.ok) {
