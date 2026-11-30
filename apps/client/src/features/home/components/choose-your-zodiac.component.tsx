@@ -155,7 +155,7 @@ const ChooseYourZodiac: React.FC<ChooseYourZodiacProps> = async ({
 
             return (
               <Link
-                href={`/astrology/horoscope/${sign.title.toLowerCase()}`}
+                href={`/astrology/horoscope?sign=${sign.title.toLowerCase()}`}
                 key={sign.id}
                 className={styles.signLink}
               >

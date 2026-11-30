@@ -67,7 +67,7 @@ export default function ZodiacHoroscopeWidget({ horoscope, lang }: ZodiacHorosco
             const staticMatch = fallbackHoroscope.find(f => f.sign === item.sign) || fallbackHoroscope[0];
             return (
               <Link 
-                href={`/astrology/horoscope/${item.sign.toLowerCase()}`}
+                href={`/astrology/horoscope?sign=${item.sign.toLowerCase()}`}
                 key={idx} 
                 className="min-w-[190px] bg-white rounded-xl border-2 border-[#ff6b00] p-4 shadow-sm snap-start flex flex-col items-center justify-center text-center hover:shadow-lg hover:shadow-[#ff6b00]/20 hover:bg-[#fffaf5] hover:-translate-y-1 transition-all duration-300 cursor-pointer group/card"
               >

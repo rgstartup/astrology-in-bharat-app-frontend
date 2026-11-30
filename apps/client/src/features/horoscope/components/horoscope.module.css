@@ -1,0 +1,412 @@
+.pageRoot {
+  background-color: var(--app-surface);
+  color: var(--app-text);
+  min-height: 100vh;
+}
+
+/* 1. Compact Editorial Header on White Canvas */
+.headerBand {
+  background-color: var(--app-surface);
+  color: var(--app-text);
+  border-bottom: 1px solid var(--app-border);
+  padding-block: 1.5rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .headerBand {
+    padding-block: 2rem 1.5rem;
+  }
+}
+
+.headerTitle {
+  color: var(--app-text);
+}
+
+.headerTitle > span::after {
+  background-color: var(--mantine-color-garnet-7);
+}
+
+.headerRow {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .headerRow {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+}
+
+.headerMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--app-text-secondary);
+  margin-top: 0.35rem;
+}
+
+/* 2. Compact Zodiac Selector Strip */
+.selectorBand {
+  background-color: var(--app-surface-secondary);
+  border-bottom: 1px solid var(--app-border);
+  padding-block: 0.875rem;
+}
+
+.signStrip {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+}
+
+.signStrip::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .signStrip {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+}
+
+.signPill {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 74px;
+  min-height: 68px;
+  padding: 0.5rem 0.45rem;
+  border-radius: var(--mantine-radius-md);
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--app-text);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+@media (min-width: 1100px) {
+  .signPill {
+    min-width: 0;
+  }
+}
+
+.signPill:hover {
+  background-color: var(--app-surface);
+  border-color: var(--app-border);
+}
+
+.signPill:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+.signPillActive {
+  background-color: var(--app-surface);
+  border-color: var(--mantine-color-carrot-6);
+  box-shadow: 0 1px 4px rgba(22, 37, 33, 0.06);
+}
+
+.signMedallion {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  color: var(--mantine-color-garnet-7);
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.signPillActive .signMedallion {
+  background-color: var(--mantine-color-garnet-7);
+  border-color: var(--mantine-color-garnet-7);
+  color: var(--mantine-color-carrot-4);
+}
+
+.signPillLabel {
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--app-text-secondary);
+}
+
+.signPillActive .signPillLabel {
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+/* 3. Main Split Workspace on White Canvas */
+.workspaceBand {
+  background-color: var(--app-surface);
+  padding-block: 2rem 3rem;
+}
+
+@media (min-width: 768px) {
+  .workspaceBand {
+    padding-block: 2.25rem 3.5rem;
+  }
+}
+
+.workspaceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+@media (min-width: 992px) {
+  .workspaceGrid {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 2.5rem;
+  }
+}
+
+/* Level 1: Single Authoritative Dark Garnet Identity Masthead */
+.identityMasthead {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--mantine-radius-lg);
+  padding: 1.5rem;
+  background-color: var(--mantine-color-garnet-7);
+  color: var(--mantine-color-white);
+}
+
+@media (min-width: 768px) {
+  .identityMasthead {
+    padding: 1.75rem 2rem;
+  }
+}
+
+.mastheadEmblem {
+  width: 60px;
+  height: 60px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--mantine-color-carrot-4);
+  flex-shrink: 0;
+}
+
+/* Level 2: Prominent Editorial Cosmic Insight */
+.insightBlock {
+  margin-top: 1.5rem;
+  padding: 1.375rem 1.5rem;
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--app-surface-secondary);
+}
+
+.insightLead {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.68;
+  color: var(--app-text);
+  max-width: 66ch;
+}
+
+.insightBody {
+  font-size: 0.96875rem;
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--app-text-secondary);
+  max-width: 66ch;
+  margin-top: 0.625rem;
+}
+
+/* Level 3: Scannable Prediction Categories */
+.categoriesSection {
+  padding-top: 1.5rem;
+}
+
+.aspectGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .aspectGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.125rem 1.25rem;
+  }
+}
+
+.aspectItem {
+  padding: 1.25rem;
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+}
+
+.aspectTakeaway {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--app-text);
+}
+
+.aspectDetail {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--app-text-secondary);
+}
+
+.comingSoonPanel {
+  margin-top: 1.5rem;
+  padding: 2.25rem 1.5rem;
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--app-surface-secondary);
+  text-align: center;
+}
+
+/* 4. Right Supporting Rail */
+.stickyRail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 992px) {
+  .stickyRail {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.railSection {
+  background-color: var(--app-surface-secondary);
+  border-radius: var(--mantine-radius-lg);
+  padding: 1.25rem;
+}
+
+.panchangMetaRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.muhuratBand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--mantine-radius-sm);
+  font-size: 0.8125rem;
+}
+
+.muhuratGood {
+  background-color: rgba(38, 115, 77, 0.1);
+  color: var(--app-success);
+}
+
+.muhuratAvoid {
+  background-color: rgba(180, 35, 24, 0.08);
+  color: var(--app-error);
+}
+
+.planetRow {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 0.625rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.planetRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.planetBadge {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  color: var(--mantine-color-garnet-7);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.consultCard {
+  border-radius: var(--mantine-radius-lg);
+  padding: 1.375rem;
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+}
+
+/* 5. Educational FAQ */
+.faqBand {
+  background-color: var(--app-surface-secondary);
+  border-top: 1px solid var(--app-border);
+  padding-block: 3rem;
+}
+
+.faqInner {
+  background-color: var(--app-surface);
+  border-radius: var(--mantine-radius-lg);
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .faqInner {
+    padding: 2rem;
+  }
+}
+
+.refreshSpin {
+  transform-origin: center;
+  animation: horoscope-spin 0.8s linear infinite;
+}
+
+@keyframes horoscope-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signPill,
+  .signMedallion {
+    transition: none;
+  }
+  .refreshSpin {
+    animation: none;
+  }
+}

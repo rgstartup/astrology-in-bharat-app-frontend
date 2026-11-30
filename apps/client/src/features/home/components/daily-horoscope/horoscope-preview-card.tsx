@@ -162,7 +162,7 @@ export async function HoroscopePreviewCard({
 
         <Group justify="flex-end" mt="xl">
           <Link
-            href={`/astrology/horoscope/${meta.slug}`}
+            href={`/astrology/horoscope?sign=${meta.slug}`}
             className={styles.ctaLink}
           >
             <Button

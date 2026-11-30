@@ -213,17 +213,53 @@ export function getOverallScore(scores: HoroscopeAspectScores): number {
   return Math.round(total / 4);
 }
 
+const NAMED_HTML_ENTITIES: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+  ndash: "–",
+  mdash: "—",
+  lsquo: "‘",
+  rsquo: "’",
+  ldquo: "“",
+  rdquo: "”",
+  hellip: "…",
+};
+
+/**
+ * Safely decodes common HTML entities without DOM/innerHTML injection.
+ */
+export function decodeHtmlEntities(input: string): string {
+  return input.replace(
+    /&(#x[0-9a-fA-F]+|#\d+|[a-zA-Z]+);/g,
+    (match, entity: string) => {
+      if (entity.startsWith("#x") || entity.startsWith("#X")) {
+        const code = Number.parseInt(entity.slice(2), 16);
+        return Number.isFinite(code) ? String.fromCodePoint(code) : match;
+      }
+      if (entity.startsWith("#")) {
+        const code = Number.parseInt(entity.slice(1), 10);
+        return Number.isFinite(code) ? String.fromCodePoint(code) : match;
+      }
+      return NAMED_HTML_ENTITIES[entity.toLowerCase()] ?? match;
+    },
+  );
+}
+
 function trimText(rawText: string | undefined, maxLen: number): string | undefined {
   if (!rawText || typeof rawText !== "string") {
     return undefined;
   }
 
-  const normalized = rawText.replace(/\s+/g, " ").trim();
+  const normalized = decodeHtmlEntities(rawText).replace(/\s+/g, " ").trim();
   if (normalized.length === 0) {
     return undefined;
   }
 
-  if (normalized.length <= maxLen) {
+  if (!Number.isFinite(maxLen) || normalized.length <= maxLen) {
     return normalized;
   }
 
@@ -246,6 +282,7 @@ function getPredictionsArray(rawData: unknown): RawPredictionItem[] {
 export function extractHoroscopeSummary(
   rawData: unknown,
   fallbackSummary: string,
+  maxLength = 210,
 ): string {
   if (!rawData || typeof rawData !== "object") {
     return fallbackSummary;
@@ -271,15 +308,16 @@ export function extractHoroscopeSummary(
     payload.overview ??
     payload.description;
 
-  return trimText(candidate, 210) ?? fallbackSummary;
+  return trimText(candidate, maxLength) ?? fallbackSummary;
 }
 
 /**
- * Extracts 1-line aspect snippets for Love, Career, Health, and Wealth.
+ * Extracts aspect snippets for Love, Career, Health, and Wealth.
  */
 export function extractAspectSnippets(
   rawData: unknown,
   fallbacks: HoroscopeAspectSnippets,
+  maxLength = 88,
 ): HoroscopeAspectSnippets {
   const predictions = getPredictionsArray(rawData);
 
@@ -288,7 +326,7 @@ export function extractAspectSnippets(
       const type = p.type?.toLowerCase();
       return Boolean(type && keys.includes(type));
     });
-    return trimText(match?.prediction ?? match?.description, 88) ?? fallback;
+    return trimText(match?.prediction ?? match?.description, maxLength) ?? fallback;
   };
 
   return {
