@@ -70,6 +70,7 @@ async function getBrowserLocation(options: UseGeolocationOptions): Promise<Geolo
           latitude: position.coords.latitude,
           longitude: position.coords.longitude,
           accuracy: position.coords.accuracy,
+          timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
           source: "browser",
         });
       },

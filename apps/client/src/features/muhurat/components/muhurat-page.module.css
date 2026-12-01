@@ -1,0 +1,1086 @@
+/* ==========================================================================
+   Muhurat (Chaughadiya) — page styles.
+   All colours resolve through --app-* tokens (maroon / jet-forest / teal base);
+   semantic auspiciousness uses --app-success / --app-warning / --app-error.
+   ========================================================================== */
+
+.page {
+  min-height: 100vh;
+  background-color: var(--app-surface-secondary);
+  color: var(--app-text);
+}
+
+/* Shared states ------------------------------------------------------------ */
+.loadingState,
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  padding: var(--mantine-spacing-xl);
+  text-align: center;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--app-border);
+  border-top-color: var(--app-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.emptyIcon {
+  color: var(--app-text-muted);
+  margin: 0 auto;
+}
+
+/* Hero controls (inside shared AstrologyHero banner) ----------------------- */
+.heroControls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-md);
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .heroControls {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Date navigation ---------------------------------------------------------- */
+.dateNav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background-color: var(--app-surface-secondary);
+  border: 1px solid var(--app-border);
+  border-radius: var(--mantine-radius-md);
+  padding: 3px;
+}
+
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--mantine-radius-sm);
+  background: transparent;
+  color: var(--app-text-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.navButton:hover {
+  background-color: var(--app-surface-tertiary);
+  color: var(--app-text);
+}
+
+.navButton:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 1px;
+}
+
+.todayButton {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.dateDisplay {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  padding: 0 var(--mantine-spacing-sm);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--app-text);
+  min-width: 200px;
+  justify-content: center;
+}
+
+.dateIcon {
+  color: var(--app-primary);
+  flex-shrink: 0;
+}
+
+.dateText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.locationButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--app-surface);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--app-text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.locationButton:hover {
+  border-color: var(--app-primary);
+  color: var(--app-text);
+}
+
+.locationButton:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 1px;
+}
+
+.locationButton:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.refreshSpin {
+  animation: spin 1s linear infinite;
+}
+
+/* Hero --------------------------------------------------------------------- */
+.heroSection {
+  padding: var(--mantine-spacing-lg) var(--mantine-spacing-md);
+}
+
+@media (min-width: 768px) {
+  .heroSection {
+    padding: var(--mantine-spacing-xl) var(--mantine-spacing-xl) var(--mantine-spacing-lg);
+  }
+}
+
+.heroCard {
+  background: linear-gradient(140deg, var(--app-text) 0%, var(--app-pitch-black, #0a0000) 100%);
+  border-radius: var(--mantine-radius-lg);
+  padding: var(--mantine-spacing-lg);
+  color: #ffffff;
+  overflow: hidden;
+  position: relative;
+}
+
+.heroEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--mantine-spacing-2xl, 3rem);
+  text-align: center;
+}
+
+.heroMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-lg);
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 640px) {
+  .heroMain {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.heroInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-sm);
+  min-width: 0;
+}
+
+.heroBadges {
+  display: flex;
+  gap: var(--mantine-spacing-sm);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.heroSectionTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.75);
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 3px 8px;
+  border-radius: 9999px;
+}
+
+.heroStar {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.heroName {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.heroDescription {
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+  max-width: 440px;
+}
+
+.heroTime {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-md);
+  min-width: 220px;
+}
+
+.heroTimeRange {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.heroTimeLabel {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.heroTimeValue {
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.heroProgress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.heroProgressTrack {
+  height: 6px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.heroProgressFill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.4s ease;
+}
+
+.heroProgressMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.6875rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.heroUpcoming {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Schedule ----------------------------------------------------------------- */
+.scheduleSection {
+  padding: var(--mantine-spacing-lg) var(--mantine-spacing-md);
+}
+
+@media (min-width: 768px) {
+  .scheduleSection {
+    padding: var(--mantine-spacing-xl);
+  }
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--app-text);
+  margin: 0 0 var(--mantine-spacing-lg);
+}
+
+.sectionIcon {
+  color: var(--app-primary);
+}
+
+.schedulePanel {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--mantine-radius-md);
+  overflow: hidden;
+  margin-bottom: var(--mantine-spacing-lg);
+}
+
+.schedulePanel:last-child {
+  margin-bottom: 0;
+}
+
+.scheduleHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-lg);
+  background-color: var(--app-surface-secondary);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.scheduleHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--app-text);
+}
+
+.scheduleIcon {
+  color: var(--app-primary);
+}
+
+.schedulePeriodCount {
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.scheduleList {
+  display: flex;
+  flex-direction: column;
+}
+
+.scheduleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--mantine-spacing-md);
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-lg);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.scheduleRow:last-child {
+  border-bottom: none;
+}
+
+.scheduleRow:hover {
+  background-color: var(--app-surface-secondary);
+}
+
+.scheduleRowActive {
+  background-color: var(--app-surface-secondary);
+  box-shadow: inset 3px 0 0 var(--app-primary);
+}
+
+.scheduleRowElapsed {
+  opacity: 0.6;
+}
+
+.scheduleInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.scheduleName {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--app-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.typeIndicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.velaTag {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--app-text-muted);
+  background-color: var(--app-surface-tertiary);
+  padding: 1px 6px;
+  border-radius: 9999px;
+}
+
+.scheduleMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  flex-wrap: wrap;
+}
+
+.scheduleTime {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--app-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.scheduleDuration {
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.scheduleRight {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  flex-shrink: 0;
+}
+
+/* Summary ------------------------------------------------------------------ */
+.summarySection {
+  padding: var(--mantine-spacing-lg) var(--mantine-spacing-md);
+  background-color: var(--app-surface);
+  border-top: 1px solid var(--app-border);
+  border-bottom: 1px solid var(--app-border);
+}
+
+@media (min-width: 768px) {
+  .summarySection {
+    padding: var(--mantine-spacing-xl);
+  }
+}
+
+.summaryList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-sm);
+}
+
+.summaryItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-md);
+  padding: var(--mantine-spacing-md);
+  background-color: var(--app-surface-secondary);
+  border: 1px solid var(--app-border);
+  border-radius: var(--mantine-radius-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.summaryItemNext {
+  border-color: var(--app-primary);
+  box-shadow: 0 0 0 1px var(--app-primary);
+}
+
+.summaryItemMain {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mantine-spacing-md);
+  min-width: 0;
+}
+
+.summaryTypeDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.summaryTypeDotNext {
+  box-shadow: 0 0 0 4px var(--app-surface);
+}
+
+.summaryItemInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.summaryItemName {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+.nextBadge {
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--app-primary);
+  background-color: var(--app-surface-tertiary);
+  padding: 1px 6px;
+  border-radius: 9999px;
+}
+
+.summaryItemTime {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  font-size: 0.8125rem;
+  color: var(--app-text-secondary);
+  font-variant-numeric: tabular-nums;
+  flex-wrap: wrap;
+}
+
+.summaryItemDuration {
+  color: var(--app-text-muted);
+}
+
+.emptySummary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--mantine-spacing-xl);
+  text-align: center;
+  background-color: var(--app-surface-secondary);
+  border: 1px solid var(--app-border);
+  border-radius: var(--mantine-radius-md);
+}
+
+/* Guide -------------------------------------------------------------------- */
+.guideSection {
+  padding: var(--mantine-spacing-lg) var(--mantine-spacing-md);
+}
+
+@media (min-width: 768px) {
+  .guideSection {
+    padding: var(--mantine-spacing-xl);
+  }
+}
+
+.guideDetails {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--mantine-radius-md);
+  overflow: hidden;
+}
+
+.guideSummary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: var(--mantine-spacing-md) var(--mantine-spacing-lg);
+  background-color: var(--app-surface-secondary);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+
+.guideSummary:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: -2px;
+}
+
+.guideSummaryContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.guideTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.guideSubtitle {
+  font-size: 0.8125rem;
+  color: var(--app-text-secondary);
+}
+
+.guideChevron {
+  display: inline-flex;
+  color: var(--app-text-muted);
+  transition: transform 0.2s ease;
+}
+
+.guideChevronOpen {
+  transform: rotate(180deg);
+}
+
+.guideContent {
+  padding: var(--mantine-spacing-lg);
+  border-top: 1px solid var(--app-border);
+  animation: slideDown 0.22s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.guideGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--mantine-spacing-md);
+}
+
+@media (min-width: 640px) {
+  .guideGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .guideGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.guideCard {
+  padding: var(--mantine-spacing-md);
+  background-color: var(--app-surface-secondary);
+  border: 1px solid var(--app-border);
+  border-radius: var(--mantine-radius-sm);
+}
+
+.guideCardHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mantine-spacing-sm);
+  margin-bottom: var(--mantine-spacing-sm);
+}
+
+.guideTypeIndicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.guideNames {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.guideName {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.guideSanskritName {
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+}
+
+.guideDescription {
+  font-size: 0.8125rem;
+  color: var(--app-text-secondary);
+  line-height: 1.5;
+  margin: 0 0 var(--mantine-spacing-sm);
+}
+
+.guideSignificance {
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.guideIconAuspicious {
+  color: var(--app-success);
+  flex-shrink: 0;
+}
+
+.guideIconGood {
+  color: var(--app-warning);
+  flex-shrink: 0;
+}
+
+.guideIconInauspicious {
+  color: var(--app-error);
+  flex-shrink: 0;
+}
+
+/* Type badge (semantic, --app tokens) -------------------------------------- */
+.typeBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.typeBadgeLarge {
+  font-size: 0.75rem;
+  padding: 3px 10px;
+}
+
+/* Tooltip ------------------------------------------------------------------ */
+.tooltipRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--mantine-spacing-md);
+  padding: 2px 0;
+}
+
+.tooltipName {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.tooltipLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--app-text-secondary);
+}
+
+.tooltipValue {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--app-text);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Responsive --------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .dateDisplay {
+    min-width: 0;
+    padding: 0 4px;
+  }
+
+  .dateText {
+    font-size: 0.75rem;
+  }
+
+  .headerRight {
+    gap: var(--mantine-spacing-sm);
+  }
+
+  .heroCard {
+    padding: var(--mantine-spacing-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .refreshSpin {
+    animation-duration: 1.5s;
+  }
+
+  .guideContent,
+  .heroProgressFill,
+  .wheelSegment {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Radial time wheels -------------------------------------------------------- */
+.wheelSection {
+  padding: var(--mantine-spacing-lg) var(--mantine-spacing-md);
+  background-color: var(--app-surface);
+  border-top: 1px solid var(--app-border);
+  border-bottom: 1px solid var(--app-border);
+}
+
+@media (min-width: 768px) {
+  .wheelSection {
+    padding: var(--mantine-spacing-xl);
+  }
+}
+
+.wheelsContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--mantine-spacing-lg);
+}
+
+@media (min-width: 992px) {
+  .wheelsContainer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.wheelPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-md);
+}
+
+.wheelHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+  background-color: var(--app-surface-secondary);
+  border: 1px solid var(--app-border);
+  border-radius: var(--mantine-radius-md);
+}
+
+.wheelHeaderIcon {
+  color: var(--app-primary);
+  flex-shrink: 0;
+}
+
+.wheelHeaderTitle {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--app-text);
+  flex: 1;
+}
+
+.wheelHeaderCount {
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.wheelWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mantine-spacing-md);
+  width: 200px;
+  height: 200px;
+}
+
+/* Period detail panel ------------------------------------------------------- */
+.periodDetail {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--mantine-spacing-md);
+  background-color: rgba(10, 0, 0, 0.4);
+}
+
+@media (min-width: 768px) {
+  .periodDetail {
+    justify-content: flex-end;
+    padding: var(--mantine-spacing-md);
+  }
+}
+
+.periodDetailContent {
+  width: 100%;
+  max-width: 380px;
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--mantine-radius-lg);
+  overflow: hidden;
+  animation: slideUp 0.25s ease-out;
+}
+
+@media (min-width: 768px) {
+  .periodDetailContent {
+    max-width: 420px;
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.periodDetailClose {
+  position: absolute;
+  top: var(--mantine-spacing-sm);
+  right: var(--mantine-spacing-sm);
+  z-index: 1;
+  padding: var(--mantine-spacing-xs);
+  border: none;
+  background: transparent;
+  color: var(--app-text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.periodDetailClose:hover {
+  color: var(--app-text);
+}
+
+.periodDetailClose:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+.periodDetailHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-md);
+  padding: var(--mantine-spacing-md) var(--mantine-spacing-lg);
+  background-color: var(--app-surface-secondary);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.periodDetailIcon {
+  color: var(--app-primary);
+  flex-shrink: 0;
+}
+
+.periodDetailName {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--app-text);
+  letter-spacing: -0.01em;
+}
+
+.periodDetailSanskrit {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--app-text-secondary);
+  margin-top: 2px;
+}
+
+.periodDetailSection {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--app-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-left: auto;
+}
+
+.periodDetailMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  padding: var(--mantine-spacing-md) var(--mantine-spacing-lg);
+  font-size: 0.8125rem;
+  color: var(--app-text-secondary);
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.periodDetailDot {
+  color: var(--app-text-muted);
+}
+
+.periodDetailVela {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--app-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.periodDetailSignificance {
+  padding: var(--mantine-spacing-md) var(--mantine-spacing-lg);
+  overflow-y: auto;
+}
+
+@media (min-width: 768px) {
+  .periodDetailSignificance {
+    flex: 1;
+    overflow-y: auto;
+  }
+}
+
+.periodDetailLabel {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--app-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--mantine-spacing-xs);
+}
+
+.periodDetailText {
+  font-size: 0.875rem;
+  color: var(--app-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Responsive overrides ------------------------------------------------------ */
+@media (max-width: 480px) {
+  .wheelWrapper {
+    gap: var(--mantine-spacing-sm);
+  }
+
+  .wheelSvg {
+    width: 260px !important;
+    height: 260px !important;
+  }
+
+  .wheelIcon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .wheelLegendItem {
+    font-size: 0.6875rem;
+    padding: 3px 8px;
+  }
+}

@@ -4,7 +4,7 @@ import { forwardRef } from "react";
 
 // Import the vedic icons CSS directly (font faces + all icon classes)
 // @ts-ignore - CSS module type declarations not available, but runtime works
-import "@yantrakit/vedic-icons/dist/vedic-icons.css";
+import "@yantrakit/vedic-icons/css";
 
 export type VedicIconStyle = "solid" | "outlined";
 export type VedicIconSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | number;

@@ -1,5 +1,6 @@
 import "@/styles/layer.css";
 import "@mantine/core/styles.layer.css";
+import "@repo/design/mantine/charts.css";
 import "@repo/design/mantine/notifications.css";
 import "@repo/design/styles";
 import "@/styles/globals.css";

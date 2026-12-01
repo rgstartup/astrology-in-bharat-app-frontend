@@ -13,6 +13,8 @@ export interface GeolocationResult {
   accuracy?: number;
   /** City name resolved from IP (IP source only). */
   city?: string;
+  /** IANA time zone for the resolved location, when known. */
+  timeZone?: string;
   /** Source of the result. */
   source: GeolocationSource;
 }
@@ -32,6 +34,7 @@ interface IpapiSuccessResponse {
   latitude: number;
   longitude: number;
   accuracy?: number;
+  timeZones?: string[];
 }
 
 /** Check if we're in a browser environment. */
@@ -74,6 +77,7 @@ export async function fetchIpapiLocation(
     latitude: result.latitude,
     longitude: result.longitude,
     city: result.city,
+    timeZone: result.timeZones?.[0],
     source: "ipapi",
   };
 }

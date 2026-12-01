@@ -80,6 +80,7 @@ export const API_ROUTES = {
     MANGAL_DOSHA: "/astrology/mangal-dosha",
     BIRTH_DETAILS: "/astrology/birth-details",
     PANCHANG: "/astrology/panchang",
+    MUHURAT: "/astrology/choghadiya",
     PLANETARY_POSITIONS: "/astrology/planetary-positions",
   },
   DEVOTION: {

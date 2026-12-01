@@ -9,6 +9,7 @@ import LoveCompatibility from "./calculators/love-compatibility.json";
 import LoyalPartner from "./calculators/loyal-partner.json";
 import MarriageAge from "./calculators/marriage-age.json";
 import Matching from "./calculators/matching.json";
+import Muhurat from "./muhurat.json";
 import NakshatraFinder from "./calculators/nakshatra-finder.json";
 import NameNumerology from "./calculators/name-numerology.json";
 import Planet from "./calculators/planet.json";
@@ -38,6 +39,7 @@ export default {
   LoyalPartner,
   MarriageAge,
   Matching,
+  Muhurat,
   NakshatraFinder,
   NameNumerology,
   Planet,

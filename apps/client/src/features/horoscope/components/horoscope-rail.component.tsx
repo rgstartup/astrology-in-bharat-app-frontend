@@ -5,16 +5,16 @@ import { Box, Button, Text, Title } from "@mantine/core";
 import { ArrowRight } from "@repo/design/lucide";
 import type { AstrologyPanchangData } from "@repo/lib/contracts/index";
 import { useFormatter, useTranslations } from "next-intl";
-import { API_ROUTES, clientAPI } from "@/actions";
 import { usePanchangGeolocation } from "@/features/home/components/daily-panchang/use-panchang-geolocation";
+import { fetchPlanetaryPositions } from "@/features/horoscope/api/fetch-planetary-positions";
 import { Link } from "@/i18n/navigation";
 import { PATHS } from "@/lib/paths";
 import styles from "./horoscope.module.css";
 import {
   PlanetaryPositionCard,
   type PlanetaryPositionItem,
-} from "./planetary-position-card.component";
-import { TodaysOverviewCard } from "./todays-overview-card.component";
+} from "./planetary-position-card/planetary-position-card.component";
+import { TodaysOverviewCard } from "./todays-overview-card/todays-overview-card.component";
 
 interface HoroscopeRailProps {
   initialPanchang: AstrologyPanchangData;
@@ -69,22 +69,12 @@ export function HoroscopeRail({
     let cancelled = false;
     const datetime = new Date().toISOString();
 
-    clientAPI
-      .get<{
-        data?: Array<{
-          name?: string;
-          zodiac?: { name?: string };
-          position?: string;
-        }>;
-      }>(API_ROUTES.ASTROLOGY.PLANETARY_POSITIONS, {
-        params: {
-          datetime,
-          lat: "28.6139",
-          lon: "77.2090",
-          lang: locale,
-        },
-      })
-      .then((res) => {
+    fetchPlanetaryPositions({
+      datetime,
+      lat: "28.6139",
+      lon: "77.2090",
+      lang: locale,
+    }).then((res) => {
         if (cancelled || !res.ok || !Array.isArray(res.data?.data)) return;
         const next = res.data.data
           .filter((item) => item.name)

@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "Muhurat - Auspicious Chaughadiya Timings | Astrology in Bharat",
+    "description": "Find today's auspicious Chaughadiya timings. Discover Shubh Muhurat periods for important activities based on Vedic astrology."
+  },
+  "page": {
+    "title": "Muhurat",
+    "subtitle": "Find auspicious timings throughout the day",
+    "loading": "Calculating Chaughadiya timings...",
+    "error": "Unable to load Muhurat timings",
+    "retry": "Try Again"
+  },
+  "hero": {
+    "currentPeriod": "Current Period",
+    "elapsed": "Elapsed",
+    "remaining": "Remaining",
+    "noActivePeriod": "No active period",
+    "nextPeriodSoon": "The next Chaughadiya will begin shortly"
+  },
+  "timeline": {
+    "daytime": "Daytime Chaughadiya",
+    "nighttime": "Nighttime Chaughadiya",
+    "periods": "periods",
+    "legend": {
+      "auspiciousness": "Auspiciousness:",
+      "mostAuspicious": "Most Auspicious",
+      "good": "Good",
+      "inauspicious": "Inauspicious",
+      "current": "Current Period",
+      "elapsed": "Elapsed"
+    }
+  },
+  "schedule": {
+    "title": "Detailed Schedule",
+    "daytime": "Daytime",
+    "nighttime": "Nighttime",
+    "periods": "periods",
+    "duration": "min",
+    "vela": "Vela"
+  },
+  "summary": {
+    "title": "Auspicious Timings Today",
+    "next": "Next",
+    "noUpcoming": "No upcoming auspicious periods",
+    "allElapsed": "All favorable periods for today have elapsed",
+    "duration": "min",
+    "vela": "Vela"
+  },
+  "guide": {
+    "title": "Chaughadiya Guide",
+    "subtitle": "Traditional significance of each period",
+    "types": {
+      "auspicious": "Most Auspicious",
+      "good": "Good",
+      "inauspicious": "Inauspicious"
+    }
+  },
+  "dateNav": {
+    "today": "Today",
+    "previous": "Previous day",
+    "next": "Next day"
+  },
+  "location": {
+    "refresh": "Refresh location",
+    "loading": "Updating location..."
+  }
+}

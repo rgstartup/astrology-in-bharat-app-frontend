@@ -2,17 +2,13 @@
 
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { clientAPI } from "@/actions";
 import { AdvancedMatchResults } from "@/lib/types";
 import { useAuthStore } from "@/store/authStore";
 import { Box, Container } from "@mantine/core";
 import { MatchingForm, MatchingFormValues } from "./matching-form.component";
 import { MatchingResults } from "./matching-results.component";
 import classes from "./kundali-matching.module.css";
-
-interface KundliReportEnvelope {
-  data?: AdvancedMatchResults;
-}
+import { getKundaliReports } from "@/features/kundali-matching/api/get-kundali-reports";
 
 export function KundaliMatchingRoot() {
   const { isAuthenticated } = useAuthStore();
@@ -45,9 +41,7 @@ export function KundaliMatchingRoot() {
         girl_place: values.girl.locationName,
       };
 
-      const result = await clientAPI.post<
-        KundliReportEnvelope | AdvancedMatchResults
-      >("/astrology/kundli-reports", payload);
+      const result = await getKundaliReports(payload);
 
       if (!result.ok) {
         const errMsg = result.error?.message || t("form.errorFailed");
