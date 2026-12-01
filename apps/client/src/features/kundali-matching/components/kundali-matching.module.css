@@ -1,0 +1,194 @@
+/* hallmark: custom maroonTheme · mantine-first · critique: single-surface form, 44px targets, native details FAQ */
+
+.pageRoot {
+  background-color: var(--app-surface-secondary);
+  color: var(--app-text);
+}
+
+.heroTitle {
+  color: var(--mantine-color-white);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.heroSubtitle {
+  color: var(--mantine-color-garnet-0);
+  max-width: 54ch;
+  margin-inline: auto;
+  line-height: 1.5;
+}
+
+.workspaceBand {
+  background-color: var(--app-surface-secondary);
+  padding-block: 2rem 2.5rem;
+}
+
+.formCard {
+  background-color: var(--app-surface);
+  border-color: var(--app-border);
+}
+
+.partnerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .partnerGrid {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+}
+
+.partnerPanel {
+  background-color: var(--app-surface-secondary);
+  border-radius: var(--mantine-radius-md);
+  padding: 1.25rem;
+}
+
+.swapColumn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.locationInput {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 36px 0 12px;
+  border-radius: var(--mantine-radius-sm);
+  border: 1px solid var(--mantine-color-gray-4);
+  background-color: var(--app-surface);
+  color: var(--app-text);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.locationInput:focus {
+  outline: none;
+  border-color: var(--app-primary);
+}
+
+.locationInput:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: -2px;
+}
+
+.locationInputError {
+  border-color: var(--app-error);
+}
+
+.whatYouGetBand {
+  padding-block: 0 2.5rem;
+  background-color: var(--app-surface-secondary);
+}
+
+.whatYouGetCard {
+  background-color: var(--app-surface);
+  border-color: var(--app-border);
+}
+
+.whatYouGetNumber {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.resultsMasthead {
+  background-color: var(--mantine-color-garnet-7);
+  color: var(--mantine-color-white);
+  border-radius: var(--mantine-radius-lg);
+  padding: 1.75rem;
+}
+
+.kootaGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .kootaGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .kootaGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.kootaCard {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--mantine-radius-md);
+  padding: 1rem;
+}
+
+.guideBand {
+  background-color: var(--app-surface);
+  border-top: 1px solid var(--app-border);
+  padding-block: 2.5rem 3.5rem;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faqItem {
+  background-color: var(--app-surface-secondary);
+  border: 1px solid var(--app-border);
+  border-radius: var(--mantine-radius-md);
+}
+
+.faqSummary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0.875rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+  color: var(--mantine-color-jet-7);
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqSummary:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+  border-radius: var(--mantine-radius-md);
+}
+
+.faqChevron {
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+.faqItem[open] .faqChevron {
+  transform: rotate(180deg);
+}
+
+.faqBody {
+  padding: 0 1.25rem 1rem;
+  color: var(--mantine-color-jet-6);
+  line-height: 1.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faqChevron {
+    transition: none;
+  }
+}

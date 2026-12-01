@@ -1,14 +1,14 @@
 export const PATHS = {
   HOME: "/",
   ASTROLOGY: {
-    KUNDLI: "/astrology/kundali-matching-by-name",
+    KUNDLI: "/astrology/kundali",
     HOROSCOPE: "/astrology/horoscope",
     PANCHANG: "/hindu-calendar",
     MUHURAT: "/hindu-calendar",
     CALCULATORS: "/free-services",
-    KUNDALI_MATCHING: "/astrology/kundali-matching-by-name",
+    KUNDALI_MATCHING: "/astrology/kundali",
     NAKSHATRA_MILAN: "/astrology/nakshatra-milan",
-    KUNDALI_MATCHING_BY_NAME: "/astrology/kundali-matching-by-name",
+    KUNDALI_MATCHING_BY_NAME: "/astrology/kundali",
     MANGAL_DOSHA: "/astrology/mangal-dosha",
     KAAL_SARP_DOSH: "/astrology/kaal-sarp-dosh",
     LOVE_CALCULATOR: "/astrology/love-calculator",

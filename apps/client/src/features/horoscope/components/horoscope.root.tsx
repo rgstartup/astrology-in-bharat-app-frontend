@@ -22,8 +22,8 @@ import {
   Sparkles,
 } from "@repo/design/lucide";
 import type { AstrologyPanchangData } from "@repo/lib/contracts/index";
-import { cx } from "@repo/design/cn";
 import { useFormatter, useTranslations } from "next-intl";
+import { AstrologyHero } from "@/components/common/AstrologyHero";
 import { fetchDailyHoroscope } from "@/features/home/api";
 import {
   extractAspectSnippets,
@@ -318,49 +318,51 @@ export function HoroscopeRoot({
 
   return (
     <Box className={styles.pageRoot}>
-      {/* 1. Compact Carrot Editorial Header */}
-      <header className={styles.headerBand}>
-        <Container px={{ base: "md", md: "xl" }}>
-          <Box className={styles.headerRow}>
-            <div>
-              <h1
-                className={cx(
-                  "section-heading-premium",
-                  "mb-0",
-                  styles.headerTitle,
-                )}
-              >
-                <span>
-                  {t("heroTitle1")} {t("heroHighlight")} {t("heroTitle2")}
-                </span>
-              </h1>
-              <Box className={styles.headerMeta}>
-                <Calendar
-                  size={14}
-                  color="var(--mantine-color-garnet-7)"
-                  aria-hidden="true"
-                />
-                <span>{formattedDate}</span>
-              </Box>
-            </div>
+      {/* 1. Deep-Garnet Hero Header */}
+      <AstrologyHero
+        align="center"
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Astrology", href: "/astrology" },
+          { label: "Horoscope" },
+        ]}
+      >
+        <Stack gap={10} align="center">
+          <Title
+            order={1}
+            fz={{ base: 28, sm: 36 }}
+            fw={700}
+            className={styles.heroTitle}
+          >
+            Horoscope
+          </Title>
 
-            <SegmentedControl
-              value={activePeriod}
-              onChange={handlePeriodChange}
-              color="garnet"
-              bg="var(--app-surface-secondary)"
-              radius="xl"
-              size="sm"
-              data={[
-                { value: "daily", label: t("tabs.daily") },
-                { value: "weekly", label: t("tabs.weekly") },
-                { value: "monthly", label: t("tabs.monthly") },
-                { value: "yearly", label: t("tabs.yearly") },
-              ]}
+          <Box className={styles.headerMeta}>
+            <Calendar
+              size={14}
+              color="var(--mantine-color-garnet-0)"
+              aria-hidden="true"
             />
+            <span>{formattedDate}</span>
           </Box>
-        </Container>
-      </header>
+
+          <SegmentedControl
+            value={activePeriod}
+            onChange={handlePeriodChange}
+            color="garnet"
+            bg="var(--app-surface)"
+            radius="xl"
+            size="sm"
+            mt={4}
+            data={[
+              { value: "daily", label: t("tabs.daily") },
+              { value: "weekly", label: t("tabs.weekly") },
+              { value: "monthly", label: t("tabs.monthly") },
+              { value: "yearly", label: t("tabs.yearly") },
+            ]}
+          />
+        </Stack>
+      </AstrologyHero>
 
       {/* 2. Compact 12-Sign Medallion Strip */}
       <section className={styles.selectorBand}>

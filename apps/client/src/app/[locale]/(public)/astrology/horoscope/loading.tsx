@@ -1,27 +1,30 @@
 import { Box, Container, Group, Skeleton, Stack } from "@mantine/core";
+import { AstrologyHero } from "@/components/common/AstrologyHero";
 import styles from "@/features/horoscope/components/horoscope.module.css";
 
 const SIGN_SKELETON_COUNT = 12;
 const ASPECT_SKELETON_COUNT = 4;
 
+const HERO_BREADCRUMBS = [
+  { label: "Home", href: "/" },
+  { label: "Astrology", href: "/astrology" },
+  { label: "Horoscope" },
+];
+
 /**
  * Route-level loading skeleton for `/astrology/horoscope` mirroring the
- * compact light-carrot header, 12-sign medallion strip, and 8/4 workspace.
+ * deep-garnet `AstrologyHero`, 12-sign medallion strip, and 8/4 workspace.
  */
 export default function HoroscopeLoading() {
   return (
     <Box className={styles.pageRoot}>
-      <header className={styles.headerBand}>
-        <Container px={{ base: "md", md: "xl" }}>
-          <Box className={styles.headerRow}>
-            <Stack gap={8}>
-              <Skeleton height={30} width={280} radius="md" />
-              <Skeleton height={16} width={180} radius="md" />
-            </Stack>
-            <Skeleton height={36} width={320} radius="xl" />
-          </Box>
-        </Container>
-      </header>
+      <AstrologyHero align="center" breadcrumbs={HERO_BREADCRUMBS}>
+        <Stack gap={10} align="center">
+          <Skeleton height={38} width={180} radius="md" opacity={0.22} />
+          <Skeleton height={16} width={160} radius="md" opacity={0.18} />
+          <Skeleton height={36} width={300} radius="xl" mt={4} opacity={0.25} />
+        </Stack>
+      </AstrologyHero>
 
       <section className={styles.selectorBand}>
         <Container px={{ base: "md", md: "xl" }}>

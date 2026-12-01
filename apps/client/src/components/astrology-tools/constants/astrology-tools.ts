@@ -60,7 +60,7 @@ export const astrologyTools: AstrologyTool[] = [
     id: "kundali-matching",
     title: "Kundali Matching",
     description: "Marriage compatibility by birth charts (Ashtakoota)",
-    route: "/astrology/kundali-matching-by-name",
+    route: "/astrology/kundali",
     icon: "fa-solid fa-heart",
     category: "birth-chart-compatibility",
   },

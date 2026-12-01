@@ -16,6 +16,10 @@ export function ConsultantsBreadcrumb() {
   const isDetailPage = segments.length >= 2 && segments[0] === "consultants";
   const detailId = isDetailPage ? segments[1] : null;
 
+  if (!isDetailPage || !detailId) {
+    return null;
+  }
+
   return (
     <div className="w-full bg-white">
       <div className="max-w-[1320px] mx-auto px-4 md:px-8 lg:px-16 py-2.5">

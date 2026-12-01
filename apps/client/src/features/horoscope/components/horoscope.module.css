@@ -4,51 +4,23 @@
   min-height: 100vh;
 }
 
-/* 1. Compact Editorial Header on White Canvas */
-.headerBand {
-  background-color: var(--app-surface);
-  color: var(--app-text);
-  border-bottom: 1px solid var(--app-border);
-  padding-block: 1.5rem 1.25rem;
-}
-
-@media (min-width: 768px) {
-  .headerBand {
-    padding-block: 2rem 1.5rem;
-  }
-}
-
-.headerTitle {
-  color: var(--app-text);
-}
-
-.headerTitle > span::after {
-  background-color: var(--mantine-color-garnet-7);
-}
-
-.headerRow {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-@media (min-width: 768px) {
-  .headerRow {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1.5rem;
-  }
+/* 1. Hero Typography & Meta inside shared AstrologyHero */
+.heroTitle {
+  color: var(--mantine-color-white);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .headerMeta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--app-text-secondary);
-  margin-top: 0.35rem;
+  color: var(--mantine-color-garnet-0);
 }
 
 /* 2. Compact Zodiac Selector Strip */

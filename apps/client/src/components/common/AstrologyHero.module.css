@@ -1,0 +1,85 @@
+.heroBand {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    var(--mantine-color-garnet-9) 0%,
+    var(--mantine-color-garnet-8) 100%
+  );
+  color: var(--mantine-color-white);
+  padding-top: 1.25rem;
+  padding-bottom: 2.25rem;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .heroBand {
+    padding-top: 1.5rem;
+    padding-bottom: 2.75rem;
+  }
+}
+
+.celestialRight {
+  position: absolute;
+  top: -40px;
+  right: -20px;
+  width: 280px;
+  height: 280px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.heroBreadcrumb {
+  align-self: flex-start;
+}
+
+.heroBreadcrumbLink {
+  display: inline-flex;
+  align-items: center;
+  color: var(--mantine-color-garnet-0);
+  text-decoration: none;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  transition: color 150ms ease;
+}
+
+.heroBreadcrumbLink:hover {
+  color: var(--mantine-color-white);
+  text-decoration: underline;
+}
+
+.heroBreadcrumbLink:focus-visible {
+  outline: 2px solid var(--mantine-color-carrot-4);
+  outline-offset: 2px;
+  border-radius: var(--mantine-radius-xs);
+}
+
+.heroBreadcrumbSep {
+  color: var(--mantine-color-garnet-1);
+  font-size: 0.875rem;
+}
+
+.heroBreadcrumbCurrent {
+  color: var(--mantine-color-white);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.heroContent {
+  text-align: center;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.heroContentLeft {
+  text-align: left;
+  margin-inline: 0;
+  max-width: none;
+}
