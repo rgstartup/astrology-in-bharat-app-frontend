@@ -1,0 +1,194 @@
+/* hallmark: custom maroonTheme · mantine-first · critique: scannable editorial index, 44px targets, zero card-grid fatigue */
+
+.pageRoot {
+  background-color: var(--app-surface-secondary);
+  color: var(--app-text);
+}
+
+.heroTitle {
+  color: var(--mantine-color-white);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.heroSubtitle {
+  color: var(--mantine-color-garnet-0);
+  max-width: 54ch;
+  margin-inline: auto;
+  line-height: 1.5;
+}
+
+.workspaceBand {
+  background-color: var(--app-surface-secondary);
+  padding-block: 2rem 3.5rem;
+}
+
+.toolbarCard {
+  background-color: var(--app-surface);
+  border-color: var(--app-border);
+}
+
+.filterRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+@media (min-width: 900px) {
+  .filterRow {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+}
+
+.filterTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.featuredCard {
+  background-color: var(--app-surface);
+  border-color: var(--app-border);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.featuredCard:hover {
+  background-color: var(--mantine-color-carrot-0);
+  border-color: var(--app-primary);
+  transform: translateY(-2px);
+}
+
+.featuredCard:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+.iconTile {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--app-surface-secondary);
+  color: var(--app-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sectionHeading {
+  color: var(--app-primary);
+}
+
+.primaryText {
+  color: var(--app-text);
+}
+
+.secondaryText {
+  color: var(--app-text-secondary);
+}
+
+.primaryAccentText {
+  color: var(--app-primary);
+}
+
+.categoryCard {
+  background-color: var(--app-surface);
+  border-color: var(--app-border);
+}
+
+.categoryHeader {
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.toolGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .toolGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .toolGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.toolRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 60px;
+  padding: 0.75rem 0.625rem;
+  border-radius: var(--mantine-radius-md);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 140ms ease;
+}
+
+.toolRow:hover {
+  background-color: var(--mantine-color-carrot-0);
+}
+
+.toolRow:hover .iconTile {
+  background-color: var(--mantine-color-carrot-1);
+  color: var(--mantine-color-carrot-9);
+}
+
+.toolRow:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: -2px;
+}
+
+.toolArrow {
+  color: var(--app-text-secondary);
+  flex-shrink: 0;
+  transition:
+    transform 140ms ease,
+    color 140ms ease;
+}
+
+.toolRow:hover .toolArrow {
+  color: var(--app-primary);
+  transform: translateX(2px);
+}
+
+.consultCard {
+  background-color: var(--app-surface);
+  border-color: var(--app-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featuredCard,
+  .toolRow,
+  .toolArrow {
+    transition: none;
+  }
+
+  .featuredCard:hover {
+    transform: none;
+  }
+
+  .toolRow:hover .toolArrow {
+    transform: none;
+  }
+}
