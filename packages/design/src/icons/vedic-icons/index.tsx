@@ -74,6 +74,7 @@ export const VedicIconSolid = forwardRef<HTMLElement, VedicIconSolidProps>(
     ref,
   ) => (
     <VedicIcon
+      ref={ref}
       name={name}
       style="solid"
       size={size}
@@ -102,6 +103,7 @@ export const VedicIconOutlined = forwardRef<
     ref,
   ) => (
     <VedicIcon
+      ref={ref}
       name={name}
       style="outlined"
       size={size}

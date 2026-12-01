@@ -544,6 +544,9 @@ importers:
       '@shadcn/react':
         specifier: ^0.3.1
         version: 0.3.1(@types/react@19.3.0)(react@19.3.0)
+      '@yantrakit/vedic-icons':
+        specifier: ^0.4.2
+        version: 0.4.2
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -3763,6 +3766,9 @@ packages:
 
   '@xtuc/long@4.2.2':
     resolution: {integrity: sha512-NuHqBY1PB/D8xU6s/thBgOAiAP7HOYDQ32+BFZILJ8ivkUkAHQnWfn6WhL79Owj1qmUnoN/YPhktdIoucipkAQ==}
+
+  '@yantrakit/vedic-icons@0.4.2':
+    resolution: {integrity: sha512-7DcEd2cUVAyRVinFvOOTNipiSfOoWm+0odHazn5HgeE3Vy4Ai2cv9qa/aTMrXEHFuMQdVq8OeaKyhU8XW+rRLQ==}
 
   accepts@2.0.0:
     resolution: {integrity: sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng==}
@@ -10400,6 +10406,8 @@ snapshots:
   '@xtuc/ieee754@1.2.0': {}
 
   '@xtuc/long@4.2.2': {}
+
+  '@yantrakit/vedic-icons@0.4.2': {}
 
   accepts@2.0.0:
     dependencies:
