@@ -264,3 +264,14 @@ export {
   TbZodiacVirgo,
   MdStars,
 } from "./react-icons";
+
+export {
+  VedicIcon,
+  VedicIconSolid,
+  VedicIconOutlined,
+  createVedicIcon,
+  type VedicIconProps,
+  type VedicIconStyle,
+  type VedicIconSize,
+  VedicIconsCSS,
+} from "./vedic-icons";
