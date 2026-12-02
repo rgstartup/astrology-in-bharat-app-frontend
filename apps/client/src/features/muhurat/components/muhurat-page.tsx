@@ -4,32 +4,29 @@ import { useCallback, useMemo, useState } from "react";
 import {
   Box,
   Button,
-  ScrollArea,
   Stack,
   Text,
   Title,
   Tooltip,
 } from "@mantine/core";
-import { DonutChart } from "@repo/design/mantine";
 import {
   Calendar,
   ChevronLeft,
   ChevronRight,
   MapPin,
   RefreshCw,
+  Clock,
   Sun,
   Moon,
-  Clock,
   ShieldCheck,
   AlertTriangle,
-  Info,
   ChevronDown,
   Sparkles,
   Star,
   Flame,
 } from "@repo/design/lucide";
-import { VedicIconSolid } from "@repo/design/icons";
 import { cx } from "@repo/design/cn";
+import { ChaughadiyaTimeline } from "./timeline";
 import { AstrologyHero } from "@/components/common/AstrologyHero";
 import { useFormatter, useTimeZone } from "next-intl";
 import { useMuhurat } from "../hooks/use-muhurat";
@@ -37,7 +34,6 @@ import {
   formatTimeRange,
   formatDisplayDate,
   CHAUGHADIYA_GUIDE,
-  CHAUGHADIYA_VEDIC_ICONS,
   type TimeFormatter,
 } from "../utils/muhurat-helpers";
 import type { ChaughadiyaPeriod, ChaughadiyaType } from "../types/chaughadiya";
@@ -190,16 +186,6 @@ export function MuhuratPage({ initialMuhurat, locale }: MuhuratPageProps) {
     );
   }, [selectedDate]);
 
-  // Ratio of each period's duration to its day/night section total → proportional widths.
-  const totalDayMinutes = useMemo(
-    () => dayPeriods.reduce((sum, p) => sum + p.duration, 0) || 1,
-    [dayPeriods],
-  );
-  const totalNightMinutes = useMemo(
-    () => nightPeriods.reduce((sum, p) => sum + p.duration, 0) || 1,
-    [nightPeriods],
-  );
-
   const selectedPeriod = useMemo(
     () =>
       [...dayPeriods, ...nightPeriods].find(
@@ -212,50 +198,6 @@ export function MuhuratPage({ initialMuhurat, locale }: MuhuratPageProps) {
   // states stay consistent with the hero's current period (sandbox periods may
   // be for a different date than real now).
   const nowMs = selectedDate.getTime();
-
-  const renderScheduleRow = (period: ChaughadiyaPeriod) => {
-    const styles = getTypeStyles(period.type);
-    const isActive =
-      period.start.getTime() <= nowMs && period.end.getTime() > nowMs;
-    const isElapsed = period.end.getTime() <= nowMs;
-
-    return (
-      <div
-        key={periodKey(period)}
-        className={cx(
-          classes.scheduleRow,
-          isActive && classes.scheduleRowActive,
-          isElapsed && classes.scheduleRowElapsed,
-        )}
-      >
-        <div className={classes.scheduleInfo}>
-          <div className={classes.scheduleName}>
-            <span
-              className={classes.typeIndicator}
-              style={{ backgroundColor: styles.text }}
-            />
-            {period.name}
-            {period.vela && (
-              <span className={classes.velaTag}>{period.vela}</span>
-            )}
-          </div>
-          <div className={classes.scheduleMeta}>
-            <span className={classes.scheduleTime}>
-              {formatLocalTime(period.start.toISOString())} –{" "}
-              {formatLocalTime(period.end.toISOString())}
-            </span>
-            <span className={classes.scheduleDuration}>
-              {period.duration} min
-            </span>
-          </div>
-        </div>
-        <div className={classes.scheduleRight}>
-          {isActive && <span className={classes.nowBadge}>Now</span>}
-          <TypeBadge type={period.type} />
-        </div>
-      </div>
-    );
-  };
 
   if (isLoading) {
     return (
@@ -388,78 +330,15 @@ export function MuhuratPage({ initialMuhurat, locale }: MuhuratPageProps) {
         )}
       </section>
 
-      {/* C. Day / Night radial time wheels */}
-      <section
-        className={classes.wheelSection}
-        aria-label="Chaughadiya time wheels"
-      >
-        <div className={classes.wheelsContainer}>
-          <TimeWheel
-            periods={dayPeriods}
-            label="Daytime Chaughadiya"
-            iconName="surya"
-          />
-          <TimeWheel
-            periods={nightPeriods}
-            label="Nighttime Chaughadiya"
-            iconName="chandra"
-          />
-        </div>
-
-        {selectedPeriod && (
-          <PeriodDetailPanel
-            period={selectedPeriod}
-            onClose={() => setSelectedKey(null)}
-            formatLocalTime={formatLocalTime}
-          />
-        )}
-      </section>
-
-      {/* D. Detailed schedule */}
-      <section
-        className={classes.scheduleSection}
-        aria-label="Detailed Chaughadiya schedule"
-      >
-        <h2 className={classes.sectionTitle}>Detailed Schedule</h2>
-
-        <div className={classes.schedulePanel}>
-          <div className={classes.scheduleHeader}>
-            <div className={classes.scheduleHeaderLeft}>
-              <Sun size={16} className={classes.scheduleIcon} />
-              <span>Daytime</span>
-            </div>
-            <span className={classes.schedulePeriodCount}>
-              {dayPeriods.length} periods
-            </span>
-          </div>
-          <div
-            className={classes.scheduleList}
-            role="group"
-            aria-label="Daytime schedule"
-          >
-            {dayPeriods.map((period) => renderScheduleRow(period))}
-          </div>
-        </div>
-
-        <div className={classes.schedulePanel}>
-          <div className={classes.scheduleHeader}>
-            <div className={classes.scheduleHeaderLeft}>
-              <Moon size={16} className={classes.scheduleIcon} />
-              <span>Nighttime</span>
-            </div>
-            <span className={classes.schedulePeriodCount}>
-              {nightPeriods.length} periods
-            </span>
-          </div>
-          <div
-            className={classes.scheduleList}
-            role="group"
-            aria-label="Nighttime schedule"
-          >
-            {nightPeriods.map((period) => renderScheduleRow(period))}
-          </div>
-        </div>
-      </section>
+      {/* C/D. Chaughadiya timeline — row-based Gantt, sunrise→sunrise */}
+      <ChaughadiyaTimeline
+        dayPeriods={dayPeriods}
+        nightPeriods={nightPeriods}
+        currentPeriod={currentPeriod}
+        formatLocalTime={formatLocalTime}
+        locationLabel={locationLabel}
+        timeZone={resolvedTimeZone}
+      />
 
       {/* E. Auspicious timing summary */}
       <section
@@ -696,138 +575,3 @@ function ChaughadiyaGuide() {
   );
 }
 
-/** Radial time wheel for a day/night section. Each segment is a pie slice
- *  proportional to the period's duration, marked with its Vedic icon. */
-function TimeWheel({
-  periods,
-  label,
-  iconName,
-}: {
-  periods: ChaughadiyaPeriod[];
-  label: string;
-  iconName: string;
-}) {
-  const colorFor = (
-    type: ChaughadiyaType,
-  ): "green" | "yellow" | "red" | "gray" => {
-    switch (type) {
-      case "Auspicious":
-        return "green";
-      case "Good":
-        return "yellow";
-      case "Inauspicious":
-        return "red";
-      default:
-        return "gray";
-    }
-  };
-
-  return (
-    <div className={classes.wheelPanel}>
-      <div className={classes.wheelHeader}>
-        <VedicIconSolid
-          name={iconName}
-          size="lg"
-          className={classes.wheelHeaderIcon}
-        />
-        <span className={classes.wheelHeaderTitle}>{label}</span>
-        <span className={classes.wheelHeaderCount}>
-          {periods.length} periods
-        </span>
-      </div>
-
-      <div className={classes.wheelWrapper}>
-        <DonutChart
-          data={periods.map((p) => ({
-            name: p.name,
-            value: p.duration,
-            color: colorFor(p.type),
-          }))}
-          size={200}
-        />
-      </div>
-    </div>
-  );
-}
-
-/** Detail panel for a selected period (Vedic icon, Sanskrit, time, vela, significance). */
-function PeriodDetailPanel({
-  period,
-  onClose,
-  formatLocalTime,
-}: {
-  period: ChaughadiyaPeriod;
-  onClose: () => void;
-  formatLocalTime: TimeFormatter;
-}) {
-  const styles = getTypeStyles(period.type);
-  const guide = CHAUGHADIYA_GUIDE.find(
-    (g) => g.name.toLowerCase() === period.name.toLowerCase(),
-  );
-  const icon = CHAUGHADIYA_VEDIC_ICONS[period.name] ?? "om";
-
-  return (
-    <div
-      className={classes.periodDetail}
-      role="dialog"
-      aria-modal="true"
-      aria-label={period.name}
-    >
-      <div className={classes.periodDetailContent}>
-        <button
-          type="button"
-          className={classes.periodDetailClose}
-          onClick={onClose}
-          aria-label="Close details"
-        >
-          ✕
-        </button>
-
-        <div className={classes.periodDetailHeader}>
-          <VedicIconSolid
-            name={icon}
-            size="xl"
-            className={classes.periodDetailIcon}
-          />
-          <div>
-            <span className={classes.periodDetailName}>{period.name}</span>
-            <span className={classes.periodDetailSanskrit}>
-              {guide?.sanskritName ?? ""}
-            </span>
-            <TypeBadge type={period.type} />
-            <span className={classes.periodDetailSection}>
-              {period.isDay ? "Daytime" : "Nighttime"}
-            </span>
-          </div>
-        </div>
-
-        <div className={classes.periodDetailMeta}>
-          <span>
-            {formatTimeRange(
-              period.start.toISOString(),
-              period.end.toISOString(),
-              formatLocalTime,
-            )}
-          </span>
-          <span className={classes.periodDetailDot}>·</span>
-          <span>{period.duration} min</span>
-          {period.vela && (
-            <>
-              <span className={classes.periodDetailDot}>·</span>
-              <span className={classes.periodDetailVela}>
-                Vela: {period.vela}
-              </span>
-            </>
-          )}
-        </div>
-
-        {guide && (
-          <div className={classes.periodDetailSignificance}>
-            <span className={classes.periodDetailLabel}>Significance</span>
-            <p className={classes.periodDetailText}>{guide.significance}</p>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}

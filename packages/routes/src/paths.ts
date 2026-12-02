@@ -3,8 +3,8 @@ export const PATHS = {
   ASTROLOGY: {
     KUNDLI: "/astrology/kundali",
     HOROSCOPE: "/astrology/horoscope",
-    PANCHANG: "/hindu-calendar",
-    MUHURAT: "/hindu-calendar",
+    PANCHANG: "/astrology/panchang",
+    MUHURAT: "/astrology/muhurat",
     CALCULATORS: "/free-services",
     KUNDALI_MATCHING: "/astrology/kundali",
     NAKSHATRA_MILAN: "/astrology/nakshatra-milan",

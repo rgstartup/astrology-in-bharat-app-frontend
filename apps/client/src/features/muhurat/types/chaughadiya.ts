@@ -1,7 +1,7 @@
 export interface ChaughadiyaTiming {
   id: number;
   name: string;
-  type: "Auspicious" | "Good" | "Inauspicious";
+  type: "Auspicious" | "Most Auspicious" | "Good" | "Inauspicious";
   vela: string | null;
   is_day: boolean;
   start: string;
@@ -15,7 +15,7 @@ export interface ChaughadiyaResponse {
   };
 }
 
-export type ChaughadiyaType = "Auspicious" | "Good" | "Inauspicious";
+export type ChaughadiyaType = "Auspicious" | "Most Auspicious" | "Good" | "Inauspicious";
 
 export interface ChaughadiyaPeriod {
   id: number;
@@ -34,4 +34,13 @@ export interface ChaughadiyaGuideItem {
   type: ChaughadiyaType;
   description: string;
   significance: string;
+}
+
+/** A laid-out segment of the horizontal Chaughadiya timeline bar. */
+export interface TimelineSegment {
+  period: ChaughadiyaPeriod;
+  startPx: number;   // pixel offset from bar start
+  widthPx: number;   // pixel width, proportional to duration
+  index: number;     // position in the full day sequence (0-13)
+  isDay: boolean;
 }

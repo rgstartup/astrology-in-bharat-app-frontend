@@ -1,4 +1,8 @@
-import type { ChaughadiyaTiming, ChaughadiyaPeriod, ChaughadiyaType } from "../types/chaughadiya";
+import type {
+  ChaughadiyaTiming,
+  ChaughadiyaPeriod,
+  ChaughadiyaType,
+} from "../types/chaughadiya";
 import { useFormatter } from "next-intl";
 
 export type TimeFormatter = (iso?: string | null) => string;
@@ -228,7 +232,7 @@ export function getUpcomingAuspiciousPeriods(
     .filter((p) => (p.type === "Auspicious" || p.type === "Good") && p.end.getTime() > now)
     .sort((a, b) => {
       // Sort by type priority (Auspicious first), then by start time
-      const typePriority = { Auspicious: 0, Good: 1, Inauspicious: 2 };
+      const typePriority = { Auspicious: 0, "Most Auspicious": 0, Good: 1, Inauspicious: 2 };
       const typeDiff = typePriority[a.type] - typePriority[b.type];
       if (typeDiff !== 0) return typeDiff;
       return a.start.getTime() - b.start.getTime();
@@ -309,3 +313,4 @@ export function formatDisplayDate(date: Date, locale: string, timeZone: string):
     timeZone,
   });
 }
+

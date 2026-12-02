@@ -68,7 +68,7 @@ export function HoroscopeFaq() {
     <section className={styles.faqBand}>
       <Container px={{ base: "md", md: "xl" }}>
         <Box className={styles.faqInner}>
-          <h2 className="section-heading-premium mb-0">
+          <h2 className="section-heading-premium heading-full-line mb-0">
             <span>{heading}</span>
           </h2>
           <Text fz="sm" c="jet.5" mt="xs" mb="lg">

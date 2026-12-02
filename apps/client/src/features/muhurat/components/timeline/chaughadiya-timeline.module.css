@@ -1,0 +1,360 @@
+/* ==========================================================================
+   Muhurat timeline — premium Gantt visualization (one row per Chaughadiya
+   period). Segments positioned by actual clock time on a sunrise→sunrise axis.
+
+   Hallmark Floor: --app-* tokens only, no transition:all, no animating
+   width/height/top/left, :focus-visible on interactive elements,
+   prefers-reduced-motion respected.
+   ========================================================================== */
+
+/* ---- Section ---- */
+.timelineSection {
+  padding: var(--mantine-spacing-lg) var(--mantine-spacing-md);
+  background-color: var(--app-surface);
+  border-top: 1px solid var(--app-border);
+  border-bottom: 1px solid var(--app-border);
+}
+
+@media (min-width: 768px) {
+  .timelineSection {
+    padding: var(--mantine-spacing-xl);
+  }
+}
+
+/* ---- Compact summary above timeline ---- */
+.timelineSummary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-xs);
+  margin-bottom: var(--mantine-spacing-lg);
+  padding: var(--mantine-spacing-md);
+  background-color: var(--app-surface-secondary);
+  border: 1px solid var(--app-border);
+  border-radius: var(--mantine-radius-md);
+}
+
+.summaryTitle {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--app-text);
+  margin: 0;
+}
+
+.summaryRow {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  font-size: 0.875rem;
+  color: var(--app-text);
+}
+
+.summaryLabel {
+  color: var(--app-text-secondary);
+  font-weight: 500;
+}
+
+.summaryValue {
+  color: var(--app-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: var(--mantine-radius-sm);
+  color: var(--app-text);
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  white-space: nowrap;
+}
+
+/* ---- Time ruler ---- */
+.timeRuler {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  margin-bottom: var(--mantine-spacing-md);
+}
+
+.axisLine {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--app-border);
+  transform: translateY(-50%);
+}
+
+.gridLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--app-border);
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--app-primary);
+  z-index: 1;
+}
+
+.tickLabel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  font-size: 0.75rem;
+  color: var(--app-text-secondary);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tickSunrise .tickLabel,
+.tickSunset .tickLabel {
+  color: var(--app-primary);
+  font-weight: 600;
+}
+
+.markerIcon {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 4px;
+  font-size: 10px;
+  color: var(--app-primary);
+}
+
+.nowPill {
+  position: absolute;
+  top: 50%;
+  background-color: var(--app-error);
+  color: var(--app-text);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--mantine-radius-sm);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ---- NOW vertical line + badge above ---- */
+.nowLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--app-error);
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.6;
+}
+
+.nowBadge {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--app-text);
+  background-color: var(--app-error);
+  border: 1px solid var(--app-error);
+  padding: 1px 6px;
+  border-radius: var(--mantine-radius-sm);
+  pointer-events: none;
+  z-index: 6;
+  white-space: nowrap;
+}
+
+/* ---- Rows ---- */
+.rowsContainer {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--app-border);
+  border-radius: var(--mantine-radius-md);
+  overflow: hidden;
+}
+
+.timelineRow {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 var(--mantine-spacing-md);
+  background-color: var(--app-surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.timelineRow.past {
+  opacity: 0.55;
+}
+
+.timelineRow.current {
+  background-color: color-mix(in srgb, var(--app-error), transparent 94%);
+  border-left: 2px solid var(--app-error);
+  padding-left: calc(var(--mantine-spacing-md) - 2px);
+}
+
+.timelineRow:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: -2px;
+}
+
+.rowLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  min-width: 0;
+}
+
+.rowIcon {
+  width: 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--app-text-secondary);
+  flex-shrink: 0;
+}
+
+.rowName {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--app-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rowCenter {
+  flex: 0 0 auto;
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.rowSegment {
+  position: absolute;
+  top: 50%;
+  height: 10px;
+  transform: translateY(-50%);
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--app-surface-tertiary);
+}
+
+.segmentFill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  border-radius: 6px;
+}
+
+.rowTime {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  color: var(--app-text-secondary);
+  white-space: nowrap;
+  margin-left: var(--mantine-spacing-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.rowTime strong {
+  color: var(--app-text);
+  font-weight: 600;
+}
+
+/* ---- Legend ---- */
+.timelineLegend {
+  display: flex;
+  gap: 16px;
+  margin-top: var(--mantine-spacing-md);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--app-text-secondary);
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.legendDot.Auspicious {
+  background-color: var(--app-success);
+}
+
+.legendDot.Good {
+  background-color: var(--app-warning);
+}
+
+.legendDot.Inauspicious {
+  background-color: var(--app-error);
+}
+
+.legendCount {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--app-text-muted);
+  margin-left: 2px;
+}
+
+/* Mobile: scroll constrained to timeline region */
+@media (max-width: 639px) {
+  .timelineContainer {
+    overflow-x: auto;
+    padding-left: var(--mantine-spacing-md);
+    padding-right: var(--mantine-spacing-md);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .timelineContainer::-webkit-scrollbar {
+    display: none;
+  }
+
+  .timeRuler,
+  .rowsContainer,
+  .timelineRow {
+    min-width: 640px;
+  }
+
+  .rowTime {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nowPill {
+    transition: none;
+  }
+  .nowLine {
+    transition: none;
+  }
+  .nowBadge {
+    transition: none;
+  }
+}
