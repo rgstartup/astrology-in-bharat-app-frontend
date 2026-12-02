@@ -5,7 +5,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { API_ROUTES, serverAPI } from "@/actions/server-api";
 import {
   HoroscopeRoot,
-  type HoroscopePeriod,
 } from "@/features/horoscope/components/horoscope.root";
 import { fetchDailyPanchang } from "@/features/home/api/fetch-daily-panchang";
 import {
@@ -22,13 +21,6 @@ interface HoroscopePageProps {
   searchParams: SearchParams;
 }
 
-const VALID_PERIODS = new Set<HoroscopePeriod>([
-  "daily",
-  "weekly",
-  "monthly",
-  "yearly",
-]);
-
 function resolveRequestedSign(rawSign: string | string[] | undefined): string {
   const clean = normalizeSearchParam(rawSign)?.toLowerCase();
   if (!clean) {
@@ -37,15 +29,6 @@ function resolveRequestedSign(rawSign: string | string[] | undefined): string {
 
   const isValid = ZODIAC_LIST.some((item) => item.slug === clean);
   return isValid ? clean : pickRandomZodiacSlug();
-}
-
-function resolveRequestedPeriod(
-  rawPeriod: string | string[] | undefined,
-): HoroscopePeriod {
-  const clean = normalizeSearchParam(rawPeriod)?.toLowerCase() as
-    | HoroscopePeriod
-    | undefined;
-  return clean && VALID_PERIODS.has(clean) ? clean : "daily";
 }
 
 const FALLBACK_PANCHANG: AstrologyPanchangData = {
@@ -77,7 +60,6 @@ export default async function HoroscopePage({
   ]);
 
   const activeSign = resolveRequestedSign(params?.sign);
-  const activePeriod = resolveRequestedPeriod(params?.period);
 
   const [horoscopeSettled, panchangSettled] = await Promise.allSettled([
     serverAPI.get(API_ROUTES.ASTROLOGY.HOROSCOPE_DAILY, {
@@ -119,7 +101,6 @@ export default async function HoroscopePage({
   return (
     <HoroscopeRoot
       initialSign={activeSign}
-      initialPeriod={activePeriod}
       initialSummary={summary}
       initialScores={scores}
       initialSnippets={snippets}

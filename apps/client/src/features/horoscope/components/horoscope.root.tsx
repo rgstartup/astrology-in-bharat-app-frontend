@@ -7,7 +7,6 @@ import {
   Container,
   Group,
   Progress,
-  SegmentedControl,
   Skeleton,
   Stack,
   Text,
@@ -42,11 +41,8 @@ import { HoroscopeRail } from "./horoscope-rail.component";
 import { HoroscopeSignSelector } from "./horoscope-sign-selector.component";
 import styles from "./horoscope.module.css";
 
-export type HoroscopePeriod = "daily" | "weekly" | "monthly" | "yearly";
-
 export interface HoroscopeRootProps {
   initialSign: string;
-  initialPeriod: HoroscopePeriod;
   initialSummary: string;
   initialScores: HoroscopeAspectScores;
   initialSnippets: HoroscopeAspectSnippets;
@@ -55,14 +51,11 @@ export interface HoroscopeRootProps {
 }
 
 interface HoroscopeReadingProps {
-  activePeriod: HoroscopePeriod;
   isLoading: boolean;
   summary: string;
   scores: HoroscopeAspectScores;
   snippets: HoroscopeAspectSnippets;
   signTitle: string;
-  periodLabel: string;
-  fallbackComingSoon: string;
   aspectLabels: {
     love: string;
     career: string;
@@ -85,14 +78,11 @@ function splitInsightLead(text: string): { lead: string; rest: string } {
 }
 
 function HoroscopeReadingContent({
-  activePeriod,
   isLoading,
   summary,
   scores,
   snippets,
   signTitle,
-  periodLabel,
-  fallbackComingSoon,
   aspectLabels,
   insightHeading,
 }: HoroscopeReadingProps) {
@@ -108,25 +98,6 @@ function HoroscopeReadingContent({
           <Skeleton height={124} radius="md" />
         </Box>
       </Stack>
-    );
-  }
-
-  if (activePeriod !== "daily") {
-    return (
-      <Box className={styles.comingSoonPanel}>
-        <Sparkles
-          size={26}
-          color="var(--app-primary)"
-          style={{ marginInline: "auto", marginBottom: "0.75rem" }}
-          aria-hidden="true"
-        />
-        <Title order={3} fz="lg" fw={600} c="jet.7" mb={6}>
-          {signTitle} — {periodLabel}
-        </Title>
-        <Text fz="sm" c="jet.5" maw="46ch" mx="auto">
-          {fallbackComingSoon}
-        </Text>
-      </Box>
     );
   }
 
@@ -196,7 +167,6 @@ function HoroscopeReadingContent({
  */
 export function HoroscopeRoot({
   initialSign,
-  initialPeriod,
   initialSummary,
   initialScores,
   initialSnippets,
@@ -209,8 +179,6 @@ export function HoroscopeRoot({
   const tHome = useTranslations("Home.dailyHoroscope");
 
   const [activeSign, setActiveSign] = useState<string>(initialSign);
-  const [activePeriod, setActivePeriod] =
-    useState<HoroscopePeriod>(initialPeriod);
   const [summary, setSummary] = useState<string>(initialSummary);
   const [scores, setScores] = useState<HoroscopeAspectScores>(initialScores);
   const [snippets, setSnippets] =
@@ -241,10 +209,7 @@ export function HoroscopeRoot({
       setIsLoading(true);
       const requestId = ++requestCounterRef.current;
 
-      const query =
-        activePeriod === "daily"
-          ? `?sign=${slug}`
-          : `?sign=${slug}&period=${activePeriod}`;
+      const query = `?sign=${slug}`;
       router.replace(`/astrology/horoscope${query}`, { scroll: false });
 
       const result = await fetchDailyHoroscope({ sign: slug, lang: locale });
@@ -286,35 +251,8 @@ export function HoroscopeRoot({
 
       setIsLoading(false);
     },
-    [activePeriod, activeSign, locale, router, tHome],
+    [activeSign, locale, router, tHome],
   );
-
-  const handlePeriodChange = useCallback(
-    (nextPeriod: string) => {
-      if (
-        nextPeriod !== "daily" &&
-        nextPeriod !== "weekly" &&
-        nextPeriod !== "monthly" &&
-        nextPeriod !== "yearly"
-      ) {
-        return;
-      }
-      setActivePeriod(nextPeriod);
-      const query =
-        nextPeriod === "daily"
-          ? `?sign=${activeSign}`
-          : `?sign=${activeSign}&period=${nextPeriod}`;
-      router.replace(`/astrology/horoscope${query}`, { scroll: false });
-    },
-    [activeSign, router],
-  );
-
-  const periodLabels: Record<HoroscopePeriod, string> = {
-    daily: t("tabs.daily"),
-    weekly: t("tabs.weekly"),
-    monthly: t("tabs.monthly"),
-    yearly: t("tabs.yearly"),
-  };
 
   return (
     <Box className={styles.pageRoot}>
@@ -345,22 +283,6 @@ export function HoroscopeRoot({
             />
             <span>{formattedDate}</span>
           </Box>
-
-          <SegmentedControl
-            value={activePeriod}
-            onChange={handlePeriodChange}
-            color="garnet"
-            bg="var(--app-surface)"
-            radius="xl"
-            size="sm"
-            mt={4}
-            data={[
-              { value: "daily", label: t("tabs.daily") },
-              { value: "weekly", label: t("tabs.weekly") },
-              { value: "monthly", label: t("tabs.monthly") },
-              { value: "yearly", label: t("tabs.yearly") },
-            ]}
-          />
         </Stack>
       </AstrologyHero>
 
@@ -394,15 +316,6 @@ export function HoroscopeRoot({
 
                     <div>
                       <Group gap="xs" mb={4}>
-                        <Badge
-                          color="carrot"
-                          variant="filled"
-                          c="jet.9"
-                          radius="xl"
-                          size="sm"
-                        >
-                          {periodLabels[activePeriod]}
-                        </Badge>
                         <Badge
                           variant="outline"
                           radius="xl"
@@ -452,14 +365,11 @@ export function HoroscopeRoot({
 
               {/* Level 2 + Level 3 */}
               <HoroscopeReadingContent
-                activePeriod={activePeriod}
                 isLoading={isLoading}
                 summary={summary}
                 scores={scores}
                 snippets={snippets}
                 signTitle={signTitle}
-                periodLabel={periodLabels[activePeriod]}
-                fallbackComingSoon={`${t("zodiacGrid.previewPrefix")} ${periodLabels[activePeriod]}`}
                 aspectLabels={{
                   love: tHome("aspects.love"),
                   career: tHome("aspects.career"),
