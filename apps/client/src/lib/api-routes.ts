@@ -49,6 +49,7 @@ export const API_ROUTES = {
   CONSULTATION: {
     TOPICS: "/consultations/topics",
     INITIATE: "/client/consultations/initiate",
+    HISTORY: "/client/consultations/history",
   },
   SPECIALIZATIONS: "/specializations",
   PLACES: {

@@ -6,8 +6,9 @@ import {
   fetchClientProfile,
   fetchBirthAstrologyDetails,
   fetchActiveClientConsultation,
+  fetchConsultationHistory,
+  type ClientConsultationHistoryItem,
 } from "../api/account.api";
-import { clientAPI } from "@/actions";
 
 export interface BirthAstrologyDetails {
   sunSign?: string;
@@ -31,7 +32,9 @@ export function useAccountOverview() {
   const [isLoadingAstrology, setIsLoadingAstrology] = useState<boolean>(false);
   const [activeConsultation, setActiveConsultation] = useState<any>(null);
   const [isLoadingConsultation, setIsLoadingConsultation] = useState<boolean>(false);
-  const [recentConsultations, setRecentConsultations] = useState<any[]>([]);
+  const [recentConsultations, setRecentConsultations] = useState<
+    ClientConsultationHistoryItem[]
+  >([]);
   const [isLoadingRecentConsultations, setIsLoadingRecentConsultations] = useState<boolean>(false);
 
   const activeUser = profileData || user;
@@ -160,11 +163,11 @@ export function useAccountOverview() {
     let isMounted = true;
     const load = async () => {
       setIsLoadingRecentConsultations(true);
-      const result = await clientAPI.get<any>("/consultations/history");
+      const result = await fetchConsultationHistory({ limit: 5 });
       if (!isMounted) return;
       if (result.ok && result.data) {
-        const data = result.data.data ?? result.data;
-        setRecentConsultations(Array.isArray(data) ? data.slice(0, 5) : []);
+        const items = result.data.data ?? [];
+        setRecentConsultations(Array.isArray(items) ? items.slice(0, 5) : []);
       } else {
         setRecentConsultations([]);
       }
