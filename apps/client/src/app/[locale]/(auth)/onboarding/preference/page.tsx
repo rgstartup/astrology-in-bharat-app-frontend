@@ -28,10 +28,10 @@ export default function OnboardingPreferencePage() {
   const form = useForm<OnboardingFormData>({
     defaultValues: {
       ...formData,
-      preferences: {
-        languages: formData.preferences?.languages || ["English", "Hindi"],
-        topics: formData.preferences?.topics || [],
-        specializations: formData.preferences?.specializations || [],
+      metadata: {
+        languages: formData.metadata?.languages || ["English", "Hindi"],
+        consultation_topics: formData.metadata?.consultation_topics || [],
+        specializations: formData.metadata?.specializations || [],
       },
     },
     mode: "onBlur",
@@ -46,7 +46,7 @@ export default function OnboardingPreferencePage() {
   };
 
   const handleNext = async () => {
-    const isValid = await trigger("preferences.languages");
+    const isValid = await trigger("metadata.languages");
     if (!isValid) {
       notify.error(t("errors.formInvalid"));
       return;

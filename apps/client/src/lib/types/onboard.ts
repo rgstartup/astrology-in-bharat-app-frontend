@@ -1,5 +1,5 @@
 import { Media } from "@repo/lib";
-import type { ClientPreferences } from "./user";
+import type { ClientAccountMetadata, ClientPreferences } from "./user";
 
 export interface OnboardingAddress {
   line1?: string;
@@ -19,6 +19,7 @@ export interface OnboardingFormData {
   place_of_birth?: string;
   address?: OnboardingAddress;
   preferences?: ClientPreferences;
+  metadata?: ClientAccountMetadata;
 }
 
 export interface OnboardingActionResponse {

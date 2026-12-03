@@ -17,8 +17,8 @@ import { getSpecializationsAction } from "@/actions/specialization";
 import type { PaginationMeta, Specialization } from "@repo/lib";
 
 interface ExpertCategorySelectorProps {
-  selected?: (string | number)[];
-  onChange: (specializations: (string | number)[]) => void;
+  selected?: string[];
+  onChange: (specializations: string[]) => void;
 }
 
 const PAGE_SIZE = 12;
@@ -130,10 +130,6 @@ export const ExpertCategorySelector: React.FC<ExpertCategorySelectorProps> = ({
     );
   }
 
-  const idMap = new Map(
-    specializations.map((item) => [String(item.id), item.id]),
-  );
-
   return (
     <Stack gap="xs">
       <Group justify="space-between" align="baseline" wrap="wrap">
@@ -167,16 +163,14 @@ export const ExpertCategorySelector: React.FC<ExpertCategorySelectorProps> = ({
       ) : (
         <Chip.Group
           multiple
-          value={selected.map(String)}
-          onChange={(vals) =>
-            onChange(vals.map((val) => idMap.get(val) ?? val))
-          }
+          value={selected}
+          onChange={onChange}
         >
           <Group gap="xs" wrap="wrap">
             {visibleItems.map((spec) => (
               <Chip
-                key={spec.id}
-                value={String(spec.id)}
+                key={spec.slug}
+                value={spec.slug}
                 color="aibOrange"
                 variant="outline"
                 radius="xl"

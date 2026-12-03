@@ -132,10 +132,10 @@ export default function OnboardingProfilePage() {
         state: formData.address?.state || "",
         pincode: formData.address?.pincode || "",
       },
-      preferences: {
-        languages: formData.preferences?.languages || ["English", "Hindi"],
-        topics: formData.preferences?.topics || [],
-        specializations: formData.preferences?.specializations || [],
+      metadata: {
+        languages: formData.metadata?.languages || ["English", "Hindi"],
+        consultation_topics: formData.metadata?.consultation_topics || [],
+        specializations: formData.metadata?.specializations || [],
       },
     },
     mode: "onBlur",

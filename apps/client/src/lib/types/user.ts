@@ -14,6 +14,16 @@ export interface User {
   phone?: string;
 }
 
+export interface ClientAccountMetadata {
+  consultation_topics?: string[];
+  specializations?: string[];
+  professions?: string[];
+  languages?: string[];
+  communication_channel?: "chat" | "call" | "both";
+  receive_daily_panchang?: boolean;
+  [key: string]: unknown;
+}
+
 export interface ClientPreferences {
   languages?: string[];
   topics?: number[];
@@ -38,4 +48,5 @@ export interface Client {
   avatar_media?: Media | null;
   phone?: string;
   preferences?: ClientPreferences | null;
+  metadata?: ClientAccountMetadata | null;
 }

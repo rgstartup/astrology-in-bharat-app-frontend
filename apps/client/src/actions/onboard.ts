@@ -42,11 +42,14 @@ export async function saveOnboardingAction(
     payload.place_of_birth = data.place_of_birth.trim();
   }
 
-  if (data.preferences) {
-    payload.preferences = data.preferences;
-    if (data.preferences.languages && data.preferences.languages.length > 0) {
-      payload.language_preference = data.preferences.languages.join(", ");
-    }
+  if (data.metadata) {
+    payload.metadata = data.metadata;
+  } else if (data.preferences) {
+    payload.metadata = {
+      languages: data.preferences.languages,
+      consultation_topics: data.preferences.topics?.map(String),
+      specializations: data.preferences.specializations?.map(String),
+    };
   }
 
   if (data.address && (data.address.line1 || data.address.city || data.address.pincode)) {

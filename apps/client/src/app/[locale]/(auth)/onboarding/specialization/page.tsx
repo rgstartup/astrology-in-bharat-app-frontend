@@ -32,10 +32,10 @@ export default function OnboardingSpecializationPage() {
   const form = useForm<OnboardingFormData>({
     defaultValues: {
       ...formData,
-      preferences: {
-        languages: formData.preferences?.languages || ["English", "Hindi"],
-        topics: formData.preferences?.topics || [],
-        specializations: formData.preferences?.specializations || [],
+      metadata: {
+        languages: formData.metadata?.languages || ["English", "Hindi"],
+        consultation_topics: formData.metadata?.consultation_topics || [],
+        specializations: formData.metadata?.specializations || [],
       },
     },
     mode: "onBlur",
@@ -53,9 +53,9 @@ export default function OnboardingSpecializationPage() {
     const mergedData: OnboardingFormData = {
       ...formData,
       ...data,
-      preferences: {
-        ...(formData.preferences || {}),
-        ...(data.preferences || {}),
+      metadata: {
+        ...(formData.metadata || {}),
+        ...(data.metadata || {}),
       },
     };
     setFormData(mergedData);

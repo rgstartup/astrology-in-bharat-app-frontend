@@ -31,7 +31,7 @@ export const StepThreeSpecialization: React.FC<
     <Stack gap="xl">
       <Controller
         control={control}
-        name="preferences.specializations"
+        name="metadata.specializations"
         render={({ field }) => (
           <ExpertCategorySelector
             selected={field.value || []}

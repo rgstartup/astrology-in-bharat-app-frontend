@@ -17,8 +17,8 @@ import { getConsultationTopicsAction } from "@/actions/consultation";
 import type { IConsultationTopic, PaginationMeta } from "@repo/lib";
 
 interface ConsultationCategorySelectorProps {
-  selected?: number[];
-  onChange: (topics: number[]) => void;
+  selected?: string[];
+  onChange: (topics: string[]) => void;
 }
 
 const PAGE_SIZE = 12;
@@ -162,14 +162,14 @@ export const ConsultationCategorySelector: React.FC<
       ) : (
         <Chip.Group
           multiple
-          value={selected.map(String)}
-          onChange={(vals) => onChange(vals.map(Number))}
+          value={selected}
+          onChange={onChange}
         >
           <Group gap="xs" wrap="wrap">
             {visibleTopics.map((topic) => (
               <Chip
-                key={topic.id}
-                value={String(topic.id)}
+                key={topic.slug}
+                value={topic.slug}
                 color="aibOrange"
                 variant="outline"
                 radius="xl"

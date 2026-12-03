@@ -31,7 +31,7 @@ export const StepTwoPreferences: React.FC<StepTwoPreferencesProps> = ({
     <Stack gap="xl">
       <Controller
         control={control}
-        name="preferences.languages"
+        name="metadata.languages"
         rules={{
           validate: (value) =>
             (value && value.length > 0) || t("errors.formInvalid"),
@@ -53,7 +53,7 @@ export const StepTwoPreferences: React.FC<StepTwoPreferencesProps> = ({
 
       <Controller
         control={control}
-        name="preferences.topics"
+        name="metadata.consultation_topics"
         render={({ field }) => (
           <ConsultationCategorySelector
             selected={field.value || []}
