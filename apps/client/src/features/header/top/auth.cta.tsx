@@ -15,7 +15,7 @@ const AuthCTA = (props: { show: boolean }) => {
 
   if (!props.show) return null;
 
-  const callback = getPathnameOrDefault(pathname, "/client/profile");
+  const callback = getPathnameOrDefault(pathname, "/my-account/profile");
 
   return (
     <div className="flex gap-1.5 sm:gap-3">

@@ -29,8 +29,8 @@ const SavedItemsButton = () => {
     merchantWishlistItems.length;
 
   const targetHref = isAuthenticated
-    ? `${PATHS.PROFILE}?tab=wishlist`
-    : withCallbackUrl(PATHS.LOGIN, `${PATHS.PROFILE}?tab=wishlist`);
+    ? PATHS.DASHBOARD.WISHLIST
+    : withCallbackUrl(PATHS.LOGIN, PATHS.DASHBOARD.WISHLIST);
 
   return (
     <Link

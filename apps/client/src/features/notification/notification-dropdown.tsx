@@ -72,7 +72,7 @@ const NotificationDropDown = ({
       <div className={styles.dropdownFooter}>
         <Anchor
           component={Link}
-          href={`${PATHS.PROFILE}?tab=notifications`}
+          href={PATHS.DASHBOARD.NOTIFICATIONS}
           fw={700}
           fz="sm"
           c="aibMaroon.7"

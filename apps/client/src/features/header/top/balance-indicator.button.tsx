@@ -54,7 +54,7 @@ function AuthenticatedWalletContent({
           color="aibMaroon"
           size="xs"
           fullWidth
-          onClick={() => onNavigate(`${PATHS.PROFILE}?tab=wallet`)}
+          onClick={() => onNavigate(PATHS.DASHBOARD.WALLET)}
           leftSection={<PlusCircle size={14} />}
         >
           Recharge Wallet
@@ -67,7 +67,7 @@ function AuthenticatedWalletContent({
           size="xs"
           fullWidth
           justify="space-between"
-          onClick={() => onNavigate(`${PATHS.PROFILE}?tab=wallet`)}
+          onClick={() => onNavigate(PATHS.DASHBOARD.WALLET)}
           leftSection={<History size={14} />}
           rightSection={<ArrowRight size={14} />}
         >
@@ -103,7 +103,7 @@ function GuestWalletContent({
         mt={4}
         onClick={() =>
           onNavigate(
-            withCallbackUrl(PATHS.LOGIN, `${PATHS.PROFILE}?tab=wallet`),
+            withCallbackUrl(PATHS.LOGIN, PATHS.DASHBOARD.WALLET),
           )
         }
         leftSection={<LogIn size={14} />}

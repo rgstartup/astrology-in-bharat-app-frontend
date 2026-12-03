@@ -66,7 +66,7 @@ export const PATHS = {
   FREE_SERVICES: "/free-services",
   ONLINE_PUJA: "/astrology/online-puja",
   CART: "/shop/cart",
-  CHECKOUT: "/client/checkout",
+  CHECKOUT: "/shop/checkout",
   SHOP: {
     ROOT: "/shop",
     PRODUCTS: "/shop/products",
@@ -76,12 +76,12 @@ export const PATHS = {
     ORDERS: "/shop/orders",
     WISHLIST: "/shop/wishlist",
   },
-  PROFILE: "/client/profile",
+  PROFILE: "/my-account/profile",
   LOGIN: "/login",
   SIGN_IN: "/login",
   REGISTER: "/register",
   HELP: "/help",
-  SESSION_HISTORY: "/client/session-history",
+  SESSION_HISTORY: "/my-account/consultations",
   FAMOUS_PLACES: "/famous-places",
   BLOG: "/blog",
 
@@ -90,8 +90,8 @@ export const PATHS = {
   TERMS_AND_CONDITIONS: "/terms-and-conditions",
   COPYRIGHT: "/copyright",
 
-  WALLET: "/client/wallet",
-  SETTINGS: "/client/settings",
+  WALLET: "/my-account/wallet",
+  SETTINGS: "/my-account/settings",
 
   // ONBOARDING
   ONBOARDING: {

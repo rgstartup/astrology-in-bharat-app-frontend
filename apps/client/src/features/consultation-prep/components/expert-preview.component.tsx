@@ -442,7 +442,7 @@ const ExpertPreview = ({
           isAvailable={isAvailable}
           showLowBalance={showLowBalance}
           onRecharge={onRecharge}
-          onRedirectWallet={() => router.push("/client/profile?tab=wallet")}
+          onRedirectWallet={() => router.push("/my-account/wallet")}
           handleStartConsultation={handleStartConsultation}
           actionLoading={actionLoading}
           mode={mode}

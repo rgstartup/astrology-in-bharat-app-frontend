@@ -168,21 +168,13 @@ const UserProfileDropdown = () => {
       .toUpperCase() || "U";
   const avatarUrl = user ? getProfileImageUrl(user.avatar, user.name) : "";
 
-  const profileHref = isAuthenticated
-    ? PATHS.PROFILE
-    : withCallbackUrl(PATHS.LOGIN, PATHS.PROFILE);
+  const resolveAccountHref = (targetPath: string) =>
+    isAuthenticated ? targetPath : withCallbackUrl(PATHS.LOGIN, targetPath);
 
-  const ordersHref = isAuthenticated
-    ? `${PATHS.PROFILE}?tab=orders`
-    : withCallbackUrl(PATHS.LOGIN, `${PATHS.PROFILE}?tab=orders`);
-
-  const walletHref = isAuthenticated
-    ? `${PATHS.PROFILE}?tab=wallet`
-    : withCallbackUrl(PATHS.LOGIN, `${PATHS.PROFILE}?tab=wallet`);
-
-  const wishlistHref = isAuthenticated
-    ? `${PATHS.PROFILE}?tab=wishlist`
-    : withCallbackUrl(PATHS.LOGIN, `${PATHS.PROFILE}?tab=wishlist`);
+  const profileHref = resolveAccountHref(PATHS.DASHBOARD.PROFILE);
+  const ordersHref = resolveAccountHref(PATHS.DASHBOARD.ORDERS);
+  const walletHref = resolveAccountHref(PATHS.DASHBOARD.WALLET);
+  const wishlistHref = resolveAccountHref(PATHS.DASHBOARD.WISHLIST);
 
   return (
     <Menu

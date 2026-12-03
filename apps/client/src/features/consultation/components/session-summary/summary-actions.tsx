@@ -17,7 +17,7 @@ function ExpiredActions({ router }: { router: Router }) {
     <div className="flex w-full flex-col gap-2.5">
       <Button
         className="h-11 w-full rounded-xl bg-[#111111] text-sm font-medium text-white hover:bg-black cursor-pointer"
-        onClick={() => router.push("/client/profile?tab=wallet")}
+        onClick={() => router.push("/my-account/wallet")}
       >
         Recharge wallet
       </Button>

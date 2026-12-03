@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const accessToken = searchParams.get(AUTH_COOKIE_NAMES.ACCESS_TOKEN);
   const refreshToken = searchParams.get(AUTH_COOKIE_NAMES.REFRESH_TOKEN);
-  const redirect = searchParams.get("redirect") || "/client/profile";
+  const redirect = searchParams.get("redirect") || "/my-account/profile";
 
   console.log("[set-tokens] Called with:", {
     hasAccessToken: !!accessToken,

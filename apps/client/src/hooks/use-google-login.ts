@@ -32,7 +32,7 @@ export function useGoogleLogin(options: UseGoogleLoginOptions = {}) {
     customCallbackUrl ||
       searchParams.get("callback_url") ||
       searchParams.get("callbackUrl") ||
-      "/client/profile",
+      "/my-account/profile",
   );
 
   useEffect(() => {

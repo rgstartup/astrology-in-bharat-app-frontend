@@ -61,7 +61,7 @@ const VerifyEmailContent: React.FC = () => {
             router.push(`/register?token=${token}`);
             return;
           }
-          router.push("/client/profile");
+          router.push("/my-account/profile");
         } else {
           setCountdown(currentCountdown);
         }

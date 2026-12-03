@@ -83,7 +83,7 @@ const ProfileDropdown: React.FC<IProfileDropdown> = (props) => {
       {/* Menu Items */}
       <div className="p-2">
         <Link
-          href={PATHS.PROFILE}
+          href={PATHS.DASHBOARD.PROFILE}
           className="flex items-center gap-3 px-3 py-2 no-underline text-gray-800 rounded-xl hover:bg-orange-50 hover:text-orange-600 transition-all mb-1"
           onClick={() => setShowProfileDropdown(false)}
           style={{ fontSize: "14px" }}
@@ -98,7 +98,7 @@ const ProfileDropdown: React.FC<IProfileDropdown> = (props) => {
         </Link>
 
         <Link
-          href={`${PATHS.PROFILE}?tab=wallet`}
+          href={PATHS.DASHBOARD.WALLET}
           className="flex items-center gap-3 px-3 py-2 no-underline text-gray-800 rounded-xl hover:bg-orange-50 hover:text-orange-600 transition-all mb-1"
           onClick={() => setShowProfileDropdown(false)}
           style={{ fontSize: "14px" }}

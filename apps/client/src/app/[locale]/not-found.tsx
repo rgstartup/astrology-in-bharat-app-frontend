@@ -4,7 +4,7 @@ import Image from "next/image";
 import { FaHome, FaSkullCrossbones } from "@repo/design/react-icons";
 import { HiOutlineSparkles } from "@repo/design/react-icons";
 import Header from "@/features/header";
-import { Footer } from "@repo/ui";
+import Footer from "@/components/layout/Footer";
 
 export default function NotFound() {
   return (

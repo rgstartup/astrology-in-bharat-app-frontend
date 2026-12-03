@@ -3,6 +3,7 @@ import "@mantine/core/styles.layer.css";
 import "@repo/design/mantine/charts.css";
 import "@repo/design/mantine/notifications.css";
 import "@repo/design/styles";
+import "@/styles/scrollbar.css";
 import "@/styles/globals.css";
 
 import { Notifications } from "@repo/design/mantine";
