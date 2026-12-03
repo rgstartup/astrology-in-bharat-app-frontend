@@ -2,9 +2,9 @@
 
 import React, { useState, useEffect } from 'react';
 import { Star, Edit3, Gift, Trash2, Plus, MessageSquare, Phone, Video, Sparkles } from "@repo/design/lucide";
-import { updateProfile, deletePujaApi } from "@/lib/profile";
+import { updateProfile, deletePujaApi, toPricingProfile } from "@/lib/profile";
 import { getAccount } from "@/features/onboarding/api";
-import { Profile, PujaService } from "@/components/profile-management/types";
+import { PujaService, PricingProfile } from "@/types/profile";
 import { PujaModal } from "@/components/shared/PujaModal";
 import { toast } from "react-toastify";
 import { ServiceModal, ServiceModalService } from "@/components/shared/ServiceModal";
@@ -22,7 +22,7 @@ const SUGGESTED_PUJAS = [
 ];
 
 // ---- Static standard services ----
-const buildServices = (profile: Profile | null) => [
+const buildServices = (profile: PricingProfile | null) => [
   {
     key: "chat_price",
     name: "Chat Consultation",
@@ -132,7 +132,7 @@ const ServiceCard = ({ service, onEdit, onDelete }: { service: any, onEdit: (s: 
 );
 
 const ServicePricingPage = () => {
-  const [profile, setProfile] = useState<Profile | null>(null);
+  const [profile, setProfile] = useState<PricingProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [modalMode, setModalMode] = useState<"add" | "edit" | null>(null);
   const [editTarget, setEditTarget] = useState<any>();
@@ -166,7 +166,7 @@ const ServicePricingPage = () => {
       setLoading(true);
       const data = await getAccount();
       if (data) {
-        setProfile(data);
+        setProfile(toPricingProfile(data));
       }
     } catch (error) {
       console.error("Failed to fetch profile:", error);
@@ -186,7 +186,7 @@ const ServicePricingPage = () => {
     setModalMode("add");
   };
 
-  const handleSaved = (updated: Profile) => {
+  const handleSaved = (updated: PricingProfile) => {
     setProfile(updated);
     setModalMode(null);
     setPujaModalMode(null);

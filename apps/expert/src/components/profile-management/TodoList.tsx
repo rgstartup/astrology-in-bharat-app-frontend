@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { ListTodo, Plus, CheckCircle2, Circle, Trash2, ChevronDown, ChevronUp } from "@repo/design/lucide";
-import { Todo } from "./types";
+import { Todo } from "@/types/profile";
 import Button from "@/components/ui/button";
 
 interface TodoListProps {

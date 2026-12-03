@@ -25,6 +25,7 @@ import {
   Video,
 } from "@repo/design/lucide";
 import { toast } from "react-toastify";
+import { toPricingProfile } from "@/lib/profile";
 import { useManageServicesStore } from "@/features/dashboard/store/manage-services.store";
 import {
   ServiceModal,
@@ -257,7 +258,7 @@ export function ManageConsultationsClient({
         <ServiceModal
           mode={modalMode}
           service={editTarget}
-          profile={profile}
+          profile={toPricingProfile(profile)}
           onClose={() => setModalMode(null)}
           onSaved={handleSaved}
         />

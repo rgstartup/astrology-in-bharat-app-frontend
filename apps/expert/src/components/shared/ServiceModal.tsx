@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 import { updateProfile, updatePricing } from "@/lib/profile";
 import { Loading } from "@repo/ui";
 import { getErrorMessage } from "@repo/lib/utils/error";
-import { Profile, CustomService } from "@/components/profile-management/types";
+import { PricingProfile, CustomService } from "@/types/profile";
 
 // ---------- Types ----------
 export interface ServiceModalService {
@@ -25,10 +25,10 @@ interface ServiceModalProps {
   mode: ServiceModalMode;
   /** Required when mode === "edit" */
   service?: ServiceModalService;
-  profile: Profile | null;
+  profile: PricingProfile | null;
   onClose: () => void;
   /** Called after a successful save so parent can refresh */
-  onSaved: (updatedProfile: Profile) => void;
+  onSaved: (updatedProfile: PricingProfile) => void;
 }
 
 const UNIT_OPTIONS = ["/ min", "/ session", "/ report", "/ hour", "/ year"];
@@ -128,7 +128,7 @@ export function ServiceModal({
           toast.error(getErrorMessage(error) || "Failed to save pricing.");
           return;
         }
-        onSaved({ ...profile, ...payload } as Profile);
+        onSaved({ ...profile, ...payload } as PricingProfile);
       }
       toast.success("Service updated successfully!");
       onClose();

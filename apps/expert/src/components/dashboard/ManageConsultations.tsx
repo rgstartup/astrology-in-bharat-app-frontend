@@ -10,16 +10,16 @@ import {
   Edit3,
   Trash2,
 } from "@repo/design/lucide";
-import { updateProfile } from "@/lib/profile";
+import { updateProfile, toPricingProfile } from "@/lib/profile";
 import { getAccount } from "@/features/onboarding/api";
-import { Profile } from "@/components/profile-management/types";
+import { PricingProfile } from "@/types/profile";
 import { ServiceModal, ServiceModalService } from "@/components/shared/ServiceModal";
 import { toast } from "react-toastify";
 import { Loading } from "@repo/ui";
 import ManageServicesEmpty from "@/app/[locale]/dashboard/@manage-services/ManageServicesEmpty";
 
 // ---- Static standard services config ----
-const STANDARD_SERVICES = (profile: Profile | null) => [
+const STANDARD_SERVICES = (profile: PricingProfile | null) => [
   {
     key: "chat_price",
     name: "Chat Consultation",
@@ -56,7 +56,7 @@ const STANDARD_SERVICES = (profile: Profile | null) => [
 ];
 
 export const ManageConsultations: React.FC = () => {
-  const [profile, setProfile] = useState<Profile | null>(null);
+  const [profile, setProfile] = useState<PricingProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [modalMode, setModalMode] = useState<"add" | "edit" | null>(null);
   const [editTarget, setEditTarget] = useState<ServiceModalService | undefined>();
@@ -65,7 +65,7 @@ export const ManageConsultations: React.FC = () => {
     (async () => {
       try {
         const data = await getAccount();
-        if (data) setProfile(data);
+        if (data) setProfile(toPricingProfile(data));
       } catch {
         // silent – no toast spam on dashboard
       } finally {
@@ -84,7 +84,7 @@ export const ManageConsultations: React.FC = () => {
     setModalMode("edit");
   };
 
-  const handleSaved = (updated: Profile) => {
+  const handleSaved = (updated: PricingProfile) => {
     setProfile(updated);
     setModalMode(null);
   };

@@ -120,3 +120,12 @@ export interface Profile {
     pujas?: PujaService[];
     documents?: DocumentItem[];
 }
+
+/** View model for the service/pricing page, mapped from ExpertAccount. */
+export interface PricingProfile {
+    chat_price: number;
+    call_price: number;
+    video_call_price: number;
+    custom_services: CustomService[];
+    pujas: PujaService[];
+}

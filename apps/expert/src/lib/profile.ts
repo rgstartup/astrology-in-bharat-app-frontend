@@ -1,7 +1,8 @@
 import apiV2 from "@/api/apiV2";
 import type { EnvelopeResult } from "@repo/safe-fetch";
 import { ApiError } from "@repo/safe-fetch";
-import { Profile, Todo } from "@/types/profile";
+import type { ExpertAccount } from "@repo/lib/contracts/expert/account-api";
+import { Profile, Todo, PricingProfile } from "@/types/profile";
 
 /**
  * @deprecated Use {@link getAccount} from `@/features/onboarding/api` instead.
@@ -217,4 +218,26 @@ export const deletePujaApi = async (id: string): Promise<[any | null, ApiError |
     const result: EnvelopeResult<any> = await apiV2.delete<any>(`/expert/puja/${id}`);
     if (!result.ok) return [null, result.error];
     return [result.data, null];
+};
+
+/**
+ * Maps an ExpertAccount (GET /expert/account) into the PricingProfile view model
+ * used by the service/pricing page. Fields not returned by the account endpoint
+ * (e.g. pujas) default to an empty array.
+ */
+export const toPricingProfile = (account: ExpertAccount | null): PricingProfile | null => {
+    if (!account) return null;
+    return {
+        chat_price: account.pricing?.chat_price ?? 0,
+        call_price: account.pricing?.call_price ?? 0,
+        video_call_price: account.pricing?.video_call_price ?? 0,
+        custom_services: (account.custom_services || []).map((cs) => ({
+            id: String(cs.id),
+            name: cs.name,
+            price: typeof cs.price === "string" ? Number(cs.price) : cs.price,
+            unit: cs.unit,
+            description: cs.description,
+        })),
+        pujas: [],
+    };
 };
