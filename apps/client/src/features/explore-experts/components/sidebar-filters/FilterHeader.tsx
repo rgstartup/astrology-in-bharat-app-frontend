@@ -30,7 +30,7 @@ export function FilterHeader() {
             label={activeFiltersCount}
             showZero={false}
             maxValue={9}
-            color="garnet"
+            color="aibMaroon"
             size={18}
             offset={2}
           >
@@ -39,10 +39,10 @@ export function FilterHeader() {
             </Box>
           </Indicator>
           <Stack gap={0}>
-            <Title order={5} fz="sm" fw={700} c="jet.7">
+            <Title order={5} fz="sm" fw={700} c="aibInk.7">
               Filters
             </Title>
-            <Text fz="xs" c="jet.4" fw={500}>
+            <Text fz="xs" c="aibInk.4" fw={500}>
               Refine by skills &amp; rate
             </Text>
           </Stack>
@@ -51,7 +51,7 @@ export function FilterHeader() {
         <Button
           size="xs"
           variant="light"
-          color="garnet"
+          color="aibMaroon"
           radius="xl"
           disabled={activeFiltersCount === 0}
           onClick={resetFilters}

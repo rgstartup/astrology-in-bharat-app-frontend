@@ -119,7 +119,7 @@ const NotificationComponent = () => {
     >
       <Menu.Target>
         <Indicator
-          color="garnet"
+          color="aibMaroon"
           size={18}
           offset={4}
           label={unreadLabel}

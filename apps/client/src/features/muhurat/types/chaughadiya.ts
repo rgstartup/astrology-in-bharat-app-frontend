@@ -44,3 +44,19 @@ export interface TimelineSegment {
   index: number;     // position in the full day sequence (0-13)
   isDay: boolean;
 }
+
+export type QualityCategory = "auspicious" | "good" | "inauspicious";
+
+export type PeriodStatus = "past" | "current" | "upcoming";
+
+export interface QualityMeta {
+  category: QualityCategory;
+  label: string;
+  shortLabel: string;
+  ariaLabel: string;
+  color: string;
+  bg: string;
+  border: string;
+  barColor: string;
+  mantineColor: string;
+}

@@ -1,9 +1,9 @@
 "use client";
 
-import { CheckCircle, Moon, Star, Sun, XCircle } from "@repo/design/lucide";
+import { Moon, Sun } from "@repo/design/lucide";
 import { Box, Tooltip } from "@mantine/core";
 import type { ChaughadiyaPeriod } from "../../types/chaughadiya";
-import { formatTimeRange } from "../../utils/muhurat-helpers";
+import { formatTimeRange, getQualityMeta } from "../../utils/muhurat-helpers";
 import { cn } from "@repo/design/cn";
 import classes from "./chaughadiya-timeline.module.css";
 
@@ -17,29 +17,6 @@ interface TimelineRowProps {
   isPast: boolean;
   formatLocalTime: (iso?: string | null) => string;
   onSelect: (period: ChaughadiyaPeriod) => void;
-}
-
-function segmentColor(type: ChaughadiyaPeriod["type"]): string {
-  return {
-    Auspicious: "var(--app-success)",
-    "Most Auspicious": "var(--app-success)",
-    Good: "var(--app-warning)",
-    Inauspicious: "var(--app-error)",
-  }[type];
-}
-
-function segmentIcon(type: ChaughadiyaPeriod["type"]) {
-  switch (type) {
-    case "Auspicious":
-    case "Most Auspicious":
-      return <Star size={10} strokeWidth={2} fill="currentColor" />;
-    case "Good":
-      return <CheckCircle size={10} strokeWidth={2} fill="currentColor" />;
-    case "Inauspicious":
-      return <XCircle size={10} strokeWidth={2} fill="currentColor" />;
-    default:
-      return <Star size={10} strokeWidth={2} fill="currentColor" />;
-  }
 }
 
 const handleKeyDown =
@@ -60,7 +37,9 @@ export function TimelineRow({
   formatLocalTime,
   onSelect,
 }: TimelineRowProps) {
-  const color = segmentColor(period.type);
+  const quality = getQualityMeta(period.type);
+  const QualityIconComponent = quality.icon;
+  const color = quality.barColor;
   const isDay = period.isDay;
 
   const tooltipContent = (
@@ -119,14 +98,13 @@ export function TimelineRow({
         </span>
       </div>
       <div style={{ fontSize: "0.75rem", color: "var(--app-text-muted)" }}>
-        {period.duration} min
-        {isCurrent && " · current"}
+        {period.duration} min{isCurrent ? " (current)" : ""}
       </div>
     </Box>
   );
 
   return (
-    <Tooltip withArrow withPortal openDelay={300} closeDelay={300} position="top" label={tooltipContent}>
+    <Tooltip withArrow withinPortal openDelay={300} closeDelay={300} position="top" label={tooltipContent}>
       <div
         className={cn(classes.timelineRow, isCurrent && classes.current, isPast && classes.past)}
         onClick={() => onSelect(period)}
@@ -157,7 +135,9 @@ export function TimelineRow({
               style={{ backgroundColor: color }}
             >
               {widthPct > 5 ? (
-                <span className={classes.segmentIcon}>{segmentIcon(period.type)}</span>
+                <span className={classes.segmentIcon}>
+                  <QualityIconComponent size={10} strokeWidth={2} />
+                </span>
               ) : null}
             </div>
           </div>

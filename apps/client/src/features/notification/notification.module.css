@@ -45,11 +45,11 @@
 }
 
 .itemUnread {
-  background-color: var(--mantine-color-garnet-0);
+  background-color: var(--mantine-color-aibMaroon-0);
 }
 
 .itemUnread:hover {
-  background-color: var(--mantine-color-garnet-1);
+  background-color: var(--mantine-color-aibMaroon-1);
 }
 
 .unreadDot {

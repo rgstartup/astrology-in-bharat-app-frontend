@@ -116,7 +116,7 @@ export function TodaysOverviewCard({
     >
       <Stack gap="md">
         <Group justify="space-between" align="center" gap="sm" wrap="nowrap">
-          <Title order={2} fz={18} fw={700} c="jet.7">
+          <Title order={2} fz={18} fw={700} c="aibInk.7">
             {title}
           </Title>
 
@@ -151,13 +151,13 @@ export function TodaysOverviewCard({
         <Box className={styles.metaSplit}>
           <div>
             <Text className={styles.upperLabel}>TITHI</Text>
-            <Text fz={15} fw={700} c="jet.7" mt={4} truncate="end">
+            <Text fz={15} fw={700} c="aibInk.7" mt={4} truncate="end">
               {tithi}
             </Text>
           </div>
           <div className={styles.metaCellRight}>
             <Text className={styles.upperLabel}>NAKSHATRA</Text>
-            <Text fz={15} fw={700} c="jet.7" mt={4} truncate="end">
+            <Text fz={15} fw={700} c="aibInk.7" mt={4} truncate="end">
               {nakshatra}
             </Text>
           </div>
@@ -169,7 +169,7 @@ export function TodaysOverviewCard({
             <Text
               fz="xs"
               fw={600}
-              c="jet.5"
+              c="aibInk.5"
               style={{ fontVariantNumeric: "tabular-nums" }}
             >
               {daylightDuration}
@@ -193,37 +193,37 @@ export function TodaysOverviewCard({
             <path
               d="M 16 84 Q 186 -34 356 84"
               fill="none"
-              stroke="var(--mantine-color-carrot-6)"
+              stroke="var(--mantine-color-aibOrange-6)"
               strokeWidth="3"
               strokeLinecap="round"
               strokeDasharray="1 7"
             />
-            <circle cx="16" cy="84" r="5" fill="var(--mantine-color-carrot-6)" />
+            <circle cx="16" cy="84" r="5" fill="var(--mantine-color-aibOrange-6)" />
             <circle cx="356" cy="84" r="5" fill="var(--app-primary)" />
           </svg>
 
           <Group justify="space-between" align="flex-start" mt={4}>
             <div>
-              <Text fz={11} fw={500} c="jet.5">
+              <Text fz={11} fw={500} c="aibInk.5">
                 Sunrise
               </Text>
               <Text
                 fz="sm"
                 fw={700}
-                c="jet.7"
+                c="aibInk.7"
                 style={{ fontVariantNumeric: "tabular-nums" }}
               >
                 {sunrise}
               </Text>
             </div>
             <div style={{ textAlign: "right" }}>
-              <Text fz={11} fw={500} c="jet.5">
+              <Text fz={11} fw={500} c="aibInk.5">
                 Sunset
               </Text>
               <Text
                 fz="sm"
                 fw={700}
-                c="jet.7"
+                c="aibInk.7"
                 style={{ fontVariantNumeric: "tabular-nums" }}
               >
                 {sunset}

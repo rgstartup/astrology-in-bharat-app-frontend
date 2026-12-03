@@ -71,7 +71,7 @@ export function HoroscopeFaq() {
           <h2 className="section-heading-premium heading-full-line mb-0">
             <span>{heading}</span>
           </h2>
-          <Text fz="sm" c="jet.5" mt="xs" mb="lg">
+          <Text fz="sm" c="aibInk.5" mt="xs" mb="lg">
             {intro}
           </Text>
 
@@ -80,7 +80,7 @@ export function HoroscopeFaq() {
               <Accordion.Item key={item.value} value={item.value}>
                 <Accordion.Control fw={600}>{item.title}</Accordion.Control>
                 <Accordion.Panel>
-                  <Text fz="sm" c="jet.6" lh={1.65}>
+                  <Text fz="sm" c="aibInk.6" lh={1.65}>
                     {item.body}
                   </Text>
                 </Accordion.Panel>

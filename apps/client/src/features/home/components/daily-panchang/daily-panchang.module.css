@@ -75,7 +75,7 @@
   }
 }
 
-/* Left Bold Jet-Forest Almanac Focal Stage */
+/* Left Bold Maroon Almanac Focal Stage */
 .focalStage {
   position: relative;
   overflow: hidden;
@@ -86,10 +86,10 @@
   padding: 2rem 1.75rem;
   background: linear-gradient(
     155deg,
-    var(--app-text, #162521) 0%,
-    var(--mantine-color-jet-9, #09110f) 100%
+    var(--mantine-color-aibMaroon-8) 0%,
+    var(--mantine-color-aibMaroon-9) 100%
   );
-  color: #ffffff;
+  color: var(--color-text-on-dark);
 }
 
 @media (min-width: 768px) {
@@ -104,7 +104,7 @@
   top: -5rem;
   width: 20rem;
   height: 20rem;
-  color: rgba(249, 160, 63, 0.14);
+  color: color-mix(in srgb, var(--app-primary) 14%, transparent);
   pointer-events: none;
 }
 
@@ -124,8 +124,8 @@
   border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 700;
-  background-color: var(--app-accent, #f9a03f);
-  color: var(--app-text, #162521);
+  background-color: var(--app-primary);
+  color: var(--app-text);
 }
 
 .pakshaChip {
@@ -135,8 +135,8 @@
   border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: rgba(255, 255, 255, 0.88);
+  border: 1px solid color-mix(in srgb, var(--color-text-on-dark) 22%, transparent);
+  color: var(--color-text-on-dark-muted);
 }
 
 .tithiBlock {
@@ -149,7 +149,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--app-accent, #f9a03f);
+  color: var(--app-primary);
 }
 
 .tithiTitle {
@@ -158,7 +158,7 @@
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--color-text-on-dark);
 }
 
 .almanacInline {
@@ -167,11 +167,11 @@
   flex-direction: column;
   gap: 0.3rem;
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--color-text-on-dark-muted);
 }
 
 .almanacHighlight {
-  color: #ffffff;
+  color: var(--color-text-on-dark);
   font-weight: 600;
 }
 
@@ -179,7 +179,7 @@
   position: relative;
   z-index: 1;
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid color-mix(in srgb, var(--color-text-on-dark) 14%, transparent);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem 1.25rem;
@@ -204,13 +204,13 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: rgba(255, 255, 255, 0.68);
+  color: var(--color-text-on-dark-muted);
 }
 
 .solarTime {
   font-size: 0.9375rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--color-text-on-dark);
   font-variant-numeric: tabular-nums;
 }
 
@@ -250,8 +250,8 @@
   gap: 1rem;
   padding: 0.75rem 1rem;
   border-radius: var(--mantine-radius-md, 10px);
-  background-color: rgba(38, 115, 77, 0.06);
-  border: 1px solid rgba(38, 115, 77, 0.18);
+  background-color: var(--app-surface-tertiary);
+  border: 1px solid color-mix(in srgb, var(--app-primary) 24%, transparent);
 }
 
 .shubhLeft {
@@ -264,7 +264,7 @@
 }
 
 .shubhIcon {
-  color: var(--app-success, #26734d);
+  color: var(--app-primary);
   flex-shrink: 0;
 }
 
@@ -309,8 +309,8 @@
 .ashubhBox {
   padding: 0.9375rem 1rem;
   border-radius: var(--mantine-radius-md, 10px);
-  background-color: rgba(180, 35, 24, 0.05);
-  border: 1px solid rgba(180, 35, 24, 0.2);
+  background-color: var(--mantine-color-aibMaroon-0);
+  border: 1px solid color-mix(in srgb, var(--mantine-color-aibMaroon-6) 22%, transparent);
 }
 
 .ashubhTitle {
@@ -318,7 +318,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--app-error, #b42318);
+  color: var(--mantine-color-aibMaroon-7);
 }
 
 .ashubhRow {
@@ -339,7 +339,7 @@
 }
 
 .ashubhIcon {
-  color: var(--app-error, #b42318);
+  color: var(--mantine-color-aibMaroon-7);
   flex-shrink: 0;
 }
 

@@ -44,13 +44,13 @@ export function ConsultantsBreadcrumb() {
                 Consultants
               </Link>
             ) : (
-              <Text fz="xs" fw={600} c="jet.7">
+              <Text fz="xs" fw={600} c="aibInk.7">
                 Consultants
               </Text>
             )}
 
             {isDetailPage && detailId ? (
-              <Text fz="xs" fw={600} c="jet.7" truncate="end" maw={240}>
+              <Text fz="xs" fw={600} c="aibInk.7" truncate="end" maw={240}>
                 {consultantName || "Consultant Profile"}
               </Text>
             ) : null}

@@ -93,23 +93,25 @@ export function TimelineHeader({
   const visible: boolean[] = new Array(ticks.length).fill(true);
 
   for (let i = 0; i < ticks.length; i++) {
-    if (!visible[i]) continue;
-    const halfW = ticks[i].isSunrise || ticks[i].isSunset ? LABEL_HALF_W_SUNRISE_SUNSET : LABEL_HALF_W;
-    const centerPx = clampLabel((ticks[i].x / 100) * widthPx, halfW, widthPx);
-    const labelW = estimateLabelWidth(ticks[i].label);
+    const tickI = ticks[i];
+    if (!visible[i] || !tickI) continue;
+    const halfW = tickI.isSunrise || tickI.isSunset ? LABEL_HALF_W_SUNRISE_SUNSET : LABEL_HALF_W;
+    const centerPx = clampLabel((tickI.x / 100) * widthPx, halfW, widthPx);
+    const labelW = estimateLabelWidth(tickI.label);
     const leftEdge = centerPx - labelW / 2;
     const rightEdge = centerPx + labelW / 2;
 
     for (let j = i + 1; j < ticks.length; j++) {
-      if (!visible[j]) continue;
-      const halfWj = ticks[j].isSunrise || ticks[j].isSunset ? LABEL_HALF_W_SUNRISE_SUNSET : LABEL_HALF_W;
-      const centerPxj = clampLabel((ticks[j].x / 100) * widthPx, halfWj, widthPx);
-      const labelWj = estimateLabelWidth(ticks[j].label);
+      const tickJ = ticks[j];
+      if (!visible[j] || !tickJ) continue;
+      const halfWj = tickJ.isSunrise || tickJ.isSunset ? LABEL_HALF_W_SUNRISE_SUNSET : LABEL_HALF_W;
+      const centerPxj = clampLabel((tickJ.x / 100) * widthPx, halfWj, widthPx);
+      const labelWj = estimateLabelWidth(tickJ.label);
       const leftEdgej = centerPxj - labelWj / 2;
       const rightEdgej = centerPxj + labelWj / 2;
 
       if (leftEdge < rightEdgej && rightEdge > leftEdgej) {
-        if (ticks[i].priority >= ticks[j].priority) {
+        if (tickI.priority >= tickJ.priority) {
           visible[j] = false;
         } else {
           visible[i] = false;

@@ -41,15 +41,15 @@ export function WhatYouGet() {
               <Text
                 fz={36}
                 fw={700}
-                c="garnet.7"
+                c="aibMaroon.7"
                 className={styles.whatYouGetNumber}
               >
                 {item.value}
               </Text>
-              <Title order={3} fz="md" fw={600} c="jet.7" mt="xs">
+              <Title order={3} fz="md" fw={600} c="aibInk.7" mt="xs">
                 {item.title}
               </Title>
-              <Text fz="sm" c="jet.6" mt={4}>
+              <Text fz="sm" c="aibInk.6" mt={4}>
                 {item.description}
               </Text>
             </Paper>

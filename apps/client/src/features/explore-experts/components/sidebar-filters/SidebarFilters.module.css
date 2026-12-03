@@ -17,7 +17,7 @@
   width: 2rem;
   height: 2rem;
   border-radius: var(--mantine-radius-md);
-  background-color: var(--mantine-color-garnet-0);
+  background-color: var(--mantine-color-aibMaroon-0);
   color: var(--app-primary);
   display: flex;
   align-items: center;
@@ -46,7 +46,7 @@
   width: 10px;
   height: 10px;
   border-radius: 9999px;
-  background-color: var(--mantine-color-jet-2);
+  background-color: var(--mantine-color-aibInk-2);
   transition: background-color 150ms ease;
 }
 
@@ -67,14 +67,14 @@
 
 .ratingRow:hover {
   background-color: var(--app-surface-secondary);
-  border-color: var(--mantine-color-jet-2);
+  border-color: var(--mantine-color-aibInk-2);
 }
 
 .ratingRowActive {
   padding: 0.5rem 0.625rem;
   border-radius: var(--mantine-radius-md);
   border: 1px solid var(--app-primary);
-  background-color: var(--mantine-color-garnet-0);
+  background-color: var(--mantine-color-aibMaroon-0);
   color: var(--app-primary);
   font-weight: 600;
 }

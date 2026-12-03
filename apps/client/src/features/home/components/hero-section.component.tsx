@@ -2,6 +2,7 @@ import Image from "next/image";
 import {
   Badge,
   Button,
+  Card,
   Container,
   Stack,
   Text,
@@ -21,14 +22,20 @@ const HeroSection = async () => {
     <section className={styles.section}>
       <div className={styles.inner}>
         <Container px={{ base: "md", md: "xl", lg: 64 }}>
-          <div className={styles.heroCard}>
+          <Card
+            withBorder
+            radius="md"
+            shadow="sm"
+            padding="xl"
+            className={styles.heroCard}
+          >
             <div className="flex flex-col-reverse lg:flex-row items-center gap-6 overflow-visible">
               <div className="w-full lg:w-[58%]">
                 <div className={styles.contentCol}>
                   <Stack gap="sm" align="flex-start" className="relative z-[9]">
                     <Badge
                       variant="light"
-                      color="garnet"
+                      color="aibOrange"
                       size="lg"
                       radius="xl"
                       tt="none"
@@ -56,11 +63,20 @@ const HeroSection = async () => {
                       {t("hero.subtitle")}
                     </Title>
 
-                    <Text fz={{ base: "sm", md: "md" }} c="var(--app-text-secondary)">
+                    <Text
+                      fz={{ base: "sm", md: "md" }}
+                      c="var(--app-text-secondary)"
+                    >
                       {t("hero.description")}
                     </Text>
 
-                    <Stack gap={6} component="ul" p={0} m={0} className="list-none">
+                    <Stack
+                      gap={6}
+                      component="ul"
+                      p={0}
+                      m={0}
+                      className="list-none"
+                    >
                       {features.map((point) => (
                         <li
                           key={point}
@@ -69,19 +85,25 @@ const HeroSection = async () => {
                           <ThemeIcon
                             size={22}
                             radius="xl"
-                            color="garnet"
+                            color="aibOrange"
                             variant="filled"
                           >
                             <i className="fa-solid fa-check text-[11px]" />
                           </ThemeIcon>
-                          <Text fz={{ base: "sm", md: "md" }} c="var(--app-text)">
+                          <Text
+                            fz={{ base: "sm", md: "md" }}
+                            c="var(--app-text)"
+                          >
                             {point}
                           </Text>
                         </li>
                       ))}
                     </Stack>
 
-                    <Link href="/consultants" className="no-underline inline-block mt-2">
+                    <Link
+                      href="/consultants"
+                      className="no-underline inline-block mt-2"
+                    >
                       <Button component="span" radius="xl" size="lg">
                         {t("hero.startConsultationBtn")}
                       </Button>
@@ -113,7 +135,7 @@ const HeroSection = async () => {
                 </div>
               </div>
             </div>
-          </div>
+          </Card>
         </Container>
       </div>
     </section>

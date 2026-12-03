@@ -14,7 +14,7 @@
 }
 
 .heroSubtitle {
-  color: var(--mantine-color-garnet-0);
+  color: var(--mantine-color-aibMaroon-0);
   max-width: 54ch;
   margin-inline: auto;
   line-height: 1.5;
@@ -66,7 +66,7 @@
 }
 
 .featuredCard:hover {
-  background-color: var(--mantine-color-carrot-0);
+  background-color: var(--mantine-color-aibOrange-0);
   border-color: var(--app-primary);
   transform: translateY(-2px);
 }
@@ -146,12 +146,12 @@
 }
 
 .toolRow:hover {
-  background-color: var(--mantine-color-carrot-0);
+  background-color: var(--mantine-color-aibOrange-0);
 }
 
 .toolRow:hover .iconTile {
-  background-color: var(--mantine-color-carrot-1);
-  color: var(--mantine-color-carrot-9);
+  background-color: var(--mantine-color-aibOrange-1);
+  color: var(--mantine-color-aibOrange-9);
 }
 
 .toolRow:focus-visible {

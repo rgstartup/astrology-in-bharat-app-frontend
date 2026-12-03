@@ -1,6 +1,6 @@
 .section {
   background-color: var(--app-background);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .inner {
@@ -8,8 +8,10 @@
 }
 
 .heroCard {
-  padding: 1.25rem;
-  overflow: visible;
+  background-color: var(--app-surface);
+  border-color: var(--app-border);
+  box-shadow: var(--shadow-card);
+  overflow: visible !important;
 }
 
 .contentCol {
@@ -79,5 +81,11 @@
   }
   to {
     transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheelSpin {
+    animation: none;
   }
 }

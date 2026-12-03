@@ -122,13 +122,13 @@ const ChooseYourZodiac: React.FC<ChooseYourZodiacProps> = async ({
                     order={3}
                     fz={14}
                     fw={700}
-                    c={isSelected ? "#FFFFFF" : "var(--app-text)"}
+                    c={isSelected ? "var(--color-text-on-dark)" : "var(--app-text)"}
                   >
                     {displayTitle}
                   </Title>
                   <Text
                     fz={12}
-                    c={isSelected ? "rgba(255,255,255,0.9)" : "var(--app-text-secondary)"}
+                    c={isSelected ? "var(--color-text-on-dark-muted)" : "var(--app-text-secondary)"}
                   >
                     ({sign.title})
                   </Text>
@@ -138,7 +138,7 @@ const ChooseYourZodiac: React.FC<ChooseYourZodiacProps> = async ({
                   fw={500}
                   mt="xs"
                   ta="center"
-                  c={isSelected ? "rgba(255,255,255,0.85)" : "var(--app-text-secondary)"}
+                  c={isSelected ? "var(--color-text-on-dark-muted)" : "var(--app-text-secondary)"}
                 >
                   {displayDate}
                 </Text>

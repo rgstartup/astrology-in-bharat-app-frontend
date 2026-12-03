@@ -27,7 +27,7 @@
 .avatar {
   flex-shrink: 0;
   border: 1px solid var(--app-border);
-  background: var(--mantine-color-garnet-0, #fbeaea);
+  background: var(--mantine-color-aibMaroon-0, #fbeaea);
   color: var(--app-primary);
   font-weight: 700;
 }
@@ -76,7 +76,7 @@
 
 .heartButton:hover {
   color: var(--app-primary);
-  background: var(--mantine-color-garnet-0, #fbeaea);
+  background: var(--mantine-color-aibMaroon-0, #fbeaea);
 }
 
 .heartIcon {
@@ -238,8 +238,8 @@
   gap: 0.5rem 0.75rem;
   padding: 0.625rem 0.75rem;
   border-radius: var(--mantine-radius-md, 10px);
-  background-color: var(--mantine-color-carrot-0);
-  border: 1px solid var(--mantine-color-carrot-1);
+  background-color: var(--mantine-color-aibOrange-0);
+  border: 1px solid var(--mantine-color-aibOrange-1);
 }
 
 .pricingPairs {
@@ -287,7 +287,7 @@
 .pricingDivider {
   width: 1px;
   height: 1.75rem;
-  background-color: var(--mantine-color-carrot-1);
+  background-color: var(--mantine-color-aibOrange-1);
   flex-shrink: 0;
 }
 

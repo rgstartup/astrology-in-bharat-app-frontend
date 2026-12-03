@@ -110,7 +110,7 @@ export function MatchingForm({
           <Box className={styles.partnerPanel}>
             <Group gap="xs" mb="md">
               <User size={16} color="var(--app-primary)" aria-hidden="true" />
-              <Title order={3} fz="md" fw={600} c="jet.7">
+              <Title order={3} fz="md" fw={600} c="aibInk.7">
                 {t("form.boyTitle")}
               </Title>
             </Group>
@@ -148,7 +148,7 @@ export function MatchingForm({
                   component="label"
                   fz="sm"
                   fw={500}
-                  c="jet.7"
+                  c="aibInk.7"
                   mb={4}
                   display="block"
                 >
@@ -201,7 +201,7 @@ export function MatchingForm({
           <Box className={styles.partnerPanel}>
             <Group gap="xs" mb="md">
               <User size={16} color="var(--app-primary)" aria-hidden="true" />
-              <Title order={3} fz="md" fw={600} c="jet.7">
+              <Title order={3} fz="md" fw={600} c="aibInk.7">
                 {t("form.girlTitle")}
               </Title>
             </Group>
@@ -239,7 +239,7 @@ export function MatchingForm({
                   component="label"
                   fz="sm"
                   fw={500}
-                  c="jet.7"
+                  c="aibInk.7"
                   mb={4}
                   display="block"
                 >
@@ -287,7 +287,7 @@ export function MatchingForm({
         <Stack align="center" gap="xs" mt="xl">
           <Button
             type="submit"
-            color="garnet"
+            color="aibMaroon"
             radius="xl"
             size="lg"
             mih={48}
@@ -299,7 +299,7 @@ export function MatchingForm({
           </Button>
           <Group gap={6}>
             <Lock size={12} color="var(--app-success)" aria-hidden="true" />
-            <Text fz="xs" c="jet.6">
+            <Text fz="xs" c="aibInk.6">
               {t("form.securityNote")}
             </Text>
           </Group>

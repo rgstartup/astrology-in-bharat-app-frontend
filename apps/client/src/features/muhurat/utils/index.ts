@@ -1,4 +1,5 @@
 export {
+  getQualityMeta,
   createTimeFormatter,
   formatTimeRange,
   calculateDuration,
@@ -12,4 +13,12 @@ export {
   formatDisplayDate,
   CHAUGHADIYA_GUIDE,
 } from "./muhurat-helpers";
-export type { TimeFormatter } from "./muhurat-helpers";
+export type { TimeFormatter, QualityIconConfig } from "./muhurat-helpers";
+export {
+  normalizeAxisBounds,
+  getOffsetMinutes,
+  getNowOffsetMinutes,
+  getPeriodStatus,
+  formatDurationHm,
+  getAveragePeriodDurationMin,
+} from "./time-utils";

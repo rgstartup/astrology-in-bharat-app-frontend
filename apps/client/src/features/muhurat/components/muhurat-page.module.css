@@ -264,11 +264,9 @@
 }
 
 .heroTimeLabel {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .heroTimeValue {
@@ -475,7 +473,7 @@
   flex-shrink: 0;
 }
 
-/* Summary ------------------------------------------------------------------ */
+/* Auspicious Timings Today ------------------------------------------------- */
 .summarySection {
   padding: var(--mantine-spacing-lg) var(--mantine-spacing-md);
   background-color: var(--app-surface);
@@ -489,85 +487,117 @@
   }
 }
 
-.summaryList {
+.summaryCard {
   display: flex;
   flex-direction: column;
   gap: var(--mantine-spacing-sm);
+  padding: var(--mantine-spacing-md);
+  background-color: var(--app-surface, #ffffff);
+  border: 1px solid var(--app-border, #e5e9e6);
+  border-radius: var(--mantine-radius-md, 12px);
+  min-width: 0;
+  transition: border-color 0.15s ease;
 }
 
-.summaryItem {
+.summaryCardNext {
+  outline: 2px solid var(--app-text, #1a211d);
+  outline-offset: -1px;
+  border-color: var(--app-text, #1a211d);
+}
+
+.summaryCardTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--mantine-spacing-md);
-  padding: var(--mantine-spacing-md);
-  background-color: var(--app-surface-secondary);
-  border: 1px solid var(--app-border);
-  border-radius: var(--mantine-radius-sm);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  gap: var(--mantine-spacing-xs);
 }
 
-.summaryItemNext {
-  border-color: var(--app-primary);
-  box-shadow: 0 0 0 1px var(--app-primary);
-}
-
-.summaryItemMain {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--mantine-spacing-md);
-  min-width: 0;
-}
-
-.summaryTypeDot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  margin-top: 6px;
-}
-
-.summaryTypeDotNext {
-  box-shadow: 0 0 0 4px var(--app-surface);
-}
-
-.summaryItemInfo {
-  flex: 1;
-  min-width: 0;
-}
-
-.summaryItemName {
-  display: flex;
+.nextBadgeGroup {
+  display: inline-flex;
   align-items: center;
-  gap: var(--mantine-spacing-sm);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--app-text);
+  gap: 4px;
 }
 
 .nextBadge {
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--app-primary);
-  background-color: var(--app-surface-tertiary);
-  padding: 1px 6px;
-  border-radius: 9999px;
+  color: #ffffff;
+  background-color: var(--app-text, #1a211d);
+  padding: 2px 8px;
+  border-radius: var(--mantine-radius-sm, 6px);
+  line-height: 1.25;
 }
 
-.summaryItemTime {
+.nextArrow {
+  color: var(--app-text, #1a211d);
+  flex-shrink: 0;
+}
+
+.summaryCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.summaryCardName {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--app-text, #1a211d);
+  line-height: 1.3;
+}
+
+.summaryCardTime {
+  font-size: 0.8125rem;
+  color: var(--app-text-secondary, #58665f);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+/* Detailed Schedule -------------------------------------------------------- */
+.scheduleSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-xl);
+  padding: var(--mantine-spacing-lg) var(--mantine-spacing-md);
+  background-color: var(--app-surface);
+  border-bottom: 1px solid var(--app-border);
+}
+
+@media (min-width: 768px) {
+  .scheduleSection {
+    padding: var(--mantine-spacing-xl);
+  }
+}
+
+.scheduleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-md);
+}
+
+.scheduleHeader {
   display: flex;
   align-items: center;
-  gap: var(--mantine-spacing-xs);
-  font-size: 0.8125rem;
-  color: var(--app-text-secondary);
-  font-variant-numeric: tabular-nums;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-sm);
 }
 
-.summaryItemDuration {
-  color: var(--app-text-muted);
+.scheduleTitleGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--app-text, #1a211d);
+}
+
+.scheduleDuration {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--app-text-secondary, #58665f);
+  font-variant-numeric: tabular-nums;
 }
 
 .emptySummary {
@@ -1003,11 +1033,9 @@
 }
 
 .periodDetailSection {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--app-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   margin-left: auto;
 }
 
@@ -1027,11 +1055,9 @@
 }
 
 .periodDetailVela {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--app-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .periodDetailSignificance {
@@ -1048,11 +1074,9 @@
 
 .periodDetailLabel {
   display: block;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--app-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   margin-bottom: var(--mantine-spacing-xs);
 }
 

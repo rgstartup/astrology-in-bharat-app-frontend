@@ -42,7 +42,7 @@ function AuthenticatedWalletContent({
             ₹{currentBalance?.toLocaleString() ?? 0}
           </Text>
         </Stack>
-        <ThemeIcon size={32} radius="xl" color="carrot" variant="light">
+        <ThemeIcon size={32} radius="xl" color="aibOrange" variant="light">
           <Wallet size={16} />
         </ThemeIcon>
       </Group>
@@ -51,7 +51,7 @@ function AuthenticatedWalletContent({
         <Button
           type="button"
           variant="filled"
-          color="garnet"
+          color="aibMaroon"
           size="xs"
           fullWidth
           onClick={() => onNavigate(`${PATHS.PROFILE}?tab=wallet`)}
@@ -63,7 +63,7 @@ function AuthenticatedWalletContent({
         <Button
           type="button"
           variant="subtle"
-          color="jet"
+          color="aibInk"
           size="xs"
           fullWidth
           justify="space-between"
@@ -85,7 +85,7 @@ function GuestWalletContent({
 }) {
   return (
     <Stack align="center" gap="xs" className={styles.unauth}>
-      <ThemeIcon size={36} radius="xl" color="carrot" variant="light">
+      <ThemeIcon size={36} radius="xl" color="aibOrange" variant="light">
         <Wallet size={18} />
       </ThemeIcon>
       <Text size="sm" fw={600} c="var(--app-text)">
@@ -97,7 +97,7 @@ function GuestWalletContent({
       <Button
         type="button"
         variant="filled"
-        color="garnet"
+        color="aibMaroon"
         size="xs"
         fullWidth
         mt={4}
@@ -168,7 +168,7 @@ const BalanceIndicator = () => {
           className={styles.trigger}
           aria-label="User Wallet Balance"
         >
-          <ThemeIcon size={22} radius="xl" color="carrot" variant="light">
+          <ThemeIcon size={22} radius="xl" color="aibOrange" variant="light">
             <Wallet size={12} />
           </ThemeIcon>
           <Text component="span" size="xs" fw={600} c="var(--app-text)">

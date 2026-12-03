@@ -54,7 +54,7 @@ export default function TestimonialCarousel({
                 alt={testimonial.user?.name ?? "User"}
                 size={56}
                 radius="xl"
-                color="garnet"
+                color="aibMaroon"
                 variant="light"
               >
                 {testimonial.user?.name?.charAt(0)?.toUpperCase() ?? "U"}
@@ -79,7 +79,7 @@ export default function TestimonialCarousel({
                   <Badge
                     key={tag}
                     variant="light"
-                    color="garnet"
+                    color="aibMaroon"
                     size="sm"
                     radius="xl"
                   >

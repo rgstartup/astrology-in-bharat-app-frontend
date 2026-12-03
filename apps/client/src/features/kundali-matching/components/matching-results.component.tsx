@@ -94,17 +94,17 @@ export function MatchingResults({
         {!isAuthenticated && (
           <Alert
             variant="light"
-            color="carrot"
+            color="aibOrange"
             radius="md"
-            icon={<Heart size={18} color="var(--mantine-color-carrot-8)" />}
+            icon={<Heart size={18} color="var(--mantine-color-aibOrange-8)" />}
             title={
-              <Text fz="sm" fw={600} c="jet.7">
+              <Text fz="sm" fw={600} c="aibInk.7">
                 Want to save this Kundali match report?
               </Text>
             }
           >
             <Group justify="space-between" align="center" wrap="wrap" gap="sm">
-              <Text fz="sm" c="jet.6">
+              <Text fz="sm" c="aibInk.6">
                 Log in to save your partner profiles and revisit this 36-Guna
                 compatibility report anytime.
               </Text>
@@ -112,7 +112,7 @@ export function MatchingResults({
                 component={Link}
                 href={PATHS.LOGIN}
                 size="xs"
-                color="garnet"
+                color="aibMaroon"
                 radius="xl"
                 rightSection={<ArrowRight size={13} />}
               >
@@ -132,7 +132,7 @@ export function MatchingResults({
           >
             <div>
               <Group gap="xs" mb="xs">
-                <Badge color="carrot" variant="filled" c="jet.9" radius="xl">
+                <Badge color="aibOrange" variant="filled" c="aibInk.9" radius="xl">
                   {t("results.gunaMilanScore")}
                 </Badge>
                 <Badge
@@ -150,7 +150,7 @@ export function MatchingResults({
               <Title order={2} fz={{ base: 24, md: 30 }} c="white">
                 {verdictLabel}
               </Title>
-              <Text fz="sm" c="garnet.1" mt={4} maw="58ch">
+              <Text fz="sm" c="aibMaroon.1" mt={4} maw="58ch">
                 {verdictDesc}
               </Text>
             </div>
@@ -165,7 +165,7 @@ export function MatchingResults({
                   style={{ fontVariantNumeric: "tabular-nums" }}
                 >
                   {totalScore}{" "}
-                  <Text component="span" fz="md" fw={500} c="garnet.1">
+                  <Text component="span" fz="md" fw={500} c="aibMaroon.1">
                     / {maxScore}
                   </Text>
                 </Text>
@@ -174,7 +174,7 @@ export function MatchingResults({
                   {hasManglik ? (
                     <ShieldAlert
                       size={16}
-                      color="var(--mantine-color-carrot-4)"
+                      color="var(--mantine-color-aibOrange-4)"
                       aria-hidden="true"
                     />
                   ) : (
@@ -184,7 +184,7 @@ export function MatchingResults({
                       aria-hidden="true"
                     />
                   )}
-                  <Text fz="xs" fw={600} c="garnet.0">
+                  <Text fz="xs" fw={600} c="aibMaroon.0">
                     {hasManglik
                       ? t("results.present")
                       : t("results.noManglikDosha")}
@@ -194,7 +194,7 @@ export function MatchingResults({
 
               <Progress
                 value={scorePct}
-                color="carrot.5"
+                color="aibOrange.5"
                 bg="rgba(255,255,255,0.18)"
                 size="sm"
                 radius="xl"
@@ -206,14 +206,14 @@ export function MatchingResults({
         {/* 8-Koota Breakdown Grid */}
         <Box>
           <Group justify="space-between" align="center" mb="md">
-            <Title order={3} fz="lg" fw={700} c="jet.7">
+            <Title order={3} fz="lg" fw={700} c="aibInk.7">
               {t("results.detailedGunaMilan")}
             </Title>
             <Button
               component={Link}
               href={PATHS.CONSULTANTS.ROOT}
               variant="subtle"
-              color="garnet"
+              color="aibMaroon"
               size="sm"
               rightSection={<ArrowRight size={14} />}
             >
@@ -235,8 +235,8 @@ export function MatchingResults({
                 obtained === maximum
                   ? "teal.7"
                   : obtained >= maximum / 2
-                    ? "carrot.6"
-                    : "garnet.6";
+                    ? "aibOrange.6"
+                    : "aibMaroon.6";
 
               return (
                 <Box key={`${guna.id}-${index}`} className={styles.kootaCard}>
@@ -247,14 +247,14 @@ export function MatchingResults({
                         color="var(--app-primary)"
                         aria-hidden="true"
                       />
-                      <Text fz="sm" fw={600} c="jet.7">
+                      <Text fz="sm" fw={600} c="aibInk.7">
                         {name}
                       </Text>
                     </Group>
                     <Text
                       fz="sm"
                       fw={700}
-                      c="jet.7"
+                      c="aibInk.7"
                       style={{ fontVariantNumeric: "tabular-nums" }}
                     >
                       {obtained}/{maximum}
@@ -271,7 +271,7 @@ export function MatchingResults({
                   />
 
                   {desc && (
-                    <Text fz="xs" c="jet.5" lh={1.5}>
+                    <Text fz="xs" c="aibInk.5" lh={1.5}>
                       {desc}
                     </Text>
                   )}

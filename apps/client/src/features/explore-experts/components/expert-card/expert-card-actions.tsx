@@ -16,7 +16,7 @@ export function ExpertCardActions({ onConsult }: ExpertCardActionsProps) {
       <Button
         size="sm"
         variant="outline"
-        color="garnet"
+        color="aibMaroon"
         radius="md"
         leftSection={<MessageSquare size={15} />}
         onClick={(e) => onConsult(e, "chat")}
@@ -28,7 +28,7 @@ export function ExpertCardActions({ onConsult }: ExpertCardActionsProps) {
       <Button
         size="sm"
         variant="filled"
-        color="garnet"
+        color="aibMaroon"
         radius="md"
         leftSection={<Phone size={15} />}
         onClick={(e) => onConsult(e, "voice")}

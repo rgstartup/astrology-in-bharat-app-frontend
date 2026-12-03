@@ -131,7 +131,7 @@ export function ExpertBookingRail({
             </Stack>
             <Button
               variant="outline"
-              color="garnet"
+              color="aibMaroon"
               size="sm"
               disabled={chatPrice == null}
               leftSection={<MessageSquare size={15} />}
@@ -150,7 +150,7 @@ export function ExpertBookingRail({
             </Stack>
             <Button
               variant="filled"
-              color="garnet"
+              color="aibMaroon"
               size="sm"
               disabled={callPrice == null}
               leftSection={<Phone size={15} />}
@@ -192,7 +192,7 @@ export function MobileConsultationBar({
       <Box className={classes.mobileStickyInner}>
         <Button
           variant="outline"
-          color="garnet"
+          color="aibMaroon"
           radius="md"
           disabled={chatPrice == null}
           leftSection={<MessageSquare size={16} />}
@@ -209,7 +209,7 @@ export function MobileConsultationBar({
 
         <Button
           variant="filled"
-          color="garnet"
+          color="aibMaroon"
           radius="md"
           disabled={callPrice == null}
           leftSection={<Phone size={16} />}

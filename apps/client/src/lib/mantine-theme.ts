@@ -1,7 +1,7 @@
 import {
-  maroonCssVariablesResolver,
-  maroonTheme,
-} from "@repo/design/theme";
+  aibCssVariablesResolver,
+  aibTheme,
+} from "@repo/design/themes/aib";
 
-export const clientMantineTheme = maroonTheme;
-export const clientCssVariablesResolver = maroonCssVariablesResolver;
+export const clientMantineTheme = aibTheme;
+export const clientCssVariablesResolver = aibCssVariablesResolver;

@@ -125,7 +125,7 @@ function CelestialHeroArc() {
 }
 
 /**
- * Bold deep-garnet editorial consultant identity header with three information levels.
+ * Bold deep-aibMaroon editorial consultant identity header with three information levels.
  */
 export function ExpertIdentityHeader({
   expert,

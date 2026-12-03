@@ -106,11 +106,11 @@ export default function ConsultantError({
     <Container size={640} px="md" className={classes.errorContainer}>
       <Paper className={classes.errorCard}>
         <Stack align="center" ta="center" gap="sm">
-          <ThemeIcon size={56} radius="md" color="garnet" variant="light">
+          <ThemeIcon size={56} radius="md" color="aibMaroon" variant="light">
             <AlertTriangle size={28} />
           </ThemeIcon>
 
-          <Badge color="garnet" variant="light" radius="sm">
+          <Badge color="aibMaroon" variant="light" radius="sm">
             {badge}
           </Badge>
 
@@ -125,7 +125,7 @@ export default function ConsultantError({
 
         <Group justify="center" gap="sm" mt="xl">
           <Button
-            color="garnet"
+            color="aibMaroon"
             leftSection={<RotateCw size={15} />}
             onClick={reset}
           >
@@ -136,7 +136,7 @@ export default function ConsultantError({
             component={Link}
             href="/consultants"
             variant="outline"
-            color="garnet"
+            color="aibMaroon"
             leftSection={<ArrowLeft size={15} />}
           >
             All Consultants

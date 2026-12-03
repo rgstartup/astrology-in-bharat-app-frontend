@@ -20,7 +20,7 @@
   gap: 0.45rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--mantine-color-garnet-0);
+  color: var(--mantine-color-aibMaroon-0);
 }
 
 /* 2. Compact Zodiac Selector Strip */
@@ -93,7 +93,7 @@
 
 .signPillActive {
   background-color: var(--app-surface);
-  border-color: var(--mantine-color-carrot-6);
+  border-color: var(--mantine-color-aibOrange-6);
   box-shadow: 0 1px 4px rgba(22, 37, 33, 0.06);
 }
 
@@ -106,7 +106,7 @@
   justify-content: center;
   background-color: var(--app-surface);
   border: 1px solid var(--app-border);
-  color: var(--mantine-color-garnet-7);
+  color: var(--mantine-color-aibMaroon-7);
   transition:
     background-color 140ms ease,
     border-color 140ms ease,
@@ -114,9 +114,9 @@
 }
 
 .signPillActive .signMedallion {
-  background-color: var(--mantine-color-garnet-7);
-  border-color: var(--mantine-color-garnet-7);
-  color: var(--mantine-color-carrot-4);
+  background-color: var(--mantine-color-aibMaroon-7);
+  border-color: var(--mantine-color-aibMaroon-7);
+  color: var(--mantine-color-aibOrange-4);
 }
 
 .signPillLabel {
@@ -164,7 +164,7 @@
   overflow: hidden;
   border-radius: var(--mantine-radius-lg);
   padding: 1.5rem;
-  background-color: var(--mantine-color-garnet-7);
+  background-color: var(--mantine-color-aibMaroon-7);
   color: var(--mantine-color-white);
 }
 
@@ -183,7 +183,7 @@
   justify-content: center;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.24);
-  color: var(--mantine-color-carrot-4);
+  color: var(--mantine-color-aibOrange-4);
   flex-shrink: 0;
 }
 
@@ -338,8 +338,8 @@
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  background-color: var(--mantine-color-garnet-0);
-  color: var(--mantine-color-garnet-7);
+  background-color: var(--mantine-color-aibMaroon-0);
+  color: var(--mantine-color-aibMaroon-7);
   display: inline-flex;
   align-items: center;
   justify-content: center;

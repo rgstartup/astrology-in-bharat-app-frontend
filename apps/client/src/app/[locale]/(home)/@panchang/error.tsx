@@ -58,7 +58,7 @@ export default function PanchangError({ reset }: PanchangErrorProps) {
             </Text>
             <Group gap="sm" mt="xs">
               <Button
-                color="garnet"
+                color="aibMaroon"
                 size="sm"
                 loading={isPending}
                 leftSection={<RefreshCw size={14} />}
@@ -70,7 +70,7 @@ export default function PanchangError({ reset }: PanchangErrorProps) {
                 component={Link}
                 href={PATHS.HINDU_CALENDAR}
                 variant="outline"
-                color="garnet"
+                color="aibMaroon"
                 size="sm"
                 rightSection={<ArrowRight size={14} />}
               >

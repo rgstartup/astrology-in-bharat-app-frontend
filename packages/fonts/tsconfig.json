@@ -1,0 +1,10 @@
+{
+  "extends": "@repo/typescript-config/base.json",
+  "include": [
+    "src",
+    "dist/fonts.d.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

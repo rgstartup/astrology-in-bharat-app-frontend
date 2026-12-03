@@ -18,7 +18,7 @@ const CONSULTANTS_BREADCRUMBS = [
 ];
 
 /**
- * Deep-garnet editorial hero for `/consultants` powered by shared `AstrologyHero`.
+ * Deep-aibMaroon editorial hero for `/consultants` powered by shared `AstrologyHero`.
  */
 export function ExploreHeroHeader({
   searchQuery,

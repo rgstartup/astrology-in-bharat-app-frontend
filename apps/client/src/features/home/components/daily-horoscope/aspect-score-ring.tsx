@@ -30,7 +30,7 @@ export function AspectScoreRing({
         sections={[{ value, color }]}
         label={
           <Center>
-            <Text fz="xs" fw={700} c="jet.7" className={styles.metricValue}>
+            <Text fz="xs" fw={700} c="aibInk.7" className={styles.metricValue}>
               {value}%
             </Text>
           </Center>
@@ -40,11 +40,11 @@ export function AspectScoreRing({
       <Stack gap={4} flex={1} miw={0}>
         <Group gap={6} wrap="nowrap">
           {icon}
-          <Text fz="sm" fw={700} c="jet.7">
+          <Text fz="sm" fw={700} c="aibInk.7">
             {label}
           </Text>
         </Group>
-        <Text fz="xs" lh={1.45} c="jet.5" lineClamp={2}>
+        <Text fz="xs" lh={1.45} c="aibInk.5" lineClamp={2}>
           {snippet}
         </Text>
       </Stack>

@@ -18,8 +18,7 @@ export function WhyChooseUsCta({ label }: WhyChooseUsCtaProps) {
       component={Link}
       href={PATHS.CONSULTANTS.ROOT}
       variant="filled"
-      color="carrot"
-      c="jet.7"
+      color="aibOrange"
       size="md"
       radius="md"
       rightSection={<ArrowRight size={16} />}

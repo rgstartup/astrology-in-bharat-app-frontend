@@ -8,14 +8,13 @@ const CompanyLogo = () => {
       <Image
         src="/images/web-logo.png"
         alt="logo"
-        width={190}
-        height={50}
+        width={240}
+        height={120}
         loading="eager"
         priority
         quality={100}
         unoptimized
         className={styles.logoImage}
-        style={{ width: "100%", height: "auto", maxHeight: "42px" }}
       />
     </Link>
   );

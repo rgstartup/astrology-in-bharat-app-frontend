@@ -24,7 +24,7 @@ const AskExpertCTA = () => {
         component="a"
         href={PATHS.CONSULTANTS.ROOT}
         variant="filled"
-        color="garnet"
+        color="aibMaroon"
         size="md"
         radius="xl"
         className={styles.floatingBtn}

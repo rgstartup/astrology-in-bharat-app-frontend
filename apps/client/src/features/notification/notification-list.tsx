@@ -45,7 +45,7 @@ const NotificationList = ({
             <Text fz={13} lh={1.5} c="var(--app-text-secondary)">
               {notif.message}
             </Text>
-            <Text fz={11} fw={600} c="garnet.7" mt={6}>
+            <Text fz={11} fw={600} c="aibMaroon.7" mt={6}>
               {notif.created_at
                 ? new Date(notif.created_at).toLocaleString()
                 : t("justNow")}

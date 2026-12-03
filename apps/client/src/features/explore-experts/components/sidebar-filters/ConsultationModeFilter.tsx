@@ -23,7 +23,7 @@ function getAvailableModes(): (typeof MODES)[number][] {
 
 /**
  * Consultation mode filter buttons (`chat`, `voice`, feature-gated `video`)
- * using unified `garnet` active states.
+ * using unified `aibMaroon` active states.
  */
 export function ConsultationModeFilter() {
   const { filters, setServiceType } = useExploreExpertsContext();
@@ -39,7 +39,7 @@ export function ConsultationModeFilter() {
         {modes.map(({ id, label, icon: Icon }) => {
           const active = filters.serviceType === id;
           const variant = active ? "filled" : "default";
-          const color = active ? "garnet" : "gray";
+          const color = active ? "aibMaroon" : "gray";
 
           return (
             <Button

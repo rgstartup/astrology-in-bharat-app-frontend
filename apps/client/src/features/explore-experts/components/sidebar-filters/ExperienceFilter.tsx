@@ -12,7 +12,7 @@ const EXPERIENCE_OPTIONS = [
 ];
 
 /**
- * Experience filter chips using unified `garnet` active states.
+ * Experience filter chips using unified `aibMaroon` active states.
  */
 export function ExperienceFilter() {
   const { filters, setMinExperience } = useExploreExpertsContext();
@@ -27,7 +27,7 @@ export function ExperienceFilter() {
         {EXPERIENCE_OPTIONS.map(({ val, label }) => {
           const active = filters.minExperience === val;
           const variant = active ? "filled" : "default";
-          const color = active ? "garnet" : "gray";
+          const color = active ? "aibMaroon" : "gray";
 
           return (
             <Button

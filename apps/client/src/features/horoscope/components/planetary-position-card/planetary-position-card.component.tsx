@@ -58,8 +58,8 @@ const SIGN_GLYPHS: Record<string, string> = {
 const MANTINE_COLOR_BY_ELEMENT: Record<ZodiacElement, string> = {
   Earth: "teal",
   Water: "blue",
-  Air: "carrot",
-  Fire: "garnet",
+  Air: "aibOrange",
+  Fire: "aibMaroon",
 };
 
 const ELEMENT_ORDER: ZodiacElement[] = ["Earth", "Water", "Air", "Fire"];
@@ -131,13 +131,13 @@ function SignElementBadge({
   const color = element ? MANTINE_COLOR_BY_ELEMENT[element] : "gray";
 
   if (isActive) {
-    const activeTextColor = element === "Air" ? "jet.7" : "white";
+    const activeTextColor = element === "Air" ? "aibInk.7" : "white";
     const activeShade = element === "Air" ? `${color}.6` : `${color}.7`;
 
     return (
       <Badge
         variant="filled"
-        color={element ? activeShade : "jet.7"}
+        color={element ? activeShade : "aibInk.7"}
         c={activeTextColor}
         size="md"
         radius="sm"
@@ -154,7 +154,7 @@ function SignElementBadge({
     );
   }
 
-  const lightTextColor = element === "Air" ? "carrot.9" : undefined;
+  const lightTextColor = element === "Air" ? "aibOrange.9" : undefined;
 
   return (
     <Badge
@@ -221,10 +221,10 @@ export function PlanetaryPositionCard({
     >
       <Stack gap="md">
         <Group justify="space-between" align="baseline" gap="sm">
-          <Title order={2} fz={20} fw={700} c="jet.7">
+          <Title order={2} fz={20} fw={700} c="aibInk.7">
             {title}
           </Title>
-          <Text fz={13} fw={500} c="jet.5" style={{ whiteSpace: "nowrap" }}>
+          <Text fz={13} fw={500} c="aibInk.5" style={{ whiteSpace: "nowrap" }}>
             {dateShort}
           </Text>
         </Group>
@@ -251,7 +251,7 @@ export function PlanetaryPositionCard({
 
           <Group gap={14} mt={8} wrap="wrap">
             {ELEMENT_ORDER.map((element) => (
-              <Text key={element} fz="xs" fw={500} c="jet.5">
+              <Text key={element} fz="xs" fw={500} c="aibInk.5">
                 {element} {elementCounts[element]}
               </Text>
             ))}
@@ -280,13 +280,13 @@ export function PlanetaryPositionCard({
                 </span>
 
                 <Group flex={1} miw={0} gap={8} align="center" wrap="wrap">
-                  <Text fz={15} fw={600} c="jet.7">
+                  <Text fz={15} fw={600} c="aibInk.7">
                     {planet.name}
                   </Text>
                   {isYourSign && (
                     <Badge
                       variant="filled"
-                      color="garnet"
+                      color="aibMaroon"
                       size="xs"
                       radius="sm"
                     >

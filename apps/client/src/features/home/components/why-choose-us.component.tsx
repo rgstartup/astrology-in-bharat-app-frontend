@@ -63,8 +63,8 @@ const WhyChooseUs = async () => {
                       size={42}
                       radius="md"
                       variant="filled"
-                      color="carrot"
-                      c="jet.7"
+                      color="aibOrange"
+                      c="aibInk.7"
                       aria-hidden="true"
                       style={{ flexShrink: 0 }}
                     >

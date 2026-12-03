@@ -236,7 +236,7 @@ export function ExploreExpertCard({ expert }: ExploreExpertCardProps) {
         </Box>
       </Box>
 
-      {/* D. Actions: Chat (outline) & Call (filled garnet) */}
+      {/* D. Actions: Chat (outline) & Call (filled aibMaroon) */}
       <ExpertCardActions onConsult={handleConsult} />
     </Card>
   );

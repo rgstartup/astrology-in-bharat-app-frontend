@@ -1,54 +1,56 @@
 "use client";
 
 import { useMemo } from "react";
-import type { ChaughadiyaPeriod } from "../../types/chaughadiya";
+import type { ChaughadiyaPeriod, ChaughadiyaType } from "../../types/chaughadiya";
+import { getQualityMeta } from "../../utils/muhurat-helpers";
 import classes from "./chaughadiya-timeline.module.css";
 
 interface TimelineLegendProps {
-  dayPeriods: ChaughadiyaPeriod[];
-  nightPeriods: ChaughadiyaPeriod[];
+  dayPeriods?: ChaughadiyaPeriod[];
+  nightPeriods?: ChaughadiyaPeriod[];
 }
+
+const LEGEND_TYPES: ChaughadiyaType[] = ["Auspicious", "Good", "Inauspicious"];
 
 export function TimelineLegend({
-  dayPeriods,
-  nightPeriods,
+  dayPeriods = [],
+  nightPeriods = [],
 }: TimelineLegendProps) {
-  const counts = useMemo(
-    () => {
-      const all = [...dayPeriods, ...nightPeriods];
-      return {
-        Auspicious: all.filter((p) => p.type === "Auspicious").length,
-        Good: all.filter((p) => p.type === "Good").length,
-        Inauspicious: all.filter((p) => p.type === "Inauspicious").length,
-      };
-    },
-    [dayPeriods, nightPeriods],
-  );
+  const counts = useMemo(() => {
+    const all = [...dayPeriods, ...nightPeriods];
+    return {
+      Auspicious: all.filter(
+        (p) => p.type === "Auspicious" || p.type === "Most Auspicious",
+      ).length,
+      Good: all.filter((p) => p.type === "Good").length,
+      Inauspicious: all.filter((p) => p.type === "Inauspicious").length,
+    };
+  }, [dayPeriods, nightPeriods]);
 
   return (
-    <div className={classes.timelineLegend}>
-      <div className={classes.legendItem}>
-        <span className={cn(classes.legendDot, classes.auspicious)} />
-        <span>
-          Auspicious <span className={classes.legendCount}>({counts.Auspicious})</span>
-        </span>
-      </div>
-      <div className={classes.legendItem}>
-        <span className={cn(classes.legendDot, classes.good)} />
-        <span>
-          Good <span className={classes.legendCount}>({counts.Good})</span>
-        </span>
-      </div>
-      <div className={classes.legendItem}>
-        <span className={cn(classes.legendDot, classes.inauspicious)} />
-        <span>
-          Inauspicious <span className={classes.legendCount}>({counts.Inauspicious})</span>
-        </span>
-      </div>
+    <div className={classes.legend} aria-label="Chaughadiya quality legend">
+      {LEGEND_TYPES.map((type) => {
+        const meta = getQualityMeta(type);
+        const count =
+          type === "Auspicious"
+            ? counts.Auspicious
+            : type === "Good"
+              ? counts.Good
+              : counts.Inauspicious;
+
+        return (
+          <div key={type} className={classes.legendItem}>
+            <span
+              className={classes.legendSwatch}
+              style={{ backgroundColor: meta.barColor }}
+              aria-hidden="true"
+            />
+            <span>
+              {meta.shortLabel} ({count})
+            </span>
+          </div>
+        );
+      })}
     </div>
   );
-}
-
-function cn(...classes: (string | undefined | null | boolean)[]): string {
-  return classes.filter(Boolean).join(" ");
 }

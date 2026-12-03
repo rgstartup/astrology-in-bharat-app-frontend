@@ -61,7 +61,7 @@ export function ExpertAboutTab({ expert }: ExpertAboutTabProps) {
           </Title>
           <Group gap="xs">
             {specializations.map((spec) => (
-              <Badge key={spec} variant="light" color="garnet" radius="sm">
+              <Badge key={spec} variant="light" color="aibMaroon" radius="sm">
                 {spec}
               </Badge>
             ))}

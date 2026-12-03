@@ -73,7 +73,7 @@
   height: 4rem;
   margin-bottom: 1rem;
   border-radius: 9999px;
-  border: 1px solid rgba(110, 5, 5, 0.25);
+  border: 1px solid color-mix(in srgb, var(--app-primary) 25%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -81,8 +81,8 @@
 }
 
 .cardSelected .iconRing {
-  border-color: rgba(255, 255, 255, 0.6);
-  color: #ffffff;
+  border-color: color-mix(in srgb, var(--color-text-on-dark) 60%, transparent);
+  color: var(--color-text-on-dark);
 }
 
 .dot {
@@ -92,7 +92,7 @@
 }
 
 .cardSelected .dot {
-  background-color: #ffffff;
+  background-color: var(--color-text-on-dark);
 }
 
 .dotTopRight {

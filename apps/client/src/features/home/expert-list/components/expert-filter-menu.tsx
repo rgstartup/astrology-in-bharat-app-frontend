@@ -43,7 +43,7 @@ function renderActiveCheck(active: boolean) {
   if (!active) {
     return null;
   }
-  return <Check className="w-3.5 h-3.5 text-[#6E0505]" />;
+  return <Check className="w-3.5 h-3.5" color="var(--mantine-color-aibMaroon-7)" />;
 }
 
 /**
@@ -64,13 +64,13 @@ export function ExpertFilterMenu({ activeCount }: { activeCount: number }) {
           label={activeCount}
           showZero={false}
           maxValue={9}
-          color="carrot"
+          color="aibOrange"
           size={18}
           offset={4}
         >
           <Button
             variant="white"
-            color="jet"
+            color="aibInk"
             radius="xl"
             size="sm"
             leftSection={<SlidersHorizontal className="w-4 h-4" />}
@@ -84,7 +84,7 @@ export function ExpertFilterMenu({ activeCount }: { activeCount: number }) {
         <Box mah={360} p={4} style={{ overflowY: "auto" }}>
           <Menu.Label>Availability</Menu.Label>
           <Menu.Item
-            leftSection={<Zap className="w-4 h-4 text-[#26734D]" />}
+            leftSection={<Zap className="w-4 h-4" color="var(--app-primary)" />}
             rightSection={renderActiveCheck(filterState.onlyOnline)}
             onClick={toggleOnline}
           >

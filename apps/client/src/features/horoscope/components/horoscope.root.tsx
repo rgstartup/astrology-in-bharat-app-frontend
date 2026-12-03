@@ -109,7 +109,7 @@ function HoroscopeReadingContent({
       <Box className={styles.insightBlock}>
         <Group gap={6} mb="xs">
           <Sparkles size={16} color="var(--app-primary)" aria-hidden="true" />
-          <Text fz="sm" fw={600} c="garnet.7">
+          <Text fz="sm" fw={600} c="aibMaroon.7">
             {insightHeading}
           </Text>
         </Group>
@@ -137,8 +137,8 @@ function HoroscopeReadingContent({
             label={aspectLabels.career}
             value={scores.career}
             description={snippets.career}
-            color="carrot.6"
-            icon={<Briefcase size={16} color="var(--mantine-color-carrot-7)" />}
+            color="aibOrange.6"
+            icon={<Briefcase size={16} color="var(--mantine-color-aibOrange-7)" />}
           />
           <HoroscopeAspectCard
             label={aspectLabels.health}
@@ -278,7 +278,7 @@ export function HoroscopeRoot({
           <Box className={styles.headerMeta}>
             <Calendar
               size={14}
-              color="var(--mantine-color-garnet-0)"
+              color="var(--mantine-color-aibMaroon-0)"
               aria-hidden="true"
             />
             <span>{formattedDate}</span>
@@ -354,7 +354,7 @@ export function HoroscopeRoot({
                     </Group>
                     <Progress
                       value={overallScore}
-                      color="carrot.5"
+                      color="aibOrange.5"
                       bg="rgba(255,255,255,0.18)"
                       size="sm"
                       radius="xl"

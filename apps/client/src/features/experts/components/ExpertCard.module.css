@@ -1,0 +1,135 @@
+.card {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  color: var(--app-text);
+  transition: transform 300ms ease, opacity 200ms ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.cardNavigating {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.navigatingOverlay {
+  background-color: color-mix(in srgb, var(--app-surface) 60%, transparent);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(1px);
+  color: var(--app-primary);
+}
+
+.likeButton {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--shadow-card);
+  color: var(--app-text-muted);
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.likeButton:hover {
+  transform: scale(1.1);
+}
+
+.likeButtonActive {
+  color: var(--app-primary);
+}
+
+.likesCount {
+  background-color: var(--app-surface-dark);
+  color: var(--color-text-on-dark);
+}
+
+.avatarImage {
+  object-fit: cover;
+  border-radius: 9999px;
+  border: 1px solid var(--app-border);
+  box-shadow: var(--shadow-card);
+}
+
+.playButton {
+  color: var(--color-text-on-dark);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  transition: color 300ms ease, transform 300ms ease;
+}
+
+.playButton:hover {
+  color: var(--app-primary);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.starFilled {
+  color: var(--app-primary);
+}
+
+.starEmpty {
+  color: var(--app-border);
+}
+
+.mutedText {
+  color: var(--app-text-muted);
+}
+
+.expertName {
+  color: var(--app-text);
+}
+
+.metaRow {
+  color: var(--app-text);
+}
+
+.actionButton :global(.mantine-Button-label) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  overflow: hidden;
+  line-height: 1.15;
+}
+
+.videoFrame {
+  background-color: var(--app-surface-dark);
+  border: 0;
+  border-radius: var(--radius-card);
+  width: 100%;
+  height: 100%;
+}
+
+.emptyVideoBox {
+  min-height: 350px;
+  background-color: var(--app-surface-secondary);
+  border: 2px dashed var(--app-border);
+  border-radius: var(--radius-card);
+}
+
+.emptyVideoIconWrap {
+  width: 80px;
+  height: 80px;
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 9999px;
+  box-shadow: var(--shadow-card);
+}
+
+.emptyVideoIcon {
+  color: var(--app-primary);
+}
+
+.emptyVideoTitle {
+  color: var(--app-text);
+}
+
+.emptyVideoText {
+  color: var(--app-text-muted);
+}
+
+.emptyVideoHighlight {
+  color: var(--app-primary);
+}

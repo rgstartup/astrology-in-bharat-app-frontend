@@ -1,0 +1,77 @@
+.tile {
+  display: flex;
+  align-items: stretch;
+  min-height: 108px;
+  background-color: var(--app-surface, #ffffff);
+  border: 1px solid var(--app-border, #e5e9e6);
+  border-radius: var(--mantine-radius-md, 12px);
+  overflow: hidden;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.tileCurrent {
+  background-color: var(--app-error-bg, rgba(180, 35, 24, 0.06));
+  border-color: var(--app-error, #b42318);
+  border-width: 1.5px;
+}
+
+.tilePast {
+  opacity: 0.55;
+}
+
+.iconBlock {
+  width: 88px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: var(--mantine-spacing-sm, 12px);
+  justify-content: center;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.name {
+  color: var(--app-text, #1a211d);
+  line-height: 1.25;
+}
+
+.nowBadge {
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+.tagChip {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 2px 8px;
+  border-radius: var(--mantine-radius-sm, 6px);
+  border: 1px solid transparent;
+}
+
+.times {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 2px;
+}
+
+.timeValue {
+  color: var(--app-text-secondary, #58665f);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}

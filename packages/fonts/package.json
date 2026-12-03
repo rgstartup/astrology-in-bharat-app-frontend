@@ -1,0 +1,20 @@
+{
+  "name": "@repo/fonts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./css": {
+      "types": "./dist/fonts.d.ts",
+      "default": "./dist/fonts.css"
+    },
+    "./files/*": "./src/files/*"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check-types": "tsc --noEmit"
+  }
+}

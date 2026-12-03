@@ -72,7 +72,7 @@ function SubNavItem({
       href={item.href}
       label={title}
       active={isActive}
-      color="garnet"
+      color="aibMaroon"
       onClick={onClose}
       className={styles.subNavLink}
       leftSection={
@@ -109,7 +109,7 @@ function MobileNavSection({
         href={section.href}
         label={title}
         active={pathname === section.href}
-        color="garnet"
+        color="aibMaroon"
         onClick={onClose}
         className={styles.navLink}
         leftSection={
@@ -130,7 +130,7 @@ function MobileNavSection({
       label={title}
       defaultOpened={hasActiveChild}
       childrenOffset={16}
-      color="garnet"
+      color="aibMaroon"
       className={styles.navLink}
       leftSection={
         <ThemeIcon variant="light" color="gray" size="md" radius="md">

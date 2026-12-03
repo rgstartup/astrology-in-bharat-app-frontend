@@ -14,7 +14,7 @@
 }
 
 .heroSubtitle {
-  color: var(--mantine-color-garnet-0);
+  color: var(--mantine-color-aibMaroon-0);
   max-width: 54ch;
   margin-inline: auto;
   line-height: 1.5;
@@ -100,7 +100,7 @@
 }
 
 .resultsMasthead {
-  background-color: var(--mantine-color-garnet-7);
+  background-color: var(--mantine-color-aibMaroon-7);
   color: var(--mantine-color-white);
   border-radius: var(--mantine-radius-lg);
   padding: 1.75rem;
@@ -159,7 +159,7 @@
   justify-content: space-between;
   gap: 1rem;
   font-weight: 600;
-  color: var(--mantine-color-jet-7);
+  color: var(--mantine-color-aibInk-7);
 }
 
 .faqSummary::-webkit-details-marker {
@@ -183,7 +183,7 @@
 
 .faqBody {
   padding: 0 1.25rem 1rem;
-  color: var(--mantine-color-jet-6);
+  color: var(--mantine-color-aibInk-6);
   line-height: 1.65;
 }
 

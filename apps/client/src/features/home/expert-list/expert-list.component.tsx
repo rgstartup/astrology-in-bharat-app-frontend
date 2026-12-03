@@ -154,8 +154,7 @@ const ExpertList: React.FC<ExpertListDataProps> = ({
               component="span"
               radius="xl"
               size="md"
-              color="carrot"
-              c="jet.9"
+              color="aibOrange"
               rightSection={<ArrowRight className="w-4 h-4" />}
             >
               {t("expertSection.viewAllExperts") || "Explore All Experts"}

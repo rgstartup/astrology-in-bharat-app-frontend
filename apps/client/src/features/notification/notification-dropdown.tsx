@@ -75,7 +75,7 @@ const NotificationDropDown = ({
           href={`${PATHS.PROFILE}?tab=notifications`}
           fw={700}
           fz="sm"
-          c="garnet.7"
+          c="aibMaroon.7"
           underline="hover"
           onClick={closeDropdown}
         >

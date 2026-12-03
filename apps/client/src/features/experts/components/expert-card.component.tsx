@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import React, { useState } from "react";
-import { createPortal } from "react-dom";
-import { CloseButton } from "@repo/ui";
+import { AspectRatio, Badge, Button, Modal } from "@mantine/core";
+import { cx } from "@repo/design/cn";
 import { useRouter, usePathname, Link } from "@/i18n/navigation";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { useAuthStore } from "@/store/__authStore";
@@ -20,6 +20,7 @@ import { extractSpecializationNames } from "@/utils/expert-utils";
 import { useExpertPresence } from "@/hooks/useExpertPresence";
 import { toExpertStatus } from "@/realtime/types/presence";
 import { requestConsultationPrep } from "@/features/consultation-prep";
+import classes from "./ExpertCard.module.css";
 
 function formatLikesCount(count: number) {
   if (count >= 1000) {
@@ -49,40 +50,46 @@ function ExpertImageHeader({
   onPlayVideo: (e: React.MouseEvent) => void;
   t: any;
 }) {
-  const statusBg = isBusy
-    ? "bg-amber-100 text-amber-700"
-    : isAvailable
-      ? "bg-green-100 text-green-700"
-      : "bg-gray-100 text-gray-600";
-  const dotColor = isBusy
-    ? "text-amber-500"
-    : isAvailable
-      ? "text-green-500"
-      : "text-gray-400";
+  const statusColor = isBusy ? "aibMaroon" : isAvailable ? "aibOrange" : "aibInk";
   const statusText = isBusy ? "Busy" : isAvailable ? t.expertCard.online : t.expertCard.offline;
 
   return (
     <div className="relative flex justify-center pt-8">
       <div className="absolute top-2 left-3 z-20 flex flex-col items-center gap-1">
         <button
+          type="button"
           onClick={onLike}
-          className="w-[36px] h-[36px] flex items-center justify-center rounded-full bg-white shadow-md hover:scale-110 transition"
+          aria-label={isLiked ? `Remove ${name} from favorites` : `Add ${name} to favorites`}
+          className={cx(
+            "w-[36px] h-[36px] flex items-center justify-center rounded-full cursor-pointer",
+            classes.likeButton,
+            isLiked && classes.likeButtonActive,
+          )}
         >
-          <i
-            className={`${isLiked ? "fa-solid" : "fa-regular"} fa-heart`}
-            style={{ color: isLiked ? "#ff4d4d" : "#555" }}
-          />
+          <i className={cx(isLiked ? "fa-solid" : "fa-regular", "fa-heart")} />
         </button>
         {currentLikes > 0 && (
-          <span className="text-xs font-semibold text-white bg-black/50 px-2 py-0.5 rounded-full backdrop-blur-sm">
+          <span
+            className={cx(
+              "text-xs font-semibold px-2 py-0.5 rounded-full backdrop-blur-sm",
+              classes.likesCount,
+            )}
+          >
             {formatLikesCount(currentLikes)}
           </span>
         )}
       </div>
 
-      <div className={`absolute top-2 right-3 z-20 px-3 py-1 rounded-full text-xs font-medium flex items-center gap-2 shadow-md ${statusBg}`}>
-        <i className={`fa-solid fa-circle ${dotColor}`} />
-        {statusText}
+      <div className="absolute top-2 right-3 z-20">
+        <Badge
+          color={statusColor}
+          variant="light"
+          radius="xl"
+          size="sm"
+          leftSection={<i className="fa-solid fa-circle text-[7px]" />}
+        >
+          {statusText}
+        </Badge>
       </div>
 
       <div className="relative w-[120px] h-[120px] mx-auto mt-1 mb-2">
@@ -91,13 +98,16 @@ function ExpertImageHeader({
           alt={name || "Expert Profile"}
           fill
           sizes="120px"
-          className="object-cover rounded-full border border-[#daa23e] shadow-sm"
+          className={classes.avatarImage}
         />
 
         <button
           type="button"
           aria-label={`Play video of ${name}`}
-          className="absolute top-[85%] left-[50%] -translate-x-1/2 -translate-y-1/2 text-white text-5xl cursor-pointer z-10 drop-shadow-lg transition-all duration-300 hover:text-primary hover:scale-110 bg-transparent border-0 p-0"
+          className={cx(
+            "absolute top-[85%] left-[50%] -translate-x-1/2 -translate-y-1/2 text-5xl cursor-pointer z-10 drop-shadow-lg",
+            classes.playButton,
+          )}
           onClick={onPlayVideo}
         >
           <i className="fa-solid fa-circle-play" />
@@ -111,27 +121,35 @@ function ExpertRatingStars({ ratings }: { ratings: number }) {
   if (ratings <= 0) {
     return (
       <div className="flex justify-center items-center text-center gap-1.5 pt-3 h-8">
-        <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200/60">
-          <i className="fa-solid fa-star text-amber-500 text-[10px]" />
+        <Badge
+          color="aibOrange"
+          variant="light"
+          radius="xl"
+          size="sm"
+          leftSection={<i className="fa-solid fa-star text-[10px]" />}
+        >
           New Expert
-        </span>
+        </Badge>
       </div>
     );
   }
 
   return (
-    <div className="flex justify-center items-center text-center gap-1.5 pt-3 h-8" style={{ fontSize: "1.05rem" }}>
+    <div
+      className="flex justify-center items-center text-center gap-1.5 pt-3 h-8"
+      style={{ fontSize: "1.05rem" }}
+    >
       {Array.from({ length: 5 }).map((_, i) => {
         const starIndex = i + 1;
         if (ratings >= starIndex) {
-          return <i key={i} className="fa-solid fa-star text-[#daa23e]" />;
+          return <i key={i} className={cx("fa-solid fa-star", classes.starFilled)} />;
         }
         if (ratings >= starIndex - 0.5) {
-          return <i key={i} className="fa-solid fa-star-half-stroke text-[#daa23e]" />;
+          return <i key={i} className={cx("fa-solid fa-star-half-stroke", classes.starFilled)} />;
         }
-        return <i key={i} className="fa-regular fa-star" style={{ color: "#ccc" }} />;
+        return <i key={i} className={cx("fa-regular fa-star", classes.starEmpty)} />;
       })}
-      <span className="text-gray-500 text-sm ml-2 font-medium">
+      <span className={cx("text-sm ml-2 font-medium", classes.mutedText)}>
         {ratings.toFixed(1)} / 5
       </span>
     </div>
@@ -160,133 +178,139 @@ function ExpertActionButtons({
   return (
     <div className="px-2 pb-3 space-y-2 mt-auto">
       <div className="flex gap-1.5">
-        <button
+        <Button
           onClick={onChatClick}
           aria-label={`Start chat consultation with ${name}`}
-          className="flex-1 min-w-0 flex flex-col items-center justify-center py-2 min-h-[46px] bg-[#ff6b00] text-white rounded-xl shadow-[0_4px_10px_rgba(255,107,0,0.2)] hover:shadow-[0_6px_15px_rgba(255,107,0,0.3)] hover:-translate-y-0.5 transition-all duration-300 border-0 overflow-hidden cursor-pointer"
+          variant="filled"
+          color="aibOrange"
+          radius="xl"
+          h="auto"
+          py={8}
+          px={8}
+          className={cx("flex-1 min-w-0", classes.actionButton)}
         >
-          <div className="flex items-center gap-1 mb-0.5">
+          <span className="flex items-center gap-1">
             <i className="fa-regular fa-comment-dots text-[10px] sm:text-sm" />
             <span className="text-[12px] sm:text-[14px] font-bold">{t.expertCard.chat}</span>
-          </div>
+          </span>
           <span className="text-[9px] sm:text-[11px] font-semibold opacity-95 truncate w-full text-center px-1">
             {chatPrice > 0 ? `₹${chatPrice}${t.expertCard.perMin}` : "Free Chat"}
           </span>
-        </button>
+        </Button>
 
-        <button
+        <Button
           onClick={onCallClick}
           aria-label={`Start audio call with ${name}`}
-          className="flex-1 min-w-0 flex flex-col items-center justify-center py-2 min-h-[46px] bg-[#ff6b00] text-white rounded-xl shadow-[0_4px_10px_rgba(255,107,0,0.2)] hover:shadow-[0_6px_15px_rgba(255,107,0,0.3)] hover:-translate-y-0.5 transition-all duration-300 border-0 overflow-hidden cursor-pointer"
+          variant="outline"
+          color="aibOrange"
+          radius="xl"
+          h="auto"
+          py={8}
+          px={8}
+          className={cx("flex-1 min-w-0", classes.actionButton)}
         >
-          <div className="flex items-center gap-1 mb-0.5">
+          <span className="flex items-center gap-1">
             <i className="fa-solid fa-phone-volume text-[10px] sm:text-sm" />
             <span className="text-[12px] sm:text-[14px] font-bold">{t.expertCard.call}</span>
-          </div>
+          </span>
           <span className="text-[9px] sm:text-[11px] font-semibold opacity-95 truncate w-full text-center px-1">
             {callPrice > 0 ? `₹${callPrice}${t.expertCard.perMin}` : "Free Call"}
           </span>
-        </button>
+        </Button>
       </div>
 
       {/* Video call button (feature-flagged) */}
       {isVideoConsultationEnabled() && (
-        <button
+        <Button
           onClick={onVideoCallClick}
           aria-label={`Start video call with ${name}`}
-          className="w-full flex items-center justify-center gap-1.5 py-2 min-h-[38px] bg-[#ff6b00] text-white rounded-xl shadow-[0_4px_10px_rgba(255,107,0,0.2)] hover:shadow-[0_6px_15px_rgba(255,107,0,0.3)] hover:-translate-y-0.5 transition-all duration-300 border-0 overflow-hidden cursor-pointer"
+          variant="light"
+          color="aibOrange"
+          radius="xl"
+          fullWidth
+          h="auto"
+          py={8}
+          px={12}
         >
-          <i className="fa-solid fa-video text-[10px] sm:text-sm shrink-0" />
-          <span className="text-[12px] sm:text-[14px] font-bold shrink-0">
-            {t.expertCard.videoCall}
+          <span className="flex items-center justify-center gap-1.5 w-full overflow-hidden">
+            <i className="fa-solid fa-video text-[10px] sm:text-sm shrink-0" />
+            <span className="text-[12px] sm:text-[14px] font-bold shrink-0">
+              {t.expertCard.videoCall}
+            </span>
+            <span className="text-[9px] sm:text-[11px] font-semibold opacity-95 truncate">
+              {videoCallPrice > 0 ? `₹${videoCallPrice}${t.expertCard.perMin}` : "(Online)"}
+            </span>
           </span>
-          <span className="text-[9px] sm:text-[11px] font-semibold opacity-95 truncate">
-            {videoCallPrice > 0 ? `₹${videoCallPrice}${t.expertCard.perMin}` : "(Online)"}
-          </span>
-        </button>
+        </Button>
       )}
     </div>
   );
 }
 
 function ExpertVideoModal({
+  opened,
   video,
   name,
   onClose,
   t,
 }: {
+  opened: boolean;
   video?: string;
   name?: string;
   onClose: () => void;
   t: any;
 }) {
-  if (typeof document === "undefined") return null;
+  const youtubeId = video ? getYoutubeId(video) : null;
 
-  return createPortal(
-    <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
-      onClick={onClose}
-      aria-hidden="true"
+  return (
+    <Modal
+      opened={opened}
+      onClose={onClose}
+      title={t.expertCard.videoModalTitle.replace("{name}", name || "Expert")}
+      size="xl"
+      centered
+      radius="md"
     >
-      <div
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between px-5 py-4 border-b">
-          <h5 className="font-bold text-gray-900 text-lg m-0">
-            {t.expertCard.videoModalTitle.replace("{name}", name || "Expert")}
-          </h5>
-          <CloseButton onClick={onClose} />
-        </div>
-
-        <div className="p-4">
-          {video ? (
-            (() => {
-              const ytId = getYoutubeId(video);
-              if (ytId) {
-                const embedUrl = getYoutubeEmbedUrl(video);
-                return (
-                  <iframe
-                    src={`${embedUrl}?autoplay=1`}
-                    width="100%"
-                    height="500"
-                    className="bg-black rounded-xl w-full max-h-[60vh] shadow-inner"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                );
-              }
-              return (
-                <video
-                  src={video}
-                  width="100%"
-                  height="500"
-                  controls
-                  autoPlay
-                  className="bg-black rounded-xl w-full max-h-[60vh] shadow-inner"
-                />
-              );
-            })()
+      {video ? (
+        <AspectRatio ratio={16 / 9}>
+          {youtubeId ? (
+            <iframe
+              src={`${getYoutubeEmbedUrl(video)}?autoplay=1`}
+              title={`${name || "Expert"} video`}
+              className={classes.videoFrame}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
           ) : (
-            <div className="h-[350px] flex flex-col items-center justify-center bg-gradient-to-b from-orange-50/50 to-orange-100/30 rounded-2xl border-2 border-dashed border-orange-200 m-2">
-              <div className="w-20 h-20 bg-white shadow-sm rounded-full flex items-center justify-center mb-5 relative group">
-                <div className="absolute inset-0 bg-orange-200 rounded-full animate-ping opacity-20"></div>
-                <i className="fa-solid fa-video-slash text-3xl text-orange-400" />
-              </div>
-              <h4 className="text-xl md:text-2xl font-black text-gray-800 mb-2">
-                Intro Video Unavailable
-              </h4>
-              <p className="text-gray-500 font-medium text-center max-w-sm px-6 leading-relaxed">
-                Looks like <span className="font-bold text-orange-600">{name}</span> hasn't
-                uploaded an introductory video yet. Don't worry, you can still connect
-                instantly via chat or call!
-              </p>
-            </div>
+            <video src={video} controls autoPlay className={classes.videoFrame} />
           )}
+        </AspectRatio>
+      ) : (
+        <div className={cx("flex flex-col items-center justify-center p-6", classes.emptyVideoBox)}>
+          <div
+            className={cx(
+              "flex items-center justify-center mb-5 relative",
+              classes.emptyVideoIconWrap,
+            )}
+          >
+            <i className={cx("fa-solid fa-video-slash text-3xl", classes.emptyVideoIcon)} />
+          </div>
+          <h4 className={cx("text-xl md:text-2xl font-black mb-2", classes.emptyVideoTitle)}>
+            Intro Video Unavailable
+          </h4>
+          <p
+            className={cx(
+              "font-medium text-center max-w-sm px-6 leading-relaxed",
+              classes.emptyVideoText,
+            )}
+          >
+            Looks like <span className={cx("font-bold", classes.emptyVideoHighlight)}>{name}</span>{" "}
+            hasn&apos;t uploaded an introductory video yet. Don&apos;t worry, you can still connect
+            instantly via chat or call!
+          </p>
         </div>
-      </div>
-    </div>,
-    document.body,
+      )}
+    </Modal>
   );
 }
 
@@ -450,9 +474,12 @@ const ExpertCard: React.FC<ExpertCardProps> = ({ expertData, cardClassName = "" 
   return (
     <div className="w-full h-full">
       <div
-        className={`bg-white h-full flex flex-col rounded-xl shadow-sm border border-[#daa23e] p-3 text-center transition-transform duration-300 hover:-translate-y-1.5 ${cardClassName} ${
-          isNavigating ? "opacity-70 pointer-events-none" : ""
-        }`}
+        className={cx(
+          "h-full flex flex-col p-3 text-center",
+          classes.card,
+          cardClassName,
+          isNavigating && classes.cardNavigating,
+        )}
       >
         <Link
           href={id ? `/expert/${id}` : "#"}
@@ -463,8 +490,13 @@ const ExpertCard: React.FC<ExpertCardProps> = ({ expertData, cardClassName = "" 
           }}
         >
           {isNavigating && (
-            <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/40 backdrop-blur-[1px] rounded-xl">
-              <i className="fa-solid fa-spinner fa-spin text-3xl text-orange"></i>
+            <div
+              className={cx(
+                "absolute inset-0 z-50 flex items-center justify-center",
+                classes.navigatingOverlay,
+              )}
+            >
+              <i className="fa-solid fa-spinner fa-spin text-3xl" />
             </div>
           )}
 
@@ -487,7 +519,10 @@ const ExpertCard: React.FC<ExpertCardProps> = ({ expertData, cardClassName = "" 
           <ExpertRatingStars ratings={ratings} />
 
           <div
-            className="px-4 pt-2 pb-1 text-[18px] font-semibold text-[#301118] truncate text-center"
+            className={cx(
+              "px-4 pt-2 pb-1 text-[18px] font-semibold truncate text-center",
+              classes.expertName,
+            )}
             title={name}
           >
             {name}
@@ -495,37 +530,55 @@ const ExpertCard: React.FC<ExpertCardProps> = ({ expertData, cardClassName = "" 
 
           <div className="px-3 mt-1 mb-1 flex flex-wrap justify-center items-center gap-1 min-h-[28px]">
             {allServices.slice(0, 2).map((service, index) => (
-              <span
+              <Badge
                 key={index}
-                className="inline-block bg-orange text-white text-[10px] font-semibold px-2 py-0.5 rounded-full text-center max-w-[120px] truncate"
+                color="aibOrange"
+                variant="filled"
+                size="xs"
+                radius="xl"
+                maw={120}
                 title={service}
               >
                 {service}
-              </span>
+              </Badge>
             ))}
             {allServices.length > 2 && (
-              <span className="inline-block bg-orange/20 text-orange text-[11px] font-semibold px-2 py-0.5 rounded-full">
+              <Badge color="aibOrange" variant="light" size="xs" radius="xl">
                 +{allServices.length - 2}
-              </span>
+              </Badge>
             )}
           </div>
 
-          <div className="px-2 my-1.5 text-[14px] text-[#1a1a1a] flex items-center justify-center gap-1.5">
+          <div
+            className={cx(
+              "px-2 my-1.5 text-[14px] flex items-center justify-center gap-1.5",
+              classes.metaRow,
+            )}
+          >
             <strong>{t.expertCard.exp}</strong>
-            <span className="font-semibold bg-orange/10 text-orange px-2 py-0.5 rounded text-[12px] shrink-0">
+            <Badge color="aibOrange" variant="light" size="sm" radius="sm">
               {experience} {t.expertCard.years}
-            </span>
+            </Badge>
           </div>
 
-          <div className="px-2 my-1.5 text-[14px] text-[#1a1a1a] flex items-center justify-center gap-1.5 w-full">
+          <div
+            className={cx(
+              "px-2 my-1.5 text-[14px] flex items-center justify-center gap-1.5 w-full",
+              classes.metaRow,
+            )}
+          >
             <strong>{t.expertCard.lang}</strong>
-            <span
-              className="font-medium bg-gray-100 text-gray-800 px-2 py-0.5 rounded-md text-[12px] inline-flex items-center gap-1 max-w-[160px]"
+            <Badge
+              color="aibInk"
+              variant="light"
+              size="sm"
+              radius="sm"
+              maw={160}
               title={languages}
               aria-label={`Languages: ${languages}`}
             >
-              <span className="truncate">{languages}</span>
-            </span>
+              {languages}
+            </Badge>
           </div>
         </Link>
 
@@ -541,14 +594,13 @@ const ExpertCard: React.FC<ExpertCardProps> = ({ expertData, cardClassName = "" 
         />
       </div>
 
-      {show && (
-        <ExpertVideoModal
-          video={video}
-          name={name}
-          onClose={() => setShow(false)}
-          t={t}
-        />
-      )}
+      <ExpertVideoModal
+        opened={show}
+        video={video}
+        name={name}
+        onClose={() => setShow(false)}
+        t={t}
+      />
     </div>
   );
 };

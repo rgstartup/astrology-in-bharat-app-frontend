@@ -18,7 +18,7 @@ const EmptyNotification = ({ show }: EmptyNotificationProps) => {
 
   return (
     <Stack align="center" justify="center" px="md" py="xl" ta="center" gap="xs">
-      <ThemeIcon size={56} radius="xl" color="garnet" variant="light" mb={4}>
+      <ThemeIcon size={56} radius="xl" color="aibMaroon" variant="light" mb={4}>
         <BellOff size={24} />
       </ThemeIcon>
       <Title order={5} fz="md" fw={700} c="var(--app-text)">

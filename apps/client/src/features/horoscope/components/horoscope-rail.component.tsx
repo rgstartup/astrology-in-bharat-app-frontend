@@ -143,10 +143,10 @@ export function HoroscopeRail({
 
       {/* Single Consolidated Consultation CTA */}
       <Box className={styles.consultCard}>
-        <Title order={3} fz="md" fw={600} c="jet.7">
+        <Title order={3} fz="md" fw={600} c="aibInk.7">
           {t("bottomCta.title")}
         </Title>
-        <Text fz="sm" c="jet.5" lh={1.6} mt={6} mb="md">
+        <Text fz="sm" c="aibInk.5" lh={1.6} mt={6} mb="md">
           Get personalized guidance from verified astrologers using your birth
           details.
         </Text>
@@ -155,8 +155,8 @@ export function HoroscopeRail({
           component={Link}
           href={PATHS.CONSULTANTS.ROOT}
           fullWidth
-          color="carrot"
-          c="jet.7"
+          color="aibOrange"
+          c="aibInk.7"
           radius="xl"
           size="md"
           rightSection={<ArrowRight size={16} />}

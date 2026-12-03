@@ -238,7 +238,7 @@ export function DailyPanchangSection({
           <Box className={classes.timingStage}>
             <Stack gap="sm">
               <Box className={classes.sectionLabelRow}>
-                <Sparkles size={15} color="var(--app-success, #26734d)" />
+                <Sparkles size={15} color="var(--app-primary)" />
                 <span className={classes.sectionLabelText}>
                   Auspicious Timings (Shubh Muhurat)
                 </span>
@@ -262,7 +262,7 @@ export function DailyPanchangSection({
                 <Box className={classes.sectionLabelRow}>
                   <CheckCircle2
                     size={15}
-                    color="var(--app-success, #26734d)"
+                    color="var(--app-primary)"
                   />
                   <span className={classes.sectionLabelText}>
                     Today is Good For
@@ -275,7 +275,7 @@ export function DailyPanchangSection({
                       <span className={classes.goodForLeft}>
                         <CheckCircle2
                           size={14}
-                          color="var(--app-success, #26734d)"
+                          color="var(--app-primary)"
                         />
                         <span>{activity.label}</span>
                       </span>
@@ -298,7 +298,7 @@ export function DailyPanchangSection({
                 <Box className={classes.sectionLabelRow}>
                   <ShieldAlert
                     size={15}
-                    color="var(--app-error, #b42318)"
+                    color="var(--mantine-color-aibMaroon-7)"
                   />
                   <span className={classes.ashubhTitle}>
                     Non-Auspicious Timings (Avoid New Starts)

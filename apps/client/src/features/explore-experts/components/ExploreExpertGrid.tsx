@@ -87,7 +87,7 @@ function EmptyExpertGrid({ onResetFilters }: { onResetFilters: () => void }) {
     >
       <EmptyState
         variant="light"
-        color="garnet"
+        color="aibMaroon"
         icon={<Sparkles className="w-6 h-6" />}
         title="No Astrologers Match Your Criteria"
         description='Try expanding your price range, clearing some specializations, or turning off "Available Now" to see more verified gurus.'
@@ -95,7 +95,7 @@ function EmptyExpertGrid({ onResetFilters }: { onResetFilters: () => void }) {
         <EmptyState.Actions>
           <Button
             size="sm"
-            color="garnet"
+            color="aibMaroon"
             radius="xl"
             onClick={onResetFilters}
             leftSection={<RotateCcw className="w-4 h-4" />}
@@ -142,7 +142,7 @@ export function ExploreExpertGrid({
           <Button
             size="md"
             variant="outline"
-            color="garnet"
+            color="aibMaroon"
             radius="xl"
             onClick={onLoadMore}
           >

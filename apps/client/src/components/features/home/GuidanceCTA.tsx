@@ -26,20 +26,20 @@ const GuidanceCTA: React.FC<GuidanceCTAProps> = ({
     <Paper radius="lg" className={`${styles.banner} ${className}`.trim()}>
       <div className="w-full text-center md:text-left">
         {subtitle && (
-          <Text c="carrot.6" fw={700} fz={{ base: 13, sm: "sm" }} mb={4}>
+          <Text c="aibOrange.6" fw={700} fz={{ base: 13, sm: "sm" }} mb={4}>
             {subtitle}
           </Text>
         )}
         <Title
           order={3}
-          c="white"
+          c="var(--color-text-on-dark)"
           fz={{ base: 15, sm: 19, md: 24 }}
           fw={700}
           lh={1.35}
         >
           {title}
         </Title>
-        <Text c="garnet.1" fz="sm" mt={4} maw={672}>
+        <Text c="aibMaroon.1" fz="sm" mt={4} maw={672}>
           {description}
         </Text>
       </div>
@@ -48,8 +48,7 @@ const GuidanceCTA: React.FC<GuidanceCTAProps> = ({
           component="span"
           size="md"
           radius="md"
-          color="carrot"
-          c="jet.7"
+          color="aibOrange"
           leftSection={<i className={buttonIcon} />}
         >
           {buttonText}

@@ -1,251 +1,305 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Box, Stack, Text } from "@mantine/core";
-import { useMediaQuery } from "@mantine/hooks";
-import { Sun, Moon } from "@repo/design/lucide";
-import { cn } from "@repo/design/cn";
-import type { ChaughadiyaPeriod } from "../../types/chaughadiya";
-import classes from "./chaughadiya-timeline.module.css";
-import { CurrentTimeMarker } from "./CurrentTimeMarker";
-import { TimelineHeader } from "./TimelineHeader";
+import { useEffect, useMemo, useState } from "react";
+import { useFormatter } from "next-intl";
+import { Card, VisuallyHidden } from "@mantine/core";
+import { BarChart } from "@repo/design/mantine";
+import { Clock, Moon, Sun } from "@repo/design/lucide";
+import { cx } from "@repo/design/cn";
+import type {
+  ChaughadiyaPeriod,
+  ChaughadiyaTiming,
+  PeriodStatus,
+} from "../../types/chaughadiya";
+import {
+  createTimeFormatter,
+  formatTimeRange,
+  getQualityMeta,
+  groupPeriodsByDayNight,
+  parseChaughadiyaTiming,
+} from "../../utils/muhurat-helpers";
+import {
+  formatDurationHm,
+  getNowOffsetMinutes,
+  getOffsetMinutes,
+  getPeriodStatus,
+  normalizeAxisBounds,
+} from "../../utils/time-utils";
 import { TimelineLegend } from "./TimelineLegend";
-import { TimelineRow } from "./TimelineRow";
+import classes from "./chaughadiya-timeline.module.css";
 
 interface ChaughadiyaTimelineProps {
-  dayPeriods: ChaughadiyaPeriod[];
-  nightPeriods: ChaughadiyaPeriod[];
-  currentPeriod: ChaughadiyaPeriod | null;
-  formatLocalTime: (iso?: string | null) => string;
+  timings: ChaughadiyaTiming[];
   locationLabel: string;
   timeZone: string;
 }
 
-/** Minimum axis width used when the container hasn't been measured yet. */
-const DEFAULT_AXIS_WIDTH = 320;
+interface GanttRowDatum {
+  rowKey: string;
+  name: string;
+  offset: number;
+  auspicious: number;
+  good: number;
+  inauspicious: number;
+  period: ChaughadiyaPeriod;
+  status: PeriodStatus;
+  timeRange: string;
+}
+
+function GanttTooltip({
+  payload,
+}: {
+  payload?: ReadonlyArray<{ payload?: GanttRowDatum }>;
+}) {
+  const datum = payload?.[0]?.payload;
+  if (!datum) return null;
+
+  const quality = getQualityMeta(datum.period.type);
+
+  return (
+    <div className={classes.tooltipCard}>
+      <div className={classes.tooltipHeader}>
+        <span className={classes.tooltipTitle}>{datum.period.name}</span>
+        <span className={classes.tooltipQuality} style={{ color: quality.color }}>
+          {quality.label}
+        </span>
+      </div>
+      <div className={classes.tooltipTime}>{datum.timeRange}</div>
+      <div className={classes.tooltipMeta}>
+        {datum.period.isDay ? "Daytime" : "Nighttime"} ({formatDurationHm(datum.period.duration)})
+      </div>
+    </div>
+  );
+}
 
 export function ChaughadiyaTimeline({
-  dayPeriods,
-  nightPeriods,
-  currentPeriod,
-  formatLocalTime,
+  timings,
   locationLabel,
   timeZone,
 }: ChaughadiyaTimelineProps) {
-  const isMobile = useMediaQuery("(max-width: 639px)");
-  const [axisWidthPx, setAxisWidthPx] = useState(DEFAULT_AXIS_WIDTH);
-  const axisRef = useRef<HTMLDivElement>(null);
-  const [selectedPeriod, setSelectedPeriod] = useState<ChaughadiyaPeriod | null>(null);
-  const [nowMs, setNowMs] = useState(Date.now());
+  const format = useFormatter();
+  const formatLocalTime = useMemo(
+    () => createTimeFormatter(format, timeZone),
+    [format, timeZone],
+  );
+  const [nowMs, setNowMs] = useState(() => Date.now());
 
-  // All periods in chronological order.
-  const allPeriods = useMemo(() => {
-    return [...dayPeriods, ...nightPeriods].sort(
-      (a, b) => a.start.getTime() - b.start.getTime(),
-    );
-  }, [dayPeriods, nightPeriods]);
+  useEffect(() => {
+    const interval = setInterval(() => setNowMs(Date.now()), 60000);
+    return () => clearInterval(interval);
+  }, []);
 
-  // Time axis bounds: earliest start to latest end from the data.
-  const axisStartMs = useMemo(() => {
-    if (dayPeriods.length === 0) return Date.now();
-    return Math.min(...dayPeriods.map((p) => p.start.getTime()));
-  }, [dayPeriods]);
+  const { day: dayPeriods, night: nightPeriods } = useMemo(() => {
+    const parsed = timings.map(parseChaughadiyaTiming);
+    return groupPeriodsByDayNight(parsed);
+  }, [timings]);
 
-  const axisEndMs = useMemo(() => {
-    if (allPeriods.length === 0) return Date.now() + 24 * 60 * 60 * 1000;
-    return Math.max(
-      ...allPeriods.map((p) => {
-        const s = p.start.getTime();
-        const e = p.end.getTime();
-        const adjStart = s < axisStartMs ? s + 24 * 60 * 60 * 1000 : s;
-        return e <= adjStart ? e + 24 * 60 * 60 * 1000 : e;
-      }),
-    );
-  }, [allPeriods, axisStartMs]);
-
-  const axisMs = axisEndMs - axisStartMs;
-
-  // Per-period layout: left % and width % of the time axis.
-  const periodLayout = useMemo(
-    () =>
-      allPeriods.map((period) => {
-        if (axisMs <= 0) return { leftPct: 0, widthPct: 0 };
-        let leftMs = period.start.getTime() - axisStartMs;
-        if (leftMs < 0) leftMs += 24 * 60 * 60 * 1000;
-        const leftPct = (leftMs / axisMs) * 100;
-        const widthPct = (period.duration * 60 * 1000 / axisMs) * 100;
-        return { leftPct, widthPct };
-      }),
-    [allPeriods, axisStartMs, axisMs],
+  const { axisStartMs, axisEndMs, totalMinutes } = useMemo(
+    () => normalizeAxisBounds(dayPeriods, [...dayPeriods, ...nightPeriods], nowMs),
+    [dayPeriods, nightPeriods, nowMs],
   );
 
-  // NOW position as % of the axis; refresh every minute.
-  const [nowPct, setNowPct] = useState(0);
+  const allPeriods = useMemo(() => {
+    return [...dayPeriods, ...nightPeriods].sort(
+      (a, b) => getOffsetMinutes(a, axisStartMs) - getOffsetMinutes(b, axisStartMs),
+    );
+  }, [dayPeriods, nightPeriods, axisStartMs]);
 
-  useEffect(() => {
-    const el = axisRef.current;
-    if (!el) return undefined;
-    const observer = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        setAxisWidthPx(entry.contentRect.width);
-      }
+  const nowOffsetMin = useMemo(
+    () => getNowOffsetMinutes(nowMs, axisStartMs, axisEndMs),
+    [nowMs, axisStartMs, axisEndMs],
+  );
+
+  const ganttRows: GanttRowDatum[] = useMemo(() => {
+    return allPeriods.map((period, idx) => {
+      const quality = getQualityMeta(period.type);
+      const offset = getOffsetMinutes(period, axisStartMs);
+      const dur = Math.max(1, period.duration);
+
+      return {
+        rowKey: `${idx}-${period.name}`,
+        name: period.name,
+        offset,
+        auspicious: quality.category === "auspicious" ? dur : 0,
+        good: quality.category === "good" ? dur : 0,
+        inauspicious: quality.category === "inauspicious" ? dur : 0,
+        period,
+        status: getPeriodStatus(period, nowMs, axisStartMs),
+        timeRange: formatTimeRange(
+          period.start.toISOString(),
+          period.end.toISOString(),
+          formatLocalTime,
+        ),
+      };
     });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  }, [allPeriods, axisStartMs, nowMs, formatLocalTime]);
 
-  useEffect(() => {
-    const tick = () => {
-      const now = Date.now();
-      setNowMs(now);
-      if (axisMs <= 0) {
-        setNowPct(-1);
-        return;
-      }
-      setNowPct(Math.min(100, Math.max(0, ((now - axisStartMs) / axisMs) * 100)));
-    };
-    tick();
-    const interval = setInterval(tick, 60000);
-    return () => clearInterval(interval);
-  }, [axisStartMs, axisMs]);
-
-  const handleSelect = useCallback((period: ChaughadiyaPeriod) => {
-    setSelectedPeriod(period);
-  }, []);
-
-  // Compact summary: current Chaughadiya + next auspicious window.
-  const upcomingAuspicious = useMemo(() => {
-    const now = nowMs;
-    return allPeriods
-      .filter((p) => p.type === "Auspicious" && p.start.getTime() > now)
-      .sort((a, b) => a.start.getTime() - b.start.getTime())
-      .slice(0, 1);
-  }, [allPeriods, nowMs]);
-
-  // Grid line positions (one per tick) as pixel left values.
-  const gridLines = useMemo(() => {
-    const lines: number[] = [];
-    const axisMsLocal = axisEndMs - axisStartMs;
-    if (axisMsLocal <= 0 || axisWidthPx <= 0) return lines;
-    const stepMs = 3 * 60 * 60 * 1000;
-    for (let t = axisStartMs + stepMs; t < axisEndMs; t += stepMs) {
-      lines.push(((t - axisStartMs) / axisMsLocal) * axisWidthPx);
+  const xTicks = useMemo(() => {
+    const ticks: number[] = [0];
+    const step = 180; // 3-hour ticks
+    for (let m = step; m < totalMinutes; m += step) {
+      ticks.push(m);
     }
-    return lines;
-  }, [axisStartMs, axisEndMs, axisMs, axisWidthPx]);
+    ticks.push(totalMinutes);
+    return ticks;
+  }, [totalMinutes]);
+
+  const formatAxisTick = (minutes: number) => {
+    const iso = new Date(axisStartMs + minutes * 60000).toISOString();
+    return formatLocalTime(iso);
+  };
+
+  if (ganttRows.length === 0) return null;
+
+  const chartHeight = Math.max(360, ganttRows.length * 32 + 52);
 
   return (
-    <section className={classes.timelineSection} aria-label="Chaughadiya timeline">
-      <h2 className={classes.timelineSectionTitle}>
-        {dayPeriods.length > 0 ? (
-          <Sun size={14} className={classes.timelineSectionTitleSun} />
-        ) : (
-          <Moon size={14} className={classes.timelineSectionTitleSun} />
-        )}
-        Chaughadiya Timeline
-      </h2>
-
-      {/* Compact summary above the timeline */}
-      {currentPeriod && (
-        <div className={classes.timelineSummary}>
-          <p className={classes.summaryTitle}>Current Chaughadiya</p>
-          <div className={classes.summaryRow}>
-            <span className={classes.summaryLabel}>Period</span>
-            <span className={classes.summaryValue}>{currentPeriod.name}</span>
-          </div>
-          <div className={classes.summaryRow}>
-            <span className={classes.summaryLabel}>Time</span>
-            <span className={classes.summaryValue}>
-              {formatLocalTime(currentPeriod.start.toISOString())} –
-              {formatLocalTime(currentPeriod.end.toISOString())}
-            </span>
-          </div>
-          <div className={classes.summaryRow}>
-            <span className={classes.summaryLabel}>Status</span>
-            <span className={classes.summaryBadge}>
-              {currentPeriod.type === "Auspicious" ? "Most Auspicious" : currentPeriod.type}
-            </span>
-          </div>
-          {upcomingAuspicious.length > 0 && (
-            <div className={classes.summaryRow}>
-              <span className={classes.summaryLabel}>Next auspicious</span>
-              <span className={classes.summaryValue}>
-                {formatLocalTime(upcomingAuspicious[0].start.toISOString())}
-              </span>
-            </div>
-          )}
-        </div>
-      )}
-
-      <div className={classes.timelineContainer} ref={axisRef}>
-        {/* Time ruler header */}
-        <TimelineHeader
-          dayPeriods={dayPeriods}
-          nightPeriods={nightPeriods}
-          axisStartMs={axisStartMs}
-          axisEndMs={axisEndMs}
-          widthPx={axisWidthPx}
-          formatLocalTime={formatLocalTime}
-          nowPct={nowPct}
-        />
-
-        {/* Row grid lines (subtle vertical lines spanning header + rows) */}
-        {gridLines.map((leftPx, i) => (
-          <div
-            key={`grid-${i}`}
-            className={classes.gridLine}
-            style={{ left: `${leftPx}px` }}
-          />
-        ))}
-
-        {/* Rows container with separators */}
-        <div className={classes.rowsContainer}>
-          {allPeriods.map((period, i) => {
-            const layout = periodLayout[i] ?? { leftPct: 0, widthPct: 0 };
-            const isCurrentRow = Boolean(
-              currentPeriod &&
-                period.start.getTime() === currentPeriod.start.getTime() &&
-                period.end.getTime() === currentPeriod.end.getTime(),
-            );
-            const isPastRow = period.end.getTime() <= nowMs;
-
-            return (
-              <TimelineRow
-                key={`${period.isDay ? "d" : "n"}-${i}`}
-                period={period}
-                leftPct={layout.leftPct}
-                widthPct={layout.widthPct}
-                isCurrent={isCurrentRow}
-                isPast={isPastRow}
-                formatLocalTime={formatLocalTime}
-                onSelect={handleSelect}
-              />
-            );
-          })}
-        </div>
-
-        {/* Current-time indicator */}
-        <CurrentTimeMarker
-          axisStartMs={axisStartMs}
-          axisEndMs={axisEndMs}
-          widthPx={axisWidthPx}
-          currentPeriod={currentPeriod}
-          timeZone={timeZone}
-        />
+    <section
+      className={classes.timelineSection}
+      aria-label="Today at a Glance"
+    >
+      <div className={classes.sectionHeader}>
+        <h2 className={classes.timelineSectionTitle}>
+          <Clock size={18} className={classes.timelineSectionIcon} />
+          Today at a Glance
+        </h2>
+        <span className={classes.timelineSubtleMeta}>{locationLabel}</span>
       </div>
 
-      <TimelineLegend dayPeriods={dayPeriods} nightPeriods={nightPeriods} />
+      <Card
+        withBorder
+        radius="md"
+        shadow="sm"
+        padding="lg"
+        className={classes.chartCard}
+      >
+        <div className={classes.chartScrollWrap}>
+          <div className={classes.ganttGrid}>
+            {/* Left column: icon + period name */}
+            <div className={classes.labelColumn} aria-hidden="true">
+              {ganttRows.map((row) => (
+                <div
+                  key={row.rowKey}
+                  className={cx(
+                    classes.rowMetaCell,
+                    row.status === "past" && classes.rowPast,
+                    row.status === "current" && classes.rowCurrent,
+                  )}
+                >
+                  <span className={classes.rowIcon}>
+                    {row.period.isDay ? <Sun size={12} /> : <Moon size={12} />}
+                  </span>
+                  <span className={classes.rowName}>{row.name}</span>
+                </div>
+              ))}
+            </div>
 
-      {selectedPeriod && (
-        <Box mt="md">
-          <Text size="sm" c="var(--app-text-secondary)">
-            Selected: <Text component="span" fw={600}>{selectedPeriod.name}</Text> —
-            {formatLocalTime(selectedPeriod.start.toISOString())} to{" "}
-            {formatLocalTime(selectedPeriod.end.toISOString())}
-            ({selectedPeriod.duration} min)
-          </Text>
-        </Box>
-      )}
+            {/* Center column: @mantine/charts horizontal stacked BarChart */}
+            <div className={classes.chartColumn}>
+              <BarChart
+                h={chartHeight}
+                data={ganttRows}
+                dataKey="rowKey"
+                orientation="vertical"
+                type="stacked"
+                withYAxis={false}
+                gridAxis="y"
+                gridProps={{ vertical: true, horizontal: false }}
+                tickLine="x"
+                xAxisProps={{
+                  type: "number",
+                  domain: [0, totalMinutes],
+                  ticks: xTicks,
+                  tickFormatter: formatAxisTick,
+                }}
+                series={[
+                  { name: "offset", label: "Offset", color: "transparent" },
+                  {
+                    name: "auspicious",
+                    label: "Most Auspicious",
+                    color: "var(--app-success, #26734d)",
+                  },
+                  {
+                    name: "good",
+                    label: "Good",
+                    color: "var(--app-warning, #9a5b00)",
+                  },
+                  {
+                    name: "inauspicious",
+                    label: "Inauspicious",
+                    color: "var(--app-error, #b42318)",
+                  },
+                ]}
+                barProps={(s) =>
+                  s.name === "offset"
+                    ? { fill: "transparent", isAnimationActive: false }
+                    : { radius: 4, barSize: 18, isAnimationActive: false }
+                }
+                referenceLines={
+                  nowOffsetMin !== null
+                    ? [
+                        {
+                          x: nowOffsetMin,
+                          color: "var(--app-error, #b42318)",
+                          label: "NOW",
+                          strokeWidth: 2,
+                        },
+                      ]
+                    : undefined
+                }
+                tooltipProps={{
+                  content: ({ payload }) => <GanttTooltip payload={payload} />,
+                }}
+              />
+            </div>
+
+            {/* Right column: start – end time range */}
+            <div className={classes.timeColumn} aria-hidden="true">
+              {ganttRows.map((row) => (
+                <div
+                  key={row.rowKey}
+                  className={cx(
+                    classes.rowTimeCell,
+                    row.status === "past" && classes.rowPast,
+                    row.status === "current" && classes.rowCurrent,
+                  )}
+                >
+                  {row.timeRange}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Visually hidden accessible table for screen readers */}
+        <VisuallyHidden>
+          <table>
+            <caption>Today at a Glance Chaughadiya schedule</caption>
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Quality</th>
+                <th>Time</th>
+                <th>Duration</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ganttRows.map((row) => (
+                <tr key={`sr-${row.rowKey}`}>
+                  <td>{row.name}</td>
+                  <td>{getQualityMeta(row.period.type).label}</td>
+                  <td>{row.timeRange}</td>
+                  <td>{formatDurationHm(row.period.duration)}</td>
+                  <td>{row.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </VisuallyHidden>
+
+        <TimelineLegend dayPeriods={dayPeriods} nightPeriods={nightPeriods} />
+      </Card>
     </section>
   );
 }

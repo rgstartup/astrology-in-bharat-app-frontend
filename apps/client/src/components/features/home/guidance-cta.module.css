@@ -1,6 +1,6 @@
 .banner {
-  background-color: var(--mantine-color-garnet-8);
-  border: 1px solid var(--mantine-color-garnet-7);
+  background-color: var(--mantine-color-aibMaroon-8);
+  border: 1px solid var(--mantine-color-aibMaroon-7);
   border-radius: var(--mantine-radius-lg);
   display: flex;
   flex-direction: column;

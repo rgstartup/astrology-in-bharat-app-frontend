@@ -13,5 +13,5 @@
 .activeItem {
   font-weight: 600;
   color: var(--app-primary);
-  background-color: var(--mantine-color-garnet-0);
+  background-color: var(--mantine-color-aibMaroon-0);
 }

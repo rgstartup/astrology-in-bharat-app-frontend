@@ -83,7 +83,7 @@ export default function OurExpertsSeoContent() {
               wrap="nowrap"
               className={classes.trustItem}
             >
-              <ThemeIcon size="lg" radius="md" color="garnet" variant="light">
+              <ThemeIcon size="lg" radius="md" color="aibMaroon" variant="light">
                 <ShieldCheck size={18} />
               </ThemeIcon>
               <Stack gap={4}>
@@ -104,7 +104,7 @@ export default function OurExpertsSeoContent() {
               wrap="nowrap"
               className={classes.trustItem}
             >
-              <ThemeIcon size="lg" radius="md" color="carrot" variant="light">
+              <ThemeIcon size="lg" radius="md" color="aibOrange" variant="light">
                 <Star size={18} />
               </ThemeIcon>
               <Stack gap={4}>

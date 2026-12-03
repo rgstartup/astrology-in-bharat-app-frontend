@@ -2,8 +2,63 @@ import type {
   ChaughadiyaTiming,
   ChaughadiyaPeriod,
   ChaughadiyaType,
+  QualityMeta,
 } from "../types/chaughadiya";
 import { useFormatter } from "next-intl";
+import { CheckCircle2, Star, XCircle, type LucideIcon } from "@repo/design/lucide";
+
+export interface QualityIconConfig extends QualityMeta {
+  icon: LucideIcon;
+}
+
+/**
+ * Single source of truth for Chaughadiya quality icon, colors, label, and aria-label.
+ */
+export function getQualityMeta(type: ChaughadiyaType): QualityIconConfig {
+  switch (type) {
+    case "Auspicious":
+    case "Most Auspicious":
+      return {
+        category: "auspicious",
+        label: "Most Auspicious",
+        shortLabel: "Auspicious",
+        ariaLabel: "Most auspicious period",
+        color: "var(--app-success, #26734d)",
+        bg: "var(--app-success-bg, rgba(38, 115, 77, 0.12))",
+        border: "var(--app-success-border, rgba(38, 115, 77, 0.3))",
+        barColor: "var(--app-success, #26734d)",
+        mantineColor: "teal",
+        icon: Star,
+      };
+    case "Good":
+      return {
+        category: "good",
+        label: "Good",
+        shortLabel: "Good",
+        ariaLabel: "Good period",
+        color: "var(--app-warning, #9a5b00)",
+        bg: "var(--app-warning-bg, rgba(154, 91, 0, 0.12))",
+        border: "var(--app-warning-border, rgba(154, 91, 0, 0.3))",
+        barColor: "var(--app-warning, #9a5b00)",
+        mantineColor: "yellow",
+        icon: CheckCircle2,
+      };
+    case "Inauspicious":
+    default:
+      return {
+        category: "inauspicious",
+        label: "Inauspicious",
+        shortLabel: "Inauspicious",
+        ariaLabel: "Inauspicious period",
+        color: "var(--app-error, #b42318)",
+        bg: "var(--app-error-bg, rgba(180, 35, 24, 0.1))",
+        border: "var(--app-error-border, rgba(180, 35, 24, 0.25))",
+        barColor: "var(--app-error, #b42318)",
+        mantineColor: "red",
+        icon: XCircle,
+      };
+  }
+}
 
 export type TimeFormatter = (iso?: string | null) => string;
 
@@ -212,10 +267,19 @@ export function groupPeriodsByDayNight(periods: ChaughadiyaPeriod[]): {
   day: ChaughadiyaPeriod[];
   night: ChaughadiyaPeriod[];
 } {
-  return {
-    day: periods.filter((p) => p.isDay).sort((a, b) => a.start.getTime() - b.start.getTime()),
-    night: periods.filter((p) => !p.isDay).sort((a, b) => a.start.getTime() - b.start.getTime()),
+  const day = periods
+    .filter((p) => p.isDay)
+    .sort((a, b) => a.start.getTime() - b.start.getTime());
+  const sunriseMs = day[0]?.start.getTime() ?? 0;
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const normStart = (p: ChaughadiyaPeriod) => {
+    const t = p.start.getTime();
+    return sunriseMs > 0 && t < sunriseMs ? t + DAY_MS : t;
   };
+  const night = periods
+    .filter((p) => !p.isDay)
+    .sort((a, b) => normStart(a) - normStart(b));
+  return { day, night };
 }
 
 /**

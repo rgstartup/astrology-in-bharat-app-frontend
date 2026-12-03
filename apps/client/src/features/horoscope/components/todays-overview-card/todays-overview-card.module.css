@@ -28,7 +28,7 @@
 }
 
 .locationButton:hover {
-  border-color: var(--mantine-color-garnet-3);
+  border-color: var(--mantine-color-aibMaroon-3);
 }
 
 .locationButton:focus-visible {

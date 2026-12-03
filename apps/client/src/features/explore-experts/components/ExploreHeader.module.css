@@ -84,19 +84,19 @@
 
 .pillItem:hover {
   background-color: var(--app-surface-secondary);
-  border-color: var(--mantine-color-jet-2);
+  border-color: var(--mantine-color-aibInk-2);
   color: var(--app-text);
 }
 
 .pillItemActive {
   border-color: var(--app-primary);
-  background-color: var(--mantine-color-garnet-0);
+  background-color: var(--mantine-color-aibMaroon-0);
   color: var(--app-primary);
   font-weight: 700;
 }
 
 .pillItemActive:hover {
-  background-color: var(--mantine-color-garnet-0);
+  background-color: var(--mantine-color-aibMaroon-0);
   border-color: var(--app-primary);
   color: var(--app-primary);
 }

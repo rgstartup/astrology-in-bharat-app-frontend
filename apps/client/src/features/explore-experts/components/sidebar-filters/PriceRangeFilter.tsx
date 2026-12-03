@@ -20,7 +20,7 @@ const PRICE_PRESETS = [
 ];
 
 /**
- * Max price slider and preset buttons using `maroonTheme` `garnet` tokens.
+ * Max price slider and preset buttons using `aibTheme` `aibMaroon` tokens.
  */
 export function PriceRangeFilter() {
   const { filters, setPriceRange } = useExploreExpertsContext();
@@ -31,7 +31,7 @@ export function PriceRangeFilter() {
         <Title order={6} className={classes.sectionTitle}>
           Max Price
         </Title>
-        <Badge variant="light" color="garnet" size="sm" radius="xl">
+        <Badge variant="light" color="aibMaroon" size="sm" radius="xl">
           ₹{filters.maxPrice}/min
         </Badge>
       </Group>
@@ -43,7 +43,7 @@ export function PriceRangeFilter() {
         value={filters.maxPrice}
         onChange={setPriceRange}
         size="xs"
-        color="garnet"
+        color="aibMaroon"
         my="xs"
       />
 
@@ -58,7 +58,7 @@ export function PriceRangeFilter() {
           {PRICE_PRESETS.map((preset) => {
             const active = filters.maxPrice === preset.max;
             const variant = active ? "filled" : "default";
-            const color = active ? "garnet" : "gray";
+            const color = active ? "aibMaroon" : "gray";
 
             return (
               <Button

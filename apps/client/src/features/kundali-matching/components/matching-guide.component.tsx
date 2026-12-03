@@ -33,10 +33,10 @@ export function MatchingGuide() {
     <Box component="section" className={styles.guideBand}>
       <Container size={1360} px={{ base: "md", md: "xl" }}>
         <Box maw={860}>
-          <Title order={2} fz={{ base: 24, sm: 28 }} fw={700} c="garnet.7">
+          <Title order={2} fz={{ base: 24, sm: 28 }} fw={700} c="aibMaroon.7">
             Kundali Matching &amp; Ashtakoota guide
           </Title>
-          <Text fz="sm" c="jet.6" mt={6} mb="lg">
+          <Text fz="sm" c="aibInk.6" mt={6} mb="lg">
             Understand how Guna Milan, Ashtakoot analysis, and Mangal Dosha work
             together.
           </Text>
@@ -53,7 +53,7 @@ export function MatchingGuide() {
                   />
                 </summary>
                 <div className={styles.faqBody}>
-                  <Text fz="sm" c="jet.6">
+                  <Text fz="sm" c="aibInk.6">
                     {item.body}
                   </Text>
                 </div>

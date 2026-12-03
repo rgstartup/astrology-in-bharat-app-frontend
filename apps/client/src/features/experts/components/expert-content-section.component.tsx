@@ -75,7 +75,7 @@ export default function ExpertContentSection({
         onChange={(value) => {
           if (value && !wasDragged()) setActiveTab(value as ExpertTabKey);
         }}
-        color="garnet"
+        color="aibMaroon"
         variant="default"
       >
         <Box className={classes.tabsHeaderWrap}>

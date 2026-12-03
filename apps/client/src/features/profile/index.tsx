@@ -40,7 +40,7 @@ function TriggerAvatar({
 }) {
   if (!isAuthenticated) {
     return (
-      <Avatar size={26} radius="xl" color="garnet" variant="light">
+      <Avatar size={26} radius="xl" color="aibMaroon" variant="light">
         <User aria-hidden="true" size={14} strokeWidth={1.8} />
       </Avatar>
     );
@@ -52,7 +52,7 @@ function TriggerAvatar({
       alt=""
       size={26}
       radius="xl"
-      color="garnet"
+      color="aibMaroon"
       variant="light"
     >
       {userInitial}
@@ -71,7 +71,7 @@ function HeaderAvatar({
 }) {
   if (!isAuthenticated) {
     return (
-      <Avatar size={44} radius="xl" color="garnet" variant="light">
+      <Avatar size={44} radius="xl" color="aibMaroon" variant="light">
         <User aria-hidden="true" size={20} />
       </Avatar>
     );
@@ -83,7 +83,7 @@ function HeaderAvatar({
       alt=""
       size={44}
       radius="xl"
-      color="garnet"
+      color="aibMaroon"
       variant="light"
     >
       {userInitial}
@@ -101,7 +101,7 @@ function WalletBalanceBadge({
   if (!isAuthenticated) return null;
 
   return (
-    <Badge variant="light" color="garnet" size="sm">
+    <Badge variant="light" color="aibMaroon" size="sm">
       ₹{formatCompactNumber(balance ?? 0)}
     </Badge>
   );

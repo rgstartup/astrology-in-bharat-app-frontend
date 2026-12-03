@@ -41,7 +41,7 @@ const Header: React.FC<HeaderProps> = ({ show, children }) => {
 
   return (
     <AppShell
-      header={{ height: { base: 64, lg: 68 }, collapsed: !pinned }}
+      header={{ height: { base: 64, lg: 96 }, collapsed: !pinned }}
       navbar={{
         width: 300,
         breakpoint: "lg",

@@ -27,8 +27,8 @@
 .guestCard {
   background: linear-gradient(
     135deg,
-    var(--mantine-color-garnet-7),
-    var(--mantine-color-garnet-6)
+    var(--mantine-color-aibMaroon-7),
+    var(--mantine-color-aibMaroon-6)
   );
   transition: transform 150ms ease, box-shadow 150ms ease;
 }

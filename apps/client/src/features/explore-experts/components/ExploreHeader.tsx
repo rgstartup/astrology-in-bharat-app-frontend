@@ -49,7 +49,7 @@ function DismissIcon({
     <ActionIcon
       size="xs"
       variant="transparent"
-      color="garnet"
+      color="aibMaroon"
       onClick={onRemove}
       aria-label={`Remove ${label} filter`}
     >
@@ -76,7 +76,7 @@ function ActiveFilterStrip({
 
   return (
     <Box className={classes.activeFiltersBar}>
-      <Text fz="xs" c="jet.4" fw={600}>
+      <Text fz="xs" c="aibInk.4" fw={600}>
         Active filters:
       </Text>
 
@@ -97,7 +97,7 @@ function ActiveFilterStrip({
       {filters.selectedSpecializations.map((spec) => (
         <Badge
           key={spec}
-          color="garnet"
+          color="aibMaroon"
           size="sm"
           variant="light"
           radius="xl"
@@ -114,7 +114,7 @@ function ActiveFilterStrip({
 
       {filters.minRating > 0 ? (
         <Badge
-          color="garnet"
+          color="aibMaroon"
           size="sm"
           variant="light"
           radius="xl"
@@ -131,7 +131,7 @@ function ActiveFilterStrip({
 
       {filters.maxPrice < 1000 ? (
         <Badge
-          color="garnet"
+          color="aibMaroon"
           size="sm"
           variant="light"
           radius="xl"
@@ -149,7 +149,7 @@ function ActiveFilterStrip({
       {filters.languages.map((lang) => (
         <Badge
           key={lang}
-          color="garnet"
+          color="aibMaroon"
           size="sm"
           variant="light"
           radius="xl"
@@ -164,7 +164,7 @@ function ActiveFilterStrip({
       <Button
         size="xs"
         variant="subtle"
-        color="garnet"
+        color="aibMaroon"
         radius="xl"
         onClick={onResetFilters}
       >
@@ -226,13 +226,13 @@ export function ExploreHeader({
       <Box className={classes.toolbarWrapper}>
         <Box className={classes.toolbarInner}>
           <Box className={classes.primaryRow}>
-            <Text fz="sm" fw={600} c="jet.7" className={classes.countText}>
+            <Text fz="sm" fw={600} c="aibInk.7" className={classes.countText}>
               {totalCount} {countLabel}
             </Text>
 
             <Box className={classes.primaryControls}>
               <Box className={classes.availabilityToggle}>
-                <Text fz="xs" fw={600} c="jet.7">
+                <Text fz="xs" fw={600} c="aibInk.7">
                   Available Now
                 </Text>
                 <Switch
@@ -249,7 +249,7 @@ export function ExploreHeader({
                 label={activeFiltersCount}
                 showZero={false}
                 maxValue={9}
-                color="garnet"
+                color="aibMaroon"
                 size={18}
                 offset={4}
               >
@@ -282,7 +282,7 @@ export function ExploreHeader({
 
           {specTitles.length > 0 ? (
             <Box className={classes.secondaryRow}>
-              <Text fz="xs" fw={600} c="jet.4" mr={4}>
+              <Text fz="xs" fw={600} c="aibInk.4" mr={4}>
                 Specialties:
               </Text>
               {specTitles.map((title) => {

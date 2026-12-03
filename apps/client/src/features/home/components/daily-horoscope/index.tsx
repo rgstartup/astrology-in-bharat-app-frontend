@@ -36,7 +36,7 @@ export async function DailyHoroscopeSection({
             <h2 className="section-heading-premium mb-0">
               <span>{t("title")}</span>
             </h2>
-            <Text fz="sm" c="jet.5" mt="xs">
+            <Text fz="sm" c="aibInk.5" mt="xs">
               {t("subtitle")}
             </Text>
           </div>

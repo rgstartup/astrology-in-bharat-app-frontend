@@ -49,14 +49,14 @@ export function HoroscopeAspectCard({
         <Group justify="space-between" align="center" wrap="nowrap">
           <Group gap={8} wrap="nowrap">
             {icon}
-            <Text fz="sm" fw={600} c="jet.7">
+            <Text fz="sm" fw={600} c="aibInk.7">
               {label}
             </Text>
           </Group>
           <Text
             fz="md"
             fw={600}
-            c="jet.7"
+            c="aibInk.7"
             style={{ fontVariantNumeric: "tabular-nums" }}
           >
             {value}%
@@ -87,7 +87,7 @@ export function HoroscopeAspectCard({
             <Box>
               <Button
                 variant="subtle"
-                color="garnet"
+                color="aibMaroon"
                 size="compact-xs"
                 rightSection={
                   expanded ? (

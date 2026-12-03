@@ -1,6 +1,11 @@
 import { bharatTheme } from "./bharat";
 import { vedicTheme } from "./vedic";
 import {
+  aibCssVariablesResolver,
+  aibTheme,
+  aibTokens,
+} from "./aib";
+import {
   maroonCssVariablesResolver,
   maroonTheme,
   maroonTokens,
@@ -15,6 +20,9 @@ export const themes: Record<ThemeName, DesignTheme> = {
 export const defaultTheme: DesignTheme = bharatTheme;
 
 export {
+  aibCssVariablesResolver,
+  aibTheme,
+  aibTokens,
   bharatTheme,
   maroonCssVariablesResolver as cssVariablesResolver,
   maroonCssVariablesResolver,

@@ -1,18 +1,10 @@
-/* ==========================================================================
-   Muhurat timeline — premium Gantt visualization (one row per Chaughadiya
-   period). Segments positioned by actual clock time on a sunrise→sunrise axis.
+/* Hallmark: muhurat-timeline · Mantine BarChart Gantt · opacity-only motion */
 
-   Hallmark Floor: --app-* tokens only, no transition:all, no animating
-   width/height/top/left, :focus-visible on interactive elements,
-   prefers-reduced-motion respected.
-   ========================================================================== */
-
-/* ---- Section ---- */
 .timelineSection {
   padding: var(--mantine-spacing-lg) var(--mantine-spacing-md);
-  background-color: var(--app-surface);
-  border-top: 1px solid var(--app-border);
-  border-bottom: 1px solid var(--app-border);
+  background-color: var(--app-surface, #ffffff);
+  border-bottom: 1px solid var(--app-border, #e5e9e6);
+  overflow: hidden;
 }
 
 @media (min-width: 768px) {
@@ -21,270 +13,206 @@
   }
 }
 
-/* ---- Compact summary above timeline ---- */
-.timelineSummary {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mantine-spacing-xs);
-  margin-bottom: var(--mantine-spacing-lg);
-  padding: var(--mantine-spacing-md);
-  background-color: var(--app-surface-secondary);
-  border: 1px solid var(--app-border);
-  border-radius: var(--mantine-radius-md);
-}
-
-.summaryTitle {
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--app-text);
-  margin: 0;
-}
-
-.summaryRow {
+.sectionHeader {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--mantine-spacing-sm);
-  font-size: 0.875rem;
-  color: var(--app-text);
-}
-
-.summaryLabel {
-  color: var(--app-text-secondary);
-  font-weight: 500;
-}
-
-.summaryValue {
-  color: var(--app-text);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.summaryBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 1px 8px;
-  border-radius: var(--mantine-radius-sm);
-  color: var(--app-text);
-  background-color: var(--app-surface);
-  border: 1px solid var(--app-border);
-  white-space: nowrap;
-}
-
-/* ---- Time ruler ---- */
-.timeRuler {
-  position: relative;
-  width: 100%;
-  height: 40px;
   margin-bottom: var(--mantine-spacing-md);
 }
 
-.axisLine {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background-color: var(--app-border);
-  transform: translateY(-50%);
-}
-
-.gridLine {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background-color: var(--app-border);
-  opacity: 0.35;
-  z-index: 0;
-}
-
-.tick {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background-color: var(--app-primary);
-  z-index: 1;
-}
-
-.tickLabel {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  font-size: 0.75rem;
-  color: var(--app-text-secondary);
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.tickSunrise .tickLabel,
-.tickSunset .tickLabel {
-  color: var(--app-primary);
-  font-weight: 600;
-}
-
-.markerIcon {
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  margin-bottom: 4px;
-  font-size: 10px;
-  color: var(--app-primary);
-}
-
-.nowPill {
-  position: absolute;
-  top: 50%;
-  background-color: var(--app-error);
-  color: var(--app-text);
-  font-size: 0.6875rem;
+.timelineSectionTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  margin: 0;
+  font-size: 1.125rem;
   font-weight: 700;
-  padding: 1px 6px;
-  border-radius: var(--mantine-radius-sm);
-  pointer-events: none;
-  white-space: nowrap;
+  color: var(--app-text, #1a211d);
 }
 
-/* ---- NOW vertical line + badge above ---- */
-.nowLine {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background-color: var(--app-error);
-  pointer-events: none;
-  z-index: 5;
-  opacity: 0.6;
+.timelineSectionIcon {
+  color: var(--app-primary, #800020);
+  flex-shrink: 0;
 }
 
-.nowBadge {
-  position: absolute;
-  top: -26px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  color: var(--app-text);
-  background-color: var(--app-error);
-  border: 1px solid var(--app-error);
-  padding: 1px 6px;
-  border-radius: var(--mantine-radius-sm);
-  pointer-events: none;
-  z-index: 6;
-  white-space: nowrap;
+.timelineSubtleMeta {
+  font-size: 0.8125rem;
+  color: var(--app-text-secondary, #58665f);
+  font-variant-numeric: tabular-nums;
 }
 
-/* ---- Rows ---- */
-.rowsContainer {
+/* Card container for chart + legend */
+.chartCard {
+  background-color: var(--app-surface);
+  border-color: var(--app-border);
+  box-shadow: var(--shadow-card);
+}
+
+/* Scroll wrapper for narrow mobile screens without page-level horizontal scroll */
+.chartScrollWrap {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.ganttGrid {
+  display: grid;
+  grid-template-columns: 112px minmax(360px, 1fr) 152px;
+  align-items: stretch;
+  min-width: 624px;
+}
+
+.labelColumn {
   display: flex;
   flex-direction: column;
-  background-color: var(--app-border);
-  border-radius: var(--mantine-radius-md);
+  padding-top: 28px;
+  padding-bottom: 24px;
+}
+
+.timeColumn {
+  display: flex;
+  flex-direction: column;
+  padding-top: 28px;
+  padding-bottom: 24px;
+}
+
+.chartColumn {
+  min-width: 0;
   overflow: hidden;
 }
 
-.timelineRow {
+.rowMetaCell {
   display: flex;
   align-items: center;
-  height: 40px;
-  padding: 0 var(--mantine-spacing-md);
-  background-color: var(--app-surface);
-  position: relative;
-  overflow: hidden;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  color: var(--app-text, #1a211d);
+  transition:
+    background-color 150ms ease,
+    opacity 150ms ease;
 }
 
-.timelineRow.past {
+.rowTimeCell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: var(--app-text-secondary, #58665f);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    opacity 150ms ease;
+}
+
+.rowPast {
   opacity: 0.55;
 }
 
-.timelineRow.current {
-  background-color: color-mix(in srgb, var(--app-error), transparent 94%);
-  border-left: 2px solid var(--app-error);
-  padding-left: calc(var(--mantine-spacing-md) - 2px);
-}
-
-.timelineRow:focus-visible {
-  outline: 2px solid var(--app-primary);
-  outline-offset: -2px;
-}
-
-.rowLeft {
-  display: flex;
-  align-items: center;
-  gap: var(--mantine-spacing-sm);
-  min-width: 0;
+.rowCurrent {
+  background-color: var(--app-error-bg, rgba(180, 35, 24, 0.08));
+  color: var(--app-text, #1a211d);
+  font-weight: 700;
 }
 
 .rowIcon {
-  width: 16px;
-  text-align: center;
-  font-size: 12px;
-  color: var(--app-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  color: var(--app-text-secondary, #58665f);
   flex-shrink: 0;
 }
 
 .rowName {
-  flex: 1 1 auto;
-  min-width: 0;
-  font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--app-text);
-  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.rowCenter {
-  flex: 0 0 auto;
-  position: relative;
-  height: 100%;
+/* Custom tooltip (no middle-dots, flattened surface) */
+.tooltipCard {
+  padding: 10px 12px;
+  min-width: 200px;
+  background-color: var(--app-surface, #ffffff);
+  border: 1px solid var(--app-border, #e5e9e6);
+  border-radius: var(--mantine-radius-sm, 8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  color: var(--app-text, #1a211d);
+}
+
+.tooltipHeader {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
 }
 
-.rowSegment {
-  position: absolute;
-  top: 50%;
-  height: 10px;
-  transform: translateY(-50%);
-  border-radius: 6px;
-  overflow: hidden;
-  background-color: var(--app-surface-tertiary);
-}
-
-.segmentFill {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 100%;
-  border-radius: 6px;
-}
-
-.rowTime {
-  flex-shrink: 0;
+.tooltipTitle {
   font-size: 0.875rem;
-  color: var(--app-text-secondary);
-  white-space: nowrap;
-  margin-left: var(--mantine-spacing-sm);
-  font-variant-numeric: tabular-nums;
+  font-weight: 700;
 }
 
-.rowTime strong {
-  color: var(--app-text);
+.tooltipQuality {
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
-/* ---- Legend ---- */
-.timelineLegend {
+.tooltipTime {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--app-text, #1a211d);
+}
+
+.tooltipMeta {
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: var(--app-text-secondary, #58665f);
+}
+
+/* Opacity-only marker pulse (Hallmark Rule 2 & 7) */
+.nowPulse {
+  animation: nowOpacityPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes nowOpacityPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nowPulse {
+    animation: none;
+  }
+  .rowMetaCell,
+  .rowTimeCell {
+    transition: none;
+  }
+}
+
+/* Legend ------------------------------------------------------------------- */
+.legend {
   display: flex;
-  gap: 16px;
-  margin-top: var(--mantine-spacing-md);
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: var(--mantine-spacing-md);
+  margin-top: var(--mantine-spacing-md);
+  padding-top: var(--mantine-spacing-sm);
+  border-top: 1px solid var(--app-border, #e5e9e6);
 }
 
 .legendItem {
@@ -292,69 +220,12 @@
   align-items: center;
   gap: 6px;
   font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--app-text-secondary);
+  color: var(--app-text-secondary, #58665f);
 }
 
-.legendDot {
+.legendSwatch {
   width: 10px;
   height: 10px;
-  border-radius: 2px;
+  border-radius: 3px;
   flex-shrink: 0;
-}
-
-.legendDot.Auspicious {
-  background-color: var(--app-success);
-}
-
-.legendDot.Good {
-  background-color: var(--app-warning);
-}
-
-.legendDot.Inauspicious {
-  background-color: var(--app-error);
-}
-
-.legendCount {
-  font-size: 0.6875rem;
-  font-weight: 500;
-  color: var(--app-text-muted);
-  margin-left: 2px;
-}
-
-/* Mobile: scroll constrained to timeline region */
-@media (max-width: 639px) {
-  .timelineContainer {
-    overflow-x: auto;
-    padding-left: var(--mantine-spacing-md);
-    padding-right: var(--mantine-spacing-md);
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .timelineContainer::-webkit-scrollbar {
-    display: none;
-  }
-
-  .timeRuler,
-  .rowsContainer,
-  .timelineRow {
-    min-width: 640px;
-  }
-
-  .rowTime {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nowPill {
-    transition: none;
-  }
-  .nowLine {
-    transition: none;
-  }
-  .nowBadge {
-    transition: none;
-  }
 }

@@ -21,7 +21,7 @@ interface ExpertWithUserRef {
 }
 
 /**
- * Client orchestrator for `/consultants/[id]` with full-bleed garnet hero, 8/4 body, and mobile sticky CTA.
+ * Client orchestrator for `/consultants/[id]` with full-bleed aibMaroon hero, 8/4 body, and mobile sticky CTA.
  */
 export default function ExpertDetailsClient({ expert }: { expert: IExpert }) {
   const setConsultantName = useConsultantBreadcrumbStore(

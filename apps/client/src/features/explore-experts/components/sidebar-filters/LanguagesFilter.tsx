@@ -17,7 +17,7 @@ const POPULAR_LANGUAGES = [
 ];
 
 /**
- * Language filter chips using unified `garnet` active states.
+ * Language filter chips using unified `aibMaroon` active states.
  */
 export function LanguagesFilter() {
   const { filters, toggleLanguage } = useExploreExpertsContext();
@@ -29,7 +29,7 @@ export function LanguagesFilter() {
           Languages
         </Title>
         {filters.languages.length > 0 ? (
-          <Badge size="xs" variant="light" color="garnet" radius="xl">
+          <Badge size="xs" variant="light" color="aibMaroon" radius="xl">
             {filters.languages.length} chosen
           </Badge>
         ) : null}
@@ -39,7 +39,7 @@ export function LanguagesFilter() {
         {POPULAR_LANGUAGES.map((lang) => {
           const isSelected = filters.languages.includes(lang);
           const variant = isSelected ? "filled" : "default";
-          const color = isSelected ? "garnet" : "gray";
+          const color = isSelected ? "aibMaroon" : "gray";
 
           return (
             <Button

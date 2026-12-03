@@ -23,25 +23,25 @@ const RATING_OPTIONS = [
 function RatingPreview({ val }: { val: number }) {
   if (val <= 0) {
     return (
-      <Text span fz="xs" fw={600} c="jet.4">
+      <Text span fz="xs" fw={600} c="aibInk.4">
         ★
       </Text>
     );
   }
-  return <Rating value={val} fractions={2} readOnly size="xs" color="carrot" />;
+  return <Rating value={val} fractions={2} readOnly size="xs" color="aibOrange" />;
 }
 
 function ActiveRatingBadge({ minRating }: { minRating: number }) {
   if (minRating <= 0) return null;
   return (
-    <Badge size="xs" variant="light" color="garnet" radius="xl">
+    <Badge size="xs" variant="light" color="aibMaroon" radius="xl">
       {minRating}★ &amp; above
     </Badge>
   );
 }
 
 /**
- * Customer rating filter using unified `garnet` active states.
+ * Customer rating filter using unified `aibMaroon` active states.
  */
 export function RatingFilter() {
   const { filters, setMinRating } = useExploreExpertsContext();
@@ -66,7 +66,7 @@ export function RatingFilter() {
               checked={active}
               onChange={() => setMinRating(val)}
               size="xs"
-              color="garnet"
+              color="aibMaroon"
               radius="xl"
               label={
                 <Group gap={6} wrap="nowrap">

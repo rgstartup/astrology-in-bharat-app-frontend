@@ -68,7 +68,7 @@ export async function HoroscopePreviewCard({
 
         <Stack gap="lg" style={{ position: "relative", zIndex: 1 }}>
           <Group gap="xs">
-            <Badge color="carrot" variant="filled" c="jet.9" radius="xl" size="sm">
+            <Badge color="aibOrange" variant="filled" c="aibInk.9" radius="xl" size="sm">
               {t("todayBadge")}
             </Badge>
             <Badge
@@ -76,8 +76,8 @@ export async function HoroscopePreviewCard({
               radius="xl"
               size="sm"
               style={{
-                borderColor: "rgba(255,255,255,0.3)",
-                color: "#FBEAEA",
+                borderColor: "var(--color-text-on-dark-muted)",
+                color: "var(--color-text-on-dark-muted)",
               }}
             >
               {t("elementLabel", { element: signElement })}
@@ -89,10 +89,10 @@ export async function HoroscopePreviewCard({
           </div>
 
           <div>
-            <Title order={3} fz={{ base: 28, md: 34 }} fw={700} c="white" lh={1.15}>
+            <Title order={3} fz={{ base: 28, md: 34 }} fw={700} c="var(--color-text-on-dark)" lh={1.15}>
               {signTitle}
             </Title>
-            <Text fz="sm" fw={500} style={{ color: "#FBEAEA" }} mt={6}>
+            <Text fz="sm" fw={500} c="var(--color-text-on-dark-muted)" mt={6}>
               {signDate}
             </Text>
           </div>
@@ -100,17 +100,17 @@ export async function HoroscopePreviewCard({
 
         <div className={styles.overallScoreBox} style={{ position: "relative", zIndex: 1 }}>
           <Group justify="space-between" mb={8}>
-            <Text fz="xs" fw={600} tt="uppercase" style={{ color: "#FBEAEA", letterSpacing: "0.06em" }}>
+            <Text fz="xs" fw={600} tt="uppercase" c="var(--color-text-on-dark-muted)" style={{ letterSpacing: "0.06em" }}>
               {t("overallEnergy")}
             </Text>
-            <Text fz="sm" fw={700} c="white" className={styles.metricValue}>
+            <Text fz="sm" fw={700} c="var(--color-text-on-dark)" className={styles.metricValue}>
               {overallScore}%
             </Text>
           </Group>
           <Progress
             value={overallScore}
-            color="carrot.5"
-            bg="rgba(255,255,255,0.16)"
+            color="aibOrange.5"
+            bg="aibMaroon.7"
             size="sm"
             radius="xl"
           />
@@ -120,10 +120,10 @@ export async function HoroscopePreviewCard({
       <div className={styles.forecastStage}>
         <Stack gap="lg">
           <div>
-            <Text fz="xs" fw={700} tt="uppercase" c="garnet.7" mb={6} style={{ letterSpacing: "0.06em" }}>
+            <Text fz="xs" fw={700} tt="uppercase" c="aibMaroon.7" mb={6} style={{ letterSpacing: "0.06em" }}>
               {t("forecastHeading")}
             </Text>
-            <Text fz={{ base: "sm", md: "md" }} lh={1.65} c="jet.7" lineClamp={3} maw="64ch">
+            <Text fz={{ base: "sm", md: "md" }} lh={1.65} c="aibInk.7" lineClamp={3} maw="64ch">
               {summary}
             </Text>
           </div>
@@ -133,29 +133,29 @@ export async function HoroscopePreviewCard({
               label={t("aspects.love")}
               value={scores.love}
               snippet={snippets.love}
-              color="garnet.6"
-              icon={<Heart className="w-3.5 h-3.5 text-[#951010]" />}
+              color="aibMaroon.6"
+              icon={<Heart className="w-3.5 h-3.5" color="var(--mantine-color-aibMaroon-6)" />}
             />
             <AspectScoreRing
               label={t("aspects.career")}
               value={scores.career}
               snippet={snippets.career}
-              color="carrot.6"
-              icon={<Briefcase className="w-3.5 h-3.5 text-[#D98025]" />}
+              color="aibOrange.6"
+              icon={<Briefcase className="w-3.5 h-3.5" color="var(--mantine-color-aibOrange-6)" />}
             />
             <AspectScoreRing
               label={t("aspects.health")}
               value={scores.health}
               snippet={snippets.health}
-              color="teal.7"
-              icon={<Activity className="w-3.5 h-3.5 text-[#26734D]" />}
+              color="aibInk.6"
+              icon={<Activity className="w-3.5 h-3.5" color="var(--mantine-color-aibInk-6)" />}
             />
             <AspectScoreRing
               label={t("aspects.wealth")}
               value={scores.wealth}
               snippet={snippets.wealth}
-              color="blue.7"
-              icon={<Coins className="w-3.5 h-3.5 text-[#245B8F]" />}
+              color="aibOrange.7"
+              icon={<Coins className="w-3.5 h-3.5" color="var(--mantine-color-aibOrange-7)" />}
             />
           </SimpleGrid>
         </Stack>
@@ -167,7 +167,7 @@ export async function HoroscopePreviewCard({
           >
             <Button
               component="span"
-              color="garnet"
+              color="aibMaroon"
               radius="xl"
               size="md"
               rightSection={<ArrowRight className="w-4 h-4" />}

@@ -41,7 +41,7 @@ Confirmed functionality:
 Confirmed technical constraints:
 - Frontend is a pnpm v12 / Turborepo monorepo (`apps/*` + `packages/*`) under `frontend/`.
 - Active apps use Next.js 16.3.7, React 19.3.0, TypeScript (per docs: 5.8).
-- Styling: Mantine + CSS Modules (`*.module.css`) for components, Tailwind CSS v4 as a minimal layout/utility layer, CSS variables for design tokens; `cn()` from `@repo/design/lib/utils` for class composition. No new shadcn/ui components; legacy shadcn/ui migrated incrementally.
+- Styling: Mantine (`aibTheme` / `aibCssVariablesResolver` from `@repo/design/themes/aib`) + CSS Modules (`*.module.css`) for components, Tailwind CSS v4 as a minimal layout/utility layer, CSS variables for design tokens; `cn()` from `@repo/design/lib/utils` for class composition. No new shadcn/ui components; legacy shadcn/ui migrated incrementally.
 - Data fetching: `@repo/safe-fetch` (`apiV2`, `[data, error]` tuples); server state via TanStack React Query; client UI state via Zustand.
 - Internationalization: next-intl with cookie-based locale persistence; routes wrapped in `[locale]`.
 - Navigation primitives imported from `@/i18n/navigation`, not `next/link` or `next/navigation`.
@@ -61,6 +61,8 @@ Name: "Astrology in Bharat". Positioning comparable to AstroTalk. No additional 
 
 - `frontend/README.md` — features, user flows, stack (Next.js 16, NestJS, TypeScript, TurboRepo, pnpm), app boundaries.
 - `frontend/docs/architecture.md` — monorepo structure, app inventory (`client`, `expert` active; `admin`, `agent`, `commerce` archived 2026-11-27), shared packages, port allocation, styling architecture.
+- `frontend/packages/design/src/themes/aib/design.md` — authoritative Astrology in Bharat design system (`aibTheme`).
+- `design-system/astrology-in-bharat/MASTER.md` — global UI/UX design system master rules.
 - `frontend/docs/design.md` — frontend design reference.
 - `backend/docs/domain.md` — cross-cutting domain model.
 No testimonials, case studies, press, or benchmarks were found in the repository; future work must not fabricate them.

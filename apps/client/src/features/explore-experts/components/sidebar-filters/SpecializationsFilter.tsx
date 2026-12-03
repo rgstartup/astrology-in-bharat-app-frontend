@@ -62,7 +62,7 @@ export function SpecializationsFilter() {
           Specializations
         </Title>
         {filters.selectedSpecializations.length > 0 ? (
-          <Badge size="xs" variant="light" color="garnet" radius="xl">
+          <Badge size="xs" variant="light" color="aibMaroon" radius="xl">
             {filters.selectedSpecializations.length} selected
           </Badge>
         ) : null}
@@ -96,7 +96,7 @@ export function SpecializationsFilter() {
                   checked={isChecked}
                   onChange={() => toggleSpecialization(spec)}
                   size="xs"
-                  color="garnet"
+                  color="aibMaroon"
                   radius="sm"
                   label={
                     <Text fz="xs" fw={fontWeight}>

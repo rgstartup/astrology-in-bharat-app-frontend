@@ -178,7 +178,7 @@ export default function Footer() {
         <div className={styles.grid}>
           <div className={styles.brandCol}>
             <img
-              src="/images/web-logo.png"
+              src="/images/web-logo-white.png"
               alt="Astrology in Bharat Logo"
               className={styles.logo}
             />

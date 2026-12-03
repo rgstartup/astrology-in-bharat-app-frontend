@@ -109,7 +109,7 @@ export const ExpertListHeader = ({ title }: ExpertListHeaderProps) => {
             placeholder={t("expertSection.searchPlaceholder") || "Search astrologers..."}
             radius="xl"
             size="sm"
-            leftSection={<Search className="w-4 h-4 text-[#58665F]" />}
+            leftSection={<Search className="w-4 h-4" color="var(--app-text-secondary)" />}
             rightSection={clearButton}
             className={styles.searchInputWrap}
           />
@@ -130,15 +130,15 @@ export const ExpertListHeader = ({ title }: ExpertListHeaderProps) => {
             <Badge
               key={item.key}
               variant="filled"
-              color="carrot"
-              c="jet.9"
+              color="aibOrange"
+              c="aibInk.9"
               radius="xl"
               size="sm"
               rightSection={
                 <ActionIcon
                   size="xs"
                   variant="transparent"
-                  c="jet.9"
+                  c="aibInk.9"
                   onClick={item.onRemove}
                   aria-label={`Remove ${item.label}`}
                 >

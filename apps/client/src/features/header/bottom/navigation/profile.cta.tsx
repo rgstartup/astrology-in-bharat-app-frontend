@@ -72,7 +72,7 @@ function AuthenticatedProfileCard({
               alt={userDisplayName}
               size={40}
               radius="xl"
-              color="garnet"
+              color="aibMaroon"
               variant="light"
             >
               {userInitial}

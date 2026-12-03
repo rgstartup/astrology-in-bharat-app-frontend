@@ -1,6 +1,6 @@
 .footer {
-  background-color: var(--app-surface-secondary);
-  border-top: 1px solid var(--app-border);
+  background-color: var(--color-surface-darker);
+  border-top: 1px solid var(--mantine-color-aibMaroon-7);
   padding-top: 2.5rem;
   padding-bottom: 0;
 }
@@ -58,7 +58,7 @@
 }
 
 .aboutText {
-  color: var(--app-text-secondary);
+  color: var(--color-text-on-dark-muted);
   line-height: 1.6;
   margin-bottom: 0.875rem;
 }
@@ -79,9 +79,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background-color: var(--app-surface);
-  border: 1px solid var(--app-border);
-  color: var(--app-primary);
+  background-color: var(--mantine-color-aibMaroon-8);
+  border: 1px solid var(--mantine-color-aibMaroon-7);
+  color: var(--color-text-on-dark);
   text-decoration: none;
   transition:
     background-color 0.25s ease,
@@ -92,7 +92,7 @@
 .socialLink:hover {
   background-color: var(--app-primary);
   border-color: var(--app-primary);
-  color: var(--mantine-color-white);
+  color: var(--color-text-on-dark);
 }
 
 .linksGrid {
@@ -130,7 +130,7 @@
 }
 
 .navLink {
-  color: var(--app-text);
+  color: var(--color-text-on-dark-muted);
   text-decoration: none;
   display: flex;
   align-items: flex-start;
@@ -171,11 +171,11 @@
 .copyrightBar {
   margin-top: 2.5rem;
   padding: 1.25rem 1rem;
-  background-color: var(--mantine-color-garnet-9);
-  border-top: 1px solid var(--mantine-color-garnet-7);
+  background-color: var(--mantine-color-aibMaroon-9);
+  border-top: 1px solid var(--mantine-color-aibMaroon-7);
   text-align: center;
 }
 
 .copyrightText {
-  color: var(--mantine-color-garnet-1);
+  color: var(--mantine-color-aibMaroon-1);
 }

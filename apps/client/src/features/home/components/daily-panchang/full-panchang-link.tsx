@@ -14,7 +14,7 @@ export function FullPanchangLink() {
       component={Link}
       href={PATHS.HINDU_CALENDAR}
       variant="outline"
-      color="garnet"
+      color="aibMaroon"
       size="sm"
       radius="md"
       rightSection={<ArrowRight size={15} />}

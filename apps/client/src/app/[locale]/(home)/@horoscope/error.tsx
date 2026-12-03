@@ -47,7 +47,7 @@ export default function HoroscopeError({ reset }: HoroscopeErrorProps) {
             <h2 className="section-heading-premium mb-0">
               <span>{t("title")}</span>
             </h2>
-            <Text fz="sm" c="jet.5" mt="xs">
+            <Text fz="sm" c="aibInk.5" mt="xs">
               {t("subtitle")}
             </Text>
           </div>
@@ -66,7 +66,7 @@ export default function HoroscopeError({ reset }: HoroscopeErrorProps) {
 
             <Stack gap="lg" style={{ position: "relative", zIndex: 1 }}>
               <div>
-                <Badge color="carrot" variant="filled" c="jet.9" radius="xl" size="sm">
+                <Badge color="aibOrange" variant="filled" c="aibInk.9" radius="xl" size="sm">
                   {t("todayBadge")}
                 </Badge>
               </div>
@@ -91,13 +91,13 @@ export default function HoroscopeError({ reset }: HoroscopeErrorProps) {
 
           <div className={styles.forecastStage}>
             <Stack gap="md" justify="center" flex={1}>
-              <Text fz="xs" fw={700} tt="uppercase" c="garnet.7" style={{ letterSpacing: "0.06em" }}>
+              <Text fz="xs" fw={700} tt="uppercase" c="aibMaroon.7" style={{ letterSpacing: "0.06em" }}>
                 {t("forecastHeading")}
               </Text>
-              <Title order={4} fz={{ base: 20, md: 24 }} fw={700} c="jet.7">
+              <Title order={4} fz={{ base: 20, md: 24 }} fw={700} c="aibInk.7">
                 {t("errorTitle")}
               </Title>
-              <Text fz="sm" lh={1.65} c="jet.5" maw="56ch">
+              <Text fz="sm" lh={1.65} c="aibInk.5" maw="56ch">
                 {t("errorSubtitle")}
               </Text>
             </Stack>
@@ -116,7 +116,7 @@ export default function HoroscopeError({ reset }: HoroscopeErrorProps) {
               <Link href="/astrology/horoscope" className={styles.ctaLink}>
                 <Button
                   component="span"
-                  color="garnet"
+                  color="aibMaroon"
                   radius="xl"
                   size="md"
                   rightSection={<ArrowRight className="w-4 h-4" />}

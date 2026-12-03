@@ -64,10 +64,8 @@ export function CurrentTimeMarker({
 
   return (
     <>
-      <div className={classes.nowLine} style={{ left: `${leftPx}px` }} />
-      <div className={classes.nowBadge} style={{ left: `${clampedLeft}px` }}>
-        {label} · NOW
-      </div>
+      <div className={classes.nowPulse} aria-hidden="true" />
+      <div className={classes.nowPulse}>NOW ({label})</div>
     </>
   );
 }
