@@ -93,20 +93,15 @@ const TopExpertsSection: React.FC = () => {
                 <div className="bg-white rounded-xl border border-stone-200/80 p-3 text-center animate-pulse">
                   <div className="relative inline-block mb-2">
                     <Skeleton
-                      variant="circular"
-                      width={52}
-                      height={52}
-                      className="border border-stone-200"
+                      className="size-[52px] rounded-full border border-stone-200"
                     />
                   </div>
                   <div className="flex flex-col items-center gap-1.5 mb-1.5">
-                    <Skeleton width="80%" height={11} className="rounded-md" />
-                    <Skeleton width={40} height={11} className="rounded-full" />
+                    <Skeleton className="h-[11px] w-4/5 rounded-md" />
+                    <Skeleton className="h-[11px] w-10 rounded-full" />
                   </div>
                   <Skeleton
-                    width="60%"
-                    height={9}
-                    className="rounded-md mx-auto"
+                    className="mx-auto h-[9px] w-3/5 rounded-md"
                   />
                 </div>
               </div>

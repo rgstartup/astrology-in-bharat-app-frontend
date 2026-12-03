@@ -62,7 +62,11 @@ export function useRecentActivity() {
     try {
       const reportsResult = await fetchRecentKundliReports();
       const reportsRes = reportsResult.ok ? reportsResult.data : null;
-      const reports = Array.isArray(reportsRes?.data) ? reportsRes.data : Array.isArray(reportsRes) ? reportsRes : [];
+      const reports = Array.isArray(reportsRes?.data)
+        ? reportsRes.data
+        : Array.isArray(reportsRes)
+          ? reportsRes
+          : [];
       reports.slice(0, 2).forEach((rep: any) => {
         activities.push({
           id: `rep-${rep.id}`,
@@ -87,8 +91,8 @@ export function useRecentActivity() {
     try {
       const consultResult = await fetchConsultationHistory(3);
       const consultRes = consultResult.ok ? consultResult.data : null;
-      const consultations = Array.isArray(consultRes?.data)
-        ? consultRes.data
+      const consultations = Array.isArray(consultRes)
+        ? consultRes
         : Array.isArray(consultRes)
           ? consultRes
           : [];
@@ -124,7 +128,9 @@ export function useRecentActivity() {
           id: `order-${ord.id}`,
           type: "order",
           title: `Order #${ord.order_number || String(ord.id).slice(0, 8).toUpperCase()}`,
-          subtitle: ord.status ? `Status: ${ord.status}` : "Astrological item order",
+          subtitle: ord.status
+            ? `Status: ${ord.status}`
+            : "Astrological item order",
           date: ord.created_at || new Date().toISOString(),
           relativeTime: getRelativeTimeString(ord.created_at),
           link: `${PATHS.DASHBOARD.ORDERS}`,
@@ -138,7 +144,9 @@ export function useRecentActivity() {
     }
 
     // Sort by date descending
-    activities.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    activities.sort(
+      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+    );
 
     setData(activities);
     setIsLoading(false);

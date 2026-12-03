@@ -45,9 +45,10 @@ export async function fetchExpertProducts(params: GetExpertProductsDto = {}) {
       searchParams.set("expert_id", String(params.expert_id));
 
     const queryString = searchParams.toString();
-    const endpoint = `${API_ROUTES.EXPERT.PRODUCTS.ROOT}${queryString ? `?${queryString}` : ""}`;
+    const endpoint = `${API_ROUTES.EXPERTS.PRODUCTS.ROOT}${queryString ? `?${queryString}` : ""}`;
 
-    const result = await clientAPI.get<PaginatedExpertProductResponse>(endpoint);
+    const result =
+      await clientAPI.get<PaginatedExpertProductResponse>(endpoint);
     if (!result.ok || !result.data) {
       console.warn("fetchExpertProducts error:", result.error);
       return [];

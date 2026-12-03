@@ -16,7 +16,7 @@ import {
   UserCheck,
   Users,
 } from "@repo/design/lucide";
-import type { IPlatformStat } from "@repo/lib/src/types/platform-status";
+import type { IPlatformStat } from "@repo/lib";
 
 export const storyHighlights = [
   { icon: UserCheck, label: "Verified Experts" },

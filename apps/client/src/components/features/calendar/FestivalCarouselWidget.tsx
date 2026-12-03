@@ -94,9 +94,10 @@ export default function FestivalCarouselWidget({
                 const style = getStyle(idx);
                 const formattedDate = format(new Date(fest.date), "dd MMM");
                 // Remove brackets and extra spaces for URL slug
+
                 const slug = fest.name
                   .split("(")[0]
-                  .trim()
+                  ?.trim()
                   .replace(/\s+/g, "-")
                   .toLowerCase();
 
@@ -108,9 +109,9 @@ export default function FestivalCarouselWidget({
                     title={fest.description}
                   >
                     <div
-                      className={`text-4xl mb-3 drop-shadow-sm ${style.color}`}
+                      className={`text-4xl mb-3 drop-shadow-sm ${style?.color}`}
                     >
-                      <i className={`fa-solid ${style.icon}`}></i>
+                      <i className={`fa-solid ${style?.icon}`}></i>
                     </div>
                     <h4 className="text-[#5b2a26] font-bold text-sm mb-1 leading-tight h-10 flex items-center justify-center">
                       {fest.name}

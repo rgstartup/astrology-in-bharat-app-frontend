@@ -20,14 +20,14 @@ export interface MatchFormProps {
   handleInputChange: (
     gender: "boy" | "girl",
     field: keyof ConsultPersonDetails,
-    value: string
+    value: string,
   ) => void;
   handleLocationSelect: (
     gender: "boy" | "girl",
-    location: ConsultLocation
+    location: ConsultLocation,
   ) => void;
   handleMatch: () => void;
-  handleSwap: () => void;
+  // handleSwap: () => void;
   loading: boolean;
   error: string | null;
 }
@@ -142,8 +142,7 @@ export interface LoveCalculatorAdvancedResult {
 }
 
 export type LoveCalculatorResult =
-  | LoveCalculatorSimpleResult
-  | LoveCalculatorAdvancedResult;
+  LoveCalculatorSimpleResult | LoveCalculatorAdvancedResult;
 
 export interface LoveCalculatorSimpleData {
   p1Name: string;
@@ -161,6 +160,9 @@ export interface SimpleFormProps {
   t: any;
   loading: boolean;
   simpleData: LoveCalculatorSimpleData;
-  handleSimpleInputChange: (field: keyof LoveCalculatorSimpleData, value: string) => void;
+  handleSimpleInputChange: (
+    field: keyof LoveCalculatorSimpleData,
+    value: string,
+  ) => void;
   calculateSimpleLove: (e: React.FormEvent) => Promise<void>;
 }

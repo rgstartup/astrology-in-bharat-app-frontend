@@ -6,10 +6,8 @@ import GuidanceCTA from "@/components/features/home/GuidanceCTA";
 import { ArrowRight, MessageSquare } from "@repo/design/lucide";
 import { clientAPI } from "@/actions";
 import { platformStats } from "./data";
-import type {
-  IPlatformStat,
-  IPlatformStatsResponse,
-} from "@repo/lib/src/types/platform-status";
+
+import type { IPlatformStat, IPlatformStatsResponse } from "@repo/lib";
 import PrincipleComponent from "./principle.component";
 import IconBubble from "./icon.component";
 import WhyChooseUs from "./why-choose-us";
@@ -69,7 +67,11 @@ async function PlatformStats() {
 
   return (
     <PlatformStatsGrid
-      data={result.ok && result.data?.success ? result.data.data : emptyPlatformStats}
+      data={
+        result.ok && result.data?.success
+          ? result.data.data
+          : emptyPlatformStats
+      }
     />
   );
 }

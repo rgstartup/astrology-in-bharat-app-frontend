@@ -16,7 +16,14 @@ const ZodiacVisual = () => (
     xmlns="http://www.w3.org/2000/svg"
   >
     <circle cx="100" cy="100" r="90" stroke="#E8E0D6" strokeWidth="2" />
-    <circle cx="100" cy="100" r="70" stroke="#E8E0D6" strokeWidth="1" strokeDasharray="4 4" />
+    <circle
+      cx="100"
+      cy="100"
+      r="70"
+      stroke="#E8E0D6"
+      strokeWidth="1"
+      strokeDasharray="4 4"
+    />
     <circle cx="100" cy="100" r="50" stroke="#E8E0D6" strokeWidth="1" />
     <path
       d="M100 10 L100 30 M190 100 L170 100 M100 190 L100 170 M10 100 L30 100"
@@ -53,11 +60,17 @@ const ZodiacVisual = () => (
   </svg>
 );
 
-export function ToolSplitSection({ category, showEyebrow = false }: { category: ToolCategoryConfig; showEyebrow?: boolean }) {
+export function ToolSplitSection({
+  category,
+  showEyebrow = false,
+}: {
+  category: ToolCategoryConfig;
+  showEyebrow?: boolean;
+}) {
   return (
     <section className={styles.section}>
       <Container size={1320} className="relative z-10">
-        <Grid gutter={{ base: "lg", lg: "xl" }} align="flex-start">
+        <Grid gap={{ base: "lg", lg: "xl" }} align="flex-start">
           {/* Left: heading + vertical tool list */}
           <Grid.Col span={{ base: 12, lg: 6 }}>
             <Stack gap="lg">
@@ -70,11 +83,21 @@ export function ToolSplitSection({ category, showEyebrow = false }: { category: 
                     className={styles.listItem}
                   >
                     <Box className="flex items-center gap-4 flex-1">
-                      <div className={styles.iconWrapper} style={{ marginBottom: 0 }}>
-                        <ToolIcon icon={tool.icon} className="text-surface text-lg" />
+                      <div
+                        className={styles.iconWrapper}
+                        style={{ marginBottom: 0 }}
+                      >
+                        <ToolIcon
+                          icon={tool.icon}
+                          className="text-surface text-lg"
+                        />
                       </div>
                       <Box>
-                        <Title order={3} className={styles.toolTitle} style={{ marginBottom: "0.25rem" }}>
+                        <Title
+                          order={3}
+                          className={styles.toolTitle}
+                          style={{ marginBottom: "0.25rem" }}
+                        >
                           {tool.title}
                         </Title>
                         <Text className={styles.toolDescription}>
@@ -82,9 +105,7 @@ export function ToolSplitSection({ category, showEyebrow = false }: { category: 
                         </Text>
                       </Box>
                     </Box>
-                    <span className={styles.listArrow}>
-                      →
-                    </span>
+                    <span className={styles.listArrow}>→</span>
                   </Link>
                 ))}
               </Stack>

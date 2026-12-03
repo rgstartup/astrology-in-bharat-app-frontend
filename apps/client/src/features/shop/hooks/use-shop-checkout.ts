@@ -4,12 +4,14 @@ import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "@/i18n";
 import { useSearchParams } from "next/navigation";
 import { notify } from "@/lib/notify";
-import { getClientProfile } from "@/libs/api-profile";
 import { loadRazorpay } from "@/libs/razorpay";
 import { useAuthStore } from "@/store/authStore";
 import { useShopStore } from "../stores/shop.store";
-import { ShopOrderService } from "../services/shop-order.service";
-import { ShopProductService } from "../services/shop-product.service";
+import {
+  getShopCheckoutProfile,
+  ShopOrderApi,
+  ShopProductApi,
+} from "../api";
 import type { Product } from "@repo/lib";
 import { getErrorMessage, type CartItem } from "@repo/lib";
 import { getProductPrice } from "../utils/product-adapter";
@@ -72,7 +74,7 @@ export const useShopCheckout = () => {
   useEffect(() => {
     if (buyNowInfo?.productId) {
       setLoadingProduct(true);
-      ShopProductService.getProductById(buyNowInfo.productId).then((prod) => {
+      ShopProductApi.getProductById(buyNowInfo.productId).then((prod) => {
         setDirectProduct(prod);
         setLoadingProduct(false);
       });
@@ -95,8 +97,9 @@ export const useShopCheckout = () => {
   useEffect(() => {
     const fetchAddress = async () => {
       setLoadingProfile(true);
-      const [profile, error] = await getClientProfile();
-      if (!error && profile) {
+      const profileResult = await getShopCheckoutProfile();
+      if (profileResult.ok && profileResult.data) {
+        const profile = profileResult.data;
         if (profile.addresses && profile.addresses.length > 0) {
           const defaultAddr = profile.addresses[0];
           setAddress({
@@ -128,8 +131,7 @@ export const useShopCheckout = () => {
 
   // Calculations
   const baseTotal = buyNowInfo
-    ? (Number(getProductPrice(directProduct!) || 0) *
-        buyNowInfo.quantity)
+    ? Number(getProductPrice(directProduct!) || 0) * buyNowInfo.quantity
     : cartTotal;
 
   const shippingCharge = useMemo(() => {
@@ -169,18 +171,18 @@ export const useShopCheckout = () => {
     }
 
     setIsApplying(true);
-    const [res, error] = await ShopOrderService.applyCoupon(
+    const result = await ShopOrderApi.applyCoupon(
       couponCode.trim(),
       baseTotal,
     );
 
-    if (error) {
-      notify.error(getErrorMessage(error) || "Failed to apply coupon");
+    if (!result.ok) {
+      notify.error(getErrorMessage(result.error) || "Failed to apply coupon");
       setIsApplying(false);
       return;
     }
 
-    const data = res.data || res;
+    const data = result.data;
     const disc = data.discountAmount;
     if (data.success && disc !== undefined) {
       setDiscountAmount(Number(disc));
@@ -242,21 +244,22 @@ export const useShopCheckout = () => {
         coupon_code: appliedCoupon?.code || undefined,
       };
 
-      const [createOrderRes, createError] =
-        await ShopOrderService.createOrder(orderPayload);
+      const createOrderRes = await ShopOrderApi.createOrder(orderPayload);
 
-      if (createError) {
-        notify.error(getErrorMessage(createError) || "Failed to create order.");
+      if (!createOrderRes.ok) {
+        notify.error(
+          getErrorMessage(createOrderRes.error) || "Failed to create order.",
+        );
         setIsProcessing(false);
         return;
       }
 
-      const orderData = (createOrderRes as any)?.data ?? createOrderRes;
+      const orderData = createOrderRes.data;
       const dbOrderId = orderData.id;
       sessionStorage.removeItem("buyNowItem");
 
       // Step 2: Create Razorpay Order
-      const [orderRes, orderError] = await ShopOrderService.createPaymentOrder({
+      const orderRes = await ShopOrderApi.createPaymentOrder({
         amount: total,
         type: "product",
         coupon_code: appliedCoupon?.code,
@@ -267,15 +270,16 @@ export const useShopCheckout = () => {
         },
       });
 
-      if (orderError) {
-        notify.error(getErrorMessage(orderError) || "Payment initiation failed.");
+      if (!orderRes.ok) {
+        notify.error(
+          getErrorMessage(orderRes.error) || "Payment initiation failed.",
+        );
         setIsProcessing(false);
         return;
       }
 
-      const orderPayloadData: any = (orderRes as any)?.data ?? orderRes;
-      const { id: order_id, amount, currency, key_id } =
-        orderPayloadData || {};
+      const orderPayloadData: any = orderRes.data;
+      const { id: order_id, amount, currency, key_id } = orderPayloadData || {};
 
       if (!order_id || !amount || !currency) {
         throw new Error("Invalid payment order response");
@@ -290,23 +294,22 @@ export const useShopCheckout = () => {
         order_id,
         handler: async (response: any) => {
           try {
-            const [verifyRes, verifyError] =
-              await ShopOrderService.verifyPaymentOrder({
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature,
-                shipping_address: address,
-              });
+            const verifyRes = await ShopOrderApi.verifyPaymentOrder({
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+              shipping_address: address,
+            });
 
-            if (verifyError) {
+            if (!verifyRes.ok) {
               notify.error(
-                getErrorMessage(verifyError) || "Verification failed!",
+                getErrorMessage(verifyRes.error) || "Verification failed!",
               );
               setIsProcessing(false);
               return;
             }
 
-            const verifyPayload: any = (verifyRes as any)?.data ?? verifyRes;
+            const verifyPayload: any = verifyRes.data;
             if (verifyPayload?.success) {
               notify.success("Order placed successfully!");
               if (!buyNowInfo) resetCart();

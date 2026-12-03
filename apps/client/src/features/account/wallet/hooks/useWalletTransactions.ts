@@ -37,7 +37,11 @@ export function useWalletTransactions() {
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
 
   const fetchTransactions = useCallback(
-    async (pageNum = 1, currentFilter: TabFilterType = tabFilter, forceShowLoader = false) => {
+    async (
+      pageNum = 1,
+      currentFilter: TabFilterType = tabFilter,
+      forceShowLoader = false,
+    ) => {
       if (pageNum === 1) {
         setIsFetchingTx(true);
       } else {
@@ -55,7 +59,7 @@ export function useWalletTransactions() {
         }
 
         const result = await clientAPI.get<IPaginatedClientWalletTransaction>(
-          API_ROUTES.CLIENT.WALLET.TRANSACTIONS,
+          API_ROUTES.WALLET.TRANSACTIONS,
           { params },
         );
 
@@ -106,7 +110,7 @@ export function useWalletTransactions() {
   );
 
   const fetchWalletBalance = useCallback(async () => {
-    const result = await clientAPI.get<ClientWallet>(API_ROUTES.CLIENT.WALLET.ROOT);
+    const result = await clientAPI.get<ClientWallet>(API_ROUTES.WALLET.ROOT);
 
     if (!result.ok || !result.data) {
       return;

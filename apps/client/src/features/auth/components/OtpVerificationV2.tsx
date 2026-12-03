@@ -122,7 +122,7 @@ export const OtpVerificationV2: React.FC<OtpVerificationV2Props> = ({
 
       // Auto-submit when complete
       if (newOtp.length === SLOT_COUNT && !isVerifying && !isResending) {
-        handleSubmit(new Event("submit") as FormEvent);
+        handleSubmit();
       }
     },
     [slots, errorMessage, successMessage, isVerifying, isResending]
@@ -181,7 +181,7 @@ export const OtpVerificationV2: React.FC<OtpVerificationV2Props> = ({
         slotRefs.current[SLOT_COUNT - 1]?.focus();
 
         // Auto-submit
-        handleSubmit(new Event("submit") as FormEvent);
+        handleSubmit();
       }
     },
     []
@@ -217,8 +217,8 @@ export const OtpVerificationV2: React.FC<OtpVerificationV2Props> = ({
 
   // Handle form submit
   const handleSubmit = useCallback(
-    async (e: React.FormEvent<HTMLFormElement>) => {
-      e.preventDefault();
+    async (e?: FormEvent<HTMLFormElement>) => {
+      e?.preventDefault();
 
       if (otp.length !== SLOT_COUNT) {
         setErrorMessage(t("signUp.errors.otpRequired"));

@@ -28,6 +28,16 @@ export { ShopCartService } from "./services/shop-cart.service";
 export { ShopWishlistService } from "./services/shop-wishlist.service";
 export { ShopProductService } from "./services/shop-product.service";
 export { ShopOrderService } from "./services/shop-order.service";
+export {
+  ShopCartApi,
+  getShopCheckoutProfile,
+  ShopOrderApi,
+  ShopProductApi,
+  ShopWishlistApi,
+  type CreateShopOrderPayload,
+  type PaginatedEnvelopeResponse,
+  type ShopProductQueryParams,
+} from "./api";
 
 export type {
   ShopProduct,

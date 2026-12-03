@@ -56,7 +56,7 @@ const OnlinePujaPage = () => {
     const fetchPujasItems = async () => {
       setLoading(true);
       const result = await clientAPI.get<ExpertPuja[]>(
-        API_ROUTES.EXPERT.GET_ALL_PUJAS,
+        API_ROUTES.EXPERTS.GET_ALL_PUJAS,
       );
 
       if (!result.ok) {

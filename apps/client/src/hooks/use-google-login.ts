@@ -53,7 +53,7 @@ export function useGoogleLogin(options: UseGoogleLoginOptions = {}) {
 
   const handleGoogleLogin = useCallback(() => {
     const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-    const googleLoginUrl = `${baseUrl}${API_ROUTES.AUTH.CLIENT.GOOGLE_LOGIN}?redirect_uri=${encodeURIComponent(callback_url)}`;
+    const googleLoginUrl = `${baseUrl}${API_ROUTES.AUTH.LOGIN.GOOGLE}?redirect_uri=${encodeURIComponent(callback_url)}`;
 
     router.push(googleLoginUrl);
   }, [callback_url]);

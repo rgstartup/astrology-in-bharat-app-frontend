@@ -21,8 +21,6 @@ const socketOptions = {
 
 export const socket: Socket = io(socketUrl, socketOptions);
 
-export const socket: Socket = io(socketUrl, socketOptions);
-
 socket.on("connect", () => {
   console.log("[Socket] Connected to the root namespace:", socket.id);
 });

@@ -33,6 +33,8 @@ import { PATHS } from "@repo/routes";
 import { withCallbackUrl } from "@/utils/getPathnameOrDefault";
 import { formatSpecializationsString } from "@/utils/expert-utils";
 
+type Translator = ReturnType<typeof useTranslations>;
+
 /**
  * Calculates selected service fee based on active puja mode.
  */
@@ -42,7 +44,8 @@ function getPujaCost(
 ): number {
   if (mode === "online") return puja.online_cost;
   if (mode === "home_visit_with") return puja.home_visit_with_samagri_cost;
-  if (mode === "home_visit_without") return puja.home_visit_without_samagri_cost;
+  if (mode === "home_visit_without")
+    return puja.home_visit_without_samagri_cost;
   return 0;
 }
 
@@ -53,7 +56,7 @@ function usePujaWishlist(
   id: string | undefined,
   isAuthenticated: boolean,
   initialLikes: number,
-  t: (key: string) => string,
+  t: Translator,
 ) {
   const [liked, setLiked] = useState(false);
   const [likesCount, setLikesCount] = useState(initialLikes);
@@ -97,14 +100,22 @@ function usePujaWishlist(
       if (!result.ok && result.error?.status !== 409) {
         setLiked(!newLikedState);
         setLikesCount((prev) => (!newLikedState ? prev + 1 : prev - 1));
-        notify.error(getErrorMessage(result.error) || "Failed to add to wishlist");
+        notify.error(
+          getErrorMessage(result.error) || "Failed to add to wishlist",
+        );
       }
     } else {
       const result = await clientAPI.delete(`/puja-like/remove/${id}`);
-      if (!result.ok && result.error?.status !== 404 && result.error?.status !== 400) {
+      if (
+        !result.ok &&
+        result.error?.status !== 404 &&
+        result.error?.status !== 400
+      ) {
         setLiked(!newLikedState);
         setLikesCount((prev) => (!newLikedState ? prev + 1 : prev - 1));
-        notify.error(getErrorMessage(result.error) || "Failed to remove from wishlist");
+        notify.error(
+          getErrorMessage(result.error) || "Failed to remove from wishlist",
+        );
       }
     }
   };
@@ -130,7 +141,7 @@ function PujaHeroBanner({
   likesCount: number;
   onLikeToggle: () => void;
   onReturn: () => void;
-  t: (key: string, values?: any) => string;
+  t: Translator;
 }) {
   const likeBadgeLabel =
     likesCount > 0 ? likesCount : liked ? "1" : t("detail.like");
@@ -272,13 +283,7 @@ function PujaBenefitsSection({
   );
 }
 
-function PujaPanditCard({
-  puja,
-  t,
-}: {
-  puja: ExpertPuja;
-  t: (key: string, values?: Record<string, any>) => string;
-}) {
+function PujaPanditCard({ puja, t }: { puja: ExpertPuja; t: Translator }) {
   const panditName =
     puja.expert?.user?.name || puja.expert?.name || "Pandit Ji";
   const panditInitial = (puja.expert?.user?.name || "P").charAt(0);
@@ -407,7 +412,7 @@ function PujaSamagriSection({
   t,
 }: {
   samagriList: NonNullable<ExpertPuja["samagri_list"]>;
-  t: (key: string, values?: Record<string, any>) => string;
+  t: Translator;
 }) {
   return (
     <div className="bg-[#FFFDF9] rounded-3xl p-6 border border-[#F0E0D0] shadow-sm">
@@ -516,7 +521,7 @@ function PujaDetailsSection({
 }: {
   puja: ExpertPuja;
   localizedPujaName: string;
-  t: (key: string, values?: Record<string, any>) => string;
+  t: Translator;
 }) {
   const benefits = [
     {
@@ -585,14 +590,12 @@ function PujaDetailsSection({
       {puja.samagri_list && puja.samagri_list.length > 0 && (
         <PujaSamagriSection samagriList={puja.samagri_list} t={t} />
       )}
-      {puja.is_home_visit &&
-        puja.districts &&
-        puja.districts.length > 0 && (
-          <PujaDistrictsSection
-            districts={puja.districts}
-            title={t("detail.availableDistricts")}
-          />
-        )}
+      {puja.is_home_visit && puja.districts && puja.districts.length > 0 && (
+        <PujaDistrictsSection
+          districts={puja.districts}
+          title={t("detail.availableDistricts")}
+        />
+      )}
       <PujaTrustBadges badges={badges} />
     </div>
   );
@@ -650,7 +653,7 @@ function PujaHomeVisitOptions({
   selectedMode: "online" | "home_visit_with" | "home_visit_without" | null;
   onSelectWithout: () => void;
   onSelectWith: () => void;
-  t: (key: string, values?: Record<string, any>) => string;
+  t: Translator;
 }) {
   const withoutSelected = selectedMode === "home_visit_without";
   const withSelected = selectedMode === "home_visit_with";
@@ -658,7 +661,9 @@ function PujaHomeVisitOptions({
   const withoutBorder = withoutSelected
     ? "border-[#FF5500] bg-orange-50"
     : "border-[#E8D5C0] hover:border-orange-200";
-  const withoutCircle = withoutSelected ? "border-[#FF5500]" : "border-gray-700";
+  const withoutCircle = withoutSelected
+    ? "border-[#FF5500]"
+    : "border-gray-700";
   const withoutIcon = withoutSelected
     ? "bg-[#FF5500]/10 text-[#FF5500]"
     : "bg-white text-slate-500";
@@ -741,7 +746,7 @@ function PujaModeSelector({
   setSelectedMode: (
     mode: "online" | "home_visit_with" | "home_visit_without",
   ) => void;
-  t: (key: string, values?: Record<string, any>) => string;
+  t: Translator;
 }) {
   return (
     <div>
@@ -781,7 +786,7 @@ function PujaBookingSummary({
   selectedMode: "online" | "home_visit_with" | "home_visit_without" | null;
   isBooking: boolean;
   onBookingRequest: () => void;
-  t: (key: string, values?: Record<string, any>) => string;
+  t: Translator;
 }) {
   const isOnlineSelected = selectedMode === "online";
   const trustItems = [
@@ -894,7 +899,7 @@ function PujaBookingWidget({
   currentCost: number;
   isBooking: boolean;
   onBookingRequest: () => void;
-  t: (key: string, values?: Record<string, any>) => string;
+  t: Translator;
 }) {
   return (
     <div className="bg-[#FFFDF9] rounded-3xl border border-[#F0E0D0] shadow-lg overflow-hidden">
@@ -1008,7 +1013,7 @@ function PujaRelatedSection({
   relatedLoading: boolean;
   relatedPujas: ExpertPuja[];
   onPujaClick: (id: string) => void;
-  t: (key: string, values?: Record<string, any>) => string;
+  t: Translator;
 }) {
   return (
     <div className="max-w-7xl mx-auto px-4 pb-4 mt-8 border-t border-[#F0E0D0] pt-8">
@@ -1016,73 +1021,75 @@ function PujaRelatedSection({
         {t("detail.youMayAlsoLike")}
       </h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
-        {relatedLoading ? (
-          Array.from({ length: 4 }).map((_, i) => (
-            <div
-              key={i}
-              className="bg-[#FFFDF9] rounded-2xl border border-[#F0E0D0] overflow-hidden shadow-sm animate-pulse"
-            >
-              <div className="h-32 bg-gradient-to-br from-[#F5E6D8] to-[#EDD5BD]" />
-              <div className="p-4 space-y-2">
-                <div className="h-3.5 bg-gray-200 rounded-full w-4/5" />
-                <div className="h-3 bg-[#2A2A2A] rounded-full w-2/5" />
-                <div className="h-4 bg-orange-100 rounded-full w-3/5" />
-              </div>
-            </div>
-          ))
-        ) : relatedPujas.length > 0 ? (
-          relatedPujas.map((p) => {
-            const minCost = Math.min(
-              ...[
-                p.online_cost,
-                p.home_visit_without_samagri_cost,
-                p.home_visit_with_samagri_cost,
-              ].filter(Boolean),
-            );
-
-            return (
+        {relatedLoading
+          ? Array.from({ length: 4 }).map((_, i) => (
               <div
-                key={p.id}
-                onClick={() => onPujaClick(p.id)}
-                className="bg-[#FFFDF9] rounded-2xl border border-[#F0E0D0] overflow-hidden shadow-sm hover:shadow-md transition-shadow cursor-pointer group"
+                key={i}
+                className="bg-[#FFFDF9] rounded-2xl border border-[#F0E0D0] overflow-hidden shadow-sm animate-pulse"
               >
-                <div className="h-32 relative overflow-hidden">
-                  {p.puja_image_url ? (
-                    <Image
-                      src={p.puja_image_url}
-                      alt={p.name || "Puja"}
-                      fill
-                      className="object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-[#FFF0E6] to-[#FFD9BF]" />
-                  )}
-                  <div className="absolute top-2 left-2 flex gap-1 flex-wrap">
-                    {p.is_online && (
-                      <span className="bg-[#FF5500] text-white text-[10px] font-black px-2 py-0.5 rounded-md">
-                        {t("card.online")}
-                      </span>
-                    )}
-                    {p.is_home_visit && (
-                      <span className="bg-emerald-500 text-white text-[10px] font-black px-2 py-0.5 rounded-md">
-                        {t("card.homeVisit")}
-                      </span>
-                    )}
-                  </div>
-                </div>
-                <div className="p-4">
-                  <p className="text-base font-black text-[#1A1A1A] leading-tight mb-2 group-hover:text-[#FF5500] transition-colors">
-                    {p.name}
-                  </p>
-                  <p className="text-xs text-gray-500">
-                    {t("detail.startingFrom")}
-                  </p>
-                  <p className="text-lg font-black text-[#FF5500]">₹ {minCost}</p>
+                <div className="h-32 bg-gradient-to-br from-[#F5E6D8] to-[#EDD5BD]" />
+                <div className="p-4 space-y-2">
+                  <div className="h-3.5 bg-gray-200 rounded-full w-4/5" />
+                  <div className="h-3 bg-[#2A2A2A] rounded-full w-2/5" />
+                  <div className="h-4 bg-orange-100 rounded-full w-3/5" />
                 </div>
               </div>
-            );
-          })
-        ) : null}
+            ))
+          : relatedPujas.length > 0
+            ? relatedPujas.map((p) => {
+                const minCost = Math.min(
+                  ...[
+                    p.online_cost,
+                    p.home_visit_without_samagri_cost,
+                    p.home_visit_with_samagri_cost,
+                  ].filter(Boolean),
+                );
+
+                return (
+                  <div
+                    key={p.id}
+                    onClick={() => onPujaClick(p.id)}
+                    className="bg-[#FFFDF9] rounded-2xl border border-[#F0E0D0] overflow-hidden shadow-sm hover:shadow-md transition-shadow cursor-pointer group"
+                  >
+                    <div className="h-32 relative overflow-hidden">
+                      {p.puja_image_url ? (
+                        <Image
+                          src={p.puja_image_url}
+                          alt={p.name || "Puja"}
+                          fill
+                          className="object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-gradient-to-br from-[#FFF0E6] to-[#FFD9BF]" />
+                      )}
+                      <div className="absolute top-2 left-2 flex gap-1 flex-wrap">
+                        {p.is_online && (
+                          <span className="bg-[#FF5500] text-white text-[10px] font-black px-2 py-0.5 rounded-md">
+                            {t("card.online")}
+                          </span>
+                        )}
+                        {p.is_home_visit && (
+                          <span className="bg-emerald-500 text-white text-[10px] font-black px-2 py-0.5 rounded-md">
+                            {t("card.homeVisit")}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="p-4">
+                      <p className="text-base font-black text-[#1A1A1A] leading-tight mb-2 group-hover:text-[#FF5500] transition-colors">
+                        {p.name}
+                      </p>
+                      <p className="text-xs text-gray-500">
+                        {t("detail.startingFrom")}
+                      </p>
+                      <p className="text-lg font-black text-[#FF5500]">
+                        ₹ {minCost}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })
+            : null}
       </div>
     </div>
   );
@@ -1118,7 +1125,7 @@ const PujaDetailPage = () => {
     const fetchPujaDetails = async () => {
       if (!id) return;
       setLoading(true);
-      const route = API_ROUTES.EXPERT.GET_PUJA_BY_ID.replace(
+      const route = API_ROUTES.EXPERTS.GET_PUJA_BY_ID.replace(
         ":id",
         id as string,
       );
@@ -1128,7 +1135,8 @@ const PujaDetailPage = () => {
       } else if (result.data) {
         setPuja(result.data);
         if (result.data.is_online) setSelectedMode("online");
-        else if (result.data.is_home_visit) setSelectedMode("home_visit_without");
+        else if (result.data.is_home_visit)
+          setSelectedMode("home_visit_without");
       }
       setLoading(false);
     };
@@ -1137,7 +1145,7 @@ const PujaDetailPage = () => {
     const fetchRelatedPujas = async () => {
       setRelatedLoading(true);
       const result = await clientAPI.get<ExpertPuja[]>(
-        API_ROUTES.EXPERT.GET_ALL_PUJAS,
+        API_ROUTES.EXPERTS.GET_ALL_PUJAS,
       );
       if (result.ok && result.data && Array.isArray(result.data)) {
         setRelatedPujas(result.data.filter((p) => p.id !== id).slice(0, 5));
@@ -1202,7 +1210,9 @@ const PujaDetailPage = () => {
       user_message: userMessage,
     });
     if (!result.ok) {
-      notify.error(getErrorMessage(result.error) || t("detail.toastRequestFailed"));
+      notify.error(
+        getErrorMessage(result.error) || t("detail.toastRequestFailed"),
+      );
     } else {
       notify.success(t("detail.toastRequestSent"));
       setScheduledDate("");

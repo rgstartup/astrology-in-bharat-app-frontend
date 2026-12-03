@@ -86,9 +86,9 @@ export const {
 
     set({ isCartLoading: true });
     try {
-      const [res, error] = await ShopCartService.getCart();
-      if (error || !res) return;
-      const rawItems = res.items || [];
+      const result = await ShopCartService.getCart();
+      if (!result.ok || !result.data) return;
+      const rawItems = result.data.items || [];
       const { count, total } = calculateTotals(rawItems);
       set({ cartItems: rawItems, cartCount: count, cartTotal: total });
     } finally {
@@ -105,8 +105,8 @@ export const {
 
     set({ isCartLoading: true });
     try {
-      const [_, error] = await ShopCartService.addToCart(productId, quantity);
-      if (error) throw error;
+      const result = await ShopCartService.addToCart(productId, quantity);
+      if (!result.ok) throw result.error;
 
       notify.success("Added to shopping bag", {
         onClick: () => {
@@ -150,11 +150,11 @@ export const {
 
     debounceTimeouts[productId] = setTimeout(async () => {
       try {
-        const [res, error] = await ShopCartService.updateQuantity(
+        const result = await ShopCartService.updateQuantity(
           productId,
           quantity,
         );
-        if (error || !res) throw error;
+        if (!result.ok) throw result.error;
       } catch (error: any) {
         notify.error(getErrorMessage(error) || "Failed to update quantity");
         await fetchCart();
@@ -166,8 +166,8 @@ export const {
 
   removeFromCart: async (productId: string) => {
     try {
-      const [_, error] = await ShopCartService.removeFromCart(productId);
-      if (error) throw error;
+      const result = await ShopCartService.removeFromCart(productId);
+      if (!result.ok) throw result.error;
       notify.info("Item removed from bag");
 
       set((state) => {
