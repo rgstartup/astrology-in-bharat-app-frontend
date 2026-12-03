@@ -68,7 +68,13 @@ export async function HoroscopePreviewCard({
 
         <Stack gap="lg" style={{ position: "relative", zIndex: 1 }}>
           <Group gap="xs">
-            <Badge color="aibOrange" variant="filled" c="aibInk.9" radius="xl" size="sm">
+            <Badge
+              color="aibOrange"
+              variant="filled"
+              c="aibInk.9"
+              radius="xl"
+              size="sm"
+            >
               {t("todayBadge")}
             </Badge>
             <Badge
@@ -89,7 +95,13 @@ export async function HoroscopePreviewCard({
           </div>
 
           <div>
-            <Title order={3} fz={{ base: 28, md: 34 }} fw={700} c="var(--color-text-on-dark)" lh={1.15}>
+            <Title
+              order={3}
+              fz={{ base: 28, md: 34 }}
+              fw={700}
+              c="var(--color-text-on-dark)"
+              lh={1.15}
+            >
               {signTitle}
             </Title>
             <Text fz="sm" fw={500} c="var(--color-text-on-dark-muted)" mt={6}>
@@ -98,12 +110,26 @@ export async function HoroscopePreviewCard({
           </div>
         </Stack>
 
-        <div className={styles.overallScoreBox} style={{ position: "relative", zIndex: 1 }}>
+        <div
+          className={styles.overallScoreBox}
+          style={{ position: "relative", zIndex: 1 }}
+        >
           <Group justify="space-between" mb={8}>
-            <Text fz="xs" fw={600} tt="uppercase" c="var(--color-text-on-dark-muted)" style={{ letterSpacing: "0.06em" }}>
+            <Text
+              fz="xs"
+              fw={600}
+              tt="uppercase"
+              c="var(--color-text-on-dark-muted)"
+              style={{ letterSpacing: "0.06em" }}
+            >
               {t("overallEnergy")}
             </Text>
-            <Text fz="sm" fw={700} c="var(--color-text-on-dark)" className={styles.metricValue}>
+            <Text
+              fz="sm"
+              fw={700}
+              c="var(--color-text-on-dark)"
+              className={styles.metricValue}
+            >
               {overallScore}%
             </Text>
           </Group>
@@ -120,10 +146,23 @@ export async function HoroscopePreviewCard({
       <div className={styles.forecastStage}>
         <Stack gap="lg">
           <div>
-            <Text fz="xs" fw={700} tt="uppercase" c="aibMaroon.7" mb={6} style={{ letterSpacing: "0.06em" }}>
+            <Text
+              fz="xs"
+              fw={700}
+              tt="uppercase"
+              c="aibMaroon.7"
+              mb={6}
+              style={{ letterSpacing: "0.06em" }}
+            >
               {t("forecastHeading")}
             </Text>
-            <Text fz={{ base: "sm", md: "md" }} lh={1.65} c="aibInk.7" lineClamp={3} maw="64ch">
+            <Text
+              fz={{ base: "sm", md: "md" }}
+              lh={1.65}
+              c="aibInk.7"
+              lineClamp={3}
+              maw="64ch"
+            >
               {summary}
             </Text>
           </div>
@@ -134,28 +173,48 @@ export async function HoroscopePreviewCard({
               value={scores.love}
               snippet={snippets.love}
               color="aibMaroon.6"
-              icon={<Heart className="w-3.5 h-3.5" color="var(--mantine-color-aibMaroon-6)" />}
+              icon={
+                <Heart
+                  className="w-3.5 h-3.5"
+                  color="var(--mantine-color-aibMaroon-6)"
+                />
+              }
             />
             <AspectScoreRing
               label={t("aspects.career")}
               value={scores.career}
               snippet={snippets.career}
               color="aibOrange.6"
-              icon={<Briefcase className="w-3.5 h-3.5" color="var(--mantine-color-aibOrange-6)" />}
+              icon={
+                <Briefcase
+                  className="w-3.5 h-3.5"
+                  color="var(--mantine-color-aibOrange-6)"
+                />
+              }
             />
             <AspectScoreRing
               label={t("aspects.health")}
               value={scores.health}
               snippet={snippets.health}
               color="aibInk.6"
-              icon={<Activity className="w-3.5 h-3.5" color="var(--mantine-color-aibInk-6)" />}
+              icon={
+                <Activity
+                  className="w-3.5 h-3.5"
+                  color="var(--mantine-color-aibInk-6)"
+                />
+              }
             />
             <AspectScoreRing
               label={t("aspects.wealth")}
               value={scores.wealth}
               snippet={snippets.wealth}
               color="aibOrange.7"
-              icon={<Coins className="w-3.5 h-3.5" color="var(--mantine-color-aibOrange-7)" />}
+              icon={
+                <Coins
+                  className="w-3.5 h-3.5"
+                  color="var(--mantine-color-aibOrange-7)"
+                />
+              }
             />
           </SimpleGrid>
         </Stack>

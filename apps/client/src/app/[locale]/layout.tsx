@@ -32,6 +32,7 @@ import { ConsultationPrepProvider } from "@/features/consultation-prep/stores/co
 import { ConsultationRequestStateProvider } from "@/features/consultation-prep/stores/consultation-request-state.store";
 import ConsultationTrackerHost from "@/features/consultation-tracker/consultation-tracker-host.component";
 import { getMeAction } from "@/actions/auth";
+import Script from "next/script";
 
 export const metadata: Metadata = {
   title: "Astrology in Bharat",
@@ -74,7 +75,13 @@ export default async function LocaleLayout({ children, params }: Props) {
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <head />
+      <head>
+        <Script
+          src="https://kit.fontawesome.com/b5a575a6fb.js"
+          crossOrigin="anonymous"
+          defer
+        ></Script>
+      </head>
       <body className="min-h-screen">
         <MantineThemeProvider>
           <Notifications position="bottom-right" />
