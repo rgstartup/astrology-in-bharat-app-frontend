@@ -37,7 +37,9 @@
   padding: 0.625rem 1.5rem;
   border-radius: var(--radius-pill, 9999px);
   font-weight: 700;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
   box-shadow: var(--shadow-card);
   border: none;
   display: inline-flex;
@@ -79,7 +81,9 @@ a.btn-ask-expert,
   background-color: var(--app-primary);
   color: var(--color-text-on-dark);
   border: 1px solid transparent;
-  transition: background-color 0.2s ease-in-out, opacity 0.2s ease-in-out;
+  transition:
+    background-color 0.2s ease-in-out,
+    opacity 0.2s ease-in-out;
   cursor: pointer;
   text-decoration: none;
 }
@@ -193,9 +197,6 @@ a.btn-ask-expert,
   background-color: var(--app-primary);
 }
 
-/* Scrollbar Styles */
-@import "./scrollbar.css";
-
 /* Animations */
 @keyframes shake {
   0%,
@@ -276,4 +277,26 @@ a.btn-ask-expert,
 .onboarding-step-transition {
   animation: onboarding-fade-in-right 0.55s cubic-bezier(0.16, 1, 0.3, 1)
     forwards;
+}
+
+:root {
+  --font-outfit: var(--font-display);
+}
+
+body {
+  font-family:
+    var(--font-sans),
+    "Poppins",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display), "Outfit", system-ui, sans-serif;
 }

@@ -1,6 +1,12 @@
-import { DM_Sans, Fraunces, JetBrains_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
+import {
+  dmSansFont,
+  frauncesFont,
+  interFont,
+  jetBrainsMonoFont,
+  outfitFont,
+} from "@/lib/fonts";
 
 import { ToastContainer } from "react-toastify";
 
@@ -17,21 +23,6 @@ import "@/styles/index.css";
 
 import { MantineProvider } from "@mantine/core";
 
-const dmSansFont = DM_Sans({
-  variable: "--font-ui",
-  weight: ["400", "500", "600", "700"],
-});
-
-const frauncesFont = Fraunces({
-  variable: "--font-display",
-  weight: ["400", "600"],
-});
-
-const jetBrainsMonoFont = JetBrains_Mono({
-  variable: "--font-mono",
-  weight: ["400", "500"],
-});
-
 export default async function RootLayout({
   children,
 }: {
@@ -42,7 +33,14 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={cn("font-sans", dmSansFont.variable, frauncesFont.variable, jetBrainsMonoFont.variable)}
+      className={cn(
+        "font-sans",
+        dmSansFont.variable,
+        frauncesFont.variable,
+        jetBrainsMonoFont.variable,
+        interFont.variable,
+        outfitFont.variable,
+      )}
       suppressHydrationWarning
     >
       <head />

@@ -16,6 +16,7 @@
     "@repo/chat": "workspace:*",
     "@repo/design": "workspace:*",
     "@repo/eslint-config": "workspace:*",
+    "@repo/fonts": "workspace:*",
     "@repo/lib": "workspace:*",
     "@repo/routes": "workspace:*",
     "@repo/rtc": "workspace:*",

@@ -6,7 +6,15 @@ import "@repo/design/styles";
 import "@/styles/globals.css";
 
 import { Notifications } from "@repo/design/mantine";
+import { cx } from "@repo/design/cn";
 import { MantineThemeProvider } from "@/providers/MantineThemeProvider";
+import {
+  dmSansFont,
+  jetBrainsMonoFont,
+  notoDevanagariFont,
+  outfitFont,
+  poppinsFont,
+} from "@/lib/fonts";
 
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -54,22 +62,18 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html
       lang={locale}
+      className={cx(
+        poppinsFont.variable,
+        notoDevanagariFont.variable,
+        dmSansFont.variable,
+        outfitFont.variable,
+        jetBrainsMonoFont.variable,
+      )}
       data-mantine-color-scheme="light"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+      <head />
       <body className="min-h-screen">
         <MantineThemeProvider>
           <Notifications position="bottom-right" />

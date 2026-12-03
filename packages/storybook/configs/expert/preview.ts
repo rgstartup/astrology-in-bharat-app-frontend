@@ -1,3 +1,4 @@
+import "@repo/fonts/css";
 import "@/styles/index.css";
 import type { Preview } from "@storybook/react";
 import React from "react";

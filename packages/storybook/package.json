@@ -22,6 +22,7 @@
     "@babel/preset-react": "^7.28.0",
     "@babel/preset-typescript": "^7.28.0",
     "@repo/eslint-config": "workspace:*",
+    "@repo/fonts": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@storybook/addon-a11y": "^9.0.0",
     "@storybook/addon-docs": "^9.0.0",

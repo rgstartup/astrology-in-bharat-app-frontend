@@ -224,6 +224,9 @@ importers:
       '@repo/eslint-config':
         specifier: workspace:*
         version: link:../../packages/eslint-config
+      '@repo/fonts':
+        specifier: workspace:*
+        version: link:../../packages/fonts
       '@repo/lib':
         specifier: workspace:*
         version: link:../../packages/lib
@@ -354,6 +357,9 @@ importers:
       '@repo/design':
         specifier: workspace:*
         version: link:../../packages/design
+      '@repo/fonts':
+        specifier: workspace:*
+        version: link:../../packages/fonts
       '@repo/lib':
         specifier: workspace:*
         version: link:../../packages/lib
@@ -679,6 +685,15 @@ importers:
         specifier: ^8.37.0
         version: 8.74.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
 
+  packages/fonts:
+    devDependencies:
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+
   packages/lib:
     dependencies:
       '@repo/safe-fetch':
@@ -767,6 +782,9 @@ importers:
       '@repo/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
+      '@repo/fonts':
+        specifier: workspace:*
+        version: link:../fonts
       '@repo/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config

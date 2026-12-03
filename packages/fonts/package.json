@@ -16,5 +16,9 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "typescript": "7.0.2"
   }
 }
