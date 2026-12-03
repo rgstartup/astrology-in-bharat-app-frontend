@@ -24,7 +24,7 @@ export const getWalletTransactions = async (page: number = 1, limit: number = 10
     const data = result.data?.data?.data || result.data?.data || result.data;
 
     const transactions = (data.items || data.transactions || (Array.isArray(data) ? data : [])).map((tx: any) => ({
-        id: tx.id,
+        id: String(tx.id),
         createdAt: tx.created_at || tx.createdAt || tx.date,
         info: tx.description || tx.purpose || "Transaction",
         type: tx.type,
@@ -32,7 +32,7 @@ export const getWalletTransactions = async (page: number = 1, limit: number = 10
         status: tx.status || 'completed',
         bankAccount: tx.bank_account || tx.bankAccount,
         remark: tx.remark || null,
-        transactionNo: tx.transaction_no || tx.id
+        transactionNo: String(tx.transaction_no || tx.id),
     }));
 
     return [{

@@ -9,11 +9,13 @@ export interface WalletStatsData {
 
 export interface WalletTransaction {
   id: string;
-  date: string;
-  description: string;
-  type: "credit" | "debit";
+  info: string;
+  type: string;
   amount: number;
-  status: "completed" | "pending" | "failed" | "processing";
+  status: string;
+  createdAt: string;
+  remark?: string | null;
+  transactionNo: string;
   bankAccount?: string;
 }
 

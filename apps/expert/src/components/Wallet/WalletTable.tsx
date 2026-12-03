@@ -1,32 +1,26 @@
 import React from "react";
 import { Clock, CheckCircle2, XCircle } from "@repo/design/lucide";
-
-interface Transaction {
-    id: string;
-    info: string;
-    type: string;
-    amount: number;
-    status: string;
-    createdAt: string;
-    remark?: string | null;
-    transactionNo: string;
-}
+import type { WalletTransaction } from "@/types/wallet";
 
 const formatTxId = (id: string) => {
     if (!id) return '';
     if (id.startsWith('AIB-EXP-CONS-')) {
-        return `AIB-CONS-${id.replace('AIB-EXP-CONS-', '').split('-')[0].toUpperCase()}`;
+        const suffix = id.replace('AIB-EXP-CONS-', '').split('-')[0] ?? '';
+        return `AIB-CONS-${suffix.toUpperCase()}`;
     }
     if (id.length > 20 && id.includes('-')) {
         const parts = id.split('-');
-        const hexPart = parts.find(p => /^[0-9a-fA-F]{8}$/.test(p)) || parts[parts.length - 1];
+        const hexPart =
+            parts.find((p) => /^[0-9a-fA-F]{8}$/.test(p)) ??
+            parts[parts.length - 1] ??
+            '';
         return `TXN-${hexPart.substring(0, 8).toUpperCase()}`;
     }
     return id.length > 15 ? id.substring(0, 12).toUpperCase() + '...' : id.toUpperCase();
 };
 
 interface TransactionTableProps {
-    transactions: Transaction[];
+    transactions: WalletTransaction[];
 }
 
 export const WalletTable: React.FC<TransactionTableProps> = ({ transactions }) => {
