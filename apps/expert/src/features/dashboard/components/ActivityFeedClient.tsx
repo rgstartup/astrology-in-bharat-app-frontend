@@ -1,17 +1,15 @@
 "use client";
+
 import React, { useEffect } from "react";
-import { useRecentActivityStore } from "@/features/dashboard/store/recent-activity.store";
-import { User as UserIcon, Clock as ClockIcon } from "@repo/design/lucide";
+import { Avatar, Group, Paper, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import { Clock, User } from "@repo/design/lucide";
 import { format, formatDistanceToNow } from "date-fns";
+import { useRecentActivityStore } from "@/features/dashboard/store/recent-activity.store";
 import { ActivitySkeleton } from "@/components/dashboard/DashboardSkeletons";
 import RecentActivityEmpty from "@/app/[locale]/dashboard/@recent-activity/RecentActivityEmpty";
 
-const User = UserIcon as any;
-const Clock = ClockIcon as any;
-
 interface Activity {
   name: string;
-  action: string;
   time: string;
   relativeTime: string;
   avatar?: string;
@@ -21,10 +19,12 @@ interface ActivityFeedClientProps {
   initialData: any[];
 }
 
+/**
+ * Mantine-based recent consultation activity feed card.
+ */
 export function ActivityFeedClient({ initialData }: ActivityFeedClientProps) {
   const { data, loading, fetch } = useRecentActivityStore();
 
-  // Hydrate store from server-provided initial data
   useEffect(() => {
     if (initialData && initialData.length > 0) {
       useRecentActivityStore.setState({ data: initialData });
@@ -32,6 +32,8 @@ export function ActivityFeedClient({ initialData }: ActivityFeedClientProps) {
       fetch();
     }
   }, [initialData, fetch]);
+
+  if (loading && !data.length) return <ActivitySkeleton />;
 
   const activities: Activity[] = (data || []).slice(0, 5).map((session) => {
     const date = new Date(
@@ -43,7 +45,6 @@ export function ActivityFeedClient({ initialData }: ActivityFeedClientProps) {
         session.client?.user?.name ||
         session.client?.name ||
         "Client",
-      action: "consultation",
       time: format(date, "h:mm a"),
       relativeTime: formatDistanceToNow(date, { addSuffix: true }),
       avatar:
@@ -56,51 +57,45 @@ export function ActivityFeedClient({ initialData }: ActivityFeedClientProps) {
   });
 
   return (
-    <div className="bg-white rounded-2xl p-6 shadow-sm border border-orange-500 h-full">
-      <h3 className="text-lg font-semibold text-gray-900 mb-6 flex items-center gap-2">
-        <Clock className="w-5 h-5 text-[#fd6410]" />
-        Recent Activity
-      </h3>
-      <div className="space-y-2">
-        {loading && !data.length ? (
-          <ActivitySkeleton />
-        ) : activities.length > 0 ? (
-          activities.map((activity, index) => (
-            <div
-              key={index}
-              className="flex items-start space-x-4 p-3 rounded-xl hover:bg-orange-50/50 transition border border-transparent hover:border-orange-100"
-            >
-              <div className="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center shrink-0 overflow-hidden">
-                {activity.avatar ? (
-                  <img
-                    src={activity.avatar}
-                    alt={activity.name}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <User className="w-5 h-5 text-[#fd6410]" />
-                )}
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm text-gray-900 leading-tight">
-                  <span className="font-bold text-[#fd6410]">
-                    {activity.time}
-                  </span>{" "}
-                  consult to{" "}
-                  <span className="font-semibold text-gray-900">
-                    {activity.name}
-                  </span>
-                </p>
-                <p className="text-[10px] font-medium text-gray-700 mt-1 flex items-center gap-1">
-                  {activity.relativeTime}
-                </p>
-              </div>
-            </div>
-          ))
-        ) : (
+    <Paper withBorder p="lg" radius="md" bg="white" h="100%">
+      <Stack gap="md">
+        <Group gap="xs">
+          <ThemeIcon variant="light" color="orange" size="md" radius="md">
+            <Clock size={16} />
+          </ThemeIcon>
+          <Title order={3} size="h5">
+            Recent Activity
+          </Title>
+        </Group>
+
+        {activities.length === 0 ? (
           <RecentActivityEmpty />
+        ) : (
+          <Stack gap="xs">
+            {activities.map((activity, index) => (
+              <Group key={index} gap="sm" wrap="nowrap" py={4}>
+                <Avatar src={activity.avatar} alt={activity.name} radius="xl" color="orange">
+                  <User size={16} />
+                </Avatar>
+                <Stack gap={2} style={{ minWidth: 0 }}>
+                  <Text size="sm" lineClamp={1}>
+                    <Text span fw={700} c="orange.7">
+                      {activity.time}
+                    </Text>{" "}
+                    consult to{" "}
+                    <Text span fw={600}>
+                      {activity.name}
+                    </Text>
+                  </Text>
+                  <Text size="xs" c="dimmed">
+                    {activity.relativeTime}
+                  </Text>
+                </Stack>
+              </Group>
+            ))}
+          </Stack>
         )}
-      </div>
-    </div>
+      </Stack>
+    </Paper>
   );
 }

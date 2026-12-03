@@ -116,11 +116,12 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onLoadingChange }) => {
 
       if (!result.ok) {
         setOtpError(result.error.message);
-        return;
+        return false;
       }
 
       await initAuth(true);
       window.location.href = await resolvePostAuthDestination();
+      return true;
     } finally {
       updateLoading(false);
     }

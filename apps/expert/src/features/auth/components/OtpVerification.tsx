@@ -1,48 +1,53 @@
 "use client";
 
-import React, { useState, useEffect, type FormEvent } from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useState, type FormEvent } from "react";
 import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-  InputOTPSeparator,
+  Alert,
   Button,
-} from "@repo/design/shadcn";
-import { MailCheck, Loader2, ShieldAlert, ArrowLeft, CheckCircle2, AlertCircle } from "@repo/design/lucide";
-
-const REGEXP_ONLY_DIGITS = "^[0-9]+$";
-
-function useReducedMotion(): boolean {
-  const [reduce, setReduce] = useState(false);
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduce(mediaQuery.matches);
-    const handler = (e: MediaQueryListEvent) => setReduce(e.matches);
-    mediaQuery.addEventListener?.("change", handler);
-    return () => mediaQuery.removeEventListener?.("change", handler);
-  }, []);
-  return reduce;
-}
-
-const slotClassName =
-  "h-11 w-10 sm:h-12 sm:w-11 rounded-xl border-2 border-stone-300 bg-white text-stone-900 text-base sm:text-lg font-bold shadow-2xs transition-all duration-150 first:rounded-xl last:rounded-xl first:border-2 ring-stone-200 hover:border-stone-400 focus-within:ring-2 focus-within:ring-amber-500/30 focus-within:border-amber-500 active:scale-[0.98] data-[state=filled]:border-amber-600 data-[state=filled]:bg-amber-50 data-[state=error]:border-red-500 data-[state=error]:bg-red-50 data-[state=success]:border-emerald-500 data-[state=success]:bg-emerald-50";
+  Group,
+  Paper,
+  PinInput,
+  Progress,
+  Stack,
+  Text,
+  ThemeIcon,
+  Title,
+  VisuallyHidden,
+} from "@mantine/core";
+import {
+  AlertCircle,
+  ArrowLeft,
+  CheckCircle2,
+  MailCheck,
+} from "@repo/design/lucide";
+import classes from "./auth-register.module.css";
 
 export interface OtpVerificationProps {
   email: string;
   onBack: () => void;
-  onResend: () => Promise<void>;
-  onVerify: (otp: string) => Promise<void>;
+  onResend: () => Promise<boolean | void>;
+  onVerify: (otp: string) => Promise<boolean | void>;
   loading?: boolean;
   errorMessage?: string;
   onSuccess?: () => void;
+  stepLabel?: string;
+  submitLabel?: string;
 }
 
-type SlotState = "idle" | "filled" | "error" | "success";
+function getButtonLabel(
+  loading: boolean,
+  verified: boolean,
+  submitLabel: string,
+) {
+  if (loading) return "Verifying Code...";
+  if (verified) return "Verified!";
+  return submitLabel;
+}
 
 /**
  * OtpVerification component for the Expert Portal.
- * Renders a 6-digit OTP entry form with countdown resend and validation state.
+ * Renders a 6-digit Mantine PinInput verification form with accessible controls,
+ * countdown resend confirmation, and auto-submit on completion.
  *
  * @param props - Component configuration props
  * @returns React component for verifying 6-digit email OTP
@@ -55,13 +60,16 @@ export const OtpVerification: React.FC<OtpVerificationProps> = ({
   loading = false,
   errorMessage,
   onSuccess,
+  stepLabel = "Step 2 of 2 — Verify email",
+  submitLabel = "Verify & Sign In",
 }) => {
   const [otp, setOtp] = useState("");
   const [isResending, setIsResending] = useState(false);
   const [countdown, setCountdown] = useState(60);
-  const [slotStates, setSlotStates] = useState<SlotState[]>(Array(6).fill("idle"));
-  const [verifyStatus, setVerifyStatus] = useState<"idle" | "success" | "error">("idle");
-  const reduceMotion = useReducedMotion();
+  const [resendNotice, setResendNotice] = useState("");
+  const [verifyStatus, setVerifyStatus] = useState<
+    "idle" | "success" | "error"
+  >("idle");
 
   useEffect(() => {
     if (countdown <= 0) return;
@@ -72,26 +80,41 @@ export const OtpVerification: React.FC<OtpVerificationProps> = ({
   }, [countdown]);
 
   useEffect(() => {
-    const newStates: SlotState[] = Array(6).fill("idle");
-    for (let i = 0; i < otp.length; i++) {
-      newStates[i] = "filled";
+    if (errorMessage) {
+      setVerifyStatus("error");
     }
-    if (verifyStatus === "error") {
-      newStates.fill("error");
-    } else if (verifyStatus === "success") {
-      newStates.fill("success");
+  }, [errorMessage]);
+
+  const submitCode = async (code: string) => {
+    if (code.length !== 6 || loading || isResending) return;
+
+    setVerifyStatus("idle");
+    setResendNotice("");
+    try {
+      const result = await onVerify(code);
+      if (result === false) {
+        setVerifyStatus("error");
+        return;
+      }
+      setVerifyStatus("success");
+      onSuccess?.();
+    } catch {
+      setVerifyStatus("error");
     }
-    setSlotStates(newStates);
-  }, [otp, verifyStatus]);
+  };
 
   const handleResend = async () => {
     if (countdown > 0 || isResending || loading) return;
     setIsResending(true);
     setVerifyStatus("idle");
+    setResendNotice("");
     try {
-      await onResend();
-      setCountdown(60);
-      setOtp("");
+      const result = await onResend();
+      if (result !== false) {
+        setCountdown(60);
+        setOtp("");
+        setResendNotice(`New code sent to ${email}`);
+      }
     } finally {
       setIsResending(false);
     }
@@ -99,16 +122,7 @@ export const OtpVerification: React.FC<OtpVerificationProps> = ({
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (otp.length !== 6 || loading || isResending) return;
-
-    setVerifyStatus("idle");
-    try {
-      await onVerify(otp);
-      setVerifyStatus("success");
-      onSuccess?.();
-    } catch {
-      setVerifyStatus("error");
-    }
+    await submitCode(otp);
   };
 
   const handleOtpChange = (value: string) => {
@@ -118,193 +132,155 @@ export const OtpVerification: React.FC<OtpVerificationProps> = ({
     }
   };
 
+  const isVerified = verifyStatus === "success";
+  const hasError = verifyStatus === "error" || Boolean(errorMessage);
+
   return (
-    <div className="w-full">
-      <div className="mb-6 sm:mb-6 text-center">
-        <motion.h1
-          initial={reduceMotion ? false : { opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl sm:text-[28px] font-semibold text-stone-900 tracking-tight mb-2 sm:mb-1.5"
-        >
-          Verify Your Email
-        </motion.h1>
-        <motion.p
-          initial={reduceMotion ? false : { opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-          className="text-base sm:text-sm text-stone-500 leading-normal"
-        >
+    <Stack gap="lg">
+      <VisuallyHidden aria-live="polite">
+        {resendNotice || `${stepLabel}. Enter the 6-digit code sent to ${email}.`}
+      </VisuallyHidden>
+
+      <Stack gap="xs">
+        <Text size="xs" fw={600} c="#6B5B5B" ta="center">
+          {stepLabel}
+        </Text>
+        <Progress
+          value={100}
+          size="xs"
+          radius="xl"
+          bg="#FFE9D9"
+          aria-label="Registration progress: Step 2 of 2"
+        />
+      </Stack>
+
+      <Stack gap={4} ta="center">
+        <Title order={2} fz={{ base: 26, sm: 28 }} fw={700} c="#2B1A1A">
+          Verify your email
+        </Title>
+        <Text size="sm" c="#6B5B5B">
           Enter the 6-digit code sent to your email to complete verification.
-        </motion.p>
-      </div>
+        </Text>
+      </Stack>
 
       {errorMessage && (
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: -8, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          className="mb-3.5 p-3 bg-red-50 border border-red-100 rounded-xl flex items-start gap-2 animate-in fade-in slide-in-from-top-2"
-          role="alert"
+        <Alert
+          color="red"
+          variant="light"
+          radius="md"
+          icon={<AlertCircle size={16} />}
         >
-          <AlertCircle className="size-4 text-red-500 shrink-0 mt-0.5" />
-          <p className="text-xs text-red-700 font-semibold">{errorMessage}</p>
-        </motion.div>
+          <Text size="xs" fw={600} c="red.8">
+            {errorMessage}
+          </Text>
+        </Alert>
       )}
 
-      {/* Target Email Badge */}
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-        className="mb-4 flex items-center justify-between gap-3 p-3 rounded-2xl bg-stone-50 border border-stone-200 shadow-2xs"
-      >
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="size-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 border border-amber-200/60 shadow-2xs">
-            <MailCheck className="size-4.5" />
-          </div>
-          <div className="min-w-0">
-            <p className="text-xs font-semibold text-stone-900 leading-snug">
-              Verification Code Sent
-            </p>
-            <p className="text-xs text-stone-500 font-medium truncate leading-snug">
-              {email}
-            </p>
-          </div>
-        </div>
-        <motion.button
-          type="button"
-          onClick={onBack}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          className="text-sm sm:text-xs font-semibold text-amber-600 hover:text-amber-700 hover:underline shrink-0 px-2 py-1 rounded-md transition-colors cursor-pointer flex items-center gap-1"
-        >
-          <ArrowLeft className="size-3.5" />
-          <span>Edit</span>
-        </motion.button>
-      </motion.div>
+      {resendNotice && (
+        <Alert color="green" variant="light" radius="md">
+          <Text size="xs" fw={600} c="#2B1A1A">
+            {resendNotice}
+          </Text>
+        </Alert>
+      )}
 
-      {/* OTP Form */}
-      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          className="flex justify-center w-full py-1"
-        >
-          <InputOTP
-            maxLength={6}
+      <Paper withBorder radius="md" p="sm">
+        <Group justify="space-between" wrap="nowrap" gap="sm">
+          <Group gap="sm" wrap="nowrap" style={{ minWidth: 0 }}>
+            <ThemeIcon variant="light" size="lg" radius="xl">
+              <MailCheck size={18} />
+            </ThemeIcon>
+            <Stack gap={0} style={{ minWidth: 0 }}>
+              <Text size="xs" fw={600} c="#2B1A1A">
+                Verification Code Sent
+              </Text>
+              <Text size="xs" c="#6B5B5B" truncate="end">
+                {email}
+              </Text>
+            </Stack>
+          </Group>
+
+          <Button
+            type="button"
+            variant="subtle"
+            size="xs"
+            radius="xl"
+            onClick={onBack}
+            leftSection={<ArrowLeft size={14} />}
+          >
+            Change email
+          </Button>
+        </Group>
+      </Paper>
+
+      <form onSubmit={handleSubmit} noValidate>
+        <Stack gap="lg" align="center">
+          <PinInput
+            length={6}
+            type="number"
+            oneTimeCode
+            autoFocus
+            size="md"
             value={otp}
             onChange={handleOtpChange}
-            pattern={REGEXP_ONLY_DIGITS}
-            autoFocus
-            disabled={loading || verifyStatus === "success"}
-          >
-            <InputOTPGroup className="gap-1.5 sm:gap-2" role="group" aria-label="OTP digits">
-              {Array.from({ length: 3 }).map((_, i) => (
-                <motion.div
-                  key={i}
-                  initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.3, delay: 0.04 * i, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <InputOTPSlot
-                    index={i}
-                    className={slotClassName}
-                    data-state={slotStates[i]}
-                  />
-                </motion.div>
-              ))}
-            </InputOTPGroup>
-            <InputOTPSeparator className="mx-0.5 sm:mx-1 text-stone-400" aria-hidden="true" />
-            <InputOTPGroup className="gap-1.5 sm:gap-2" role="group" aria-label="OTP digits">
-              {Array.from({ length: 3 }).map((_, i) => {
-                const idx = i + 3;
-                return (
-                  <motion.div
-                    key={idx}
-                    initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.3, delay: 0.04 * idx, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    <InputOTPSlot
-                      index={idx}
-                      className={slotClassName}
-                      data-state={slotStates[idx]}
-                    />
-                  </motion.div>
-                );
-              })}
-            </InputOTPGroup>
-          </InputOTP>
-        </motion.div>
+            onComplete={(value) => {
+              void submitCode(value);
+            }}
+            error={hasError}
+            disabled={loading || isVerified}
+            aria-label="OTP digits"
+          />
 
-        {/* Submit Button */}
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-        >
           <Button
             type="submit"
-            disabled={loading || isResending || otp.length !== 6 || verifyStatus === "success"}
-            className="w-full h-14 sm:h-12 lg:h-10 rounded-2xl lg:rounded-xl bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white text-base lg:text-sm font-semibold shadow-sm hover:shadow active:scale-[0.99] transition-all duration-150 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
-            aria-busy={loading}
+            fullWidth
+            size="md"
+            radius="xl"
+            loading={loading}
+            disabled={isResending || otp.length !== 6 || isVerified}
+            leftSection={isVerified ? <CheckCircle2 size={18} /> : undefined}
           >
-            {loading ? (
-              <>
-                <Loader2 className="size-5 lg:size-4 animate-spin text-white" aria-hidden="true" />
-                <span>Verifying Code...</span>
-              </>
-            ) : verifyStatus === "success" ? (
-              <>
-                <CheckCircle2 className="size-5 lg:size-4 text-white" aria-hidden="true" />
-                <span>Verified!</span>
-              </>
-            ) : (
-              <span>Verify & Sign In</span>
-            )}
+            {getButtonLabel(loading, isVerified, submitLabel)}
           </Button>
-        </motion.div>
 
-        {/* Resend Countdown */}
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center pt-1 text-sm sm:text-xs font-medium text-stone-500"
-        >
-          {countdown > 0 ? (
-            <p>
-              Resend code in{" "}
-              <span className="text-amber-600 font-bold font-mono">
-                {countdown}s
-              </span>
-            </p>
-          ) : (
-            <p className="flex items-center justify-center gap-1">
-              <span>Didn&apos;t receive code?</span>
-              <motion.button
-                type="button"
-                onClick={handleResend}
-                disabled={isResending || loading}
-                whileHover={{ textDecoration: "underline" }}
-                whileTap={{ scale: 0.97 }}
-                className="text-amber-600 font-bold hover:underline cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5 transition-colors"
-              >
-                {isResending ? (
-                  <>
-                    <Loader2 className="size-3 animate-spin text-amber-600" aria-hidden="true" />
-                    <span>Resending...</span>
-                  </>
-                ) : (
-                  <span>Resend Code</span>
-                )}
-              </motion.button>
-            </p>
-          )}
-        </motion.div>
+          <Stack gap={4} align="center">
+            {countdown > 0 && (
+              <Text size="xs" c="#6B5B5B">
+                Resend code in{" "}
+                <Text
+                  span
+                  fw={700}
+                  c="var(--color-primary-hover, #D95A10)"
+                  ff="monospace"
+                >
+                  {countdown}s
+                </Text>
+              </Text>
+            )}
+            {countdown <= 0 && (
+              <Group gap={4}>
+                <Text size="xs" c="#6B5B5B">
+                  Didn&apos;t receive the code?
+                </Text>
+                <Button
+                  type="button"
+                  variant="subtle"
+                  size="xs"
+                  radius="xl"
+                  onClick={handleResend}
+                  disabled={isResending || loading}
+                >
+                  {isResending ? "Resending..." : "Resend Code"}
+                </Button>
+              </Group>
+            )}
+            <Text size="xs" c="#6B5B5B" ta="center">
+              Check your spam or promotions folder if you don&apos;t see it within a minute.
+            </Text>
+          </Stack>
+        </Stack>
       </form>
-    </div>
+    </Stack>
   );
 };
 

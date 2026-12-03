@@ -5,7 +5,7 @@ import { ValidationError } from "@repo/lib";
 import { setAccessToken, setRefreshToken } from "@/actions/cookie";
 import { API_ROUTES } from "@/utils/api.routes";
 import { captureSetCookies, mirrorSetCookies } from "@/utils/forwarded-cookies";
-import api from "@/api/api";
+import apiV2 from "@/api/apiV2";
 
 import { RegisterFormData, RegisterSchema } from "../schemas/register.schema";
 
@@ -63,10 +63,10 @@ export async function registerAction(
 
   // Phase 1: No OTP provided -> Initiate registration
   if (!otp) {
-    const initiateResult = await api.post<{
+    const initiateResult = await apiV2.post<{
       success: boolean;
       message: string;
-    }>(API_ROUTES.AUTH.REGISTER_INITIATE, { email });
+    }>(API_ROUTES.AUTH.REGISTER_INITIATE, { email: email.trim() });
 
     if (!initiateResult.ok) {
       return {
@@ -90,18 +90,19 @@ export async function registerAction(
 
   // Phase 2: OTP provided -> Complete registration
   let backendSetCookies: string[] = [];
-  const fullName = `${firstName} ${lastName || ""}`.trim();
+  const trimmedLastName = lastName?.trim();
 
-  const completeResult = await api
+  const completeResult = await apiV2
     .extend({
       onResponse: (_data, res) => {
         backendSetCookies = captureSetCookies(res.headers);
       },
     })
     .post<IRegisterResponse>(API_ROUTES.AUTH.REGISTER_COMPLETE, {
-      email,
+      email: email.trim(),
       password,
-      name: fullName,
+      first_name: firstName.trim(),
+      ...(trimmedLastName ? { last_name: trimmedLastName } : {}),
       otp,
     });
 

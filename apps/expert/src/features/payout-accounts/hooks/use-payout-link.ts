@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useCallback, useState } from "react";
+import { useForm } from "@repo/design/mantine";
 import {
   initiatePayoutOnboarding,
   completePayoutOnboarding,
@@ -18,19 +18,23 @@ export function usePayoutLink() {
   const [submitting, setSubmitting] = useState(false);
 
   const form = useForm<Record<string, string>>({
-    defaultValues: {},
-    mode: "onBlur",
+    mode: "uncontrolled",
+    initialValues: {
+      account_holder_name: "",
+      account_number: "",
+      ifsc: "",
+    },
+    validate: (values) => {
+      const errors: Record<string, string> = {};
+      const activeFields = formSpec?.fields ?? [];
+      for (const field of activeFields) {
+        if (!values[field]?.trim()) {
+          errors[field] = "This field is required";
+        }
+      }
+      return errors;
+    },
   });
-
-  useEffect(() => {
-    if (formSpec) {
-      const defaults: Record<string, string> = {};
-      formSpec.fields?.forEach((field) => {
-        defaults[field] = "";
-      });
-      form.reset(defaults);
-    }
-  }, [formSpec, form]);
 
   const handleLinkAccount = useCallback(async () => {
     const redirectUri =
@@ -47,6 +51,12 @@ export function usePayoutLink() {
       if (result.data.type === "redirect" && result.data.url) {
         window.location.href = result.data.url;
       } else if (result.data.type === "form") {
+        const defaults: Record<string, string> = {};
+        result.data.fields?.forEach((field) => {
+          defaults[field] = "";
+        });
+        form.setInitialValues(defaults);
+        form.reset();
         setFormSpec(result.data);
         setDialogOpen(true);
       } else {
@@ -58,7 +68,7 @@ export function usePayoutLink() {
           "Failed to start payout onboarding. Please try again.",
       );
     }
-  }, []);
+  }, [form]);
 
   const handleFormSubmit = useCallback(
     async (data: Record<string, string>) => {
@@ -66,9 +76,9 @@ export function usePayoutLink() {
       setSubmitting(true);
       const input: CompletePayoutOnboardingInput = {
         onboardingId: formSpec.onboardingId,
-        accountHolderName: data.account_holder_name || undefined,
-        accountNumber: data.account_number || undefined,
-        ifsc: data.ifsc || undefined,
+        accountHolderName: data.account_holder_name?.trim() || undefined,
+        accountNumber: data.account_number?.trim() || undefined,
+        ifsc: data.ifsc?.trim().toUpperCase() || undefined,
       };
       const result = await completePayoutOnboarding(input);
       setSubmitting(false);

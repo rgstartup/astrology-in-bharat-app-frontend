@@ -1,12 +1,15 @@
 "use client";
-import React, { useState } from "react";
+
+import React from "react";
 import { usePathname } from "next/navigation";
+import { AppShell, Box, Grid, Stack, Text, Title } from "@mantine/core";
+import { useDisclosure } from "@mantine/hooks";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
 import { DashboardBanners } from "@/components/dashboard/DashboardBanners";
-import "react-calendar/dist/Calendar.css";
-import { LayoutProps } from "@/types/expert";
 import { useAuthStore } from "@/store/useAuthStore";
+import type { LayoutProps } from "@/types/expert";
+import "react-calendar/dist/Calendar.css";
 
 interface DashboardLayoutProps extends LayoutProps {
   stats: React.ReactNode;
@@ -40,33 +43,34 @@ function DashboardMainContent({
   }
 
   return (
-    <>
-      <div className="flex items-center justify-between min-w-0 mb-8">
-        <div className="min-w-0 flex-1">
-          <h2 className="text-2xl font-bold text-gray-900">
-            Welcome back, {userName}!
-          </h2>
-          <p className="text-gray-700 mt-1">
-            Here&apos;s what&apos;s happening with your consultations today.
-          </p>
-        </div>
-      </div>
+    <Stack gap="lg">
+      <Stack gap={4}>
+        <Title order={2} fz={{ base: "xl", sm: 24 }} fw={700}>
+          Welcome back, {userName}!
+        </Title>
+        <Text size="sm" c="dimmed">
+          Here&apos;s what&apos;s happening with your consultations today.
+        </Text>
+      </Stack>
 
-      <section>{stats}</section>
+      <Box>{stats}</Box>
 
-      <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div>{recentActivity}</div>
-        <div className="lg:col-span-2">{recentAppointments}</div>
-      </section>
+      <Grid gap="lg">
+        <Grid.Col span={{ base: 12, lg: 4 }}>{recentActivity}</Grid.Col>
+        <Grid.Col span={{ base: 12, lg: 8 }}>{recentAppointments}</Grid.Col>
+      </Grid>
 
-      <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="space-y-6">{consultationRatings}</div>
-        <div>{manageServices}</div>
-      </section>
-    </>
+      <Grid gap="lg">
+        <Grid.Col span={{ base: 12, lg: 6 }}>{consultationRatings}</Grid.Col>
+        <Grid.Col span={{ base: 12, lg: 6 }}>{manageServices}</Grid.Col>
+      </Grid>
+    </Stack>
   );
 }
 
+/**
+ * Mantine AppShell layout for the Expert Portal dashboard.
+ */
 const Layout: React.FC<DashboardLayoutProps> = ({
   children,
   stats,
@@ -77,42 +81,46 @@ const Layout: React.FC<DashboardLayoutProps> = ({
 }) => {
   const { user } = useAuthStore();
   const pathname = usePathname() || "";
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [opened, { toggle, close }] = useDisclosure(false);
 
-  const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
   const normalizedPath = pathname.replace(/^\/[a-z]{2}(?=\/|$)/, "") || "/";
   const isDashboardHome =
     normalizedPath === "/dashboard" || normalizedPath === "/dashboard/";
 
   return (
-    <div
-      className="min-h-screen bg-cover bg-center bg-no-repeat relative"
-      style={{ backgroundImage: "url('/images/back-image.webp')" }}
-      suppressHydrationWarning
+    <AppShell
+      header={{ height: 68 }}
+      navbar={{
+        width: 256,
+        breakpoint: "md",
+        collapsed: { mobile: !opened },
+      }}
+      padding={{ base: "md", sm: "lg" }}
+      bg="#f8fafc"
     >
-      <Sidebar isOpen={sidebarOpen} toggleSidebar={toggleSidebar} />
+      <AppShell.Header bg="white" style={{ borderBottomColor: "#e2e8f0" }}>
+        <Header opened={opened} toggleSidebar={toggle} />
+      </AppShell.Header>
 
-      <div className="min-w-0 lg:ml-64 flex flex-col min-h-screen">
-        <header className="bg-white/40 backdrop-blur-xl border-b border-white/20 sticky top-0 z-30 shadow-sm">
-          <Header toggleSidebar={toggleSidebar} />
-        </header>
+      <AppShell.Navbar p={0} style={{ borderRightColor: "#301118" }}>
+        <Sidebar onNavigate={close} />
+      </AppShell.Navbar>
 
-        <main className="p-4 sm:p-6 text-black flex-1">
-          <DashboardBanners />
-          <DashboardMainContent
-            isDashboardHome={isDashboardHome}
-            userName={user?.name || "Expert"}
-            stats={stats}
-            recentActivity={recentActivity}
-            recentAppointments={recentAppointments}
-            consultationRatings={consultationRatings}
-            manageServices={manageServices}
-          >
-            {children}
-          </DashboardMainContent>
-        </main>
-      </div>
-    </div>
+      <AppShell.Main>
+        <DashboardBanners />
+        <DashboardMainContent
+          isDashboardHome={isDashboardHome}
+          userName={user?.name || "Expert"}
+          stats={stats}
+          recentActivity={recentActivity}
+          recentAppointments={recentAppointments}
+          consultationRatings={consultationRatings}
+          manageServices={manageServices}
+        >
+          {children}
+        </DashboardMainContent>
+      </AppShell.Main>
+    </AppShell>
   );
 };
 

@@ -1,8 +1,12 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
-import { useGoogleLogin, type UseGoogleLoginOptions } from "../hooks/useGoogleLogin";
+import { Button } from "@mantine/core";
+import {
+  useGoogleLogin,
+  type UseGoogleLoginOptions,
+} from "../hooks/useGoogleLogin";
 
 export interface GoogleLoginButtonProps extends UseGoogleLoginOptions {
   text?: string;
@@ -12,7 +16,10 @@ export interface GoogleLoginButtonProps extends UseGoogleLoginOptions {
 
 /**
  * GoogleLoginButton component for Expert Portal.
- * Renders frictionless Google OAuth pill button matching client design.
+ * Renders a Mantine pill button for Google OAuth sign-in with loading state.
+ *
+ * @param props - Google OAuth callback and button display props
+ * @returns Mantine button element
  */
 export const GoogleLoginButton: React.FC<GoogleLoginButtonProps> = ({
   callback_url,
@@ -22,32 +29,42 @@ export const GoogleLoginButton: React.FC<GoogleLoginButtonProps> = ({
   className,
   disabled = false,
 }) => {
+  const [isRedirecting, setIsRedirecting] = useState(false);
   const { handleGoogleLogin } = useGoogleLogin({
     callback_url: callback_url || callbackUrl,
-    onError,
+    onError: (err) => {
+      setIsRedirecting(false);
+      onError?.(err);
+    },
   });
 
+  const handleClick = () => {
+    setIsRedirecting(true);
+    handleGoogleLogin();
+  };
+
   return (
-    <button
+    <Button
       type="button"
-      disabled={disabled}
-      className={
-        className ||
-        "flex items-center justify-center gap-2.5 w-full border border-stone-200 hover:border-stone-300 rounded-full h-11 px-4 bg-white hover:bg-stone-50 active:bg-stone-100 transition-all duration-200 cursor-pointer text-xs sm:text-sm group disabled:opacity-50 disabled:cursor-not-allowed shadow-2xs hover:shadow-xs"
+      variant="default"
+      size="md"
+      radius="xl"
+      fullWidth
+      loading={isRedirecting}
+      disabled={disabled || isRedirecting}
+      onClick={handleClick}
+      className={className}
+      leftSection={
+        <Image
+          src="/images/google-color-svgrepo-com.svg"
+          alt="Google"
+          height={18}
+          width={18}
+        />
       }
-      onClick={handleGoogleLogin}
     >
-      <Image
-        src="/images/google-color-svgrepo-com.svg"
-        alt="Google"
-        height={20}
-        width={20}
-        className="size-5 lg:size-4 group-hover:scale-105 transition-transform"
-      />
-      <span className="font-semibold text-stone-900 text-base lg:text-sm">
-        {text}
-      </span>
-    </button>
+      {text}
+    </Button>
   );
 };
 

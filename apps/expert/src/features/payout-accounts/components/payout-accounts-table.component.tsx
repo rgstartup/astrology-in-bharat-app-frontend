@@ -1,5 +1,7 @@
 "use client";
 
+import { Button, Center, Stack, Table, Text, ThemeIcon } from "@mantine/core";
+import { CreditCard } from "@repo/design/lucide";
 import type { PayoutAccountLink } from "@/features/payout-accounts/api";
 import { PayoutAccountRow } from "./payout-account-row.component";
 
@@ -11,8 +13,16 @@ interface PayoutAccountsTableProps {
   onSetPrimary: (id: number) => void;
   onRefresh: () => void;
   refreshing: boolean;
+  onLinkAccount?: () => void;
 }
 
+/**
+ * Displays linked payout accounts in a Mantine Table, or a clean empty state
+ * with a single primary action when no accounts are linked.
+ *
+ * @param props - Payout account links and row action handlers
+ * @returns Mantine Table or empty-state Stack
+ */
 export function PayoutAccountsTable({
   links,
   removingId,
@@ -21,57 +31,62 @@ export function PayoutAccountsTable({
   onSetPrimary,
   onRefresh,
   refreshing,
+  onLinkAccount,
 }: PayoutAccountsTableProps) {
-  return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[700px] text-left">
-        <thead>
-          <tr className="bg-gray-50/50 border-b border-gray-50">
-            <th className="px-8 py-5 text-[10px] font-black text-gray-700 uppercase tracking-widest">
-              Account
-            </th>
-            <th className="px-8 py-5 text-[10px] font-black text-gray-700 uppercase tracking-widest text-center">
-              IFSC
-            </th>
-            <th className="px-8 py-5 text-[10px] font-black text-gray-700 uppercase tracking-widest text-center">
-              Status
-            </th>
-            <th className="px-8 py-5 text-[10px] font-black text-gray-700 uppercase tracking-widest text-center">
-              Primary
-            </th>
-            <th className="px-8 py-5 text-[10px] font-black text-gray-700 uppercase tracking-widest text-center">
-              Actions
-            </th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-gray-50">
-          {links.length === 0 ? (
-            <tr>
-              <td colSpan={4} className="p-20 text-center">
-                <p className="text-[12px] font-bold text-gray-700">
-                  No payout accounts linked
-                </p>
-                <p className="text-[11px] text-gray-500 mt-1">
-                  Click "Link Bank Account" to get started.
-                </p>
-              </td>
-            </tr>
-          ) : (
-            links.map((link) => (
-              <PayoutAccountRow
-                key={link.id}
-                link={link}
-                removingId={removingId}
-                settingPrimaryId={settingPrimaryId}
-                onRemove={onRemove}
-                onSetPrimary={onSetPrimary}
-                onRefresh={onRefresh}
-                refreshing={refreshing}
-              />
-            ))
+  if (links.length === 0) {
+    return (
+      <Center py={56} px="md">
+        <Stack align="center" gap="sm" maw={380} ta="center">
+          <ThemeIcon variant="light" color="orange" size={48} radius="xl">
+            <CreditCard size={22} />
+          </ThemeIcon>
+          <Text fw={700} size="md">
+            No payout accounts linked
+          </Text>
+          <Text size="sm" c="dimmed">
+            Link your bank account via RazorpayX to receive consultation payouts securely.
+          </Text>
+          {onLinkAccount && (
+            <Button
+              mt="xs"
+              onClick={onLinkAccount}
+              leftSection={<CreditCard size={16} />}
+            >
+              Link Bank Account
+            </Button>
           )}
-        </tbody>
-      </table>
-    </div>
+        </Stack>
+      </Center>
+    );
+  }
+
+  return (
+    <Table.ScrollContainer minWidth={700}>
+      <Table verticalSpacing="md" horizontalSpacing="lg" highlightOnHover>
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th>Account</Table.Th>
+            <Table.Th ta="center">IFSC</Table.Th>
+            <Table.Th ta="center">Status</Table.Th>
+            <Table.Th ta="center">Primary</Table.Th>
+            <Table.Th ta="center">Actions</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {links.map((link) => (
+            <PayoutAccountRow
+              key={link.id}
+              link={link}
+              removingId={removingId}
+              settingPrimaryId={settingPrimaryId}
+              onRemove={onRemove}
+              onSetPrimary={onSetPrimary}
+              onRefresh={onRefresh}
+              refreshing={refreshing}
+            />
+          ))}
+        </Table.Tbody>
+      </Table>
+    </Table.ScrollContainer>
   );
 }

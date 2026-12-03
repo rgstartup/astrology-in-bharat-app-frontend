@@ -3,6 +3,18 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
+  Button,
+  Container,
+  Group,
+  Modal,
+  Paper,
+  Stack,
+  Text,
+  Title,
+} from "@mantine/core";
+import { CreditCard } from "@repo/design/lucide";
+import { getErrorMessage } from "@repo/lib";
+import {
   usePayoutAccounts,
   usePayoutLink,
   PayoutMessageBanner,
@@ -11,28 +23,17 @@ import {
   PayoutAccountsErrorBoundary,
   removePayoutAccount,
   setPrimaryPayoutAccount,
-  executePayout,
   reconcilePayouts,
-  type ExecutePayoutInput,
   type ReconcilePayoutsInput,
 } from "@/features/payout-accounts";
-import { Button } from "@/components/ui/button";
-import {
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogTrigger,
-} from "@repo/design/shadcn/radix";
-import { CreditCard } from "@repo/design/lucide";
-import { getErrorMessage } from "@repo/lib";
 
+/**
+ * PayoutAccountsPage for Expert Dashboard.
+ * Mantine-first layout with centered Modal for RazorpayX bank account linking.
+ */
 export default function PayoutAccountsPage() {
   const searchParams = useSearchParams();
 
-  // Data hooks
   const { links, refreshing, fetchLinks, handleRefresh } = usePayoutAccounts();
   const {
     dialogOpen,
@@ -44,20 +45,16 @@ export default function PayoutAccountsPage() {
     handleFormSubmit,
   } = usePayoutLink();
 
-  // Page-level state
   const [message, setMessage] = useState<{
     type: "success" | "error";
     text: string;
   } | null>(null);
-  const [executeLoading, setExecuteLoading] = useState(false);
-  const [executeFormOpen, setExecuteFormOpen] = useState(false);
   const [reconcileLoading, setReconcileLoading] = useState(false);
   const [removingId, setRemovingId] = useState<number | null>(null);
   const [settingPrimaryId, setSettingPrimaryId] = useState<number | null>(null);
   const [confirmOpen, setConfirmOpen] = useState<boolean>(false);
   const [confirmTargetId, setConfirmTargetId] = useState<number | null>(null);
 
-  // URL search params effect (linked/error messages)
   useEffect(() => {
     const linked = searchParams.get("linked");
     const error = searchParams.get("error");
@@ -79,6 +76,32 @@ export default function PayoutAccountsPage() {
   }, [searchParams, fetchLinks]);
 
   const dismissMessage = () => setMessage(null);
+
+  const onInitiateLink = async () => {
+    try {
+      await handleLinkAccount();
+    } catch (err) {
+      setMessage({
+        type: "error",
+        text:
+          err instanceof Error
+            ? err.message
+            : "Failed to start payout onboarding. Please try again.",
+      });
+    }
+  };
+
+  const onSubmitLinkForm = async (data: Record<string, string>) => {
+    const outcome = await handleFormSubmit(data);
+    if (!outcome) return;
+    setMessage({
+      type: outcome.ok ? "success" : "error",
+      text: outcome.text,
+    });
+    if (outcome.ok) {
+      await fetchLinks();
+    }
+  };
 
   const handleRemove = (id: number) => {
     const link = links.find((l) => l.id === id);
@@ -132,33 +155,6 @@ export default function PayoutAccountsPage() {
     }
   };
 
-  const handleExecutePayout = async () => {
-    setExecuteLoading(true);
-    const input: ExecutePayoutInput = {
-      payoutAccountId: 0,
-      amount: 0,
-      currencyCode: "INR",
-      narration: "",
-      idempotencyKey: undefined,
-    };
-    const result = await executePayout(input);
-    setExecuteLoading(false);
-    if (result.ok && result.data) {
-      setExecuteFormOpen(false);
-      setMessage({
-        type: "success",
-        text: `Payout executed (${result.data.providerPayoutReference}, ${result.data.status}).`,
-      });
-    } else {
-      setMessage({
-        type: "error",
-        text:
-          getErrorMessage(result.error) ||
-          "Failed to execute payout. Please try again.",
-      });
-    }
-  };
-
   const handleReconcile = async () => {
     setReconcileLoading(true);
     const input: ReconcilePayoutsInput = { statuses: undefined, limit: 100 };
@@ -180,68 +176,61 @@ export default function PayoutAccountsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white sm:bg-gray-50/50 p-0 sm:p-6 lg:p-8 font-outfit">
-      <header className="px-4 pt-6 sm:px-0 sm:pt-0 mb-6 sm:mb-8">
-        <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">
-          Payout Accounts
-        </h1>
-        <p className="text-gray-700 mt-1">
-          Link a bank account via RazorpayX to send and receive payouts.
-        </p>
-      </header>
+    <Container size="xl" py={{ base: "md", sm: "xl" }}>
+      <Stack gap="lg">
+        <Stack gap={4}>
+          <Title order={1} size="h2">
+            Payout Accounts
+          </Title>
+          <Text size="sm" c="dimmed">
+            Link a bank account via RazorpayX to send and receive payouts.
+          </Text>
+        </Stack>
 
-      <PayoutMessageBanner message={message} onDismiss={dismissMessage} />
+        <PayoutMessageBanner message={message} onDismiss={dismissMessage} />
 
-      {/* Link bank account dialog */}
-      <PayoutAccountsDialog
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
-        formSpec={formSpec}
-        submitting={submitting}
-        form={form}
-        onSubmit={handleFormSubmit}
-        onCancel={() => {
-          setDialogOpen(false);
-        }}
-        showTrigger={false}
-      />
+        <PayoutAccountsDialog
+          open={dialogOpen}
+          onOpenChange={setDialogOpen}
+          formSpec={formSpec}
+          submitting={submitting}
+          form={form}
+          onSubmit={onSubmitLinkForm}
+          onCancel={() => setDialogOpen(false)}
+          showTrigger={false}
+        />
 
-      <div className="max-w-7xl mx-auto">
-        {/* <div className="flex items-center justify-between mb-6">
-          <div>
-            <h2 className="text-xl font-bold text-gray-900">Linked Accounts</h2>
-            <p className="text-gray-600 text-sm">
-              Manage your payout destination accounts.
-            </p>
-          </div>
-        </div> */}
-
-        <div className="bg-white rounded-[1.5rem] border border-gray-100 shadow-sm overflow-hidden">
-          <div className="p-6 sm:p-8 border-b border-gray-50 flex items-center justify-between">
-            <div>
-              <h3 className="text-lg font-black text-gray-900 tracking-tight">
+        <Paper withBorder radius="md" shadow="xs">
+          <Group
+            justify="space-between"
+            align="center"
+            p={{ base: "md", sm: "xl" }}
+            style={{ borderBottom: "1px solid var(--mantine-color-default-border)" }}
+          >
+            <Stack gap={2}>
+              <Title order={2} size="h4">
                 Your Payout Accounts
-              </h3>
-              <p className="text-sm text-gray-600 mt-1">
+              </Title>
+              <Text size="sm" c="dimmed">
                 {links.length === 0
-                  ? "No accounts linked yet. Add one to receive payouts."
+                  ? "No accounts linked yet. Link a bank account to receive payouts."
                   : `${links.length} account${links.length !== 1 ? "s" : ""} linked.`}
-              </p>
-            </div>
+              </Text>
+            </Stack>
+
             <Button
-              onClick={handleLinkAccount}
-              className="bg-[#fd6410] text-white"
+              onClick={onInitiateLink}
+              leftSection={<CreditCard size={16} />}
             >
-              <CreditCard className="w-4 h-4 mr-2" />
-              Add Account
+              Link Bank Account
             </Button>
-          </div>
+          </Group>
 
           <PayoutAccountsErrorBoundary
             fallback={
-              <div className="p-8 text-center text-red-600">
-                <p>Something went wrong loading your payout accounts.</p>
-              </div>
+              <Text p="xl" ta="center" c="red">
+                Something went wrong loading your payout accounts.
+              </Text>
             }
           >
             <PayoutAccountsTable
@@ -252,41 +241,44 @@ export default function PayoutAccountsPage() {
               onSetPrimary={handleSetPrimary}
               onRefresh={handleRefresh}
               refreshing={refreshing}
+              onLinkAccount={onInitiateLink}
             />
           </PayoutAccountsErrorBoundary>
-        </div>
+        </Paper>
 
-        <Button
-          onClick={handleReconcile}
-          disabled={reconcileLoading}
-          className="mt-6 text-[10px] px-3 py-1.5 text-gray-600 hover:bg-gray-100"
-        >
-          {reconcileLoading ? "Reconciling…" : "Reconcile Payouts"}
-        </Button>
-      </div>
-
-      <AlertDialog
-        open={confirmOpen}
-        onOpenChange={(open) => {
-          if (!open) {
-            setConfirmOpen(false);
-            setConfirmTargetId(null);
-          }
-        }}
-      >
-        <AlertDialogTrigger asChild>
-          <button type="button" style={{ display: "none" }} />
-        </AlertDialogTrigger>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Unlink payout account</AlertDialogTitle>
-            <AlertDialogDescription>
-              Are you sure you want to unlink this payout account?
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
+        {links.length > 0 && (
+          <Group justify="flex-start">
             <Button
-              variant="outline"
+              variant="subtle"
+              size="xs"
+              onClick={handleReconcile}
+              loading={reconcileLoading}
+            >
+              {reconcileLoading ? "Reconciling…" : "Reconcile Payouts"}
+            </Button>
+          </Group>
+        )}
+      </Stack>
+
+      <Modal
+        opened={confirmOpen}
+        onClose={() => {
+          setConfirmOpen(false);
+          setConfirmTargetId(null);
+        }}
+        title="Unlink payout account"
+        centered
+        size="sm"
+        radius="md"
+        zIndex={300}
+      >
+        <Stack gap="md">
+          <Text size="sm" c="dimmed">
+            Are you sure you want to unlink this payout account?
+          </Text>
+          <Group justify="flex-end" gap="sm">
+            <Button
+              variant="default"
               size="sm"
               onClick={() => {
                 setConfirmOpen(false);
@@ -296,15 +288,16 @@ export default function PayoutAccountsPage() {
               Cancel
             </Button>
             <Button
-              variant="destructive"
+              color="red"
               size="sm"
+              loading={removingId !== null}
               onClick={handleConfirmRemove}
             >
               Unlink
             </Button>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </div>
+          </Group>
+        </Stack>
+      </Modal>
+    </Container>
   );
 }

@@ -42,7 +42,8 @@ export const ReviewsModal: React.FC<ReviewsModalProps> = ({ isOpen, onClose }) =
         created_at: r.created_at,
       }));
       setReviews(mappedReviews);
-      setTotal(result.data.length || 0);
+      // Use envelope's pagination metadata for total count
+      setTotal(result.meta?.pagination?.totalItems ?? 0);
     } catch (error) {
       console.error("Error fetching reviews list:", error);
     } finally {
@@ -85,19 +86,16 @@ export const ReviewsModal: React.FC<ReviewsModalProps> = ({ isOpen, onClose }) =
                     <div className="w-10 h-10 bg-yellow-50 rounded-full flex items-center justify-center overflow-hidden border border-yellow-100 flex-shrink-0">
                       {review.user?.avatar ||
                       review.client?.avatar ||
-                      review.client?.profile_picture ||
-                      review.client?.user?.avatar ? (
+                      review.client?.profile_picture ? (
                         <img
                           src={
                             review.user?.avatar ||
-                            review.client?.avatar ||
-                            review.client?.profile_picture ||
-                            review.client?.user?.avatar
+                            (review.client?.avatar as string) ||
+                            review.client?.profile_picture
                           }
                           alt={
                             review.user?.name ||
-                            review.client?.name ||
-                            review.client?.user?.name ||
+                            review.client?.full_name ||
                             "Anonymous"
                           }
                           className="w-full h-full object-cover"
@@ -113,8 +111,7 @@ export const ReviewsModal: React.FC<ReviewsModalProps> = ({ isOpen, onClose }) =
                     <div>
                       <p className="font-semibold text-gray-900">
                         {review.user?.name ||
-                          review.client?.name ||
-                          review.client?.user?.name ||
+                          review.client?.full_name ||
                           "Anonymous"}
                       </p>
                       <div className="flex gap-0.5">

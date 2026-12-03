@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Search, CalendarDays } from "@repo/design/lucide";
 import { cn } from "@/lib/cn";
-import { api } from "@/lib/api";
+import apiV2 from "@/api/apiV2";
 import { useAuthStore } from "@/store/useAuthStore";
 import { format } from "date-fns";
 import { TableSkeleton } from "./DashboardSkeletons";
@@ -57,18 +57,18 @@ export const UpcomingAppointments: React.FC = () => {
 
         const [chatPendingRes, chatCompletedRes, callPendingRes, callCompletedRes, pujaRes] =
           await Promise.allSettled([
-            api.get("/chat/sessions/appointments/pending"),
-            api.get("/chat/sessions/appointments/completed"),
-            api.get("/call/sessions/appointments/pending"),
-            api.get("/call/sessions/appointments/completed"),
-            api.get("/puja-appointments/expert"),
+            apiV2.get("/chat/sessions/appointments/pending"),
+            apiV2.get("/chat/sessions/appointments/completed"),
+            apiV2.get("/call/sessions/appointments/pending"),
+            apiV2.get("/call/sessions/appointments/completed"),
+            apiV2.get("/puja-appointments/expert"),
           ]);
 
         const getSessions = (res: PromiseSettledResult<any>) => {
           if (res.status !== "fulfilled") return [];
-          const [data, error] = res.value; // res.value is now the [data, error] tuple
-          if (error) return [];
-          return Array.isArray(data) ? data : [];
+          const result = res.value; // EnvelopeResult
+          if (!result.ok) return [];
+          return Array.isArray(result.data) ? result.data : [];
         };
 
         const allSessions = [

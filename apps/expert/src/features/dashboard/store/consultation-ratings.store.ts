@@ -1,10 +1,11 @@
 import { create } from "zustand";
-import type { ExpertReviewsStats } from "@repo/lib";
+import type { ExpertReview, ExpertReviewsStats } from "@repo/lib";
+import { getReviews } from "@/features/dashboard/api";
 import apiV2 from "@/api/apiV2";
 
 interface ConsultationRatingsState {
   stats: ExpertReviewsStats | null;
-  reviews: any[];
+  reviews: ExpertReview[];
   page: number;
   loading: boolean;
   error: string | null;
@@ -39,9 +40,7 @@ export const useConsultationRatingsStore = create<ConsultationRatingsState>(
     fetchReviews: async (page) => {
       set({ loading: true, error: null, page });
       try {
-        const result = await apiV2.get<any[]>(
-          `/expert/me/reviews?page=${page}&limit=10`,
-        );
+        const result = await getReviews(page, 10);
         if (result.ok) {
           set({ reviews: result.data || [], loading: false, error: null });
         } else {

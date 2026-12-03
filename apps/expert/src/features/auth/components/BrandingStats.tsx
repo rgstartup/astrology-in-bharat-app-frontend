@@ -1,4 +1,4 @@
-import api from "@/api/api";
+import apiV2 from "@/api/apiV2";
 
 export interface BrandingStatsData {
   totalExperts: string;
@@ -42,7 +42,7 @@ export const BrandingStatsView: React.FC<{ stats: BrandingStatsData }> = ({
 };
 
 async function getExpertHubStats(): Promise<BrandingStatsData> {
-  const res = await api.get<{
+  const res = await apiV2.get<{
     total_experts: number;
     totalServices: number;
     totalExperts: number;

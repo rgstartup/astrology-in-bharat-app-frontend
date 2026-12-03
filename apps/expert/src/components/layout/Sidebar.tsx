@@ -1,26 +1,33 @@
 "use client";
 
-import React, { memo, useCallback, useState, Fragment, useMemo } from "react";
+import React, { memo, useCallback, useMemo, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
-  X,
-  ChevronDown,
-  ChevronUp,
-  LayoutDashboard,
+  Alert,
+  Box,
+  Button,
+  NavLink,
+  ScrollArea,
+  Stack,
+  Text,
+} from "@mantine/core";
+import {
+  Bell,
   CalendarCheck,
   Coins,
-  History,
-  User,
-  Settings,
-  LogOut,
-  Wallet,
   CreditCard,
-  Bell,
+  History,
+  LayoutDashboard,
+  LogOut,
+  Settings,
+  User,
+  Wallet,
+  X,
 } from "@repo/design/lucide";
-import { cn } from "@/lib/cn";
 import { useAuthStore } from "@/store/useAuthStore";
 import expertMenu from "../../../public/data/expert_menu.json";
+import classes from "./sidebar.module.css";
 
 const IconMap: Record<string, React.ElementType> = {
   LayoutDashboard,
@@ -43,132 +50,34 @@ interface MenuItem {
   onClick?: () => void;
 }
 
-interface SidebarProps {
-  isOpen: boolean;
-  toggleSidebar: () => void;
+export interface SidebarProps {
+  isOpen?: boolean;
+  toggleSidebar?: () => void;
+  onNavigate?: () => void;
 }
 
-interface SidebarMenuItemProps {
-  item: MenuItem;
-  pathname: string;
-  openSubmenu: string | null;
-  onToggleSubmenu: (label: string) => void;
-  onNavigate: () => void;
-}
-
-const SidebarMenuItem: React.FC<SidebarMenuItemProps> = ({
-  item,
-  pathname,
-  openSubmenu,
-  onToggleSubmenu,
-  onNavigate,
-}) => {
-  const isSubmenuOpen = openSubmenu === item.label;
-  const isActiveLink = pathname === item.href;
-
-  if (item.onClick) {
-    return (
-      <button
-        onClick={() => { item.onClick?.(); onNavigate(); }}
-        className="flex items-center space-x-3 w-full px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 text-white hover:!bg-[#fd6410] mt-auto"
-      >
-        <item.icon className="w-5 h-5 shrink-0" />
-        <span>{item.label}</span>
-      </button>
-    );
-  }
-
-  if (!item.submenu) {
-    return (
-      <Link
-        href={item.href}
-        onClick={onNavigate}
-        className={cn(
-          "flex items-center space-x-3 w-full px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200",
-          isActiveLink
-            ? "bg-[#fd6410] text-white shadow-lg"
-            : "text-white hover:!bg-[#fd6410]"
-        )}
-        aria-current={isActiveLink ? "page" : undefined}
-      >
-        <item.icon className="w-5 h-5 shrink-0" />
-        <span>{item.label}</span>
-      </Link>
-    );
-  }
-
-  return (
-    <Fragment>
-      <button
-        onClick={() => onToggleSubmenu(item.label)}
-        className={cn(
-          "w-full px-4 py-3 rounded-lg text-sm font-medium flex items-center justify-between text-white hover:!bg-[#fd6410] transition-all duration-200",
-          isSubmenuOpen && "bg-[#fd6410]"
-        )}
-        aria-expanded={isSubmenuOpen}
-        aria-controls={`submenu-${item.label.replace(/\s/g, "-").toLowerCase()}`}
-      >
-        <div className="flex items-center space-x-3">
-          <item.icon className="w-5 h-5 shrink-0" />
-          <span>{item.label}</span>
-        </div>
-        {isSubmenuOpen ? (
-          <ChevronUp className="w-4 h-4" />
-        ) : (
-          <ChevronDown className="w-4 h-4" />
-        )}
-      </button>
-      {isSubmenuOpen && (
-        <div
-          id={`submenu-${item.label.replace(/\s/g, "-").toLowerCase()}`}
-          className="ml-6 mt-2 space-y-2"
-          role="region"
-        >
-          {item.submenu.map((subItem) => {
-            const isSubmenuActive = pathname === subItem.href;
-            if (subItem.onClick) {
-              return (
-                <button
-                  key={subItem.label}
-                  onClick={() => { subItem.onClick?.(); onNavigate(); }}
-                  className="block w-full text-left px-3 py-2 rounded-lg text-sm text-white hover:!bg-[#fd6410] transition-all duration-200"
-                >
-                  {subItem.label}
-                </button>
-              );
-            }
-            return (
-              <Link
-                key={subItem.label}
-                href={subItem.href}
-                onClick={onNavigate}
-                className={cn(
-                  "block px-3 py-2 rounded-lg text-sm text-white hover:!bg-[#fd6410] transition-all duration-200",
-                  isSubmenuActive && "bg-[#fd6410] text-white font-medium"
-                )}
-                aria-current={isSubmenuActive ? "page" : undefined}
-              >
-                {subItem.label}
-              </Link>
-            );
-          })}
-        </div>
-      )}
-    </Fragment>
-  );
-};
-
-
+/**
+ * Mantine-based Expert Dashboard navigation sidebar.
+ *
+ * @param props - Navigation callback handlers
+ * @returns Sidebar navigation stack
+ */
 export const Sidebar: React.FC<SidebarProps> = memo(
-  ({ isOpen, toggleSidebar }) => {
+  ({ toggleSidebar, onNavigate }) => {
     const pathname = usePathname();
     const router = useRouter();
     const { logout, user } = useAuthStore();
 
+    const handleClose = useCallback(() => {
+      onNavigate?.();
+      if (!onNavigate && toggleSidebar) toggleSidebar();
+    }, [onNavigate, toggleSidebar]);
+
     const handleLogout = useCallback(async () => {
       await logout();
-      router.push('/');
-    }, [logout, router]);
+      handleClose();
+      router.push("/");
+    }, [logout, handleClose, router]);
 
     const menuItems = useMemo((): MenuItem[] => {
       return expertMenu.menuItems.map((item: any) => ({
@@ -184,94 +93,132 @@ export const Sidebar: React.FC<SidebarProps> = memo(
     }, [handleLogout]);
 
     const initialOpenSubmenu = useMemo(() => {
-      return menuItems.find(
-        (item) => item.submenu && item.submenu.some((sub) => sub.href === pathname)
-      )?.label || null;
+      return (
+        menuItems.find(
+          (item) =>
+            item.submenu && item.submenu.some((sub) => sub.href === pathname),
+        )?.label || null
+      );
     }, [menuItems, pathname]);
 
     const [openSubmenu, setOpenSubmenu] = useState<string | null>(
-      initialOpenSubmenu
+      initialOpenSubmenu,
     );
-
-    const handleToggleSubmenu = useCallback((label: string) => {
-      setOpenSubmenu((prev) => (prev === label ? null : label));
-    }, []);
 
     const kycStatus = (user?.kycStatus || "").toLowerCase();
 
     return (
-      <>
-        {isOpen && (
-          <div
-            className="fixed inset-0 z-50 lg:hidden bg-black/70 transition-opacity duration-300 ease-in-out"
-            onClick={toggleSidebar}
-            aria-hidden="true"
+      <Stack h="100%" gap={0} bg="#301118" c="white">
+        <Box p="md" bg="white" style={{ borderBottom: "1px solid #e2e8f0" }}>
+          <img
+            src="/images/web-logo.png"
+            alt="Astrology in Bharat"
+            style={{ display: "block", maxHeight: 40, borderRadius: 8 }}
           />
-        )}
+        </Box>
 
-        <aside
-          className={cn(
-            "fixed left-0 top-0 h-full w-64 flex flex-col bg-[#301118] text-white transition-transform duration-300 ease-in-out z-50 overflow-y-auto no-scrollbar shadow-xl",
-            isOpen ? "translate-x-0" : "-translate-x-full",
-            "lg:translate-x-0"
-          )}
-          aria-label="Sidebar navigation"
-        >
-          <div className="flex items-center justify-between p-6 bg-white border-b border-orange-100 shrink-0 sticky top-0 z-20">
-            <img
-              src="/images/web-logo.png"
-              alt="Logo"
-              className="rounded-2xl"
-            />
-            <button
-              onClick={toggleSidebar}
-              className="lg:hidden p-1 hover:bg-yellow-700 rounded transition-colors duration-200 text-gray-800"
-              aria-label="Close sidebar"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
+        <ScrollArea flex={1} p="sm">
+          <Stack gap={4}>
+            {menuItems.map((item) => {
+              const Icon = item.icon;
+              if (item.onClick) {
+                return (
+                  <NavLink
+                    key={item.label}
+                    label={item.label}
+                    leftSection={<Icon size={18} />}
+                    onClick={item.onClick}
+                    className={classes.navItem}
+                  />
+                );
+              }
 
-          <nav className="mt-8 px-4 flex-1" aria-label="Main navigation">
-            {menuItems.map((item) => (
-              <div key={item.label} className="mb-2">
-                <SidebarMenuItem
-                  item={item}
-                  pathname={pathname}
-                  openSubmenu={openSubmenu}
-                  onToggleSubmenu={handleToggleSubmenu}
-                  onNavigate={() => {
-                    if (isOpen) toggleSidebar();
-                  }}
+              if (item.submenu && item.submenu.length > 0) {
+                const isOpen = openSubmenu === item.label;
+                return (
+                  <NavLink
+                    key={item.label}
+                    label={item.label}
+                    leftSection={<Icon size={18} />}
+                    opened={isOpen}
+                    onChange={() =>
+                      setOpenSubmenu((prev) =>
+                        prev === item.label ? null : item.label,
+                      )
+                    }
+                    className={classes.navItem}
+                  >
+                    {item.submenu.map((sub) => {
+                      const isSubActive = pathname === sub.href;
+                      return (
+                        <NavLink
+                          key={sub.label}
+                          component={Link}
+                          href={sub.href}
+                          label={sub.label}
+                          active={isSubActive}
+                          variant="filled"
+                          color="orange"
+                          onClick={handleClose}
+                          className={classes.navItem}
+                        />
+                      );
+                    })}
+                  </NavLink>
+                );
+              }
+
+              const isActive = pathname === item.href;
+              return (
+                <NavLink
+                  key={item.label}
+                  component={Link}
+                  href={item.href}
+                  label={item.label}
+                  leftSection={<Icon size={18} />}
+                  active={isActive}
+                  variant="filled"
+                  color="orange"
+                  onClick={handleClose}
+                  className={classes.navItem}
                 />
-              </div>
-            ))}
-          </nav>
+              );
+            })}
+          </Stack>
+        </ScrollArea>
 
-          {/* Verification Status Banner (Sidebar Bottom) */}
-          {kycStatus === 'rejected' && (
-            <div className="mx-4 mb-8 bg-black/20 rounded-2xl p-4 border border-white/10">
-              <div className="flex items-center gap-2 text-rose-300 mb-2">
-                <X className="w-4 h-4 shrink-0" />
-                <span className="text-[10px] font-black uppercase tracking-widest">Profile Rejected</span>
-              </div>
-              <p className="text-[10px] text-white/70 line-clamp-2 mb-3 italic">
-                "{user?.rejectionReason || user?.profile_expert?.rejectionReason || "Check profile"}"
-              </p>
-              <Link
-                href="/dashboard/profilemanagement"
-                className="block w-full py-2 bg-rose-500 text-white text-center rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-rose-600 transition-all shadow-lg shadow-rose-900/40"
-              >
-                Edit profile
-              </Link>
-            </div>
-          )}
-        </aside>
-      </>
+        {kycStatus === "rejected" && (
+          <Box p="sm">
+            <Alert
+              color="red"
+              variant="filled"
+              radius="md"
+              icon={<X size={16} />}
+              title="Profile Rejected"
+            >
+              <Stack gap="xs">
+                <Text size="xs" lineClamp={2}>
+                  {user?.rejectionReason ||
+                    user?.profile_expert?.rejectionReason ||
+                    "Check profile"}
+                </Text>
+                <Button
+                  component={Link}
+                  href="/dashboard/profilemanagement"
+                  size="xs"
+                  variant="white"
+                  color="red"
+                  onClick={handleClose}
+                >
+                  Edit profile
+                </Button>
+              </Stack>
+            </Alert>
+          </Box>
+        )}
+      </Stack>
     );
-  }
+  },
 );
-
-Sidebar.displayName = "Sidebar";
 
 Sidebar.displayName = "Sidebar";

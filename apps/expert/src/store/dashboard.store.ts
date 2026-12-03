@@ -87,9 +87,7 @@ export const useDashboardStore = create<DashboardState>()((set, get) => ({
         );
         set({
           reviews: mappedReviews,
-          reviewsTotal: Array.isArray(reviewsResult.data)
-            ? reviewsResult.data.length
-            : 0,
+          reviewsTotal: reviewsResult.meta?.pagination?.totalItems ?? 0,
         });
       }
       if (dStatsResult.ok) set({ dashboardStats: dStatsResult.data });

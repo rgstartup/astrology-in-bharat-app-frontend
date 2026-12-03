@@ -1,14 +1,24 @@
 "use client";
+
+import { Center, Paper, Stack, Text, ThemeIcon } from "@mantine/core";
 import { CalendarCheck } from "@repo/design/lucide";
 
 export default function StatsEmpty() {
   return (
-    <div className="bg-white rounded-xl p-12 shadow-sm border border-gray-200 flex flex-col items-center justify-center text-center">
-      <CalendarCheck className="w-12 h-12 text-gray-300 mb-4" />
-      <h3 className="text-lg font-semibold text-gray-900 mb-2">No stats available</h3>
-      <p className="text-gray-600 text-sm mb-6">
-        Stats will appear here once you start taking consultations.
-      </p>
-    </div>
+    <Paper withBorder p="xl" radius="md" bg="white">
+      <Center py="md">
+        <Stack align="center" gap="xs" ta="center">
+          <ThemeIcon variant="light" color="gray" size={48} radius="xl">
+            <CalendarCheck size={22} />
+          </ThemeIcon>
+          <Text fw={600} size="md">
+            No stats available
+          </Text>
+          <Text size="sm" c="dimmed">
+            Stats will appear here once you start taking consultations.
+          </Text>
+        </Stack>
+      </Center>
+    </Paper>
   );
 }

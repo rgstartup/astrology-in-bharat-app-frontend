@@ -1,9 +1,13 @@
 "use client";
 
+import { Center, Text } from "@mantine/core";
+
 export default function RecentActivityEmpty() {
   return (
-    <div className="text-center py-8">
-      <p className="text-sm text-gray-700">No recent activity found.</p>
-    </div>
+    <Center py="xl">
+      <Text size="sm" c="dimmed">
+        No recent activity found.
+      </Text>
+    </Center>
   );
 }

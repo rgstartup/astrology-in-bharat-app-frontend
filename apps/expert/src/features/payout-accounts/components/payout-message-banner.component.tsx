@@ -1,38 +1,38 @@
 "use client";
 
-import { AlertCircle, CheckCircle2, XCircle } from "@repo/design/lucide";
+import { Alert } from "@mantine/core";
+import { AlertCircle, CheckCircle2 } from "@repo/design/lucide";
 
 interface PayoutMessageBannerProps {
   message: { type: "success" | "error"; text: string } | null;
   onDismiss: () => void;
 }
 
+/**
+ * Mantine Alert banner for payout-account action feedback.
+ *
+ * @param props - Message payload and dismiss handler
+ * @returns Mantine Alert or null when no message is active
+ */
 export function PayoutMessageBanner({
   message,
   onDismiss,
 }: PayoutMessageBannerProps) {
   if (!message) return null;
 
+  const isSuccess = message.type === "success";
+
   return (
-    <div
-      className={`px-4 py-3 rounded-lg flex items-center gap-3 mb-6 ${
-        message.type === "success"
-          ? "bg-green-50 text-green-700 border border-green-100"
-          : "bg-red-50 text-red-700 border border-red-100"
-      }`}
+    <Alert
+      color={isSuccess ? "green" : "red"}
+      variant="light"
+      radius="md"
+      withCloseButton
+      onClose={onDismiss}
+      mb="md"
+      icon={isSuccess ? <CheckCircle2 size={18} /> : <AlertCircle size={18} />}
     >
-      {message.type === "success" ? (
-        <CheckCircle2 className="w-5 h-5" />
-      ) : (
-        <AlertCircle className="w-5 h-5" />
-      )}
-      <span className="text-sm font-medium">{message.text}</span>
-      <button
-        onClick={onDismiss}
-        className="ml-auto text-gray-500 hover:text-gray-700"
-      >
-        <XCircle className="w-4 h-4" />
-      </button>
-    </div>
+      {message.text}
+    </Alert>
   );
 }

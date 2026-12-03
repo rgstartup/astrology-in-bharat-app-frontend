@@ -27,7 +27,7 @@ export const ReviewsList: React.FC<ReviewsListProps> = ({
             const nextPage = page + 1;
             const result = await getReviews(nextPage, PAGE_SIZE);
             if (!result.ok) throw new Error(result.error.message);
-            
+
             const expertReviews: ExpertReview[] = result.data || [];
             const newReviews: Review[] = expertReviews.map((r: ExpertReview) => ({
               id: r.id,
@@ -44,7 +44,8 @@ export const ReviewsList: React.FC<ReviewsListProps> = ({
                 const unique = newReviews.filter(r => !existingIds.has(r.id));
                 return [...prev, ...unique];
             });
-            setHasMore(expertReviews.length === PAGE_SIZE);
+            // Use envelope's pagination metadata instead of manual length check
+            setHasMore(result.meta?.pagination?.hasNextPage ?? false);
             setPage(nextPage);
         } catch (err) {
             console.error("Failed to load more reviews", err);
@@ -77,10 +78,10 @@ export const ReviewsList: React.FC<ReviewsListProps> = ({
                         <div className="flex justify-between items-start mb-2">
                             <div className="flex items-center gap-2">
                                 <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center overflow-hidden border border-orange-500 flex-shrink-0">
-                                    {(review.user?.avatar || review.client?.avatar || review.client?.profile_picture || review.client?.user?.avatar) ? (
+                                    {(review.user?.avatar || review.client?.avatar || review.client?.profile_picture) ? (
                                         <img
-                                            src={review.user?.avatar || review.client?.avatar || review.client?.profile_picture || review.client?.user?.avatar}
-                                            alt={review.user?.name || review.client?.name || review.client?.user?.name || "Anonymous"}
+                                            src={review.user?.avatar || (review.client?.avatar as string) || review.client?.profile_picture}
+                                            alt={review.user?.name || review.client?.full_name || "Anonymous"}
                                             className="w-full h-full object-cover"
                                             onError={(e) => {
                                                 (e.target as any).src = "";
@@ -92,7 +93,7 @@ export const ReviewsList: React.FC<ReviewsListProps> = ({
                                     )}
                                 </div>
                                 <div>
-                                    <p className="text-sm font-medium text-gray-900">{review.user?.name || review.client?.name || review.client?.user?.name || "Anonymous"}</p>
+                                    <p className="text-sm font-medium text-gray-900">{review.user?.name || review.client?.full_name || "Anonymous"}</p>
                                     <div className="flex gap-0.5">
                                         {[1, 2, 3, 4, 5].map((s) => (
                                             <Star

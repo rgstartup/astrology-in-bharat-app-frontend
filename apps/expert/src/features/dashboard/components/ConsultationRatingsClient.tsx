@@ -1,7 +1,18 @@
 "use client";
+
 import React, { useEffect, useState } from "react";
+import {
+  Button,
+  Group,
+  Paper,
+  Progress,
+  Rating,
+  Stack,
+  Text,
+  ThemeIcon,
+  Title,
+} from "@mantine/core";
 import { Star } from "@repo/design/lucide";
-import { Button } from "@/components/ui/button";
 import { RatingSkeleton } from "@/components/dashboard/DashboardSkeletons";
 import { useConsultationRatingsStore } from "@/features/dashboard/store/consultation-ratings.store";
 import { ReviewsList } from "@/components/dashboard/ReviewsList";
@@ -18,14 +29,17 @@ interface ConsultationRatingsClientProps {
   initialReviews: any[];
 }
 
+/**
+ * Mantine-based consultation ratings summary and recent reviews card.
+ */
 export function ConsultationRatingsClient({
   initialStats,
   initialReviews,
 }: ConsultationRatingsClientProps) {
-  const { stats, reviews, page, loading, error, fetchStats, fetchReviews } =
+  const { stats, reviews, page, loading, fetchReviews } =
     useConsultationRatingsStore();
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Hydrate store from server-provided initial data
   useEffect(() => {
     if (initialStats) {
       useConsultationRatingsStore.setState({ stats: initialStats });
@@ -37,7 +51,7 @@ export function ConsultationRatingsClient({
     }
   }, [initialStats, initialReviews, page, fetchReviews]);
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  if (loading && !stats) return <RatingSkeleton />;
 
   const distribution: RatingDistribution[] = [
     { stars: 5, count: stats?.counts?.["5"] || 0 },
@@ -50,108 +64,76 @@ export function ConsultationRatingsClient({
   const totalRatings = stats?.totalReviews || 0;
   const averageRating = stats?.rating || 0;
 
-  if (loading && !stats) return <RatingSkeleton />;
-
-  const handlePageChange = (p: number) => {
-    fetchReviews(p);
-  };
-
   return (
-    <div className="space-y-6">
-      <ConsultationRatings
-        averageRating={averageRating}
-        totalRatings={totalRatings}
-        distribution={distribution}
-        loading={false}
-        onViewAllClick={() => setIsModalOpen(true)}
-      />
+    <Stack gap="md">
+      <Paper withBorder p="lg" radius="md" bg="white">
+        <Stack gap="md">
+          <Group justify="space-between" align="center">
+            <Group gap="xs">
+              <ThemeIcon variant="filled" color="orange" size="lg" radius="xl">
+                <Star size={18} />
+              </ThemeIcon>
+              <Title order={3} size="h5">
+                Consultation Ratings
+              </Title>
+            </Group>
+            <Button
+              variant="subtle"
+              size="xs"
+              color="orange"
+              onClick={() => setIsModalOpen(true)}
+            >
+              View All
+            </Button>
+          </Group>
+
+          <Text size="sm" c="dimmed">
+            Your consultation ratings reflect client satisfaction and build trust on the platform.
+          </Text>
+
+          <Group align="center" gap="xl" wrap="wrap">
+            <Stack align="center" gap={4}>
+              <Text fz={48} fw={700} lh={1}>
+                {averageRating.toFixed(1)}
+              </Text>
+              <Rating value={averageRating} fractions={2} readOnly color="orange" />
+              <Text size="xs" c="dimmed">
+                Based on <strong>{totalRatings.toLocaleString()}</strong> consultations
+              </Text>
+            </Stack>
+
+            <Stack gap={6} flex={1} miw={180}>
+              {distribution.map(({ stars, count }) => {
+                const pct = totalRatings > 0 ? (count / totalRatings) * 100 : 0;
+                return (
+                  <Group key={stars} gap="xs" wrap="nowrap">
+                    <Text size="xs" fw={600} w={16}>
+                      {stars}
+                    </Text>
+                    <Progress value={pct} color="orange" size="sm" radius="xl" flex={1} />
+                    <Text size="xs" c="dimmed" w={28} ta="right">
+                      {count}
+                    </Text>
+                  </Group>
+                );
+              })}
+            </Stack>
+          </Group>
+        </Stack>
+      </Paper>
+
       {reviews.length > 0 ? (
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-orange-500">
-          <ReviewsList initialReviews={reviews} />
-        </div>
+        <Paper withBorder p="lg" radius="md" bg="white">
+          <ReviewsList initialReviews={reviews as any} />
+        </Paper>
       ) : (
         <ConsultationRatingsEmpty />
       )}
+
       <ReviewsModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
       />
-    </div>
+    </Stack>
   );
-
-  function ConsultationRatings(props: {
-    averageRating: number;
-    totalRatings: number;
-    distribution: RatingDistribution[];
-    loading?: boolean;
-    onViewAllClick?: () => void;
-  }) {
-    const { averageRating, totalRatings, distribution, loading, onViewAllClick } = props;
-    const maxCount = Math.max(...distribution.map((d) => d.count), 1);
-
-    if (loading) return <RatingSkeleton />;
-
-    return (
-      <div className="bg-white rounded-2xl p-6 shadow-sm border border-orange-500 text-black">
-        <div className="flex justify-between items-start gap-4 mb-4">
-          <h3 className="text-xl font-semibold flex items-center gap-2 flex-1 min-w-0">
-            <div className="w-10 h-10 bg-orange-600 rounded-full flex items-center justify-center mr-1 shrink-0">
-              <Star className="w-5 h-5 text-white" />
-            </div>
-            <span className="break-words leading-tight">Consultation Ratings</span>
-          </h3>
-          {onViewAllClick && (
-            <Button
-              onClick={onViewAllClick}
-              variant="ghost"
-              size="sm"
-              className="text-orange-600 font-medium hover:underline hover:bg-transparent whitespace-nowrap shrink-0"
-            >
-              View All
-            </Button>
-          )}
-        </div>
-        <p className="mb-6 text-sm opacity-100 leading-relaxed text-gray-800">
-          Your consultation ratings reflect the quality and satisfaction experienced by your clients. Maintaining high ratings helps build trust and credibility on the platform.
-        </p>
-        <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
-          <div className="flex flex-col items-center">
-            <div className="text-black text-6xl font-bold select-all">{averageRating.toFixed(1)}</div>
-            <div className="flex gap-1 mt-2">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <Star
-                  key={star}
-                  className={`w-5 h-5 ${star <= Math.round(averageRating) ? "text-orange-600 fill-orange-600" : "text-gray-200"}`}
-                />
-              ))}
-            </div>
-            <p className="text-xs text-gray-700 mt-2">
-              Based on <strong>{totalRatings.toLocaleString()}</strong> consultations
-            </p>
-          </div>
-          <div className="flex-1 w-full">
-            {distribution
-              .sort((a, b) => b.stars - a.stars)
-              .map(({ stars, count }) => {
-                const widthPercent = (count / (totalRatings || 1)) * 100;
-                return (
-                  <div key={stars} className="flex items-center gap-2 mb-2">
-                    <div className="flex items-center gap-1 w-8">
-                      <span className="text-sm font-medium w-3">{stars}</span>
-                      <Star className="w-4 h-4 text-orange-600 fill-orange-600" />
-                    </div>
-                    <div className="flex-1 bg-yellow-100 h-2.5 rounded-full overflow-hidden">
-                      <div className="bg-orange-600 h-full rounded-full" style={{ width: `${widthPercent}%` }} />
-                    </div>
-                    <div className="w-12 text-sm text-gray-800 text-right tabular-nums font-medium">
-                      {count}
-                    </div>
-                  </div>
-                );
-              })}
-          </div>
-        </div>
-      </div>
-    );
-  }
 }

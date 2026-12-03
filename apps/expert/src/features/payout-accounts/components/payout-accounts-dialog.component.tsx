@@ -1,23 +1,16 @@
 "use client";
 
-import { CreditCard, RefreshCw } from "@repo/design/lucide";
-import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  Form,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormControl,
-  FormMessage,
-  Input,
-} from "@repo/design/shadcn";
-import { useForm } from "react-hook-form";
+  Alert,
+  Button,
+  Group,
+  Modal,
+  Stack,
+  Text,
+  TextInput,
+} from "@mantine/core";
+import { type UseFormReturnType } from "@repo/design/mantine";
+import { CreditCard, ShieldCheck } from "@repo/design/lucide";
 import type { InitiatePayoutOnboardingOutput } from "@/features/payout-accounts/api";
 
 interface PayoutAccountsDialogProps {
@@ -25,28 +18,44 @@ interface PayoutAccountsDialogProps {
   onOpenChange: (open: boolean) => void;
   formSpec: InitiatePayoutOnboardingOutput | null;
   submitting: boolean;
-  form: ReturnType<typeof useForm<Record<string, string>>>;
+  form: UseFormReturnType<Record<string, string>>;
   onSubmit: (data: Record<string, string>) => void;
   onCancel: () => void;
-  /** Show the trigger "Link Bank Account" button inside the dialog (default true). */
+  /** Show the trigger "Link Bank Account" button when closed (default true). */
   showTrigger?: boolean;
 }
 
-const FIELD_LABELS: Record<string, string> = {
-  account_holder_name: "Account Holder Name",
-  account_number: "Account Number",
-  ifsc: "IFSC Code",
+const FIELD_META: Record<string, { label: string; placeholder: string }> = {
+  account_holder_name: {
+    label: "Account Holder Name",
+    placeholder: "e.g. Aarav Sharma",
+  },
+  account_number: {
+    label: "Account Number",
+    placeholder: "e.g. 50100012345678",
+  },
+  ifsc: {
+    label: "IFSC Code",
+    placeholder: "e.g. HDFC0001234",
+  },
 };
 
-const fieldLabel = (field: string) => {
-  const mapped = FIELD_LABELS[field];
+function getFieldMeta(field: string) {
+  const mapped = FIELD_META[field];
   if (mapped) return mapped;
-  return field
+  const label = field
     .split("_")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
-};
+  return { label, placeholder: `Enter ${label.toLowerCase()}` };
+}
 
+/**
+ * Mantine Modal dialog for linking an expert bank account via RazorpayX.
+ *
+ * @param props - Modal visibility, form instance, field spec, and submit handlers
+ * @returns Mantine Modal element
+ */
 export function PayoutAccountsDialog({
   open,
   onOpenChange,
@@ -58,83 +67,78 @@ export function PayoutAccountsDialog({
   showTrigger = true,
 }: PayoutAccountsDialogProps) {
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <div>
-        {showTrigger && (
-          <Button
-            onClick={() => onOpenChange(true)}
-            disabled={submitting}
-            className="bg-[#fd6410] text-white"
+    <>
+      {showTrigger && (
+        <Button
+          onClick={() => onOpenChange(true)}
+          loading={submitting}
+          leftSection={<CreditCard size={16} />}
+        >
+          Link Bank Account
+        </Button>
+      )}
+
+      <Modal
+        opened={open}
+        onClose={() => onOpenChange(false)}
+        title="Link Bank Account"
+        centered
+        size="md"
+        radius="md"
+        zIndex={300}
+        overlayProps={{ backgroundOpacity: 0.45, blur: 2 }}
+      >
+        <Stack gap="md">
+          <Text size="sm" c="dimmed">
+            Enter your bank account details to link your payout account via RazorpayX.
+          </Text>
+
+          <Alert
+            variant="light"
+            color="orange"
+            radius="md"
+            icon={<ShieldCheck size={16} />}
           >
-            {submitting ? (
-              <>
-                <RefreshCw className="w-4 h-4 animate-spin" />
-                <span>Linking…</span>
-              </>
-            ) : (
-              <>
-                <CreditCard className="w-4 h-4" />
-                <span>Link Bank Account</span>
-              </>
-            )}
-          </Button>
-        )}
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Link Bank Account</DialogTitle>
-            <DialogDescription>
-              Enter your bank account details to link your payout account via
-              RazorpayX.
-            </DialogDescription>
-          </DialogHeader>
-          <Form {...form}>
-            <form
-              onSubmit={form.handleSubmit(onSubmit)}
-              noValidate
-              className="space-y-4"
-            >
-              {formSpec?.fields?.map((field) => (
-                <FormField
-                  key={field}
-                  control={form.control}
-                  name={field}
-                  render={({ field: f }) => (
-                    <FormItem>
-                      <FormLabel required>{fieldLabel(field)}</FormLabel>
-                      <FormControl>
-                        <Input
-                          id={field}
-                          autoComplete="off"
-                          inputMode="text"
-                          {...f}
-                          required
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              ))}
-              <DialogFooter>
+            <Text size="xs">
+              Your bank details are encrypted and verified securely via RazorpayX before payouts are enabled.
+            </Text>
+          </Alert>
+
+          <form onSubmit={form.onSubmit(onSubmit)} noValidate>
+            <Stack gap="md">
+              {formSpec?.fields?.map((field) => {
+                const meta = getFieldMeta(field);
+                return (
+                  <TextInput
+                    key={form.key(field)}
+                    label={meta.label}
+                    placeholder={meta.placeholder}
+                    required
+                    size="md"
+                    autoComplete="off"
+                    disabled={submitting}
+                    {...form.getInputProps(field)}
+                  />
+                );
+              })}
+
+              <Group justify="flex-end" gap="sm" mt="xs">
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="default"
                   onClick={onCancel}
+                  disabled={submitting}
                 >
                   Cancel
                 </Button>
-                <Button
-                  type="submit"
-                  disabled={submitting}
-                  className="bg-[#fd6410] text-white"
-                >
-                  {submitting ? "Linking…" : "Link Bank Account"}
+                <Button type="submit" loading={submitting}>
+                  Link Bank Account
                 </Button>
-              </DialogFooter>
-            </form>
-          </Form>
-        </DialogContent>
-      </div>
-    </Dialog>
+              </Group>
+            </Stack>
+          </form>
+        </Stack>
+      </Modal>
+    </>
   );
 }

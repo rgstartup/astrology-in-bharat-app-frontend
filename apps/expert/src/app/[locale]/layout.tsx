@@ -1,3 +1,4 @@
+import "@/styles/layer.css";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import {
