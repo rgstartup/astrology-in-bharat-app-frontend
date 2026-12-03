@@ -1,10 +1,9 @@
 "use server";
 
-import { clientAPI, API_ROUTES } from "@/actions";
+import { apiV2, API_ROUTES } from "@/actions";
 import {
   getErrorMessage,
   type Specialization,
-  type IPaginatedSpecializationResponse,
   type PaginationMeta,
 } from "@repo/lib";
 
@@ -33,7 +32,7 @@ export async function getSpecializationsAction(params?: {
     const qs = searchParams.toString();
     if (qs) url += `?${qs}`;
 
-    const result = await clientAPI.get<IPaginatedSpecializationResponse>(url);
+    const result = await apiV2.get<Specialization[]>(url);
 
     if (!result.ok) {
       return {
@@ -44,8 +43,8 @@ export async function getSpecializationsAction(params?: {
 
     return {
       success: true,
-      data: result.data?.data,
-      meta: result.data?.meta,
+      data: result.data ?? [],
+      meta: result.meta?.pagination as PaginationMeta | undefined,
     };
   } catch (err) {
     return {

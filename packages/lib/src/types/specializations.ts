@@ -1,15 +1,15 @@
 import { PaginationMeta } from "./paginated.response";
 
 export interface Specialization {
-  id: string;
+  id: number;
   title: string;
-  description: string;
-  icon: string;
+  description: string | null;
+  icon: string | null;
   slug: string;
   is_active: boolean;
   sort_order: number;
-  created_at: string;
-  updated_at: string;
+  created_at: string | Date;
+  updated_at: string | Date;
 }
 
 /** Envelope instance paginated response format: { data: T[], meta: PaginationMeta } */
