@@ -583,7 +583,7 @@ export default function VerificationAndDocuments({
                       onClick={() => {
                         const name = cert.split("/").pop()?.split("?")[0] || `Certificate-${i + 1}`;
                         setViewDoc({
-                          id: i,
+                          id: String(i),
                           name: name,
                           url: cert,
                           type: name.match(/\.(jpg|jpeg|png|gif|webp)$/i)

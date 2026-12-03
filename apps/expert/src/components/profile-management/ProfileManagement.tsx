@@ -146,7 +146,7 @@ const ProfileManagement = () => {
         }
         
         const newDoc: DocumentItem = {
-            id: Date.now(),
+            id: Date.now().toString(),
             name: file.name,
             type: file.type,
             url: data.fileUrl || data.url || data.path,
