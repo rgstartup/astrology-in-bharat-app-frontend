@@ -1,19 +1,26 @@
 "use client";
 
-import React from "react";
-import { useForm } from "react-hook-form";
+import React, { useState } from "react";
+import { FormProvider, useForm } from "react-hook-form";
+import { Badge } from "@mantine/core";
+import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { notify } from "@/lib/notify";
 import { PATHS } from "@repo/routes";
-import { OnboardingFormData } from "@/lib/types";
+import type { OnboardingFormData } from "@/lib/types";
+import { saveOnboardingAction } from "@/actions/onboard";
 import { useOnboardStore } from "@/store/onboardStore";
-import { Form } from "@repo/design/shadcn";
-import { Badge } from "@repo/design/shadcn";
 import { StepTwoPreferences } from "@/features/onboard/components/StepTwoPreferences";
 import { OnboardingStepTransition } from "@/features/onboard/components/OnboardingStepTransition";
+import classes from "@/features/onboard/components/onboard.module.css";
 
+/**
+ * Onboarding Step 2 route: consultation languages and topics.
+ */
 export default function OnboardingPreferencePage() {
   const router = useRouter();
+  const t = useTranslations("Auth.onboard");
+  const [isSkipping, setIsSkipping] = useState(false);
   const formData = useOnboardStore((s) => s.formData);
   const setFormData = useOnboardStore((s) => s.setFormData);
   const setStep = useOnboardStore((s) => s.setStep);
@@ -33,8 +40,7 @@ export default function OnboardingPreferencePage() {
   const { trigger, getValues } = form;
 
   const handleBack = () => {
-    const currentValues = getValues();
-    setFormData(currentValues);
+    setFormData(getValues());
     setStep(1, "backward");
     router.push(PATHS.ONBOARDING.PROFILE);
   };
@@ -42,42 +48,48 @@ export default function OnboardingPreferencePage() {
   const handleNext = async () => {
     const isValid = await trigger("preferences.languages");
     if (!isValid) {
-      notify.error("Please select at least one language to continue.");
+      notify.error(t("errors.formInvalid"));
       return;
     }
 
-    const currentValues = getValues();
-    setFormData(currentValues);
+    setFormData(getValues());
     setStep(3, "forward");
     router.push(PATHS.ONBOARDING.SPECIALIZATION);
   };
 
+  const handleSkip = async () => {
+    setIsSkipping(true);
+    try {
+      const currentValues = getValues();
+      setFormData(currentValues);
+      await saveOnboardingAction(currentValues);
+      router.replace(PATHS.DASHBOARD.ROOT);
+    } catch {
+      notify.error(t("errors.skipFailed"));
+    } finally {
+      setIsSkipping(false);
+    }
+  };
+
   return (
     <OnboardingStepTransition>
-      {/* Header Info */}
-      <div className="mb-6 sm:mb-8 space-y-1.5">
-        <Badge
-          variant="secondary"
-          className="px-2.5 py-0.5 text-xs font-semibold text-muted-foreground bg-muted w-fit mb-1"
-        >
-          Step 2 of 3
+      <div style={{ marginBottom: 20 }}>
+        <Badge variant="light" color="aibOrange" size="sm" mb={8}>
+          {t("stepCounter", { current: 2, total: 3 })}
         </Badge>
-
-        <h1 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight leading-snug">
-          Consultation Preferences
-        </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-          Choose your preferred languages and the topics you are seeking
-          astrological guidance on.
-        </p>
+        <h1 className={classes.stepHeading}>{t("step2Title")}</h1>
+        <p className={classes.stepSubheading}>{t("step2Subtitle")}</p>
       </div>
 
-      {/* Shadcn Form */}
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(handleNext)} className="flex-1">
-          <StepTwoPreferences onBack={handleBack} onNext={handleNext} />
+      <FormProvider {...form}>
+        <form onSubmit={form.handleSubmit(handleNext)} noValidate>
+          <StepTwoPreferences
+            onBack={handleBack}
+            onSkip={handleSkip}
+            isSkipping={isSkipping}
+          />
         </form>
-      </Form>
+      </FormProvider>
     </OnboardingStepTransition>
   );
 }

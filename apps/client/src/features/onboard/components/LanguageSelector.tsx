@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import { Check } from "@repo/design/lucide";
-import { cn } from "@repo/design/cn";
+import { Chip, Group, Stack, Text } from "@mantine/core";
+import { useTranslations } from "next-intl";
 
 export const AVAILABLE_LANGUAGES = [
   { id: "English", label: "English", native: "English" },
@@ -22,63 +22,52 @@ interface LanguageSelectorProps {
   onChange: (languages: string[]) => void;
 }
 
+/**
+ * Multi-select language chips using Mantine Chip.Group.
+ */
 export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
   selected = [],
   onChange,
 }) => {
-  const toggleLanguage = (id: string) => {
-    if (selected.includes(id)) {
-      onChange(selected.filter((lang) => lang !== id));
-    } else {
-      onChange([...selected, id]);
-    }
-  };
+  const t = useTranslations("Auth.onboard.selectors");
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <label className="block text-sm font-bold text-foreground">
-          Preferred Consultation Languages{" "}
-          <span className="text-orange">*</span>
-        </label>
-        <span className="text-xs text-muted-foreground font-medium">
-          Select one or more
-        </span>
-      </div>
+    <Stack gap="xs">
+      <Group justify="space-between" align="baseline" wrap="wrap">
+        <div>
+          <Text fw={600} size="sm" c="aibInk.8">
+            {t("languagesLabel")}
+          </Text>
+          <Text size="xs" c="aibInk.5">
+            {t("languagesHint")}
+          </Text>
+        </div>
+        <Text size="xs" fw={500} c="aibOrange.7">
+          {t("selectedCount", { count: selected.length })}
+        </Text>
+      </Group>
 
-      <div className="flex flex-wrap gap-2.5">
-        {AVAILABLE_LANGUAGES.map((lang) => {
-          const isSelected = selected.includes(lang.id);
-          return (
-            <button
-              key={lang.id}
-              type="button"
-              onClick={() => toggleLanguage(lang.id)}
-              className={cn(
-                "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 border cursor-pointer outline-none select-none",
-                isSelected
-                  ? "bg-emerald-50 text-emerald-800 border-emerald-600 ring-1 ring-emerald-600/20 shadow-2xs scale-[1.02]"
-                  : "bg-white text-foreground border-border hover:border-emerald-400/50 hover:bg-emerald-50/30 shadow-2xs hover:shadow-xs"
-              )}
-            >
-              <span>{lang.native}</span>
-              {lang.id !== lang.native && (
-                <span
-                  className={cn(
-                    "text-xs",
-                    isSelected ? "text-emerald-700/80 font-medium" : "text-muted-foreground"
-                  )}
-                >
-                  ({lang.label})
-                </span>
-              )}
-              {isSelected && (
-                <Check className="size-3.5 ml-0.5 stroke-[2.5] text-emerald-700" />
-              )}
-            </button>
-          );
-        })}
-      </div>
-    </div>
+      <Chip.Group multiple value={selected} onChange={onChange}>
+        <Group gap="xs" wrap="wrap">
+          {AVAILABLE_LANGUAGES.map((lang) => {
+            const label =
+              lang.id === lang.native
+                ? lang.native
+                : `${lang.native} (${lang.label})`;
+            return (
+              <Chip
+                key={lang.id}
+                value={lang.id}
+                color="aibOrange"
+                variant="outline"
+                radius="xl"
+              >
+                {label}
+              </Chip>
+            );
+          })}
+        </Group>
+      </Chip.Group>
+    </Stack>
   );
 };

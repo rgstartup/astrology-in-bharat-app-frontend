@@ -1,11 +1,20 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
-import { Check, ChevronDown, Loader2 } from "@repo/design/lucide";
-import { cn } from "@repo/design/cn";
+import React, { useCallback, useEffect, useState } from "react";
+import {
+  Alert,
+  Button,
+  Chip,
+  Group,
+  Skeleton,
+  Stack,
+  Text,
+  TextInput,
+} from "@mantine/core";
+import { ChevronDown, Search } from "@repo/design/lucide";
+import { useTranslations } from "next-intl";
 import { getConsultationTopicsAction } from "@/actions/consultation";
-import { type IConsultationTopic, type PaginationMeta } from "@repo/lib";
-import { Button } from "@repo/design/shadcn";
+import type { IConsultationTopic, PaginationMeta } from "@repo/lib";
 
 interface ConsultationCategorySelectorProps {
   selected?: number[];
@@ -14,12 +23,17 @@ interface ConsultationCategorySelectorProps {
 
 const PAGE_SIZE = 12;
 
+/**
+ * Searchable multi-select consultation topics using Mantine Chip.Group.
+ */
 export const ConsultationCategorySelector: React.FC<
   ConsultationCategorySelectorProps
 > = ({ selected = [], onChange }) => {
+  const t = useTranslations("Auth.onboard.selectors");
   const [topics, setTopics] = useState<IConsultationTopic[]>([]);
   const [pagination, setPagination] = useState<PaginationMeta | null>(null);
   const [page, setPage] = useState<number>(1);
+  const [query, setQuery] = useState("");
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -41,9 +55,11 @@ export const ConsultationCategorySelector: React.FC<
 
         if (res.success && res.data) {
           setTopics((prev) => {
-            if (targetPage === 1) return res.data!;
-            const existingIds = new Set(prev.map((t) => t.id));
-            const newItems = res.data!.filter((t) => !existingIds.has(t.id));
+            if (targetPage === 1) return res.data ?? [];
+            const existingIds = new Set(prev.map((item) => item.id));
+            const newItems = (res.data ?? []).filter(
+              (item) => !existingIds.has(item.id),
+            );
             return [...prev, ...newItems];
           });
           if (res.meta) {
@@ -55,130 +71,130 @@ export const ConsultationCategorySelector: React.FC<
         }
       } catch (err) {
         if (targetPage === 1) {
-          setError(
-            (err as Error)?.message || "Failed to load consultation topics"
-          );
+          setError((err as Error)?.message || t("loadingOptions"));
         }
       } finally {
         setIsLoading(false);
         setIsLoadingMore(false);
       }
     },
-    []
+    [t],
   );
 
   useEffect(() => {
     fetchTopics(1, true);
   }, [fetchTopics]);
 
-  const handleLoadMore = () => {
-    if (isLoadingMore) return;
-    const nextPage = page + 1;
-    fetchTopics(nextPage, false);
-  };
-
   const hasNextPage =
     pagination?.hasNextPage ??
     (pagination ? page < pagination.totalPages : false);
 
-  const toggleTopic = (id: number) => {
-    if (selected.includes(id)) {
-      onChange(selected.filter((item) => item !== id));
-    } else {
-      onChange([...selected, id]);
-    }
-  };
+  const normalizedQuery = query.trim().toLowerCase();
+  const visibleTopics = normalizedQuery
+    ? topics.filter((item) =>
+        item.title.toLowerCase().includes(normalizedQuery),
+      )
+    : topics;
 
-  return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <label className="block text-sm font-bold text-foreground">
-          Topics You Are Seeking Guidance On
-        </label>
-        <span className="text-xs text-muted-foreground font-medium">
-          Select one or more
-        </span>
-      </div>
-
-      {isLoading ? (
-        <div className="flex flex-wrap gap-2.5">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <div
-              key={i}
-              className="h-9 w-28 rounded-xl border border-border bg-stone-100/80 animate-pulse"
-            />
+  if (isLoading) {
+    return (
+      <Stack gap="xs">
+        <Text fw={600} size="sm" c="aibInk.8">
+          {t("topicsLabel")}
+        </Text>
+        <Group gap="xs">
+          {Array.from({ length: 8 }).map((_, idx) => (
+            <Skeleton key={idx} height={32} width={110} radius="xl" />
           ))}
-        </div>
-      ) : error ? (
-        <div className="p-4 rounded-2xl border border-destructive/20 bg-destructive/5 text-xs text-destructive flex items-center justify-between">
-          <span>{error}</span>
-          <button
-            type="button"
+        </Group>
+      </Stack>
+    );
+  }
+
+  if (error) {
+    return (
+      <Alert color="red" variant="light" title={t("topicsLabel")}>
+        <Group justify="space-between" align="center">
+          <Text size="xs">{error}</Text>
+          <Button
+            size="xs"
+            variant="subtle"
+            color="red"
             onClick={() => fetchTopics(1, true)}
-            className="underline font-semibold cursor-pointer"
           >
             Retry
-          </button>
-        </div>
-      ) : topics.length === 0 ? (
-        <div className="p-6 rounded-2xl border border-dashed border-stone-300 text-center text-xs text-muted-foreground">
-          No consultation topics available at the moment.
-        </div>
-      ) : (
-        <div className="space-y-3">
-          <div className="flex flex-wrap gap-2.5">
-            {topics.map((topic) => {
-              const isSelected = selected.includes(topic.id);
+          </Button>
+        </Group>
+      </Alert>
+    );
+  }
 
-              return (
-                <button
-                  key={topic.id}
-                  type="button"
-                  onClick={() => toggleTopic(topic.id)}
-                  className={cn(
-                    "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 border cursor-pointer outline-none select-none",
-                    isSelected
-                      ? "bg-emerald-50 text-emerald-800 border-emerald-600 ring-1 ring-emerald-600/20 shadow-2xs scale-[1.02]"
-                      : "bg-white text-foreground border-border hover:border-emerald-400/50 hover:bg-emerald-50/30 shadow-2xs hover:shadow-xs"
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "text-xs font-bold",
-                      isSelected
-                        ? "text-emerald-700 font-extrabold"
-                        : "text-emerald-600/60 font-bold"
-                    )}
-                  >
-                    #
-                  </span>
-                  <span>{topic.title}</span>
-                  {isSelected && (
-                    <Check className="size-3.5 ml-0.5 stroke-[2.5] text-emerald-700" />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          {hasNextPage && (
-            <div className="pt-1">
-              <Button
-                type="button"
-                variant="link"
-                disabled={isLoadingMore}
-                onClick={handleLoadMore}
-                className="h-auto p-0 text-xs font-semibold text-orange hover:text-orange/80 cursor-pointer inline-flex items-center gap-1.5"
-              >
-                {isLoadingMore && (
-                  <Loader2 className="size-3.5 animate-spin" />
-                )}
-                <span>View more</span>
-              </Button>
-            </div>
-          )}
+  return (
+    <Stack gap="xs">
+      <Group justify="space-between" align="baseline" wrap="wrap">
+        <div>
+          <Text fw={600} size="sm" c="aibInk.8">
+            {t("topicsLabel")}
+          </Text>
+          <Text size="xs" c="aibInk.5">
+            {t("topicsHint")}
+          </Text>
         </div>
+        <Text size="xs" fw={500} c="aibOrange.7">
+          {t("selectedCount", { count: selected.length })}
+        </Text>
+      </Group>
+
+      {topics.length > 8 && (
+        <TextInput
+          size="xs"
+          leftSection={<Search size={14} aria-hidden />}
+          placeholder={t("filterPlaceholder")}
+          value={query}
+          onChange={(e) => setQuery(e.currentTarget.value)}
+        />
       )}
-    </div>
+
+      {visibleTopics.length === 0 ? (
+        <Text size="xs" c="aibInk.5">
+          {t("noMatches")}
+        </Text>
+      ) : (
+        <Chip.Group
+          multiple
+          value={selected.map(String)}
+          onChange={(vals) => onChange(vals.map(Number))}
+        >
+          <Group gap="xs" wrap="wrap">
+            {visibleTopics.map((topic) => (
+              <Chip
+                key={topic.id}
+                value={String(topic.id)}
+                color="aibOrange"
+                variant="outline"
+                radius="xl"
+              >
+                {topic.title}
+              </Chip>
+            ))}
+          </Group>
+        </Chip.Group>
+      )}
+
+      {hasNextPage && (
+        <Button
+          type="button"
+          size="xs"
+          variant="subtle"
+          color="aibOrange"
+          loading={isLoadingMore}
+          rightSection={<ChevronDown size={14} aria-hidden />}
+          onClick={() => fetchTopics(page + 1, false)}
+          style={{ alignSelf: "flex-start" }}
+        >
+          {t("viewMore")}
+        </Button>
+      )}
+    </Stack>
   );
 };

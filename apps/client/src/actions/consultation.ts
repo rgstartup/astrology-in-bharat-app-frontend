@@ -1,10 +1,9 @@
 "use server";
 
-import { clientAPI, API_ROUTES } from "@/actions";
+import { apiV2, API_ROUTES } from "@/actions";
 import {
   getErrorMessage,
   type IConsultationTopic,
-  type IConsultationTopicResponse,
   type PaginationMeta,
 } from "@repo/lib";
 
@@ -33,19 +32,20 @@ export async function getConsultationTopicsAction(params?: {
     const qs = searchParams.toString();
     if (qs) url += `?${qs}`;
 
-    const result = await clientAPI.get<IConsultationTopicResponse>(url);
+    const result = await apiV2.get<IConsultationTopic[]>(url);
 
     if (!result.ok) {
       return {
-        error: getErrorMessage(result.error) || "Failed to fetch consultation topics",
+        error:
+          getErrorMessage(result.error) || "Failed to fetch consultation topics",
         data: [],
       };
     }
 
     return {
       success: true,
-      data: result.data?.data,
-      meta: result.data?.meta,
+      data: result.data ?? [],
+      meta: result.meta?.pagination as PaginationMeta | undefined,
     };
   } catch (err) {
     return {

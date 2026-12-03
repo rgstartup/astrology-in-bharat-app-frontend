@@ -1,14 +1,13 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { Avatar, Badge, Button, Group, Stack, Text } from "@mantine/core";
 import { uploadOnboardingPictureAction } from "@/actions/onboard";
 import { notify } from "@/lib/notify";
-import { Avatar, AvatarFallback, AvatarImage } from "@repo/design/shadcn";
-import { Button } from "@repo/design/shadcn";
-import { Camera, Upload, User, Loader2, Check } from "@repo/design/lucide";
-import { cn } from "@repo/design/cn";
-
+import { Check, Upload, User } from "@repo/design/lucide";
+import { useTranslations } from "next-intl";
 import type { Media } from "@repo/lib";
+import classes from "./onboard.module.css";
 
 interface ProfilePicUploadProps {
   value?: string;
@@ -16,11 +15,15 @@ interface ProfilePicUploadProps {
   onChange: (url: string, media?: Media | null) => void;
 }
 
+/**
+ * Keyboard-accessible profile photo uploader using Mantine Avatar and Button.
+ */
 export const ProfilePicUpload: React.FC<ProfilePicUploadProps> = ({
   value,
   publicId,
   onChange,
 }) => {
+  const t = useTranslations("Auth.onboard.profilePhoto");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [preview, setPreview] = useState<string>(value || "");
@@ -40,21 +43,22 @@ export const ProfilePicUpload: React.FC<ProfilePicUploadProps> = ({
     }
   }, [publicId]);
 
-  const displayImage = preview || value;
+  const displayImage = preview || value || "";
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     if (file.size > 5 * 1024 * 1024) {
-      notify.error("Image size should be less than 5MB");
+      notify.error(t("hint"));
       return;
     }
 
+    const previousPreview = displayImage;
     const objectUrl = URL.createObjectURL(file);
     setPreview(objectUrl);
-
     setIsUploading(true);
+
     try {
       const formData = new FormData();
       formData.append("file", file);
@@ -65,8 +69,12 @@ export const ProfilePicUpload: React.FC<ProfilePicUploadProps> = ({
       );
 
       if (result.error) {
+        setPreview(previousPreview);
         notify.error(result.error);
-      } else if (result.avatar) {
+        return;
+      }
+
+      if (result.avatar) {
         setPreview(result.avatar);
         if (result.avatar_media?.public_id) {
           setCurrentPublicId(result.avatar_media.public_id);
@@ -74,99 +82,102 @@ export const ProfilePicUpload: React.FC<ProfilePicUploadProps> = ({
         onChange(result.avatar, result.avatar_media);
       }
     } catch {
-      notify.error("Failed to upload image. Please try again.");
+      setPreview(previousPreview);
+      notify.error(t("hint"));
     } finally {
       setIsUploading(false);
     }
   };
 
+  let buttonLabel = t("upload");
+  if (isUploading) {
+    buttonLabel = t("uploading");
+  } else if (displayImage) {
+    buttonLabel = t("change");
+  }
+
   return (
-    <div
-      className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl border border-slate-200 bg-white transition-all duration-200 shadow-2xs"
-    >
-      <div
-        className="relative group cursor-pointer shrink-0"
+    <div className={classes.avatarRow}>
+      <button
+        type="button"
+        className={classes.avatarTrigger}
         onClick={() => fileInputRef.current?.click()}
+        aria-label={t("uploadAria")}
+        disabled={isUploading}
       >
-        <Avatar className="size-16 sm:size-18 border-2 border-white shadow-sm ring-1 ring-slate-200 bg-slate-100">
-          {displayImage ? (
-            <AvatarImage
-              src={displayImage}
-              alt="Profile Avatar"
-              className="object-cover"
-            />
-          ) : null}
-          <AvatarFallback className="bg-slate-100 text-slate-500">
-            <User className="size-8" />
-          </AvatarFallback>
+        <Avatar
+          src={displayImage || undefined}
+          alt={t("title")}
+          size={68}
+          radius="xl"
+          color="aibOrange"
+        >
+          <User size={28} aria-hidden />
         </Avatar>
+      </button>
 
-        {isUploading && (
-          <div className="absolute inset-0 rounded-full bg-black/40 flex items-center justify-center backdrop-blur-xs">
-            <Loader2 className="size-5 text-white animate-spin" />
-          </div>
-        )}
-
-        {!isUploading && (
-          <div className="absolute inset-0 rounded-full bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[11px] font-semibold">
-            <Camera className="size-3.5 mr-1" /> Change
-          </div>
-        )}
-      </div>
-
-      <div className="text-center sm:text-left flex-1 min-w-0">
-        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
-          <span className="text-sm font-bold text-slate-800">Profile Photo</span>
-          {displayImage && (
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full shadow-2xs">
-              <Check className="size-3 stroke-[2.5]" />
-              Uploaded
-            </span>
+      <Stack gap={4} style={{ flex: 1, minWidth: 0 }}>
+        <Group gap="xs" wrap="wrap">
+          <Text fw={600} size="sm" c="aibInk.8">
+            {t("title")}
+          </Text>
+          <Text size="xs" c="aibInk.5">
+            {t("optional")}
+          </Text>
+          {Boolean(displayImage) && (
+            <Badge
+              size="xs"
+              variant="light"
+              color="aibOrange"
+              leftSection={<Check size={12} aria-hidden />}
+            >
+              OK
+            </Badge>
           )}
-        </div>
-        <p className="text-xs text-muted-foreground mb-3">
-          Upload a clear photo of yourself (JPG, PNG or WEBP, max 5MB).
-        </p>
-        <div className="flex items-center justify-center sm:justify-start gap-2">
+        </Group>
+
+        <Text size="xs" c="aibInk.5">
+          {t("hint")}
+        </Text>
+
+        <Group gap="xs" mt={4}>
           <Button
             type="button"
-            size="sm"
-            disabled={isUploading}
+            size="xs"
+            radius="xl"
+            variant="light"
+            color="aibOrange"
+            loading={isUploading}
+            leftSection={<Upload size={14} aria-hidden />}
             onClick={() => fileInputRef.current?.click()}
-            className={cn(
-              "h-8 px-4 rounded-full text-xs font-semibold cursor-pointer transition-all shadow-2xs flex items-center gap-1.5",
-              displayImage
-                ? "bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50"
-                : "bg-[#ff6b00] text-white hover:bg-[#e05e00] border-transparent"
-            )}
           >
-            <Upload className="size-3.5" />
-            <span>{displayImage ? "Change Photo" : "Upload Photo"}</span>
+            {buttonLabel}
           </Button>
-          {displayImage && (
-            <button
+          {Boolean(displayImage) && (
+            <Button
               type="button"
-              onClick={(e) => {
-                e.stopPropagation();
+              size="xs"
+              variant="subtle"
+              color="aibInk"
+              onClick={() => {
                 setPreview("");
                 setCurrentPublicId(undefined);
                 onChange("", null);
               }}
-              className="text-xs text-slate-500 hover:text-red-600 transition-colors px-2.5 py-1 font-medium cursor-pointer rounded-full"
             >
-              Remove
-            </button>
+              ×
+            </Button>
           )}
-        </div>
+        </Group>
+      </Stack>
 
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="image/png,image/jpeg,image/webp,image/jpg"
-          className="hidden"
-          onChange={handleFileChange}
-        />
-      </div>
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        style={{ display: "none" }}
+        onChange={handleFileChange}
+      />
     </div>
   );
 };

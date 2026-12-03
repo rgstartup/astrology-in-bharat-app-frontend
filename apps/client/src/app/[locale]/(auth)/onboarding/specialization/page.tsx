@@ -1,27 +1,33 @@
 "use client";
 
 import React, { useState } from "react";
-import { useForm } from "react-hook-form";
+import { FormProvider, useForm } from "react-hook-form";
+import { Badge } from "@mantine/core";
+import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { notify } from "@/lib/notify";
 import { PATHS } from "@repo/routes";
-import { OnboardingFormData } from "@/lib/types";
+import type { OnboardingFormData } from "@/lib/types";
 import { saveOnboardingAction } from "@/actions/onboard";
 import { useAuth } from "@/store/authStore";
 import { useOnboardStore } from "@/store/onboardStore";
-import { Form } from "@repo/design/shadcn";
-import { Badge } from "@repo/design/shadcn";
 import { StepThreeSpecialization } from "@/features/onboard/components/StepThreeSpecialization";
 import { OnboardingStepTransition } from "@/features/onboard/components/OnboardingStepTransition";
+import classes from "@/features/onboard/components/onboard.module.css";
 
+/**
+ * Onboarding Step 3 route: astrology specializations and completion.
+ */
 export default function OnboardingSpecializationPage() {
   const router = useRouter();
+  const t = useTranslations("Auth.onboard");
   const { user } = useAuth();
   const formData = useOnboardStore((s) => s.formData);
   const setFormData = useOnboardStore((s) => s.setFormData);
   const setStep = useOnboardStore((s) => s.setStep);
   const resetOnboard = useOnboardStore((s) => s.resetOnboard);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSkipping, setIsSkipping] = useState(false);
 
   const form = useForm<OnboardingFormData>({
     defaultValues: {
@@ -38,74 +44,79 @@ export default function OnboardingSpecializationPage() {
   const { getValues } = form;
 
   const handleBack = () => {
-    const currentValues = getValues();
-    setFormData(currentValues);
+    setFormData(getValues());
     setStep(2, "backward");
     router.push(PATHS.ONBOARDING.PREFERENCE);
+  };
+
+  const persistAndFinish = async (data: OnboardingFormData) => {
+    const mergedData: OnboardingFormData = {
+      ...formData,
+      ...data,
+      preferences: {
+        ...(formData.preferences || {}),
+        ...(data.preferences || {}),
+      },
+    };
+    setFormData(mergedData);
+
+    const payload: OnboardingFormData = {
+      ...mergedData,
+      avatar: mergedData.avatar || user?.avatar || "",
+    };
+
+    const result = await saveOnboardingAction(payload);
+    if (result.error) {
+      notify.error(result.error);
+      return;
+    }
+
+    resetOnboard();
+    router.replace(PATHS.DASHBOARD.ROOT);
   };
 
   const onSubmit = async (data: OnboardingFormData) => {
     setIsSubmitting(true);
     try {
-      const mergedData: OnboardingFormData = {
-        ...formData,
-        ...data,
-        preferences: {
-          ...(formData.preferences || {}),
-          ...(data.preferences || {}),
-        },
-      };
-      setFormData(mergedData);
-
-      const payload: OnboardingFormData = {
-        ...mergedData,
-        avatar: mergedData.avatar || user?.avatar || "",
-      };
-
-      const result = await saveOnboardingAction(payload);
-
-      if (result.error) {
-        notify.error(result.error);
-      } else {
-        resetOnboard();
-        window.location.href = PATHS.DASHBOARD.ROOT;
-      }
+      await persistAndFinish(data);
     } catch {
-      notify.error("An unexpected error occurred. Please try again.");
+      notify.error(t("errors.saveFailed"));
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  const handleSkip = async () => {
+    setIsSkipping(true);
+    try {
+      await persistAndFinish(getValues());
+    } catch {
+      notify.error(t("errors.skipFailed"));
+    } finally {
+      setIsSkipping(false);
+    }
+  };
+
   return (
     <OnboardingStepTransition>
-      {/* Header Info */}
-      <div className="mb-6 sm:mb-8 space-y-1.5">
-        <Badge
-          variant="secondary"
-          className="px-2.5 py-0.5 text-xs font-semibold text-muted-foreground bg-muted w-fit mb-1"
-        >
-          Step 3 of 3
+      <div style={{ marginBottom: 20 }}>
+        <Badge variant="light" color="aibOrange" size="sm" mb={8}>
+          {t("stepCounter", { current: 3, total: 3 })}
         </Badge>
-
-        <h1 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight leading-snug">
-          Expert Specialization
-        </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-          Select the astrological disciplines and expert types you are most
-          interested in consulting.
-        </p>
+        <h1 className={classes.stepHeading}>{t("step3Title")}</h1>
+        <p className={classes.stepSubheading}>{t("step3Subtitle")}</p>
       </div>
 
-      {/* Shadcn Form */}
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="flex-1">
+      <FormProvider {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
           <StepThreeSpecialization
             onBack={handleBack}
+            onSkip={handleSkip}
             isSubmitting={isSubmitting}
+            isSkipping={isSkipping}
           />
         </form>
-      </Form>
+      </FormProvider>
     </OnboardingStepTransition>
   );
 }

@@ -1,88 +1,78 @@
 "use client";
 
 import React from "react";
-import { useFormContext } from "react-hook-form";
-import { OnboardingFormData } from "@/lib/types";
+import { Controller, useFormContext } from "react-hook-form";
+import { Button, Group, Stack } from "@mantine/core";
+import { ArrowLeft, Sparkles } from "@repo/design/lucide";
+import { useTranslations } from "next-intl";
+import type { OnboardingFormData } from "@/lib/types";
 import { ExpertCategorySelector } from "./ExpertCategorySelector";
-import { Link } from "@/i18n/navigation";
-import { PATHS } from "@repo/routes";
-import {
-  FormControl,
-  FormField,
-  FormItem,
-  FormMessage,
-} from "@repo/design/shadcn";
-import { Button } from "@repo/design/shadcn";
-import { ArrowLeft, Sparkles, Loader2 } from "@repo/design/lucide";
+import classes from "./onboard.module.css";
 
 interface StepThreeSpecializationProps {
   onBack: () => void;
+  onSkip: () => void;
   isSubmitting?: boolean;
+  isSkipping?: boolean;
 }
 
+/**
+ * Step 3 astrology specializations and completion form using Mantine controls and next-intl.
+ */
 export const StepThreeSpecialization: React.FC<
   StepThreeSpecializationProps
-> = ({ onBack, isSubmitting = false }) => {
+> = ({ onBack, onSkip, isSubmitting = false, isSkipping = false }) => {
+  const t = useTranslations("Auth.onboard");
   const { control } = useFormContext<OnboardingFormData>();
 
+  const submitLabel = isSubmitting ? t("completing") : t("complete");
+
   return (
-    <div className="space-y-6">
-      {/* 1. Expert Disciplines & Specializations */}
-      <FormField
+    <Stack gap="xl">
+      <Controller
         control={control}
         name="preferences.specializations"
         render={({ field }) => (
-          <FormItem>
-            <FormControl>
-              <ExpertCategorySelector
-                selected={field.value || []}
-                onChange={field.onChange}
-              />
-            </FormControl>
-            <FormMessage className="text-xs text-destructive mt-1 leading-tight" />
-          </FormItem>
+          <ExpertCategorySelector
+            selected={field.value || []}
+            onChange={field.onChange}
+          />
         )}
       />
 
-      {/* Navigation Buttons */}
-      <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 pt-6 border-t border-gray-100">
-        <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+      <div className={classes.actionsRow}>
+        <Group gap="sm">
           <Button
             type="button"
-            variant="outline"
+            variant="default"
+            radius="xl"
+            leftSection={<ArrowLeft size={16} aria-hidden />}
             onClick={onBack}
-            className="px-4 sm:px-5 h-10 rounded-full border-stone-200/90 hover:border-stone-300 bg-white hover:bg-stone-50 text-stone-700 hover:text-stone-900 text-xs sm:text-sm font-medium flex items-center gap-2 transition-all cursor-pointer shadow-2xs"
           >
-            <ArrowLeft className="size-4" />
-            <span>Back</span>
+            {t("back")}
           </Button>
-
-          <Link
-            href={PATHS.DASHBOARD.ROOT}
-            className="text-xs sm:text-sm font-medium text-stone-500 hover:text-stone-800 underline decoration-stone-300 hover:decoration-stone-600 underline-offset-4 transition-colors"
+          <Button
+            type="button"
+            variant="subtle"
+            color="aibInk"
+            loading={isSkipping}
+            onClick={onSkip}
           >
-            Skip
-          </Link>
-        </div>
+            {t("skip")}
+          </Button>
+        </Group>
 
         <Button
           type="submit"
-          disabled={isSubmitting}
-          className="w-full sm:w-auto px-7 sm:px-8 h-11 rounded-full bg-orange hover:bg-orange/90 text-white text-sm font-semibold shadow-md shadow-orange/20 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-70"
+          radius="xl"
+          size="md"
+          color="aibOrange"
+          loading={isSubmitting}
+          leftSection={<Sparkles size={16} aria-hidden />}
         >
-          {isSubmitting ? (
-            <>
-              <Loader2 className="size-4 animate-spin" />
-              <span>Completing Profile...</span>
-            </>
-          ) : (
-            <>
-              <Sparkles className="size-4" />
-              <span>Complete Profile & Begin</span>
-            </>
-          )}
+          {submitLabel}
         </Button>
       </div>
-    </div>
+    </Stack>
   );
 };
