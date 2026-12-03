@@ -25,7 +25,8 @@ export function ConsultationSidebar({
   className,
 }: { className?: string } = {}) {
   const { expertData, roomConsultationId } = useRoomIdentity();
-  const { elapsedTime, timeLeft, isSessionEnded } = useRoomSession();
+  const { displayElapsedTime, displayTimeLeft, isSessionEnded } =
+    useRoomSession();
   const voice = useVoiceContext();
 
   if (!expertData) return null;
@@ -45,8 +46,8 @@ export function ConsultationSidebar({
 
       <SessionTimersSection
         formatTime={formatTime}
-        elapsedTime={elapsedTime}
-        timeLeft={timeLeft ?? 0}
+        elapsedTime={displayElapsedTime}
+        timeLeft={displayTimeLeft}
       />
 
       {isSessionEnded ? (

@@ -132,6 +132,9 @@ export function RoomLifecycleProvider({
       decision,
       joinedStatus: consultationState?.state ?? null,
       endedVerdict: ended,
+      summaryDurationSeconds:
+        (sessionSummary as { duration_seconds?: number } | null)
+          ?.duration_seconds ?? null,
       elapsedTime,
       timeLeft,
     });

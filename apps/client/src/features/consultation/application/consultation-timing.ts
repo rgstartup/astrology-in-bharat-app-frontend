@@ -9,6 +9,7 @@ type CalculateTimingParams = {
   decision: ConsultationDecision | null;
   joinedStatus: string | null;
   endedVerdict: ChatEndedPayload | null;
+  summaryDurationSeconds?: number | null;
   elapsedTime: number;
   timeLeft: number | null;
 };
@@ -30,6 +31,7 @@ export function calculateSessionTiming({
   decision,
   joinedStatus,
   endedVerdict,
+  summaryDurationSeconds,
   elapsedTime,
   timeLeft,
 }: CalculateTimingParams): CalculateTimingResult {
@@ -71,6 +73,11 @@ export function calculateSessionTiming({
       endedVerdict.totalDurationSeconds > 0
     ) {
       endedElapsedSeconds = endedVerdict.totalDurationSeconds;
+    } else if (
+      typeof summaryDurationSeconds === "number" &&
+      summaryDurationSeconds >= 0
+    ) {
+      endedElapsedSeconds = summaryDurationSeconds;
     } else {
       let total = 0;
       for (const s of sessions) {
@@ -80,11 +87,13 @@ export function calculateSessionTiming({
           if (ms > 0) total += Math.floor(ms / 1000);
         }
       }
-      endedElapsedSeconds = total > 0 ? total : null;
+      endedElapsedSeconds = total;
     }
   }
 
-  const displayElapsedTime = endedElapsedSeconds ?? elapsedTime;
+  const displayElapsedTime = isSessionEnded
+    ? (endedElapsedSeconds ?? 0)
+    : elapsedTime;
   const displayTimeLeft = isSessionEnded ? 0 : (timeLeft ?? 0);
 
   return {

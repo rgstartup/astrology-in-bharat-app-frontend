@@ -35,7 +35,8 @@ export function MobileSidebarDrawer({
   onOpenChange,
 }: MobileSidebarDrawerProps) {
   const { expertData, roomConsultationId } = useRoomIdentity();
-  const { elapsedTime, timeLeft, isSessionEnded } = useRoomSession();
+  const { displayElapsedTime, displayTimeLeft, isSessionEnded } =
+    useRoomSession();
   const voice = useVoiceContext();
 
   if (!expertData) return null;
@@ -59,8 +60,8 @@ export function MobileSidebarDrawer({
 
           <SessionTimersSection
             formatTime={formatTime}
-            elapsedTime={elapsedTime}
-            timeLeft={timeLeft ?? 0}
+            elapsedTime={displayElapsedTime}
+            timeLeft={displayTimeLeft}
           />
 
           {isSessionEnded ? (

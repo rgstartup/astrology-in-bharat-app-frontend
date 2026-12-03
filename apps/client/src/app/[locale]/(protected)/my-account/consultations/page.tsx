@@ -7,6 +7,7 @@ import { Card, Button, Skeleton } from "@/features/account";
 import {
   fetchConsultationHistory,
   type ClientConsultationHistoryItem,
+  type ClientConsultationHistoryPagination,
   type ClientConsultationMode,
 } from "@/features/account/dashboard/api/account.api";
 import {
@@ -61,8 +62,10 @@ export default function MyConsultationsPage() {
       if (!isMounted) return;
 
       if (result.ok && result.data) {
-        const items = result.data.data ?? [];
-        const pagination = result.data.meta?.pagination;
+        const items = result.data;
+        const pagination = result.meta?.pagination as
+          | ClientConsultationHistoryPagination
+          | undefined;
         setConsultations(Array.isArray(items) ? items : []);
         setTotalPages(pagination?.totalPages ?? 1);
         setHasNextPage(Boolean(pagination?.hasNextPage));
@@ -166,7 +169,7 @@ export default function MyConsultationsPage() {
               </div>
 
               <Link
-                href={`/chat?session_id=${c.id}`}
+                href={`/consultation/${c.id}?session_id=${c.id}&expert_id=${c.expert.id}`}
                 className="no-underline shrink-0"
               >
                 <Button variant="outline" size="sm" className="font-bold">

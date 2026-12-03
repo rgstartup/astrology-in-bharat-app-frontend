@@ -11,6 +11,7 @@ interface UseRoomSessionTimingParams {
   decision: ConsultationDecision | null;
   joinedStatus: string | null;
   endedVerdict: ChatEndedPayload | null;
+  summaryDurationSeconds?: number | null;
   elapsedTime: number;
   timeLeft: number | null;
 }
@@ -35,6 +36,7 @@ export function useRoomSessionTiming({
   decision,
   joinedStatus,
   endedVerdict,
+  summaryDurationSeconds,
   elapsedTime,
   timeLeft,
 }: UseRoomSessionTimingParams): UseRoomSessionTimingReturn {
@@ -46,6 +48,7 @@ export function useRoomSessionTiming({
         decision,
         joinedStatus,
         endedVerdict,
+        summaryDurationSeconds,
         elapsedTime,
         timeLeft,
       }),
@@ -55,6 +58,7 @@ export function useRoomSessionTiming({
       decision,
       joinedStatus,
       endedVerdict,
+      summaryDurationSeconds,
       elapsedTime,
       timeLeft,
     ],

@@ -166,7 +166,7 @@ export function useAccountOverview() {
       const result = await fetchConsultationHistory({ limit: 5 });
       if (!isMounted) return;
       if (result.ok && result.data) {
-        const items = result.data.data ?? [];
+        const items = result.data;
         setRecentConsultations(Array.isArray(items) ? items.slice(0, 5) : []);
       } else {
         setRecentConsultations([]);

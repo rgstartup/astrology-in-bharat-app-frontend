@@ -91,22 +91,13 @@ export interface ClientConsultationHistoryItem {
   } | null;
 }
 
-export interface ClientConsultationHistoryResponse {
-  success: boolean;
-  type: "paginated";
-  data: ClientConsultationHistoryItem[];
-  meta: {
-    timestamp: string;
-    requestId: string;
-    pagination: {
-      page: number;
-      limit: number;
-      totalItems: number;
-      totalPages: number;
-      hasNextPage: boolean;
-      hasPreviousPage: boolean;
-    };
-  };
+export interface ClientConsultationHistoryPagination {
+  page: number;
+  limit: number;
+  totalItems: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
 }
 
 export interface FetchConsultationHistoryParams {
@@ -135,7 +126,7 @@ export async function fetchConsultationHistory(
     ? `${API_ROUTES.CONSULTATION.HISTORY}?${qs}`
     : API_ROUTES.CONSULTATION.HISTORY;
 
-  return clientAPI.get<ClientConsultationHistoryResponse>(url);
+  return clientAPI.get<ClientConsultationHistoryItem[]>(url);
 }
 
 export async function fetchMyOrders(limit?: number) {

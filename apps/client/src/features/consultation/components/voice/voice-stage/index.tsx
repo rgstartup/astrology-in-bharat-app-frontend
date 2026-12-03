@@ -41,7 +41,7 @@ export type VoiceStageProps = {
  */
 export function VoiceStage({ className }: { className?: string } = {}) {
   const { expertData } = useRoomIdentity();
-  const { elapsedTime } = useRoomSession();
+  const { displayElapsedTime: elapsedTime } = useRoomSession();
   const { chatRate } = useRoomBilling();
   const { messages } = useRoomChat();
   const voice = useVoiceContext();
