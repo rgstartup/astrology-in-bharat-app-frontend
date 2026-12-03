@@ -1,5 +1,5 @@
 import React from "react";
-import Button from "../ui/Button";
+import { Button } from "@mantine/core";
 
 interface EarningsFilterProps {
     timeRange: string;
@@ -25,7 +25,7 @@ export default function EarningsFilter({
                 <Button
                     key={range.key}
                     onClick={() => setTimeRange(range.key)}
-                    variant={timeRange === range.key ? "primary" : "secondary"}
+                    variant={timeRange === range.key ? "filled" : "outline"}
                     size="md"
                     className="rounded-lg"
                 >

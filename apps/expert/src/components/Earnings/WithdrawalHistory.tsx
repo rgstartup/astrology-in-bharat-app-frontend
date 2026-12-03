@@ -1,7 +1,7 @@
 import React from "react";
 import { cn } from "@/lib/cn";
 import { PayoutItem } from "./types";
-import Button from "../ui/Button";
+import { Button } from "@mantine/core";
 
 interface WithdrawalHistoryProps {
     payoutHistory: PayoutItem[];
@@ -58,7 +58,7 @@ export default function WithdrawalHistory({
             {/* Request Withdrawal Button */}
             <div className="mt-10 flex justify-end">
                 <Button
-                    variant="primary"
+                    variant="filled"
                     size="lg"
                     className="shadow-lg transform transition-all duration-300 active:scale-95"
                     type="button"

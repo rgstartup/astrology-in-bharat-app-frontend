@@ -1,7 +1,7 @@
 import React from "react";
 import { Transaction } from "./types";
 import { ArrowUpRight, ArrowDownLeft, Clock, CheckCircle, XCircle } from "@repo/design/lucide";
-import Button from "../ui/Button";
+import { Button } from "@mantine/core";
 
 interface EarningsTableProps {
     transactions: Transaction[];
@@ -42,7 +42,7 @@ export default function EarningsTable({ transactions }: EarningsTableProps) {
             <div className="p-6 border-b border-gray-100 flex items-center justify-between">
                 <h2 className="text-xl font-bold text-gray-900">Recent Transactions</h2>
                 <Button
-                    variant="ghost"
+                    variant="subtle"
                     size="sm"
                     className="text-amber-600 font-semibold transition-colors"
                 >

@@ -79,7 +79,7 @@ export default function EarningsPage() {
       // Small delay to ensure any transient UI states are settled
       await new Promise(resolve => setTimeout(resolve, 500));
       
-      const dateRangeStr = timeRangeLabels[timeRange];
+      const dateRangeStr = timeRangeLabels[timeRange] ?? "Custom Range";
       const fileName = `Earnings_Report_${dateRangeStr.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`;
       
       const { exportDataToPDF } = await import('@/lib/export-utils');
@@ -107,8 +107,8 @@ export default function EarningsPage() {
 
   const handleApplyCustomRange = () => {
     if (tempRange[0] && tempRange[1]) {
-      const s = tempRange[0].toISOString().split('T')[0];
-      const e = tempRange[1].toISOString().split('T')[0];
+      const s = tempRange[0].toISOString().slice(0, 10);
+      const e = tempRange[1].toISOString().slice(0, 10);
       setStartDate(s);
       setEndDate(e);
       setTimeRange("custom");
