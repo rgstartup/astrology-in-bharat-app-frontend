@@ -1,5 +1,5 @@
 export type { Review } from "./reviews.api";
-export type { DashboardStats } from "./dashboard.api";
+export type { DashboardStats } from "@repo/lib";
 
 export {
   getReviews,

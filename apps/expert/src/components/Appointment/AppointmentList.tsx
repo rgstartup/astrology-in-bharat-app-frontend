@@ -28,7 +28,7 @@ const Star = LucideStar as any;
 interface AppointmentListProps {
   appointments: Appointment[];
   onReschedule: (appt: Appointment) => void;
-  onUpdate?: (id?: string, status?: string) => void;
+  onUpdate?: () => void;
 }
 
 // Countdown Timer Component
@@ -85,7 +85,7 @@ function PujaActions({ appt, onUpdate }: { appt: Appointment; onUpdate?: () => v
       toast.error(getErrorMessage(result.error) || "Failed to update status");
     } else {
       toast.success(`Puja request ${status} successfully`);
-      if (onUpdate) onUpdate(appt.id, status);
+      if (onUpdate) onUpdate();
     }
     setIsUpdating(false);
     setShowDateForm(false);
@@ -266,7 +266,7 @@ function StandardActions({
       toast.error(getErrorMessage(result.error) || "Failed to update status");
     } else {
       toast.success(`Request ${status} successfully`);
-      if (onUpdate) onUpdate(appt.id, status);
+      if (onUpdate) onUpdate();
     }
     setIsUpdating(false);
   };

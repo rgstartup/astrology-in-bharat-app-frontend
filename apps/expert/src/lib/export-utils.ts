@@ -100,6 +100,7 @@ export const exportDataToPDF = async (data: EarningsDashboardData, dateRange: st
     
     for (let i = 0; i < sections.length; i++) {
       const section = sections[i];
+      if (!section) continue;
       const canvas = await toCanvas(section, {
         pixelRatio: 2,
         backgroundColor: '#f9fafb',
