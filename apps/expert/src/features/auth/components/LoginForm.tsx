@@ -2,31 +2,13 @@
 
 import React, { useState } from "react";
 import { Link } from "@/i18n/navigation";
+import { Loader2, ArrowRight } from "@repo/design/lucide";
 import {
-  Mail,
-  Lock,
-  Eye,
-  EyeOff,
-  Loader2,
-  AlertCircle,
-  ArrowRight,
-} from "@repo/design/lucide";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  Button,
-  Form,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormControl,
-  FormMessage,
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-  InputGroupButton,
-  Checkbox,
-} from "@repo/design/shadcn";
+  schemaResolver,
+  useForm,
+} from "@repo/design/mantine";
+import { Button, Checkbox, Stack } from "@mantine/core";
+import { Mail, Lock, AlertCircle } from "@repo/design/lucide";
 import { ExpertAuthErrorCode } from "@repo/lib";
 import { resolvePostAuthDestination } from "@/features/onboarding/utils";
 import { GoogleLoginButton } from "./GoogleLoginButton";
@@ -34,6 +16,7 @@ import { OtpVerification } from "./OtpVerification";
 import { loginAction } from "../actions/login.action";
 import { LoginSchema, type LoginFormData } from "../schemas/login.schema";
 import { useAuthStore } from "@/store";
+import { LoginCredentialsFields } from "./LoginCredentialsFields.component";
 
 export interface LoginFormProps {
   onLoadingChange?: (loading: boolean) => void;
@@ -43,6 +26,10 @@ export interface LoginFormProps {
  * LoginForm component for Expert Portal.
  * Handles dual-step authentication: credentials validation followed by
  * unverified-email OTP verification when required.
+ *
+ * Uses uncontrolled `@mantine/form` with Zod `schemaResolver` — the same
+ * pattern as `RegisterForm` — to avoid the duplicate `react-hook-form`
+ * instance/type mismatch that broke the build.
  *
  * @param props - Component props
  * @returns React authentication form element
@@ -60,12 +47,13 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onLoadingChange }) => {
   const initAuth = useAuthStore((state) => state.init);
 
   const form = useForm<LoginFormData>({
-    resolver: zodResolver(LoginSchema),
-    defaultValues: {
+    mode: "uncontrolled",
+    initialValues: {
       email: "",
       password: "",
     },
-    mode: "onBlur",
+    validate: schemaResolver(LoginSchema, { sync: true }),
+    validateInputOnBlur: ["email", "password"],
   });
 
   const updateLoading = (val: boolean) => {
@@ -193,97 +181,9 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onLoadingChange }) => {
         </span>
       </div>
 
-      <Form {...form}>
-        <form
-          onSubmit={form.handleSubmit(onSubmit)}
-          className="w-full space-y-4 sm:space-y-5"
-          noValidate
-        >
-          {/* Email */}
-          <FormField
-            control={form.control}
-            name="email"
-            render={({ field }) => (
-              <FormItem className="space-y-1.5">
-                <FormLabel className="text-xs sm:text-sm font-medium text-stone-700">
-                  Email address
-                </FormLabel>
-                <FormControl>
-                  <InputGroup
-                    error={!!form.formState.errors.email}
-                    className="h-11 sm:h-10 rounded-xl border-stone-200 hover:border-stone-300 focus-within:border-stone-400 focus-within:ring-2 focus-within:ring-stone-100"
-                  >
-                    <InputGroupAddon
-                      align="start"
-                      className="text-stone-400 group-focus-within:text-stone-700 pl-3.5 sm:pl-3"
-                    >
-                      <Mail className="size-4" />
-                    </InputGroupAddon>
-                    <InputGroupInput
-                      type="email"
-                      id="email"
-                      autoComplete="email"
-                      placeholder="expert@example.com"
-                      className="text-sm placeholder:text-stone-400"
-                      {...field}
-                    />
-                  </InputGroup>
-                </FormControl>
-                <FormMessage className="text-red-500 text-[11px] font-medium leading-tight mt-1" />
-              </FormItem>
-            )}
-          />
-
-          {/* Password */}
-          <FormField
-            control={form.control}
-            name="password"
-            render={({ field }) => (
-              <FormItem className="space-y-1.5">
-                <FormLabel className="text-xs sm:text-sm font-medium text-stone-700">
-                  Password
-                </FormLabel>
-                <FormControl>
-                  <InputGroup
-                    error={!!form.formState.errors.password}
-                    className="h-11 sm:h-10 rounded-xl border-stone-200 hover:border-stone-300 focus-within:border-stone-400 focus-within:ring-2 focus-within:ring-stone-100"
-                  >
-                    <InputGroupAddon
-                      align="start"
-                      className="text-stone-400 group-focus-within:text-stone-700 pl-3.5 sm:pl-3"
-                    >
-                      <Lock className="size-4" />
-                    </InputGroupAddon>
-                    <InputGroupInput
-                      type={showPassword ? "text" : "password"}
-                      id="password"
-                      autoComplete="current-password"
-                      placeholder="••••••••"
-                      className="text-sm placeholder:text-stone-400"
-                      {...field}
-                    />
-                    <InputGroupAddon align="end" className="pr-2 sm:pr-1.5">
-                      <InputGroupButton
-                        type="button"
-                        aria-label={
-                          showPassword ? "Hide password" : "Show password"
-                        }
-                        onClick={() => setShowPassword(!showPassword)}
-                        className="text-stone-400 hover:text-stone-700 rounded-lg p-1.5"
-                      >
-                        {showPassword ? (
-                          <EyeOff className="size-4" />
-                        ) : (
-                          <Eye className="size-4" />
-                        )}
-                      </InputGroupButton>
-                    </InputGroupAddon>
-                  </InputGroup>
-                </FormControl>
-                <FormMessage className="text-red-500 text-[11px] font-medium leading-tight mt-1" />
-              </FormItem>
-            )}
-          />
+      <form onSubmit={form.onSubmit(onSubmit)} noValidate>
+        <Stack gap="md">
+          <LoginCredentialsFields form={form} disabled={loading} />
 
           {/* Remember Me & Forgot Password Row */}
           <div className="flex items-center justify-between pt-1">
@@ -291,7 +191,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onLoadingChange }) => {
               <Checkbox
                 id="rememberMe"
                 checked={rememberMe}
-                onCheckedChange={(checked) => setRememberMe(!!checked)}
+                onChange={(event) => setRememberMe(event.currentTarget.checked)}
                 className="size-4 rounded-[4px] border-stone-300 peer-checked:bg-amber-600 peer-checked:border-amber-600 peer-focus-visible:ring-amber-500/30 peer-focus-visible:border-amber-600"
               />
               <label
@@ -335,8 +235,8 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onLoadingChange }) => {
               </>
             )}
           </Button>
-        </form>
-      </Form>
+        </Stack>
+      </form>
     </div>
   );
 };
