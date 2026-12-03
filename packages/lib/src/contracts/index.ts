@@ -9,6 +9,8 @@ export type {
   ExpertReviewsStats,
   GetExpertReviewsParams,
   Review,
+  ReviewReply,
+  ReviewReplyResponse,
 } from "./expert/reviews-api";
 
 export type {
@@ -25,6 +27,7 @@ export type {
   ExpertProfessionItem,
   ExpertSpecializationItem,
   ExpertConsultationPricing,
+  CustomServiceItem,
 } from "./expert/account-api";
 
 export type {
@@ -32,6 +35,18 @@ export type {
   ExpertListingParams,
   ExpertListingSpecialization,
 } from "./expert/listing-api";
+
+export type {
+  ExpertAppointment,
+  ExpertAppointmentClient,
+  ExpertAppointmentsResponse,
+} from "./expert/appointment-api";
+
+export type {
+  ExpertProductItem,
+  ExpertProductItemResponse,
+  ExpertProductItemsResponse,
+} from "./expert/product-api";
 
 export type {
   PanchangTimeRange,

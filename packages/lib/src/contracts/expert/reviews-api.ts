@@ -69,3 +69,16 @@ export interface Review {
     avatar?: string;
   };
 }
+
+export interface ReviewReply {
+  id: string;
+  review_id: string;
+  reply: string;
+  created_at: string;
+}
+
+export interface ReviewReplyResponse {
+  success: boolean;
+  data: ReviewReply;
+  message?: string;
+}

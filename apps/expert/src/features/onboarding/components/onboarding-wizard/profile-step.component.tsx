@@ -12,7 +12,7 @@ import {
     type SignedUploadParams,
     type VerifiedUpload,
 } from "@/actions/avatar.api";
-import { unwrap } from "../../utils";
+
 
 interface ProfileStepProps {
   fullName: string;
@@ -61,7 +61,7 @@ export function ProfileStep({
       onAvatarUploaded(null);
       return;
     }
-    const params = unwrap<SignedUploadParams>(sigRes.data);
+    const params = sigRes.data;
 
     // Validate file against constraints returned with the signed params
     if (params.allowedMimeTypes && !params.allowedMimeTypes.includes(file.type)) {
@@ -100,7 +100,7 @@ export function ProfileStep({
       onAvatarUploaded(null);
       return;
     }
-    const verified = unwrap<VerifiedUpload>(verifyRes.data);
+    const verified = verifyRes.data;
 
     // Persist verified URL as the avatar
     onAvatarUploaded(verified.secureUrl);

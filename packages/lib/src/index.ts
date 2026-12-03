@@ -109,6 +109,8 @@ export type {
   ExpertReviewsStats,
   GetExpertReviewsParams,
   Review,
+  ReviewReply,
+  ReviewReplyResponse,
 } from "./contracts/expert/reviews-api";
 
 export type {
@@ -116,3 +118,26 @@ export type {
   DashboardStatsResponse,
   GetDashboardStatsParams,
 } from "./contracts/expert/dashboard-api";
+
+export type {
+  ExpertAccount,
+  ExpertAccountResponse,
+  ExpertAvatarMedia,
+  ExpertIntroVideoMedia,
+  ExpertProfessionItem,
+  ExpertSpecializationItem,
+  ExpertConsultationPricing,
+  CustomServiceItem,
+} from "./contracts/expert/account-api";
+
+export type {
+  ExpertAppointment,
+  ExpertAppointmentClient,
+  ExpertAppointmentsResponse,
+} from "./contracts/expert/appointment-api";
+
+export type {
+  ExpertProductItem,
+  ExpertProductItemResponse,
+  ExpertProductItemsResponse,
+} from "./contracts/expert/product-api";

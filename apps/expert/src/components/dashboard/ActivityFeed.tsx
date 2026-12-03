@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { User as UserIcon, Clock as ClockIcon } from "@repo/design/lucide";
 const User = UserIcon as any;
 const Clock = ClockIcon as any;
-import { getRecentAppointments as getRecentSessions } from '@/features/dashboard/api';
+import { getRecentSessions } from '@/features/dashboard/api';
 import { format, formatDistanceToNow } from 'date-fns';
 import { ActivitySkeleton } from './DashboardSkeletons';
 import RecentActivityEmpty from '@/app/[locale]/dashboard/@recent-activity/RecentActivityEmpty';

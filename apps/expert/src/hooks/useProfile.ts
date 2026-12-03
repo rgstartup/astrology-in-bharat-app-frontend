@@ -1,6 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { 
-    getProfile, 
     updatePersonalInfo, 
     updatePricing, 
     updatePortfolio, 
@@ -15,6 +14,7 @@ import {
     updateProfile,
     updateExpertStatus
 } from "@/lib/profile";
+import { getAccount } from "@/features/onboarding/api";
 import { Profile, Gender, Todo, DocumentItem } from "@/types/profile";
 import { useAuthStore } from "@/store/useAuthStore";
 import { toast } from "react-toastify";
@@ -181,8 +181,7 @@ export const useProfile = () => {
     const profileQuery = useQuery({
         queryKey: ["profile", authUser?.id],
         queryFn: async () => {
-            const [data, error] = await getProfile();
-            if (error && error.status !== 404) throw new Error(getErrorMessage(error));
+            const data = await getAccount();
             return mapToProfile(data, authUser);
         },
         enabled: !!authUser?.id,

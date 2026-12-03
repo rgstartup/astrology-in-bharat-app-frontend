@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { toast } from "react-toastify";
-import api from "@/api/api";
+import apiV2 from "@/api/apiV2";
 import { useSocketEvent } from "@/realtime/hooks/use-socket-event";
 import { PRESENCE_EVENTS } from "@/realtime/topics/presence";
 import {
@@ -35,7 +35,7 @@ export function useExpertAvailability(): UseExpertAvailabilityResult {
     let isSubscribed = true;
 
     const fetchCurrentAvailability = async () => {
-      const result = await api.get<ExpertFullAvailabilityResponse>(
+      const result = await apiV2.get<ExpertFullAvailabilityResponse>(
         API_ROUTES.ACCOUNT.AVAILABILITY_ME,
       );
 
@@ -78,7 +78,7 @@ export function useExpertAvailability(): UseExpertAvailabilityResult {
     const newStatus = !isOnline;
     const mode = newStatus ? "available" : "unavailable";
 
-    const result = await api.patch<{ mode: string }>(
+    const result = await apiV2.patch<{ mode: string }>(
       API_ROUTES.ACCOUNT.AVAILABILITY,
       { mode },
     );

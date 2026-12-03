@@ -1,12 +1,13 @@
 import { create } from "zustand";
 import apiV2 from "@/api/apiV2";
+import type { ExpertAccount } from "@repo/lib";
 
 interface ManageServicesState {
-  profile: any | null;
+  profile: ExpertAccount | null;
   loading: boolean;
   error: string | null;
   fetch: () => Promise<void>;
-  updateService: (data: any) => Promise<any | null>;
+  updateService: (data: Partial<ExpertAccount>) => Promise<ExpertAccount | null>;
 }
 
 export const useManageServicesStore = create<ManageServicesState>((set) => ({
@@ -17,7 +18,7 @@ export const useManageServicesStore = create<ManageServicesState>((set) => ({
   fetch: async () => {
     set({ loading: true, error: null });
     try {
-      const result = await apiV2.get<any>("/expert");
+      const result = await apiV2.get<ExpertAccount>("/expert");
       if (result.ok) {
         set({ profile: result.data, loading: false, error: null });
       } else {
@@ -30,7 +31,7 @@ export const useManageServicesStore = create<ManageServicesState>((set) => ({
 
   updateService: async (data) => {
     try {
-      const result = await apiV2.patch<any>("/expert", data);
+      const result = await apiV2.patch<ExpertAccount>("/expert", data);
       if (result.ok) {
         set((state) => ({
           profile: result.data ? { ...state.profile, ...result.data } : state.profile,

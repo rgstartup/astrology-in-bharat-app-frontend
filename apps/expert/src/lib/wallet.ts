@@ -1,10 +1,11 @@
-import { api, ApiError } from "./api";
+import apiV2 from "@/api/apiV2";
+import type { ApiError, EnvelopeResult } from "@repo/safe-fetch";
 import { WalletStatsData, WalletTransaction } from "@/types/wallet";
 
 export const getWalletBalance = async (): Promise<[WalletStatsData | null, ApiError | null]> => {
-    const [res, error] = await api.get('/expert/wallet/balance');
-    if (error) return [null, error];
-    const data = (res as any)?.data?.data || (res as any)?.data || res;
+    const result: EnvelopeResult<any> = await apiV2.get('/expert/wallet/balance');
+    if (!result.ok) return [null, result.error];
+    const data = result.data?.data?.data || result.data?.data || result.data;
 
     // Normalize snake_case to camelCase
     return [{
@@ -18,9 +19,9 @@ export const getWalletBalance = async (): Promise<[WalletStatsData | null, ApiEr
 };
 
 export const getWalletTransactions = async (page: number = 1, limit: number = 10): Promise<[{ transactions: WalletTransaction[], total: number } | null, ApiError | null]> => {
-    const [res, error] = await api.get(`/expert/wallet/transactions?page=${page}&limit=${limit}`);
-    if (error) return [null, error];
-    const data = (res as any)?.data?.data || (res as any)?.data || res;
+    const result: EnvelopeResult<any> = await apiV2.get(`/expert/wallet/transactions?page=${page}&limit=${limit}`);
+    if (!result.ok) return [null, result.error];
+    const data = result.data?.data?.data || result.data?.data || result.data;
 
     const transactions = (data.items || data.transactions || (Array.isArray(data) ? data : [])).map((tx: any) => ({
         id: tx.id,
@@ -41,17 +42,23 @@ export const getWalletTransactions = async (page: number = 1, limit: number = 10
 };
 
 export const requestWithdrawal = async (amount: number, bankAccountId: string): Promise<[any | null, ApiError | null]> => {
-    return api.post('/expert/wallet/withdraw', {
+    const result: EnvelopeResult<any> = await apiV2.post('/expert/wallet/withdraw', {
         amount: Number(amount),
         bank_account_id: String(bankAccountId), // Backend expects number and snake_case
     });
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };
 
 export const getWithdrawalRequests = async (params?: any): Promise<[any | null, ApiError | null]> => {
     const queryString = params ? '?' + new URLSearchParams(params).toString() : '';
-    return api.get(`/expert/wallet/withdrawals${queryString}`);
+    const result: EnvelopeResult<any> = await apiV2.get(`/expert/wallet/withdrawals${queryString}`);
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };
 
 export const getPayoutDetails = async (): Promise<[any | null, ApiError | null]> => {
-    return api.get('/expert/wallet/payout-details');
+    const result: EnvelopeResult<any> = await apiV2.get('/expert/wallet/payout-details');
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };

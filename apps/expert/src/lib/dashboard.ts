@@ -1,4 +1,6 @@
-import { api, ApiError } from "./api";
+import apiV2 from "@/api/apiV2";
+import type { EnvelopeResult } from "@repo/safe-fetch";
+import type { ApiError } from "@repo/safe-fetch";
 
 export interface DashboardStats {
   total_chat_sessions: number;
@@ -26,11 +28,11 @@ export interface DashboardStats {
 export const getDashboardStats = async (
   type: string = "monthly",
 ): Promise<[DashboardStats | null, ApiError | null]> => {
-  const [res, error] = await api.get(`expert-dashboard/stats?type=${type}`);
-  if (error) return [null, error];
+  const result: EnvelopeResult<DashboardStats> = await apiV2.get<DashboardStats>(`expert-dashboard/stats?type=${type}`);
+  if (!result.ok) return [null, result.error];
 
-  // api client result returns the data directly
-  const data = (res as any)?.data?.data || (res as any)?.data || res;
+  // apiV2 result returns the data directly (envelope already unwrapped)
+  const data = result.data;
 
   return [
     {
@@ -53,20 +55,23 @@ export const getDashboardStats = async (
  * @deprecated Use {@link getRecentAppointments} from {@link @/features/dashboard/api} instead.
  */
 export const getRecentAppointments = async (): Promise<[any[] | null, ApiError | null]> => {
-  const [pendingChatRes, completedChatRes, pendingCallRes, completedCallRes, pujaRes] =
-    await Promise.all([
-      api.get<any>("/chat/sessions/appointments/pending"),
-      api.get<any>("/chat/sessions/appointments/completed"),
-      api.get<any>("/call/sessions/appointments/pending"),
-      api.get<any>("/call/sessions/appointments/completed"),
-      api.get<any>("/puja-appointments/expert"),
-    ]);
+  const [
+    pendingChatRes,
+    completedChatRes,
+    pendingCallRes,
+    completedCallRes,
+    pujaRes,
+  ] = await Promise.all([
+    apiV2.get<any>("/chat/sessions/appointments/pending"),
+    apiV2.get<any>("/chat/sessions/appointments/completed"),
+    apiV2.get<any>("/call/sessions/appointments/pending"),
+    apiV2.get<any>("/call/sessions/appointments/completed"),
+    apiV2.get<any>("/puja-appointments/expert"),
+  ]);
 
-  const extractData = (result: [any | null, ApiError | null]) => {
-    const [res, error] = result;
-    if (error || !res) return [];
-    // Handle both possible response structures ({data: [...]} or [...])
-    const data = res?.data?.data || res?.data || res;
+  const extractData = (result: EnvelopeResult<any>) => {
+    if (!result.ok) return [];
+    const data = result.data?.data?.data || result.data?.data || result.data;
     return Array.isArray(data) ? data : [];
   };
 

@@ -1,8 +1,19 @@
 import { create } from "zustand";
 import apiV2 from "@/api/apiV2";
+import type { EnvelopeResult } from "@repo/safe-fetch";
+import type { ExpertAppointment } from "@repo/lib";
+
+interface RecentAppointment {
+  id: string | number;
+  name: string;
+  service: string;
+  date: string;
+  status: string;
+  terminatedBy?: string | null;
+}
 
 interface RecentAppointmentsState {
-  data: any[];
+  data: RecentAppointment[];
   search: string;
   loading: boolean;
   error: string | null;
@@ -26,18 +37,16 @@ export const useRecentAppointmentsStore = create<RecentAppointmentsState>(
           completedCallRes,
           pujaRes,
         ] = await Promise.all([
-          apiV2.get<any>("/chat/sessions/appointments/pending"),
-          apiV2.get<any>("/chat/sessions/appointments/completed"),
-          apiV2.get<any>("/call/sessions/appointments/pending"),
-          apiV2.get<any>("/call/sessions/appointments/completed"),
-          apiV2.get<any>("/puja-appointments/expert"),
+          apiV2.get<ExpertAppointment[]>("/chat/sessions/appointments/pending"),
+          apiV2.get<ExpertAppointment[]>("/chat/sessions/appointments/completed"),
+          apiV2.get<ExpertAppointment[]>("/call/sessions/appointments/pending"),
+          apiV2.get<ExpertAppointment[]>("/call/sessions/appointments/completed"),
+          apiV2.get<ExpertAppointment[]>("/puja-appointments/expert"),
         ]);
 
-        const extractData = (result: any) => {
+        const extractData = (result: EnvelopeResult<ExpertAppointment[]>) => {
           if (!result.ok) return [];
-          const data =
-            result.data?.data?.data || result.data?.data || result.data;
-          return Array.isArray(data) ? data : [];
+          return Array.isArray(result.data) ? result.data : [];
         };
 
         const allSessions = [
@@ -51,23 +60,23 @@ export const useRecentAppointmentsStore = create<RecentAppointmentsState>(
         const uniqueSessions = Array.from(
           new Map(
             allSessions.map((item) => {
-              const typePrefix = (item as any).type ? "call" : "chat";
+              const typePrefix = item.type ? "call" : "chat";
               return [`${typePrefix}_${item.id}`, item];
             }),
           ).values(),
         );
 
-        const sortedSessions = uniqueSessions.sort((a: any, b: any) => {
+        const sortedSessions = uniqueSessions.sort((a, b) => {
           const dateA = new Date(
             a.created_at || a.createdAt || a.start_time || 0,
           ).getTime();
           const dateB = new Date(
-            b.created_at || b.createdAt || a.start_time || 0,
+            b.created_at || b.createdAt || b.start_time || 0,
           ).getTime();
           return dateB - dateA;
         });
 
-        const data = sortedSessions.slice(0, 20).map((s: any) => ({
+        const data = sortedSessions.slice(0, 20).map((s) => ({
           id: s.id,
           name:
             s.user?.name ||

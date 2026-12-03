@@ -7,7 +7,7 @@ import AppointmentList from "./AppointmentList";
 import AppointmentCalendar from "./AppointmentCalendar";
 import RescheduleModal from "./RescheduleModal";
 import { Appointment } from "./types";
-import { api } from "@/lib/api";
+import apiV2 from "@/api/apiV2";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getReviews } from "@/features/dashboard/api";
 import { getDashboardStats, DashboardStats } from "@/features/dashboard/api";
@@ -44,19 +44,18 @@ export default function AppointmentsPage() {
         reviewsRes,
         statsRes
       ] = await Promise.all([
-        api.get<any>("/chat/sessions/appointments/pending"),
-        api.get<any>("/chat/sessions/appointments/completed"),
-        api.get<any>("/call/sessions/appointments/pending"),
-        api.get<any>("/call/sessions/appointments/completed"),
-        api.get<any>("/puja-appointments/expert"),
+        apiV2.get<any>("/chat/sessions/appointments/pending"),
+        apiV2.get<any>("/chat/sessions/appointments/completed"),
+        apiV2.get<any>("/call/sessions/appointments/pending"),
+        apiV2.get<any>("/call/sessions/appointments/completed"),
+        apiV2.get<any>("/puja-appointments/expert"),
         getReviews(1, 50),
         getDashboardStats('daily')
       ]);
 
       const getSessions = (result: any) => {
-        const [data, error] = result;
-        if (error || !data) return [];
-        const payload = data?.data || data;
+        if (!result.ok || !result.data) return [];
+        const payload = result.data?.data || result.data;
         return Array.isArray(payload) ? payload : [];
       };
 
@@ -112,7 +111,7 @@ export default function AppointmentsPage() {
         // Verification logic (placeholder for calls if needed, mostly for chat status sync)
         if (source === 'chat' && currentStatus === 'active') {
           try {
-            const [verificationRes, verificationError] = await api.get<any>(`/chat/session/${session.id}?_t=${Date.now()}`);
+            const verificationRes = await apiV2.get<any>(`/chat/session/${session.id}?_t=${Date.now()}`);
             const verifiedPayload = verificationRes?.data ?? verificationRes;
             if (verifiedPayload && verifiedPayload.status) {
               currentStatus = verifiedPayload.status;

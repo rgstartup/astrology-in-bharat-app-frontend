@@ -1,37 +1,24 @@
-import api from "@/api/api";
+import apiV2 from "@/api/apiV2";
 import { API_ROUTES } from "@/utils/api.routes";
 import type { OnboardingStatus } from "../types";
-
-function unwrap<T>(res: unknown): T {
-  const maybe = res as { data?: T } | T;
-  if (
-    maybe &&
-    typeof maybe === "object" &&
-    "data" in maybe &&
-    (maybe as { data?: unknown }).data !== undefined
-  ) {
-    return (maybe as { data: T }).data;
-  }
-  return maybe as T;
-}
 
 export async function getOnboardingStatus(): Promise<{
   ok: boolean;
   data?: OnboardingStatus;
   error?: unknown;
 }> {
-  const result = await api.get<{ data: OnboardingStatus }>(
+  const result = await apiV2.get<OnboardingStatus>(
     API_ROUTES.ONBOARDING.STATUS,
   );
   if (!result.ok) return { ok: false, error: result.error };
-  return { ok: true, data: unwrap<OnboardingStatus>(result.data) };
+  return { ok: true, data: result.data };
 }
 
 export async function completeOnboarding(): Promise<{
   ok: boolean;
   error?: unknown;
 }> {
-  const result = await api.post<{ data: OnboardingStatus }>(
+  const result = await apiV2.post<OnboardingStatus>(
     API_ROUTES.ONBOARDING.COMPLETE,
   );
   if (!result.ok) return { ok: false, error: result.error };

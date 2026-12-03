@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { Star, Edit3, Gift, Trash2, Plus, MessageSquare, Phone, Video, Sparkles } from "@repo/design/lucide";
-import { getProfile, updateProfile, deletePujaApi } from "@/lib/profile";
+import { updateProfile, deletePujaApi } from "@/lib/profile";
+import { getAccount } from "@/features/onboarding/api";
 import { Profile, PujaService } from "@/components/profile-management/types";
 import { PujaModal } from "@/components/shared/PujaModal";
 import { toast } from "react-toastify";
@@ -163,14 +164,8 @@ const ServicePricingPage = () => {
   const fetchProfile = async () => {
     try {
       setLoading(true);
-      const [data, error] = await getProfile();
-      if (error) {
-        // 404 is fine, it means the expert hasn't set up their profile yet
-        if (error.status !== 404) {
-          console.error("Error fetching profile:", error);
-          toast.error(getErrorMessage(error) || "Failed to load pricing data.");
-        }
-      } else if (data) {
+      const data = await getAccount();
+      if (data) {
         setProfile(data);
       }
     } catch (error) {

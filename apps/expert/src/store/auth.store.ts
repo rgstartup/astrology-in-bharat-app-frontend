@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import api from "@/api/api";
+import apiV2 from "@/api/apiV2";
 import { expertLogoutAction } from "@/actions/auth";
 import { type IExpert } from "@repo/lib";
 import { API_ROUTES } from "@/utils/api.routes";
@@ -38,7 +38,7 @@ export const useAuthStore = create<AuthState>()(
         set({ loading: true });
 
         const wasAuthenticated = get().isAuthenticated;
-        const result = await api.get<IExpert>(API_ROUTES.ACCOUNT.ROOT);
+        const result = await apiV2.get<IExpert>(API_ROUTES.ACCOUNT.ROOT);
 
         if (!result.ok) {
           get().reset();
@@ -107,7 +107,7 @@ export const useAuthStore = create<AuthState>()(
         }
 
         try {
-          await api.post(API_ROUTES.AUTH.LOGOUT);
+          await apiV2.post(API_ROUTES.AUTH.LOGOUT);
         } catch {
           // ignore
         }

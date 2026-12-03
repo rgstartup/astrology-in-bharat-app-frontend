@@ -10,7 +10,8 @@ import {
   Edit3,
   Trash2,
 } from "@repo/design/lucide";
-import { getProfile, updateProfile } from "@/lib/profile";
+import { updateProfile } from "@/lib/profile";
+import { getAccount } from "@/features/onboarding/api";
 import { Profile } from "@/components/profile-management/types";
 import { ServiceModal, ServiceModalService } from "@/components/shared/ServiceModal";
 import { toast } from "react-toastify";
@@ -63,7 +64,7 @@ export const ManageConsultations: React.FC = () => {
   useEffect(() => {
     (async () => {
       try {
-        const [data, error] = await getProfile();
+        const data = await getAccount();
         if (data) setProfile(data);
       } catch {
         // silent – no toast spam on dashboard

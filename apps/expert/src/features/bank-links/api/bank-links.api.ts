@@ -1,18 +1,5 @@
-import api from "@/api/api";
+import apiV2 from "@/api/apiV2";
 import { API_ROUTES } from "@/utils/api.routes";
-
-function unwrap<T>(res: unknown): T {
-  const maybe = res as { data?: T } | T;
-  if (
-    maybe &&
-    typeof maybe === "object" &&
-    "data" in maybe &&
-    (maybe as { data?: unknown }).data !== undefined
-  ) {
-    return (maybe as { data: T }).data;
-  }
-  return maybe as T;
-}
 
 export interface BankLinkSummary {
   id: number;
@@ -72,12 +59,12 @@ export async function initiateBankLink(
   data?: InitiateBankLinkOutput;
   error?: unknown;
 }> {
-  const result = await api.post<{ data: InitiateBankLinkOutput }>(
+  const result = await apiV2.post<InitiateBankLinkOutput>(
     API_ROUTES.BANK_LINKS.INITIATE,
     input,
   );
   if (!result.ok) return { ok: false, error: result.error };
-  return { ok: true, data: unwrap<InitiateBankLinkOutput>(result.data) };
+  return { ok: true, data: result.data };
 }
 
 /** Complete payout-account linking.
@@ -91,12 +78,12 @@ export async function completeBankLink(
   data?: CompleteBankLinkOutput;
   error?: unknown;
 }> {
-  const result = await api.post<{ data: CompleteBankLinkOutput }>(
+  const result = await apiV2.post<CompleteBankLinkOutput>(
     API_ROUTES.BANK_LINKS.COMPLETE,
     input,
   );
   if (!result.ok) return { ok: false, error: result.error };
-  return { ok: true, data: unwrap<CompleteBankLinkOutput>(result.data) };
+  return { ok: true, data: result.data };
 }
 
 /** List the expert's payout account links. */
@@ -105,11 +92,11 @@ export async function listBankLinks(): Promise<{
   data?: BankLinkSummary[];
   error?: unknown;
 }> {
-  const result = await api.get<{ data: BankLinkSummary[] }>(
+  const result = await apiV2.get<BankLinkSummary[]>(
     API_ROUTES.BANK_LINKS.ROOT,
   );
   if (!result.ok) return { ok: false, error: result.error };
-  return { ok: true, data: unwrap<BankLinkSummary[]>(result.data) };
+  return { ok: true, data: result.data };
 }
 
 /** Refresh payout account link status from provider. */
@@ -118,11 +105,11 @@ export async function refreshBankLinkStatus(): Promise<{
   data?: RefreshBankLinkStatusOutput;
   error?: unknown;
 }> {
-  const result = await api.post<{ data: RefreshBankLinkStatusOutput }>(
+  const result = await apiV2.post<RefreshBankLinkStatusOutput>(
     API_ROUTES.BANK_LINKS.REFRESH_STATUS,
   );
   if (!result.ok) return { ok: false, error: result.error };
-  return { ok: true, data: unwrap<RefreshBankLinkStatusOutput>(result.data) };
+  return { ok: true, data: result.data };
 }
 
 /** Validate penny-drop amount (RazorpayX direct API flow). */
@@ -130,7 +117,7 @@ export async function validatePennyDrop(
   validationId: string,
   amount: number,
 ): Promise<{ ok: boolean; error?: unknown }> {
-  const result = await api.post(API_ROUTES.BANK_LINKS.VALIDATE_PENNY_DROP, {
+  const result = await apiV2.post(API_ROUTES.BANK_LINKS.VALIDATE_PENNY_DROP, {
     validationId,
     amount,
   });
@@ -148,7 +135,7 @@ export async function deleteBankLink(
   const url = payoutPlatformAccountId
     ? `${API_ROUTES.BANK_LINKS.ROOT}?payoutPlatformAccountId=${payoutPlatformAccountId}`
     : API_ROUTES.BANK_LINKS.ROOT;
-  const result = await api.delete(url);
+  const result = await apiV2.delete(url);
   if (!result.ok) return { ok: false, error: result.error };
   return { ok: true };
 }
@@ -157,7 +144,7 @@ export async function deleteBankLink(
 export async function setPrimaryBankLink(
   payoutPlatformAccountId: number,
 ): Promise<{ ok: boolean; error?: unknown }> {
-  const result = await api.post(API_ROUTES.BANK_LINKS.SET_PRIMARY, {
+  const result = await apiV2.post(API_ROUTES.BANK_LINKS.SET_PRIMARY, {
     payoutPlatformAccountId,
   });
   if (!result.ok) return { ok: false, error: result.error };

@@ -1,29 +1,38 @@
-import { api, ApiError } from "./api";
+import apiV2 from "@/api/apiV2";
+import type { EnvelopeResult } from "@repo/safe-fetch";
+import { ApiError } from "@repo/safe-fetch";
 import { Profile, Todo } from "@/types/profile";
 
+/**
+ * @deprecated Use {@link getAccount} from `@/features/onboarding/api` instead.
+ * Calls the legacy `/expert` endpoint which is unreliable; use `/expert/account` via `getAccount`.
+ */
 export const getProfile = async (): Promise<[any | null, ApiError | null]> => {
-    const [res, error] = await api.get('/expert');
-    if (error) return [null, error];
-    const data = (res as any)?.data ?? res;
+    const result: EnvelopeResult<any> = await apiV2.get('/expert');
+    if (!result.ok) return [null, result.error];
+    const data = result.data ?? null;
     return [data, null];
 };
 
 export const updateProfile = async (data: Partial<Profile>): Promise<[any | null, ApiError | null]> => {
-    return api.patch<any>('/expert', data);
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert', data);
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };
 
 export const createProfile = async (data: Partial<Profile>): Promise<[any | null, ApiError | null]> => {
-    return api.post<any>('/expert', data);
+    const result: EnvelopeResult<any> = await apiV2.post<any>('/expert', data);
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };
 
 export const uploadDocument = async (file: File): Promise<[any | null, ApiError | null]> => {
     const formData = new FormData();
     formData.append('file', file);
 
-    // Use relative URL so auth cookies are included automatically
-    const [res, error] = await api.post(`/expert/upload-file`, formData);
-    if (error) return [null, error];
-    const data = (res as any)?.data ?? res;
+    const result: EnvelopeResult<any> = await apiV2.post(`/expert/upload-file`, formData);
+    if (!result.ok) return [null, result.error];
+    const data = result.data ?? null;
     return [data, null];
 };
 
@@ -86,102 +95,126 @@ export const uploadVideo = async (file: File): Promise<[any | null, ApiError | n
 
 // Segmented Updates
 export const updatePersonalInfo = async (data: any): Promise<[any | null, ApiError | null]> => {
-    return api.patch<any>('/expert/personal-info', data);
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/personal-info', data);
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };
 
 export const updatePricing = async (data: any): Promise<[any | null, ApiError | null]> => {
-    return api.patch<any>('/expert/pricing', data);
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/pricing', data);
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };
 
 export const updateExpertStatus = async (isAvailable: boolean): Promise<[any | null, ApiError | null]> => {
-    return api.patch<any>('/expert/availability', { mode: isAvailable ? 'available' : 'unavailable' });
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/availability', { mode: isAvailable ? 'available' : 'unavailable' });
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };
 
 export const updateBankDetails = async (bankDetails: string): Promise<[any | null, ApiError | null]> => {
-    return api.patch<any>('/expert/bank-details', { bank_details: bankDetails });
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/bank-details', { bank_details: bankDetails });
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };
 
 export const updatePortfolio = async (data: any): Promise<[any | null, ApiError | null]> => {
-    return api.patch<any>('/expert/portfolio', data);
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/portfolio', data);
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };
 
 export const updateCertificates = async (certificates: string[]): Promise<[any | null, ApiError | null]> => {
-    return api.patch<any>('/expert/certificates', { certificates });
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/certificates', { certificates });
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };
 
 export const updateDocuments = async (documents: any[]): Promise<[any | null, ApiError | null]> => {
-    return api.patch<any>('/expert/documents', { documents });
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/documents', { documents });
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };
 
 export const updateExperience = async (experience: any[]): Promise<[any | null, ApiError | null]> => {
-    return api.patch<any>('/expert/experience', { detailed_experience: experience });
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/experience', { detailed_experience: experience });
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };
 
 // Bank Account APIs
 export const getBankAccounts = async (): Promise<[any | null, ApiError | null]> => {
-    const [res, error] = await api.get('/expert/bank-accounts');
-    if (error) return [null, error];
-    const data = (res as any)?.data ?? res;
+    const result: EnvelopeResult<any> = await apiV2.get('/expert/bank-accounts');
+    if (!result.ok) return [null, result.error];
+    const data = result.data ?? null;
     return [data, null];
 };
 
 export const addBankAccount = async (data: any): Promise<[any | null, ApiError | null]> => {
-    const [res, error] = await api.post<any>('/expert/bank-accounts', data);
-    if (error) return [null, error];
-    const respData = (res as any)?.data ?? res;
+    const result: EnvelopeResult<any> = await apiV2.post<any>('/expert/bank-accounts', data);
+    if (!result.ok) return [null, result.error];
+    const respData = result.data ?? null;
     return [respData, null];
 };
 
 export const updateBankAccount = async (id: string, data: any): Promise<[any | null, ApiError | null]> => {
-    const [res, error] = await api.patch<any>(`/expert/bank-accounts/${id}`, data);
-    if (error) return [null, error];
-    const respData = (res as any)?.data ?? res;
+    const result: EnvelopeResult<any> = await apiV2.patch<any>(`/expert/bank-accounts/${id}`, data);
+    if (!result.ok) return [null, result.error];
+    const respData = result.data ?? null;
     return [respData, null];
 };
 
 export const deleteBankAccount = async (id: string): Promise<[any | null, ApiError | null]> => {
-    return api.delete<any>(`/expert/bank-accounts/${id}`);
+    const result: EnvelopeResult<any> = await apiV2.delete<any>(`/expert/bank-accounts/${id}`);
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };
 
 export const setPrimaryBankAccount = async (id: string): Promise<[any | null, ApiError | null]> => {
-    return api.patch<any>(`/expert/bank-accounts/${id}/set-primary`);
+    const result: EnvelopeResult<any> = await apiV2.patch<any>(`/expert/bank-accounts/${id}/set-primary`);
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };
 
 // Todo APIs
 export const getTodos = async (): Promise<[Todo[] | null, ApiError | null]> => {
-    const [res, error] = await api.get('/expert/todos');
-    if (error) return [null, error];
-    const data = ((res as any)?.data ?? res) as Todo[];
+    const result: EnvelopeResult<any> = await apiV2.get('/expert/todos');
+    if (!result.ok) return [null, result.error];
+    const data = (result.data ?? null) as Todo[];
     return [data, null];
 };
 
 export const createTodo = async (text: string): Promise<[Todo | null, ApiError | null]> => {
-    const [res, error] = await api.post<any>('/expert/todos', { text });
-    if (error) return [null, error];
-    const data = ((res as any)?.data ?? res) as Todo;
+    const result: EnvelopeResult<any> = await apiV2.post<any>('/expert/todos', { text });
+    if (!result.ok) return [null, result.error];
+    const data = (result.data ?? null) as Todo;
     return [data, null];
 };
 
 export const updateTodo = async (id: string, updates: Partial<Todo>): Promise<[Todo | null, ApiError | null]> => {
-    const [res, error] = await api.patch<any>(`/expert/todos/${id}`, updates);
-    if (error) return [null, error];
-    const data = ((res as any)?.data ?? res) as Todo;
+    const result: EnvelopeResult<any> = await apiV2.patch<any>(`/expert/todos/${id}`, updates);
+    if (!result.ok) return [null, result.error];
+    const data = (result.data ?? null) as Todo;
     return [data, null];
 };
 
 export const deleteTodoApi = async (id: string): Promise<[any | null, ApiError | null]> => {
-    return api.delete<any>(`/expert/todos/${id}`);
+    const result: EnvelopeResult<any> = await apiV2.delete<any>(`/expert/todos/${id}`);
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };
 
 // Puja APIs
 export const upsertPujaApi = async (data: any, id?: string): Promise<[any | null, ApiError | null]> => {
     const url = id ? `/expert/puja?id=${id}` : '/expert/puja';
-    const [res, error] = await api.post(url, data);
-    if (error) return [null, error];
-    const respData = (res as any)?.data ?? res;
+    const result: EnvelopeResult<any> = await apiV2.post(url, data);
+    if (!result.ok) return [null, result.error];
+    const respData = result.data ?? null;
     return [respData, null];
 };
 
 export const deletePujaApi = async (id: string): Promise<[any | null, ApiError | null]> => {
-    return api.delete<any>(`/expert/puja/${id}`);
+    const result: EnvelopeResult<any> = await apiV2.delete<any>(`/expert/puja/${id}`);
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };

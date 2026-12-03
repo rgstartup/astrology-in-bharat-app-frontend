@@ -5,7 +5,7 @@ import ClientHeader from "./ClientHeader";
 import ClientTable from "./ClientTable";
 import ClientMobileList from "./ClientMobileList";
 import { Client, SortConfig, SortKey } from "./types";
-import { api } from "@/lib/api";
+import apiV2 from "@/api/apiV2";
 import { toast } from "react-toastify";
 import * as LucideIcons from "@repo/design/lucide";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -81,13 +81,14 @@ export default function ClientsPage() {
         const cleanSearch = debouncedSearchTerm.replace(/^#/, "");
         
         // Unified API Call for all consultation types
-        const [historyResult, historyError] = await api.get<any>(`/consultations/history?limit=${limit}&offset=${offset}&search=${encodeURIComponent(cleanSearch)}`);
+        const result = await apiV2.get<any>(`/consultations/history?limit=${limit}&offset=${offset}&search=${encodeURIComponent(cleanSearch)}`);
 
-        if (historyError) {
-          console.error("Failed to fetch consultation history:", historyError);
-          throw historyError;
+        if (!result.ok) {
+          console.error("Failed to fetch consultation history:", result.error);
+          throw result.error;
         }
-        
+
+        const historyResult = result.data;
         const sessions = Array.isArray(historyResult) ? historyResult : (historyResult?.items || historyResult?.data || []);
         
         // Map API response to Client interface using top-level standardized fields
@@ -118,8 +119,8 @@ export default function ClientsPage() {
         });
 
         // Update total records metadata if available
-        if (historyResult?.meta?.totalCount) {
-          setTotalRecords(historyResult.meta.totalCount);
+        if (result.meta?.pagination?.totalItems) {
+          setTotalRecords(result.meta.pagination.totalItems);
         } else {
           setTotalRecords(mappedClients.length);
         }
@@ -150,9 +151,9 @@ export default function ClientsPage() {
     if (isChat) {
       setLoadingChat(true);
       try {
-        const [res, error] = await api.get<any>(`/chat/history/${session.id}`);
-        if (error) throw error;
-        const messages = (res as any)?.data || res || [];
+        const result = await apiV2.get<any>(`/chat/history/${session.id}`);
+        if (!result.ok) throw result.error;
+        const messages = result.data || [];
         setChatMessages(messages);
       } catch (error) {
         console.error("Failed to load chat history:", error);

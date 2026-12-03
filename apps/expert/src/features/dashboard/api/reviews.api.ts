@@ -1,8 +1,8 @@
 "use client";
 
-import api from "@/api/api";
-import type { Result } from "@repo/safe-fetch";
-import type { ExpertReview, ExpertReviewsStats } from "@repo/lib";
+import apiV2 from "@/api/apiV2";
+import type { EnvelopeResult } from "@repo/safe-fetch";
+import type { ExpertReview, ExpertReviewsStats, ReviewReply } from "@repo/lib";
 import { API_ROUTES } from "@/utils/api.routes";
 
 export interface Review {
@@ -10,6 +10,13 @@ export interface Review {
   rating: number;
   comment: string | null;
   user: { name: string; avatar?: string };
+  client?: {
+    full_name: string | null;
+    email?: string | null;
+    avatar?: string;
+    profile_picture?: string;
+    user?: { avatar: string | null };
+  };
   created_at: string;
   reply?: string;
 }
@@ -17,23 +24,24 @@ export interface Review {
 /**
  * Fetch paginated reviews for the current expert.
  *
- * Uses the envelope api instance (@/api/api) which auto-unwraps the
- * backend { success, data, error, meta } envelope, so result.data is
- * the plain payload (no unwrap needed). Returns {@link Result}.
+ * Uses the apiV2 envelope instance (@/api/apiV2) which auto-unwraps the
+ * backend { success, data, error, meta } envelope, exposing result.data and
+ * result.meta.pagination (page, limit, totalItems, totalPages, hasNextPage).
+ * Returns {@link EnvelopeResult}.
  */
 export async function getReviews(
   page: number = 1,
   limit: number = 10,
   startDate?: string,
   endDate?: string,
-): Promise<Result<ExpertReview[]>> {
+): Promise<EnvelopeResult<ExpertReview[]>> {
   const params = new URLSearchParams({
     page: String(page),
     limit: String(limit),
   });
   if (startDate) params.set("startDate", startDate);
   if (endDate) params.set("endDate", endDate);
-  return api.get<ExpertReview[]>(
+  return apiV2.get<ExpertReview[]>(
     `${API_ROUTES.REVIEWS.LIST}?${params.toString()}`,
   );
 }
@@ -41,8 +49,8 @@ export async function getReviews(
 /**
  * Fetch review statistics (rating distribution) for the current expert.
  */
-export async function getReviewStats(): Promise<Result<ExpertReviewsStats>> {
-  return api.get<ExpertReviewsStats>(API_ROUTES.REVIEWS.STATS);
+export async function getReviewStats(): Promise<EnvelopeResult<ExpertReviewsStats>> {
+  return apiV2.get<ExpertReviewsStats>(API_ROUTES.REVIEWS.STATS);
 }
 
 /**
@@ -52,6 +60,6 @@ export async function getReviewStats(): Promise<Result<ExpertReviewsStats>> {
 export async function replyToReview(
   id: string,
   reply: string,
-): Promise<Result<any>> {
-  return api.post(API_ROUTES.REVIEWS.REPLY(id), { reply });
+): Promise<EnvelopeResult<ReviewReply>> {
+  return apiV2.post(API_ROUTES.REVIEWS.REPLY(id), { reply });
 }

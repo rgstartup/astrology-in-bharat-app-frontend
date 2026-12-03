@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { api } from "@/lib/api";
+import apiV2 from "@/api/apiV2";
 import { useAuthStore } from "@/store/useAuthStore";
 import { toast } from "react-toastify";
 import { getErrorMessage } from "@repo/lib";
@@ -27,15 +27,16 @@ const VerifyIpContent = () => {
         }
 
         const verify = async () => {
-            const [data, error] = await api.get<any>(`/auth/email/verify-ip?token=${token}`);
+            const result = await apiV2.get<any>(`/auth/email/verify-ip?token=${token}`);
 
-            if (error) {
-                console.error("IP verification error:", error);
+            if (!result.ok) {
+                console.error("IP verification error:", result.error);
                 setStatus("error");
-                setMessage(getErrorMessage(error) || "Verification failed. The link may be expired.");
+                setMessage(getErrorMessage(result.error) || "Verification failed. The link may be expired.");
                 return;
             }
 
+            const data = result.data;
             if (data?.accessToken) {
                 login(data.accessToken, data.user);
                 setStatus("success");

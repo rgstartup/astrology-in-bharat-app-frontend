@@ -1,7 +1,7 @@
 "use server";
 
 import { cookies } from "next/headers";
-import api from "@/api/api";
+import apiV2 from "@/api/apiV2";
 
 export async function expertLogoutAction() {
   const cookieStore = await cookies();
@@ -14,7 +14,7 @@ export async function expertForgotPasswordAction(
   email: string,
   origin: string,
 ) {
-  const result = await api.post<any>("/auth/forgot/password", {
+  const result = await apiV2.post<void>("/auth/forgot/password", {
     email,
     origin,
   });
@@ -30,7 +30,7 @@ export async function expertResetPasswordAction(
   password: string,
   token: string,
 ) {
-  const result = await api.post<any>(`/auth/reset/password?token=${token}`, {
+  const result = await apiV2.post<void>(`/auth/reset/password?token=${token}`, {
     password,
   });
 

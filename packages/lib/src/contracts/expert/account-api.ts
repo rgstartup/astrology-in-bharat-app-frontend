@@ -61,6 +61,14 @@ export interface ExpertConsultationPricing {
   chat_price: number | null;
 }
 
+export interface CustomServiceItem {
+  id: string | number;
+  name: string;
+  price: number | string;
+  unit: string;
+  description?: string;
+}
+
 export interface ExpertAccount {
   id: string;
   name: string | null;
@@ -77,6 +85,7 @@ export interface ExpertAccount {
   professions: ExpertProfessionItem[];
   specializations: ExpertSpecializationItem[];
   pricing: ExpertConsultationPricing | null;
+  custom_services?: CustomServiceItem[];
 }
 
 export interface ExpertAccountResponse {

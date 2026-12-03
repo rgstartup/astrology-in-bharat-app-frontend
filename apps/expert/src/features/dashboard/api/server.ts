@@ -4,6 +4,8 @@ import { createSafeFetchEnvelopeInstance } from "@repo/safe-fetch";
 import type { EnvelopeResult } from "@repo/safe-fetch";
 import type {
   DashboardStats,
+  ExpertAppointment,
+  ExpertAccount,
   ExpertReviewsStats,
   ExpertReview,
 } from "@repo/lib";
@@ -39,7 +41,7 @@ export async function getDashboardStats(
 /**
  * Server-side fetch of recent appointments across chat, call, and puja sessions.
  */
-export async function getRecentAppointments(): Promise<EnvelopeResult<any[]>> {
+export async function getRecentAppointments(): Promise<EnvelopeResult<ExpertAppointment[]>> {
   const api = await getServerApi();
   const [
     pendingChatRes,
@@ -48,17 +50,16 @@ export async function getRecentAppointments(): Promise<EnvelopeResult<any[]>> {
     completedCallRes,
     pujaRes,
   ] = await Promise.all([
-    api.get<any>("/chat/sessions/appointments/pending"),
-    api.get<any>("/chat/sessions/appointments/completed"),
-    api.get<any>("/call/sessions/appointments/pending"),
-    api.get<any>("/call/sessions/appointments/completed"),
-    api.get<any>("/puja-appointments/expert"),
+    api.get<ExpertAppointment[]>("/chat/sessions/appointments/pending"),
+    api.get<ExpertAppointment[]>("/chat/sessions/appointments/completed"),
+    api.get<ExpertAppointment[]>("/call/sessions/appointments/pending"),
+    api.get<ExpertAppointment[]>("/call/sessions/appointments/completed"),
+    api.get<ExpertAppointment[]>("/puja-appointments/expert"),
   ]);
 
-  const extractData = (result: EnvelopeResult<any>) => {
+  const extractData = (result: EnvelopeResult<ExpertAppointment[]>) => {
     if (!result.ok) return [];
-    const data = result.data?.data?.data || result.data?.data || result.data;
-    return Array.isArray(data) ? data : [];
+    return Array.isArray(result.data) ? result.data : [];
   };
 
   const allSessions = [
@@ -72,18 +73,18 @@ export async function getRecentAppointments(): Promise<EnvelopeResult<any[]>> {
   const uniqueSessions = Array.from(
     new Map(
       allSessions.map((item) => {
-        const typePrefix = (item as any).type ? "call" : "chat";
+        const typePrefix = item.type ? "call" : "chat";
         return [`${typePrefix}_${item.id}`, item];
       }),
     ).values(),
   );
 
-  const sortedSessions = uniqueSessions.sort((a: any, b: any) => {
+  const sortedSessions = uniqueSessions.sort((a, b) => {
     const dateA = new Date(
       a.created_at || a.createdAt || a.start_time || 0,
     ).getTime();
     const dateB = new Date(
-      b.created_at || b.createdAt || a.start_time || 0,
+      b.created_at || b.createdAt || b.start_time || 0,
     ).getTime();
     return dateB - dateA;
   });
@@ -127,7 +128,7 @@ export async function getReviewStats(): Promise<
 /**
  * Server-side fetch of expert profile.
  */
-export async function getExpertProfile(): Promise<EnvelopeResult<any>> {
+export async function getExpertProfile(): Promise<EnvelopeResult<ExpertAccount>> {
   const api = await getServerApi();
-  return api.get<any>("/expert");
+  return api.get<ExpertAccount>("/expert");
 }

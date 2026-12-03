@@ -1,8 +1,8 @@
 "use client";
 
-import api from "@/api/api";
+import apiV2 from "@/api/apiV2";
 import type { Result } from "@repo/safe-fetch";
-import type { DashboardStats, GetDashboardStatsParams } from "@repo/lib";
+import type { ExpertAppointment, DashboardStats, GetDashboardStatsParams } from "@repo/lib";
 import { API_ROUTES } from "@/utils/api.routes";
 
 /**
@@ -28,7 +28,7 @@ export async function getDashboardStats(
   if (startDate) query.set("startDate", startDate);
   if (endDate) query.set("endDate", endDate);
 
-  const result = await api.get<DashboardStats>(
+  const result = await apiV2.get<DashboardStats>(
     `${API_ROUTES.DASHBOARD.STATS}?${query.toString()}`,
   );
   if (!result.ok) return result;
@@ -55,7 +55,7 @@ export async function getDashboardStats(
  * Fetch recent appointments across chat, call, and puja sessions.
  * @deprecated Import from {@link features/dashboard/api} instead of {@link @/lib/dashboard}.
  */
-export async function getRecentAppointments(): Promise<Result<any[]>> {
+export async function getRecentAppointments(): Promise<Result<ExpertAppointment[]>> {
   const [
     pendingChatRes,
     completedChatRes,
@@ -63,17 +63,16 @@ export async function getRecentAppointments(): Promise<Result<any[]>> {
     completedCallRes,
     pujaRes,
   ] = await Promise.all([
-    api.get<any>(API_ROUTES.DASHBOARD.APPOINTMENTS_PENDING),
-    api.get<any>(API_ROUTES.DASHBOARD.APPOINTMENTS_COMPLETED),
-    api.get<any>(API_ROUTES.DASHBOARD.CALLS_PENDING),
-    api.get<any>(API_ROUTES.DASHBOARD.CALLS_COMPLETED),
-    api.get<any>(API_ROUTES.DASHBOARD.PUJA_APPOINTMENTS),
+    apiV2.get<ExpertAppointment[]>(API_ROUTES.DASHBOARD.APPOINTMENTS_PENDING),
+    apiV2.get<ExpertAppointment[]>(API_ROUTES.DASHBOARD.APPOINTMENTS_COMPLETED),
+    apiV2.get<ExpertAppointment[]>(API_ROUTES.DASHBOARD.CALLS_PENDING),
+    apiV2.get<ExpertAppointment[]>(API_ROUTES.DASHBOARD.CALLS_COMPLETED),
+    apiV2.get<ExpertAppointment[]>(API_ROUTES.DASHBOARD.PUJA_APPOINTMENTS),
   ]);
 
-  const extractData = (result: Result<any>) => {
+  const extractData = (result: Result<ExpertAppointment[]>) => {
     if (!result.ok) return [];
-    const data = result.data?.data?.data || result.data?.data || result.data;
-    return Array.isArray(data) ? data : [];
+    return Array.isArray(result.data) ? result.data : [];
   };
 
   const allSessions = [
@@ -87,13 +86,13 @@ export async function getRecentAppointments(): Promise<Result<any[]>> {
   const uniqueSessions = Array.from(
     new Map(
       allSessions.map((item) => {
-        const typePrefix = (item as any).type ? "call" : "chat";
+        const typePrefix = item.type ? "call" : "chat";
         return [`${typePrefix}_${item.id}`, item];
       }),
     ).values(),
   );
 
-  const sortedSessions = uniqueSessions.sort((a: any, b: any) => {
+  const sortedSessions = uniqueSessions.sort((a, b) => {
     const dateA = new Date(
       a.created_at || a.createdAt || a.start_time || 0,
     ).getTime();
@@ -111,7 +110,7 @@ export async function getRecentAppointments(): Promise<Result<any[]>> {
  * that expect data directly instead of a tuple.
  * @deprecated Import from {@link features/dashboard/api} instead of {@link @/lib/dashboard}.
  */
-export async function getRecentSessions(): Promise<any[]> {
+export async function getRecentSessions(): Promise<ExpertAppointment[]> {
   const result = await getRecentAppointments();
   if (!result.ok) {
     console.error("Error fetching recent sessions:", result.error);

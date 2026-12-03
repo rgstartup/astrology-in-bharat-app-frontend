@@ -1,4 +1,5 @@
-import { api, ApiError } from "./api";
+import apiV2 from "@/api/apiV2";
+import type { ApiError, EnvelopeResult } from "@repo/safe-fetch";
 
 export interface Review {
     id: string;
@@ -17,9 +18,9 @@ export interface Review {
  * This module will be removed in a future release.
  */
 export const getReviews = async (expertId: string, page: number = 1, limit: number = 10): Promise<[{ reviews: Review[], total: number } | null, ApiError | null]> => {
-    const [res, error] = await api.get(`/reviews/expert/${expertId}?page=${page}&limit=${limit}`);
-    if (error) return [null, error];
-    const rawData = (res as any)?.data?.data || (res as any)?.data || res;
+    const result: EnvelopeResult<any> = await apiV2.get(`/reviews/expert/${expertId}?page=${page}&limit=${limit}`);
+    if (!result.ok) return [null, result.error];
+    const rawData = result.data?.data?.data || result.data?.data || result.data;
     
     // Smart parsing for different API response shapes
     let reviews: Review[] = [];
@@ -56,9 +57,9 @@ export const getExpertReviews = async (expertId: string, page: number = 1, limit
  */
 export const getReviewStats = async (expertId: string): Promise<[any | null, ApiError | null]> => {
 
-    const [res, error] = await api.get(`/reviews/expert/${expertId}/stats`);
-    if (error) return [null, error];
-    const data = (res as any)?.data?.data || (res as any)?.data || res;
+    const result: EnvelopeResult<any> = await apiV2.get(`/reviews/expert/${expertId}/stats`);
+    if (!result.ok) return [null, result.error];
+    const data = result.data?.data?.data || result.data?.data || result.data;
     return [data, null];
 };
 
@@ -66,5 +67,7 @@ export const getReviewStats = async (expertId: string): Promise<[any | null, Api
  * @deprecated Use {@link replyToReview} from {@link @/features/dashboard/api} instead.
  */
 export const replyToReview = async (id: string, reply: string): Promise<[any | null, ApiError | null]> => {
-    return api.post(`/expert/reviews/${id}/reply`, { reply });
+    const result: EnvelopeResult<any> = await apiV2.post(`/expert/reviews/${id}/reply`, { reply });
+    if (!result.ok) return [null, result.error];
+    return [result.data, null];
 };

@@ -1,4 +1,4 @@
-import api from "@/api/api";
+import apiV2 from "@/api/apiV2";
 import { API_ROUTES } from "@/utils/api.routes";
 import { createSafeFetchUploadInstance, type Result, ApiError } from "@repo/safe-fetch";
 
@@ -36,7 +36,7 @@ interface UploadResponse {
  * Caller unwraps the { message, data } envelope via unwrap(res.data).
  */
 export const getAvatarUploadSignature = async (folder?: string) => {
-  return api.post<{ data: SignedUploadParams }>(
+  return apiV2.post<SignedUploadParams>(
     API_ROUTES.AVATAR.UPLOAD_SIGNATURE,
     { folder },
   );
@@ -54,7 +54,7 @@ export const verifyAvatarUpload = async (
     allowedMimeTypes?: string[];
   },
 ) => {
-  return api.post<{ data: VerifiedUpload }>(API_ROUTES.AVATAR.VERIFY, {
+  return apiV2.post<VerifiedUpload>(API_ROUTES.AVATAR.VERIFY, {
     publicId: publicId,
     folder: options?.folder ?? "avatars",
     maxSizeBytes: options?.maxSizeBytes,

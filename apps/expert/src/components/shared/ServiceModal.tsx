@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { X, Sparkles, Save } from "@repo/design/lucide";
 import { toast } from "react-toastify";
-import { getProfile, updateProfile, updatePricing } from "@/lib/profile";
+import { updateProfile, updatePricing } from "@/lib/profile";
 import { Loading } from "@repo/ui";
 import { getErrorMessage } from "@repo/lib/utils/error";
 import { Profile, CustomService } from "@/components/profile-management/types";

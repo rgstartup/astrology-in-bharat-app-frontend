@@ -13,7 +13,7 @@ import {
 import { format } from "date-fns";
 import { Appointment } from "./types";
 import Button from "../ui/button";
-import { api } from "@/lib/api";
+import apiV2 from "@/api/apiV2";
 import { toast } from "react-toastify";
 import { getErrorMessage } from "@repo/lib/utils/error";
 import { Loading } from "@repo/ui";
@@ -75,14 +75,14 @@ function PujaActions({ appt, onUpdate }: { appt: Appointment; onUpdate?: () => v
 
   const updateStatus = async (status: string, extra: any = {}) => {
     setIsUpdating(true);
-    const [res, error] = await api.patch(`/puja-appointments/${appt.id}/status`, {
+    const result = await apiV2.patch(`/puja-appointments/${appt.id}/status`, {
       status,
       expert_message: message || undefined,
       ...extra,
     });
 
-    if (error) {
-      toast.error(getErrorMessage(error) || "Failed to update status");
+    if (!result.ok) {
+      toast.error(getErrorMessage(result.error) || "Failed to update status");
     } else {
       toast.success(`Puja request ${status} successfully`);
       if (onUpdate) onUpdate(appt.id, status);
@@ -258,12 +258,12 @@ function StandardActions({
       ? `/chat/session/${appt.id}/status`
       : `/call/session/${appt.id}/status`;
 
-    const [res, error] = await api.patch(endpoint, {
+    const result = await apiV2.patch(endpoint, {
       status,
     });
 
-    if (error) {
-      toast.error(getErrorMessage(error) || "Failed to update status");
+    if (!result.ok) {
+      toast.error(getErrorMessage(result.error) || "Failed to update status");
     } else {
       toast.success(`Request ${status} successfully`);
       if (onUpdate) onUpdate(appt.id, status);

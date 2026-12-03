@@ -1,5 +1,6 @@
-import { api } from "../lib/api";
+import apiV2 from "@/api/apiV2";
 import { getErrorMessage } from "@repo/lib";
+import type { ExpertProductItem, ExpertProductItemsResponse } from "@repo/lib";
 
 export interface Product {
     id?: string;
@@ -44,37 +45,35 @@ const BASE = "/expert/products";
 export const ProductService = {
     /** Fetch only this expert's own products */
     getProducts: async (): Promise<Product[]> => {
-        const [data, error] = await api.get<any>(BASE);
-        if (error) throw new Error("Failed to fetch products");
-        if (Array.isArray(data)) return data.map(fromApiProduct);
-        if (Array.isArray(data?.data)) return (data.data as any[]).map(fromApiProduct);
-        return [];
+        const result = await apiV2.get<ExpertProductItem[]>(BASE);
+        if (!result.ok) throw new Error("Failed to fetch products");
+        return result.data.map(fromApiProduct);
     },
 
     /** Create a new product under this expert */
-    createProduct: async (fd: FormData): Promise<any> => {
-        const [data, error] = await api.post<any>(BASE, normalizeFormData(fd));
-        if (error) {
-            throw new Error(getErrorMessage(error) || "Failed to create product");
+    createProduct: async (fd: FormData): Promise<ExpertProductItem> => {
+        const result = await apiV2.post<ExpertProductItem>(BASE, normalizeFormData(fd));
+        if (!result.ok) {
+            throw new Error(getErrorMessage(result.error) || "Failed to create product");
         }
-        return data;
+        return result.data;
     },
 
     /** Update an existing product */
-    updateProduct: async (id: string, fd: FormData): Promise<any> => {
-        const [data, error] = await api.patch<any>(`${BASE}/${id}`, normalizeFormData(fd));
-        if (error) {
-            throw new Error(getErrorMessage(error) || "Failed to update product");
+    updateProduct: async (id: string, fd: FormData): Promise<ExpertProductItem> => {
+        const result = await apiV2.patch<ExpertProductItem>(`${BASE}/${id}`, normalizeFormData(fd));
+        if (!result.ok) {
+            throw new Error(getErrorMessage(result.error) || "Failed to update product");
         }
-        return data;
+        return result.data;
     },
 
     /** Delete a product */
-    deleteProduct: async (id: string): Promise<any> => {
-        const [data, error] = await api.delete<any>(`${BASE}/${id}`);
-        if (error) {
-            throw new Error(getErrorMessage(error) || "Failed to delete product");
+    deleteProduct: async (id: string): Promise<ExpertProductItem> => {
+        const result = await apiV2.delete<ExpertProductItem>(`${BASE}/${id}`);
+        if (!result.ok) {
+            throw new Error(getErrorMessage(result.error) || "Failed to delete product");
         }
-        return data;
+        return result.data;
     },
 };

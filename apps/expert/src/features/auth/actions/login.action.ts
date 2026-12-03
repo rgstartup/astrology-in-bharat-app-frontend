@@ -5,7 +5,7 @@ import { ExpertAuthErrorCode, ValidationError } from "@repo/lib";
 import { setAccessToken, setRefreshToken } from "@/actions/cookie";
 import { API_ROUTES } from "@/utils/api.routes";
 import { captureSetCookies, mirrorSetCookies } from "@/utils/forwarded-cookies";
-import api from "@/api/api";
+import apiV2 from "@/api/apiV2";
 
 import { LoginFormData, LoginSchema } from "../schemas/login.schema";
 
@@ -57,7 +57,7 @@ export async function loginAction(
   }
 
   let backendSetCookies: string[] = [];
-  const result = await api
+  const result = await apiV2
     .extend({
       onResponse: (_data, res) => {
         backendSetCookies = captureSetCookies(res.headers);
@@ -67,8 +67,7 @@ export async function loginAction(
 
   if (!result.ok) {
     const status = result.error.status;
-    const errorCode =
-      result.error.errorCode ?? (result.error as any).body?.errorCode;
+    const errorCode = result.error.errorCode;
     const isUnverified =
       status === 409 || errorCode === ExpertAuthErrorCode.EMAIL_NOT_VERIFIED;
 

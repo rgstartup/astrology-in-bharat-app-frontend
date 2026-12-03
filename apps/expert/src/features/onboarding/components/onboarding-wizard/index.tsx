@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { toast } from "react-toastify";
-import api from "@/api/api";
+import apiV2 from "@/api/apiV2";
 import { API_ROUTES } from "@/utils/api.routes";
 import {
   completeOnboarding,
@@ -96,7 +96,7 @@ export function OnboardingWizard() {
     }
 
     if (!skip) {
-      const personalResult = await api.patch(API_ROUTES.ACCOUNT.PERSONAL_INFO, {
+      const personalResult = await apiV2.patch(API_ROUTES.ACCOUNT.PERSONAL_INFO, {
         full_name: store.fullName.trim() || undefined,
         gender: store.gender || undefined,
         phone: store.phone.trim() || undefined,
@@ -130,7 +130,7 @@ export function OnboardingWizard() {
       return;
     }
     setSubmitting(true);
-    const syncResult = await api.put(API_ROUTES.PROFESSIONS.SYNC_ME, {
+    const syncResult = await apiV2.put(API_ROUTES.PROFESSIONS.SYNC_ME, {
       slugs: store.selectedProfessions,
     });
     if (!syncResult.ok) {
@@ -149,7 +149,7 @@ export function OnboardingWizard() {
   const goSpecializations = async () => {
     setSubmitting(true);
     if (store.selectedSpecializations.length > 0) {
-      const syncResult = await api.put(API_ROUTES.SPECIALIZATIONS.SYNC_ME, {
+      const syncResult = await apiV2.put(API_ROUTES.SPECIALIZATIONS.SYNC_ME, {
         slugs: store.selectedSpecializations,
       });
       if (!syncResult.ok) {

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { decodeToken } from "@repo/lib";
-import api from "@/api/api";
+import apiV2 from "@/api/apiV2";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "@/i18n/routing";
 import {
@@ -82,7 +82,7 @@ const inflightRefreshes = new Map<string, Promise<RefreshOutcome>>();
 async function performRefresh(refreshToken: string): Promise<RefreshOutcome> {
   let backendSetCookies: string[] = [];
   try {
-    const result = await api
+    const result = await apiV2
       .extend({
         headers: {
           "Content-Type": "application/json",
