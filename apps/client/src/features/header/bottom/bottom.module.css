@@ -1,10 +1,18 @@
 .root {
   background: var(--app-surface);
   position: relative;
-  height: 100%;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   border-bottom: 1px solid var(--app-border);
+  pointer-events: auto;
+  transition: box-shadow 200ms ease;
+}
+
+.scrolled {
+  box-shadow: var(--shadow-card);
 }
 
 .container {

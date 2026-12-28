@@ -1,10 +1,28 @@
 .header {
+  --top-header-height: 48px;
   z-index: 50;
   background: transparent;
+  pointer-events: none;
+  overflow: visible;
 }
 
-.scrolled {
-  box-shadow: var(--shadow-card);
+.headerStack {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transform: translate3d(0, 0, 0);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.headerStackHidden {
+  transform: translate3d(0, calc(var(--top-header-height) * -1), 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headerStack {
+    transition: none;
+  }
 }
 
 .main {

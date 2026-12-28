@@ -2,7 +2,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  height: 2.25rem;
+  height: 2rem;
   padding: 0 0.625rem;
   border-radius: 9999px;
   background-color: var(--app-surface);
