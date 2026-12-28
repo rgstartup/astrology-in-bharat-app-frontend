@@ -1,60 +1,91 @@
 "use client";
 
-import React from "react";
-import { Box, Burger, Group } from "@mantine/core";
-import NotificationComponent from "@/features/notification";
-import CompanyLogo from "./company-logo";
-import NavigationMenu from "./navigation";
-import { cx } from "@repo/design/cn";
+import Image from "next/image";
+import { Heart } from "@repo/design/lucide";
+import { PATHS } from "@repo/routes";
+import { Link } from "@/i18n/navigation";
 import styles from "./bottom.module.css";
 
-interface BottomHeaderProps {
-  /** Current open state of the mobile AppShell.Navbar. */
-  isMobileMenuOpen: boolean;
-  /** Toggles the mobile AppShell.Navbar open/closed. */
-  onToggleMobileMenu: () => void;
-  /** Adds subtle elevation shadow when the page is scrolled or top tier is hidden. */
-  isScrolled?: boolean;
+interface QuickServiceItem {
+  key: string;
+  label: string;
+  href: string;
+  iconSrc?: string;
 }
 
+const QUICK_SERVICES: readonly QuickServiceItem[] = [
+  {
+    key: "my-kundli",
+    label: "My Kundli",
+    href: PATHS.ASTROLOGY.KUNDLI,
+    iconSrc: "/images/top-icon1.png",
+  },
+  {
+    key: "numerology",
+    label: "Numerology",
+    href: PATHS.ASTROLOGY.CALCULATOR.NAME_NUMEROLOGY_CALCULATOR,
+    iconSrc: "/images/top-icon2.png",
+  },
+  {
+    key: "online-puja",
+    label: "Online Puja",
+    href: PATHS.ASTROLOGY.ONLINE_PUJA,
+    iconSrc: "/images/top-icon3.png",
+  },
+  {
+    key: "life-horoscope",
+    label: "Life Horoscope",
+    href: PATHS.ASTROLOGY.HOROSCOPE,
+    iconSrc: "/images/top-icon4.png",
+  },
+  {
+    key: "love-report",
+    label: "Love Report",
+    href: PATHS.ASTROLOGY.LOVE_CALCULATOR,
+  },
+  {
+    key: "match-analysis",
+    label: "Match Analysis",
+    href: PATHS.ASTROLOGY.KUNDALI_MATCHING,
+    iconSrc: "/images/top-icon6.png",
+  },
+];
+
 /**
- * Main navigation header bar containing CompanyLogo, desktop NavigationMenu,
- * and right-aligned Notifications and mobile Burger trigger.
+ * Full-width orange quick-services strip below MiddleHeader,
+ * replicating the `services-list-card` tier from `aib-design/index.html`.
  */
-const BottomHeaderComponent: React.FC<BottomHeaderProps> = ({
-  isMobileMenuOpen,
-  onToggleMobileMenu,
-  isScrolled = false,
-}) => {
+const BottomHeader = () => {
   return (
-    <div className={cx(styles.root, isScrolled && styles.scrolled)}>
-      <div
-        className={styles.container}
-        style={{ backdropFilter: "saturate(160%) blur(8px)" }}
-      >
-        <Group align="center" justify="space-between" className={styles.wrapper}>
-          <Box component="div" className={styles.logoSide}>
-            <nav className="flex items-center gap-2">
-              <CompanyLogo />
-
-              <NavigationMenu />
-            </nav>
-          </Box>
-
-          <Group gap="xs" wrap="nowrap" className={styles.actionsSide}>
-            <NotificationComponent />
-            <Burger
-              opened={isMobileMenuOpen}
-              onClick={onToggleMobileMenu}
-              hiddenFrom="lg"
-              size="sm"
-              aria-label="Toggle navigation"
-            />
-          </Group>
-        </Group>
+    <nav className={styles.strip} aria-label="Quick astrology services">
+      <div className={styles.inner}>
+        <div className={styles.grid}>
+          {QUICK_SERVICES.map((service) => (
+            <Link key={service.key} href={service.href} className={styles.item}>
+              {service.iconSrc ? (
+                <Image
+                  src={service.iconSrc}
+                  alt=""
+                  width={22}
+                  height={22}
+                  aria-hidden="true"
+                  className={styles.icon}
+                />
+              ) : (
+                <Heart
+                  size={18}
+                  strokeWidth={2}
+                  aria-hidden="true"
+                  className={styles.fallbackIcon}
+                />
+              )}
+              <span className={styles.label}>{service.label}</span>
+            </Link>
+          ))}
+        </div>
       </div>
-    </div>
+    </nav>
   );
 };
 
-export default BottomHeaderComponent;
+export default BottomHeader;

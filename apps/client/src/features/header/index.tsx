@@ -5,9 +5,10 @@ import { AppShell } from "@mantine/core";
 import { useDisclosure, useHeadroom } from "@mantine/hooks";
 import ProfileImagePreviewModal from "./profile-image-preview.modal";
 import TopHeader from "./top";
+import MiddleHeader from "./middle";
 import BottomHeader from "./bottom";
-import AskExpertCTA from "./bottom/ask-expert.cta";
-import { MobileNavbar } from "./bottom/navigation/mobile/mobile-navbar.root";
+import AskExpertCTA from "./middle/ask-expert.cta";
+import { MobileNavbar } from "./middle/navigation/mobile/mobile-navbar.root";
 import { usePathname } from "@/i18n/navigation";
 import { cx } from "@repo/design/cn";
 import styles from "./shell.module.css";
@@ -23,10 +24,9 @@ interface HeaderProps {
 }
 
 /**
- * Global application shell wrapping two-row AppShell.Header (TopHeader + BottomHeader),
- * collapsible mobile AppShell.Navbar, AppShell.Main page content, and floating AskExpertCTA.
- * @param props.show Controls header/navbar visibility; when false, renders children directly.
- * @param props.children Page content rendered inside AppShell.Main.
+ * Global application shell wrapping three-row AppShell.Header
+ * (TopHeader + MiddleHeader + BottomHeader), collapsible mobile
+ * AppShell.Navbar, AppShell.Main page content, and floating AskExpertCTA.
  */
 const Header: React.FC<HeaderProps> = ({ show, children }) => {
   const pathname = usePathname();
@@ -57,7 +57,7 @@ const Header: React.FC<HeaderProps> = ({ show, children }) => {
 
   return (
     <AppShell
-      header={{ height: { base: 112, lg: 128 }, collapsed: false }}
+      header={{ height: { base: 168, lg: 184 }, collapsed: false }}
       navbar={{
         width: 300,
         breakpoint: "lg",
@@ -70,11 +70,12 @@ const Header: React.FC<HeaderProps> = ({ show, children }) => {
           className={cx(styles.headerStack, !pinned && styles.headerStackHidden)}
         >
           <TopHeader />
-          <BottomHeader
+          <MiddleHeader
             isMobileMenuOpen={opened}
             onToggleMobileMenu={toggle}
             isScrolled={isScrolled || !pinned}
           />
+          <BottomHeader />
         </div>
       </AppShell.Header>
 
