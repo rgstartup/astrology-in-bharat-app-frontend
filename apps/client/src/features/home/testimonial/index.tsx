@@ -3,11 +3,11 @@ import { Container, SimpleGrid, Skeleton, Title } from "@mantine/core";
 import { getTranslations } from "next-intl/server";
 
 import type HomeMessages from "@messages/en/home.json";
-import { fetchTestimonials } from "../api";
+import { fetchTestimonials } from "./api/fetch-testimonials";
 
 import TestimonialCarousel, {
   type TestimonialReview,
-} from "./testimonial-carousel.component";
+} from "./components/testimonial-carousel.component";
 import styles from "./testimonial.module.css";
 
 function TestimonialSkeleton() {

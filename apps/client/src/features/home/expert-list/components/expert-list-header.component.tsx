@@ -6,7 +6,7 @@ import { Search, X } from "@repo/design/lucide";
 import type { Specialization } from "@repo/lib";
 import { useTranslations } from "next-intl";
 import { useExpertListStore } from "@/store/expertListStore";
-import { fetchSpecializations } from "../../api";
+import { fetchSpecializations } from "../api/fetch-specializations";
 import styles from "../expert-list.module.css";
 import { ExpertFilterMenu } from "./expert-filter-menu";
 import { ExpertSpecializationPills } from "./expert-specialization-pills";
@@ -24,8 +24,9 @@ export const ExpertListHeader = ({ title }: ExpertListHeaderProps) => {
   const {
     searchQuery,
     setSearchQuery,
-    selectedSpecialization,
-    setSelectedSpecialization,
+    selectedSpecializations,
+    toggleSpecialization,
+    clearSpecializations,
     filterState,
     setFilterState,
     setLoading,
@@ -119,8 +120,9 @@ export const ExpertListHeader = ({ title }: ExpertListHeaderProps) => {
 
       <ExpertSpecializationPills
         specializations={specializations}
-        selectedSlug={selectedSpecialization}
-        onSelect={setSelectedSpecialization}
+        selectedIds={selectedSpecializations}
+        onToggle={toggleSpecialization}
+        onClear={clearSpecializations}
         allLabel={t("expertSection.all") || "All"}
       />
 

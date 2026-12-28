@@ -1,6 +1,6 @@
 import { getLocale } from "next-intl/server";
-import DailyPanchangSection from "@/features/home/components/daily-panchang";
-import { fetchDailyPanchang } from "@/features/home/api/fetch-daily-panchang";
+import DailyPanchangSection from "@/features/home/daily-panchang";
+import { fetchDailyPanchang } from "@/features/home/daily-panchang/api/fetch-daily-panchang";
 
 export const dynamic = "force-dynamic";
 

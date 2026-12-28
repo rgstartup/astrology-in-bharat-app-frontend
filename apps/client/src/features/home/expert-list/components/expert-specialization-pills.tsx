@@ -8,23 +8,27 @@ import { useSpecializationScroll } from "../hooks/use-specialization-scroll";
 
 interface ExpertSpecializationPillsProps {
   specializations: Specialization[];
-  selectedSlug: string;
-  onSelect: (slug: string) => void;
+  selectedIds: string[];
+  onToggle: (id: string) => void;
+  onClear: () => void;
   allLabel: string;
 }
 
 /**
- * Horizontal scrollable specialization chips built with Mantine Button & ActionIcon.
+ * Horizontal scrollable multi-select specialization chips built with Mantine Button & ActionIcon.
  */
 export function ExpertSpecializationPills({
   specializations,
-  selectedSlug,
-  onSelect,
+  selectedIds,
+  onToggle,
+  onClear,
   allLabel,
 }: ExpertSpecializationPillsProps) {
-  const { scrollRef, goLeft, goRight } = useSpecializationScroll(selectedSlug);
-  const allClassName =
-    selectedSlug === "" ? styles.pillButtonActive : styles.pillButton;
+  const { scrollRef, goLeft, goRight } = useSpecializationScroll(selectedIds);
+  const isAllActive = selectedIds.length === 0;
+  const allClassName = isAllActive
+    ? styles.pillButtonActive
+    : styles.pillButton;
 
   return (
     <div className={styles.pillsBar}>
@@ -44,16 +48,19 @@ export function ExpertSpecializationPills({
           size="xs"
           radius="xl"
           variant="unstyled"
-          onClick={() => onSelect("")}
+          data-active={isAllActive ? "true" : undefined}
+          onClick={onClear}
           className={allClassName}
         >
           {allLabel}
         </Button>
 
         {specializations.map((spec) => {
-          const slug = spec.slug ?? String(spec.id);
-          const pillClassName =
-            selectedSlug === slug ? styles.pillButtonActive : styles.pillButton;
+          const specId = String(spec.id);
+          const isActive = selectedIds.includes(specId);
+          const pillClassName = isActive
+            ? styles.pillButtonActive
+            : styles.pillButton;
 
           return (
             <Button
@@ -61,7 +68,8 @@ export function ExpertSpecializationPills({
               size="xs"
               radius="xl"
               variant="unstyled"
-              onClick={() => onSelect(slug)}
+              data-active={isActive ? "true" : undefined}
+              onClick={() => onToggle(specId)}
               className={pillClassName}
             >
               {spec.title}

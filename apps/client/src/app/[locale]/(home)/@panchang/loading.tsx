@@ -1,5 +1,5 @@
 import { Box, Container, Group, Skeleton, Stack } from "@mantine/core";
-import classes from "@/features/home/components/daily-panchang/daily-panchang.module.css";
+import classes from "@/features/home/daily-panchang/daily-panchang.module.css";
 
 /**
  * Loading skeleton for the `@panchang` homepage slot matching the 5/7 focal showcase.

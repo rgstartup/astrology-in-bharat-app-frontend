@@ -6,14 +6,14 @@ import { API_ROUTES, serverAPI } from "@/actions/server-api";
 import {
   HoroscopeRoot,
 } from "@/features/horoscope/components/horoscope.root";
-import { fetchDailyPanchang } from "@/features/home/api/fetch-daily-panchang";
+import { fetchDailyPanchang } from "@/features/home/daily-panchang/api/fetch-daily-panchang";
 import {
   extractAspectSnippets,
   extractHoroscopeSummary,
   getDeterministicAspectScores,
   pickRandomZodiacSlug,
   ZODIAC_LIST,
-} from "@/features/home/components/daily-horoscope/horoscope-scores.util";
+} from "@/features/home/daily-horoscope/utils/horoscope-scores.util";
 
 export const dynamic = "force-dynamic";
 

@@ -14,7 +14,7 @@ import {
 import { AlertTriangle, ArrowRight, RefreshCw } from "@repo/design/lucide";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
-import styles from "@/features/home/components/daily-horoscope/daily-horoscope.module.css";
+import styles from "@/features/home/daily-horoscope/daily-horoscope.module.css";
 
 interface HoroscopeErrorProps {
   error: Error & { digest?: string };

@@ -4,7 +4,7 @@ import { useTransition } from "react";
 import { Box, Button, Container, Group, Stack, Text } from "@mantine/core";
 import { AlertTriangle, ArrowRight, RefreshCw } from "@repo/design/lucide";
 import { PATHS } from "@repo/routes";
-import classes from "@/features/home/components/daily-panchang/daily-panchang.module.css";
+import classes from "@/features/home/daily-panchang/daily-panchang.module.css";
 import { Link, useRouter } from "@/i18n/navigation";
 
 interface PanchangErrorProps {

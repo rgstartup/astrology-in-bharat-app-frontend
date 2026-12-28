@@ -473,5 +473,10 @@
       "\"Are there any delays or Doshas in my chart?\""
     ],
     "btn": "Talk to Astrologer"
+  },
+  "browseByTopic": {
+    "title": "Browse by Topic",
+    "subtitle": "Pick the area on your mind and connect with verified consultants who specialize in it.",
+    "cta": "View all consultants"
   }
 }

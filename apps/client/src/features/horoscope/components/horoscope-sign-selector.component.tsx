@@ -3,8 +3,8 @@
 import { Box, UnstyledButton } from "@mantine/core";
 import { cx } from "@repo/design/cn";
 import { useLocale } from "next-intl";
-import { ZODIAC_LIST } from "@/features/home/components/daily-horoscope/horoscope-scores.util";
-import { ZodiacIcon } from "@/features/home/components/daily-horoscope/zodiac-icon";
+import { ZODIAC_LIST } from "@/features/home/daily-horoscope/utils/horoscope-scores.util";
+import { ZodiacIcon } from "@/features/home/daily-horoscope/components/zodiac-icon";
 import styles from "./horoscope.module.css";
 
 interface HoroscopeSignSelectorProps {

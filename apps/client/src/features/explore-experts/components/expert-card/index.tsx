@@ -82,7 +82,9 @@ export function ExploreExpertCard({ expert }: ExploreExpertCardProps) {
     .map((s) => s.title)
     .filter(Boolean);
   const specializationsDisplay =
-    specTitles.length > 0 ? specTitles.slice(0, 2).join(" · ") : "Vedic Astrology";
+    specTitles.length > 0
+      ? specTitles.slice(0, 2).join(" · ")
+      : "Vedic Astrology";
 
   const languagesDisplay = expert.languages?.trim() || "Hindi, English";
   const experienceYears = expert.experience_in_years;
@@ -92,9 +94,7 @@ export function ExploreExpertCard({ expert }: ExploreExpertCardProps) {
 
   const { isOnline, isBusy } = useExpertPresence(Number(expert.id), {
     initialStatus: toExpertStatus(
-      expert.isAvailableForConsultation ??
-        expert.status ??
-        expert.is_available,
+      expert.isAvailableForConsultation ?? expert.status ?? expert.is_available,
     ),
   });
 
@@ -140,7 +140,7 @@ export function ExploreExpertCard({ expert }: ExploreExpertCardProps) {
           src={expert.avatar ?? undefined}
           alt={displayName}
           size={68}
-          radius="md"
+          radius="xl"
           className={classes.avatar}
         >
           {getInitials(expert.name)}
@@ -148,7 +148,10 @@ export function ExploreExpertCard({ expert }: ExploreExpertCardProps) {
 
         <Box className={classes.identityBody}>
           <Box className={classes.nameRow}>
-            <Link href={`/consultants/${expert.id}`} className={classes.nameLink}>
+            <Link
+              href={`/consultants/${expert.id}`}
+              className={classes.nameLink}
+            >
               <Title order={3} lineClamp={1} className={classes.name}>
                 {displayName}
               </Title>
@@ -163,7 +166,10 @@ export function ExploreExpertCard({ expert }: ExploreExpertCardProps) {
               className={classes.heartButton}
             >
               <Heart
-                className={cx(classes.heartIcon, isLiked && classes.heartIconLiked)}
+                className={cx(
+                  classes.heartIcon,
+                  isLiked && classes.heartIconLiked,
+                )}
               />
             </ActionIcon>
           </Box>
@@ -182,11 +188,15 @@ export function ExploreExpertCard({ expert }: ExploreExpertCardProps) {
 
       {/* B. Credentials: Experience | Languages */}
       <Box className={classes.credentialsSection}>
-        <Box className={cx(classes.credentialGroup, classes.credentialExperience)}>
+        <Box
+          className={cx(classes.credentialGroup, classes.credentialExperience)}
+        >
           <Award className={classes.credentialIcon} />
           {hasExperience ? (
             <span>
-              <span className={classes.credentialValue}>{experienceYears} yrs</span>{" "}
+              <span className={classes.credentialValue}>
+                {experienceYears} yrs
+              </span>{" "}
               exp
             </span>
           ) : (
@@ -196,7 +206,9 @@ export function ExploreExpertCard({ expert }: ExploreExpertCardProps) {
 
         <span className={classes.credentialDivider} aria-hidden="true" />
 
-        <Box className={cx(classes.credentialGroup, classes.credentialLanguages)}>
+        <Box
+          className={cx(classes.credentialGroup, classes.credentialLanguages)}
+        >
           <Globe className={classes.credentialIcon} />
           <span>{languagesDisplay}</span>
         </Box>
@@ -229,7 +241,10 @@ export function ExploreExpertCard({ expert }: ExploreExpertCardProps) {
             </Box>
           </Box>
 
-          <Link href={`/consultants/${expert.id}`} className={classes.profileLink}>
+          <Link
+            href={`/consultants/${expert.id}`}
+            className={classes.profileLink}
+          >
             <span>View Profile</span>
             <ArrowRight size={13} />
           </Link>

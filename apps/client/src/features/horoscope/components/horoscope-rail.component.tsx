@@ -5,7 +5,7 @@ import { Box, Button, Text, Title } from "@mantine/core";
 import { ArrowRight } from "@repo/design/lucide";
 import type { AstrologyPanchangData } from "@repo/lib/contracts/index";
 import { useFormatter, useTranslations } from "next-intl";
-import { usePanchangGeolocation } from "@/features/home/components/daily-panchang/use-panchang-geolocation";
+import { usePanchangGeolocation } from "@/features/home/daily-panchang/hooks/use-panchang-geolocation";
 import { fetchPlanetaryPositions } from "@/features/horoscope/api/fetch-planetary-positions";
 import { Link } from "@/i18n/navigation";
 import { PATHS } from "@/lib/paths";

@@ -4,9 +4,9 @@ import {
   type PaginationMeta,
   type ResolvedSearchParams,
 } from "@repo/lib";
-import { fetchExpertsServer } from "../api/fetch-experts";
+import { fetchExpertsServer } from "./api/fetch-experts";
 import allowedParams from "./data/allowed-params";
-import ExpertList, { type ExpertListDataProps } from "./expert-list.component";
+import ExpertList, { type ExpertListDataProps } from "./components/expert-list.component";
 
 export interface ExpertListProps {
   searchParams: ResolvedSearchParams;
@@ -18,19 +18,30 @@ async function getInitialExpertListProps({
   title,
 }: ExpertListProps): Promise<ExpertListDataProps> {
   const normalized = normalizeSearchParams(searchParams);
-  const filteredParams: Record<string, string> = {};
+  const queryParams = new URLSearchParams({
+    limit: "20",
+    page: "1",
+  });
 
   for (const key of Object.keys(normalized)) {
+    if (key === "specializations") continue;
     if (allowedParams.includes(key) && normalized[key]) {
-      filteredParams[key] = normalized[key];
+      queryParams.set(key, normalized[key]);
     }
   }
 
-  const params = new URLSearchParams({
-    limit: "20",
-    page: "1",
-    ...filteredParams,
-  }).toString();
+  const rawSpecializations = searchParams.specializations;
+  if (Array.isArray(rawSpecializations)) {
+    for (const item of rawSpecializations) {
+      if (item) {
+        queryParams.append("specializations", item);
+      }
+    }
+  } else if (rawSpecializations) {
+    queryParams.append("specializations", rawSpecializations);
+  }
+
+  const params = queryParams.toString();
 
   const result = await fetchExpertsServer(params);
 

@@ -1,5 +1,5 @@
 import { Container, Group, SimpleGrid, Skeleton, Stack } from "@mantine/core";
-import styles from "@/features/home/components/daily-horoscope/daily-horoscope.module.css";
+import styles from "@/features/home/daily-horoscope/daily-horoscope.module.css";
 
 /**
  * Loading skeleton for the `@horoscope` parallel route slot.

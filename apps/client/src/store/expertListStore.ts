@@ -15,7 +15,7 @@ export const defaultExpertFilterState: ExpertFilterState = {
 
 type StateUpdate<T> = T | ((current: T) => T);
 
-export type ExpertFetchParams = Record<string, string>;
+export type ExpertFetchParams = URLSearchParams;
 
 export interface ExpertListStore {
   experts: IExpert[];
@@ -24,7 +24,7 @@ export interface ExpertListStore {
   hasMore: boolean;
   searchQuery: string;
   debouncedSearch: string;
-  selectedSpecialization: string;
+  selectedSpecializations: string[];
   filterState: ExpertFilterState;
   localFilter: ExpertFilterState;
   setExperts: (value: StateUpdate<IExpert[]>) => void;
@@ -37,7 +37,9 @@ export interface ExpertListStore {
   setHasMore: (hasMore: boolean) => void;
   setSearchQuery: (searchQuery: string) => void;
   setDebouncedSearch: (debouncedSearch: string) => void;
-  setSelectedSpecialization: (selectedSpecialization: string) => void;
+  setSelectedSpecializations: (selectedSpecializations: string[]) => void;
+  toggleSpecialization: (id: string) => void;
+  clearSpecializations: () => void;
   setFilterState: (filterState: ExpertFilterState) => void;
   setLocalFilter: (localFilter: ExpertFilterState) => void;
   buildFetchParams: (
@@ -54,7 +56,7 @@ const initialState = {
   hasMore: true,
   searchQuery: "",
   debouncedSearch: "",
-  selectedSpecialization: "",
+  selectedSpecializations: [] as string[],
   filterState: { ...defaultExpertFilterState },
   localFilter: { ...defaultExpertFilterState },
 };
@@ -85,41 +87,63 @@ export const expertListStore = create<ExpertListStore>((set, get) => ({
 
   setDebouncedSearch: (debouncedSearch) => set({ debouncedSearch }),
 
-  setSelectedSpecialization: (selectedSpecialization) =>
-    set({ selectedSpecialization }),
+  setSelectedSpecializations: (selectedSpecializations) =>
+    set({ selectedSpecializations }),
+
+  toggleSpecialization: (id) =>
+    set((state) => ({
+      selectedSpecializations: state.selectedSpecializations.includes(id)
+        ? state.selectedSpecializations.filter((item) => item !== id)
+        : [...state.selectedSpecializations, id],
+    })),
+
+  clearSpecializations: () => set({ selectedSpecializations: [] }),
 
   setFilterState: (filterState) => set({ filterState }),
 
   setLocalFilter: (localFilter) => set({ localFilter }),
 
   buildFetchParams: (currentPage, debouncedSearch = "") => {
-    const { selectedSpecialization, filterState } = get();
+    const { selectedSpecializations, filterState } = get();
+    const params = new URLSearchParams();
 
-    return {
-      limit: "10",
-      page: String(currentPage),
-      ...(debouncedSearch && { q: debouncedSearch }),
-      ...(selectedSpecialization && {
-        specializations: selectedSpecialization,
-      }),
-      ...(filterState.sortBy &&
-        filterState.sortBy !== "newest" && { sort: filterState.sortBy }),
-      ...(filterState.language && { languages: filterState.language }),
-      ...(filterState.minPrice > 0 && {
-        minPrice: String(filterState.minPrice),
-      }),
-      ...(filterState.maxPrice < 1000 && {
-        maxPrice: String(filterState.maxPrice),
-      }),
-      ...(filterState.addressState && { state: filterState.addressState }),
-      ...(filterState.serviceType !== "all" && {
-        service: filterState.serviceType,
-      }),
-      ...(filterState.minRating > 0 && {
-        rating: String(filterState.minRating),
-      }),
-      ...(filterState.onlyOnline && { online: "true" }),
-    };
+    params.set("limit", "10");
+    params.set("page", String(currentPage));
+
+    if (debouncedSearch) {
+      params.set("q", debouncedSearch);
+    }
+
+    for (const specializationId of selectedSpecializations) {
+      params.append("specializations", specializationId);
+    }
+
+    if (filterState.sortBy && filterState.sortBy !== "newest") {
+      params.set("sort", filterState.sortBy);
+    }
+    if (filterState.language) {
+      params.set("languages", filterState.language);
+    }
+    if (filterState.minPrice > 0) {
+      params.set("minPrice", String(filterState.minPrice));
+    }
+    if (filterState.maxPrice < 1000) {
+      params.set("maxPrice", String(filterState.maxPrice));
+    }
+    if (filterState.addressState) {
+      params.set("state", filterState.addressState);
+    }
+    if (filterState.serviceType !== "all") {
+      params.set("service", filterState.serviceType);
+    }
+    if (filterState.minRating > 0) {
+      params.set("rating", String(filterState.minRating));
+    }
+    if (filterState.onlyOnline) {
+      params.set("online", "true");
+    }
+
+    return params;
   },
   resetState: () =>
     set({

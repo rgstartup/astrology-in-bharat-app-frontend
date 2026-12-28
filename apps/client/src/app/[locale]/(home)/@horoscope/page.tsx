@@ -2,14 +2,14 @@ import type { SearchParams } from "@repo/lib";
 import { normalizeSearchParam } from "@repo/lib";
 import { getLocale, getTranslations } from "next-intl/server";
 import { API_ROUTES, serverAPI } from "@/actions/server-api";
-import DailyHoroscopeSection from "@/features/home/components/daily-horoscope";
+import DailyHoroscopeSection from "@/features/home/daily-horoscope";
 import {
   extractAspectSnippets,
   extractHoroscopeSummary,
   getDeterministicAspectScores,
   pickRandomZodiacSlug,
   ZODIAC_LIST,
-} from "@/features/home/components/daily-horoscope/horoscope-scores.util";
+} from "@/features/home/daily-horoscope/utils/horoscope-scores.util";
 
 export const dynamic = "force-dynamic";
 

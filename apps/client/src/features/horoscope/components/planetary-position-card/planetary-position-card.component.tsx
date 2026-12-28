@@ -12,7 +12,7 @@ import {
 } from "@mantine/core";
 import { cx } from "@repo/design/cn";
 import { useFormatter } from "next-intl";
-import { ZODIAC_LIST } from "@/features/home/components/daily-horoscope/horoscope-scores.util";
+import { ZODIAC_LIST } from "@/features/home/daily-horoscope/utils/horoscope-scores.util";
 import styles from "./planetary-position-card.module.css";
 
 export interface PlanetaryPositionItem {

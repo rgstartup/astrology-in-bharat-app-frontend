@@ -23,7 +23,7 @@ import {
 import type { AstrologyPanchangData } from "@repo/lib/contracts/index";
 import { useFormatter, useTranslations } from "next-intl";
 import { AstrologyHero } from "@/components/common/AstrologyHero";
-import { fetchDailyHoroscope } from "@/features/home/api";
+import { fetchDailyHoroscope } from "@/features/home/daily-horoscope/api/fetch-daily-horoscope";
 import {
   extractAspectSnippets,
   extractHoroscopeSummary,
@@ -32,8 +32,8 @@ import {
   getZodiacMeta,
   type HoroscopeAspectScores,
   type HoroscopeAspectSnippets,
-} from "@/features/home/components/daily-horoscope/horoscope-scores.util";
-import { ZodiacIcon } from "@/features/home/components/daily-horoscope/zodiac-icon";
+} from "@/features/home/daily-horoscope/utils/horoscope-scores.util";
+import { ZodiacIcon } from "@/features/home/daily-horoscope/components/zodiac-icon";
 import { useRouter } from "@/i18n/navigation";
 import { HoroscopeAspectCard } from "./horoscope-aspect-card.component";
 import { HoroscopeFaq } from "./horoscope-faq.component";

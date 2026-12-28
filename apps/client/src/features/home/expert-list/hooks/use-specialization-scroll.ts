@@ -2,11 +2,12 @@ import { useCallback, useEffect, useRef } from "react";
 
 const SCROLL_DISTANCE = 250;
 
-export function useSpecializationScroll(selectedSpecialization: string) {
+export function useSpecializationScroll(selectedSpecializations: string[]) {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const selectionKey = selectedSpecializations.join(",");
 
   useEffect(() => {
-    if (!selectedSpecialization || !scrollRef.current) return;
+    if (selectedSpecializations.length === 0 || !scrollRef.current) return;
 
     const timeoutId = window.setTimeout(() => {
       const activeElement = scrollRef.current?.querySelector<HTMLElement>(
@@ -21,7 +22,7 @@ export function useSpecializationScroll(selectedSpecialization: string) {
     }, 100);
 
     return () => window.clearTimeout(timeoutId);
-  }, [selectedSpecialization]);
+  }, [selectionKey, selectedSpecializations.length]);
 
   const goLeft = useCallback(() => {
     scrollRef.current?.scrollBy({
