@@ -22,17 +22,19 @@ import { AspectScoreRing } from "./aspect-score-ring";
 import styles from "../daily-horoscope.module.css";
 import {
   getOverallScore,
+  getZodiacIconSrc,
   getZodiacMeta,
   type HoroscopeAspectScores,
   type HoroscopeAspectSnippets,
+  type LuckyTraits,
 } from "../utils/horoscope-scores.util";
-import { ZodiacIcon } from "./zodiac-icon";
 
 interface HoroscopePreviewCardProps {
   sign: string;
   summary: string;
   scores: HoroscopeAspectScores;
   snippets: HoroscopeAspectSnippets;
+  luckyTraits: LuckyTraits;
 }
 
 /**
@@ -44,6 +46,7 @@ export async function HoroscopePreviewCard({
   summary,
   scores,
   snippets,
+  luckyTraits,
 }: HoroscopePreviewCardProps) {
   const locale = await getLocale();
   const t = await getTranslations("Home.dailyHoroscope");
@@ -53,6 +56,7 @@ export async function HoroscopePreviewCard({
   const signDate = isHindi ? meta.hiDate : meta.enDate;
   const signElement = isHindi ? meta.hiElement : meta.enElement;
   const overallScore = getOverallScore(scores);
+  const luckyColorLabel = t(`colors.${luckyTraits.colorKey}`);
 
   return (
     <div className={styles.showcaseGrid}>
@@ -91,7 +95,13 @@ export async function HoroscopePreviewCard({
           </Group>
 
           <div className={styles.signEmblem}>
-            <ZodiacIcon slug={meta.slug} className="w-12 h-12" />
+            <Image
+              src={getZodiacIconSrc(meta.slug)}
+              alt={signTitle}
+              width={120}
+              height={120}
+              className={styles.signEmblemImg}
+            />
           </div>
 
           <div>
@@ -111,35 +121,55 @@ export async function HoroscopePreviewCard({
         </Stack>
 
         <div
-          className={styles.overallScoreBox}
+          className={styles.luckySection}
           style={{ position: "relative", zIndex: 1 }}
         >
-          <Group justify="space-between" mb={8}>
-            <Text
-              fz="xs"
-              fw={600}
-              tt="uppercase"
-              c="var(--color-text-on-dark-muted)"
-              style={{ letterSpacing: "0.06em" }}
-            >
-              {t("overallEnergy")}
-            </Text>
-            <Text
-              fz="sm"
-              fw={700}
-              c="var(--color-text-on-dark)"
-              className={styles.metricValue}
-            >
-              {overallScore}%
-            </Text>
-          </Group>
-          <Progress
-            value={overallScore}
-            color="aibOrange.5"
-            bg="aibMaroon.7"
-            size="sm"
-            radius="xl"
-          />
+          <div className={styles.luckyRow}>
+            <div className={styles.luckyItem}>
+              <Text className={styles.luckyLabel}>{t("luckyNumber")}</Text>
+              <Text className={styles.luckyValue}>{luckyTraits.number}</Text>
+            </div>
+            <div className={styles.luckyItem}>
+              <Text className={styles.luckyLabel}>{t("luckyColor")}</Text>
+              <div className={styles.luckyColorValue}>
+                <span
+                  className={styles.colorSwatch}
+                  style={{ backgroundColor: luckyTraits.swatchHex }}
+                  aria-hidden="true"
+                />
+                <Text className={styles.luckyValue}>{luckyColorLabel}</Text>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.overallScoreBox}>
+            <Group justify="space-between" mb={8}>
+              <Text
+                fz="xs"
+                fw={600}
+                tt="uppercase"
+                c="var(--color-text-on-dark-muted)"
+                style={{ letterSpacing: "0.06em" }}
+              >
+                {t("overallEnergy")}
+              </Text>
+              <Text
+                fz="sm"
+                fw={700}
+                c="var(--color-text-on-dark)"
+                className={styles.metricValue}
+              >
+                {overallScore}%
+              </Text>
+            </Group>
+            <Progress
+              value={overallScore}
+              color="aibOrange.5"
+              bg="aibMaroon.7"
+              size="sm"
+              radius="xl"
+            />
+          </div>
         </div>
       </div>
 

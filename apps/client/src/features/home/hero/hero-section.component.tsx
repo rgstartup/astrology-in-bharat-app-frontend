@@ -88,7 +88,7 @@ const HeroSection = async () => {
                             color="aibOrange"
                             variant="filled"
                           >
-                            <i className="fa-solid fa-check text-[11px]" />
+                            {/* <i className="fa-solid fa-check text-[11px]" /> */}
                           </ThemeIcon>
                           <Text
                             fz={{ base: "sm", md: "md" }}

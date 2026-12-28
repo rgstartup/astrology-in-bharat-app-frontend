@@ -6,6 +6,7 @@ import DailyHoroscopeSection from "@/features/home/daily-horoscope";
 import {
   extractAspectSnippets,
   extractHoroscopeSummary,
+  extractLuckyTraits,
   getDeterministicAspectScores,
   pickRandomZodiacSlug,
   ZODIAC_LIST,
@@ -60,6 +61,7 @@ export default async function HoroscopeSlot({ searchParams }: HoroscopeSlotProps
   const payload = raw?.data ?? raw;
   const summary = extractHoroscopeSummary(payload, t("fallbackSummary"));
   const scores = getDeterministicAspectScores(activeSign);
+  const luckyTraits = extractLuckyTraits(payload, activeSign);
   const snippets = extractAspectSnippets(payload, {
     love: t("aspectFallbacks.love"),
     career: t("aspectFallbacks.career"),
@@ -73,6 +75,7 @@ export default async function HoroscopeSlot({ searchParams }: HoroscopeSlotProps
       summary={summary}
       scores={scores}
       snippets={snippets}
+      luckyTraits={luckyTraits}
     />
   );
 }

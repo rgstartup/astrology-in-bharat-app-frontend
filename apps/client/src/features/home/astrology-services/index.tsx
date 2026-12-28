@@ -17,6 +17,8 @@ export async function AstrologyServices() {
     title: t(`items.${service.key}`),
     image: service.image,
     href: service.href,
+    accent: service.accent,
+    tint: service.tint,
   }));
 
   return (

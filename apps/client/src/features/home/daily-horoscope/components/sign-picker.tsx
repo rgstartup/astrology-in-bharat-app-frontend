@@ -1,28 +1,29 @@
 "use client";
 
+import Image from "next/image";
 import { useTransition } from "react";
 import { useSearchParams } from "next/navigation";
-import { Button, Group, Menu, Text } from "@mantine/core";
-import { Check, ChevronDown } from "@repo/design/lucide";
+import { ActionIcon, Box, UnstyledButton } from "@mantine/core";
+import { ChevronLeft, ChevronRight } from "@repo/design/lucide";
+import { cx } from "@repo/design/cn";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { getZodiacMeta, ZODIAC_LIST } from "../utils/horoscope-scores.util";
-import { ZodiacIcon } from "./zodiac-icon";
+import { useZodiacScroll } from "../hooks/use-zodiac-scroll";
+import {
+  getZodiacIconSrc,
+  getZodiacMeta,
+  ZODIAC_LIST,
+} from "../utils/horoscope-scores.util";
+import styles from "../daily-horoscope.module.css";
 
 interface SignPickerProps {
   selectedSign: string;
 }
 
-function renderSelectedCheck(isCurrent: boolean) {
-  if (!isCurrent) {
-    return null;
-  }
-  return <Check className="w-3.5 h-3.5" />;
-}
-
 /**
- * Compact on-demand sign picker dropdown. Updates the `sign` query parameter
- * via Next.js router so `@horoscope` re-renders server-side without losing scroll.
+ * Bold horizontally scrollable 12-sign zodiac medallion strip with chevron
+ * controls and large illustrated WebP emblems. Updates `?sign=` via Next.js
+ * router so `@horoscope` re-renders server-side without losing scroll position.
  */
 export function SignPicker({ selectedSign }: SignPickerProps) {
   const locale = useLocale();
@@ -34,9 +35,14 @@ export function SignPicker({ selectedSign }: SignPickerProps) {
 
   const isHindi = locale === "hi";
   const currentMeta = getZodiacMeta(selectedSign);
-  const currentLabel = isHindi ? currentMeta.hiTitle : currentMeta.enTitle;
+  const { scrollRef, canScrollLeft, canScrollRight, goLeft, goRight } =
+    useZodiacScroll(currentMeta.slug);
 
   const handleSelect = (slug: string) => {
+    if (slug === currentMeta.slug) {
+      return;
+    }
+
     const nextParams = new URLSearchParams(searchParams.toString());
     nextParams.set("sign", slug);
 
@@ -46,43 +52,66 @@ export function SignPicker({ selectedSign }: SignPickerProps) {
   };
 
   return (
-    <Menu shadow="md" width={220} position="bottom-end" withArrow>
-      <Menu.Target>
-        <Button
-          variant="default"
-          radius="xl"
-          size="sm"
-          loading={isPending}
-          leftSection={<ZodiacIcon slug={currentMeta.slug} className="w-4 h-4" />}
-          rightSection={<ChevronDown className="w-4 h-4" />}
-        >
-          {t("changeSign")}: {currentLabel}
-        </Button>
-      </Menu.Target>
+    <div className={styles.signScroller}>
+      <ActionIcon
+        variant="default"
+        radius="xl"
+        size="lg"
+        onClick={goLeft}
+        disabled={!canScrollLeft}
+        className={styles.scrollArrow}
+        aria-label="Scroll zodiac signs left"
+      >
+        <ChevronLeft size={18} strokeWidth={2} />
+      </ActionIcon>
 
-      <Menu.Dropdown mah={320} style={{ overflowY: "auto" }}>
-        <Menu.Label>{t("selectSignLabel")}</Menu.Label>
+      <Box
+        ref={scrollRef}
+        className={cx(styles.signStrip, isPending && styles.signStripPending)}
+        role="listbox"
+        aria-label={t("selectSignLabel")}
+        aria-busy={isPending}
+      >
         {ZODIAC_LIST.map((sign) => {
-          const isCurrent = sign.slug === currentMeta.slug;
+          const isActive = sign.slug === currentMeta.slug;
           const label = isHindi ? sign.hiTitle : sign.enTitle;
-          const fontWeight = isCurrent ? 600 : 400;
 
           return (
-            <Menu.Item
+            <UnstyledButton
               key={sign.slug}
-              leftSection={<ZodiacIcon slug={sign.slug} className="w-4 h-4" />}
-              rightSection={renderSelectedCheck(isCurrent)}
+              type="button"
+              role="option"
+              aria-selected={isActive}
+              data-active={isActive ? "true" : undefined}
               onClick={() => handleSelect(sign.slug)}
+              className={cx(styles.signPill, isActive && styles.signPillActive)}
             >
-              <Group justify="space-between" gap="xs">
-                <Text fz="sm" fw={fontWeight}>
-                  {label}
-                </Text>
-              </Group>
-            </Menu.Item>
+              <span className={styles.signMedallion} aria-hidden="true">
+                <Image
+                  src={getZodiacIconSrc(sign.slug)}
+                  alt=""
+                  width={68}
+                  height={68}
+                  className={styles.signMedallionImg}
+                />
+              </span>
+              <span className={styles.signPillLabel}>{label}</span>
+            </UnstyledButton>
           );
         })}
-      </Menu.Dropdown>
-    </Menu>
+      </Box>
+
+      <ActionIcon
+        variant="default"
+        radius="xl"
+        size="lg"
+        onClick={goRight}
+        disabled={!canScrollRight}
+        className={styles.scrollArrow}
+        aria-label="Scroll zodiac signs right"
+      >
+        <ChevronRight size={18} strokeWidth={2} />
+      </ActionIcon>
+    </div>
   );
 }

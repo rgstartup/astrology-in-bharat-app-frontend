@@ -27,6 +27,38 @@ export interface HoroscopeAspectSnippets {
   wealth: string;
 }
 
+export type LuckyColorKey =
+  | "gold"
+  | "orange"
+  | "white"
+  | "silver"
+  | "yellow"
+  | "smokyGrey"
+  | "blue"
+  | "green"
+  | "pink"
+  | "grey"
+  | "brown"
+  | "black"
+  | "navyBlue"
+  | "red"
+  | "coral";
+
+export interface LuckyTraits {
+  planet: string;
+  number: number;
+  colorKey: LuckyColorKey;
+  swatchHex: string;
+}
+
+interface RawSignInfo {
+  name?: string;
+  lord?: {
+    id?: number;
+    name?: string;
+  };
+}
+
 interface RawPredictionItem {
   type?: string;
   prediction?: string;
@@ -34,7 +66,9 @@ interface RawPredictionItem {
 }
 
 interface RawDailyHoroscopePayload {
+  sign?: RawSignInfo;
   daily_predictions?: Array<{
+    sign?: RawSignInfo;
     predictions?: RawPredictionItem[];
     prediction?: string;
     overview?: string;
@@ -174,6 +208,14 @@ export function getZodiacMeta(slug: string): ZodiacSignMeta {
   const normalized = slug.toLowerCase();
   const found = ZODIAC_LIST.find((item) => item.slug === normalized);
   return found ?? DEFAULT_ZODIAC;
+}
+
+/**
+ * Returns the public path to the full-color illustrated zodiac medallion image.
+ */
+export function getZodiacIconSrc(slug: string): string {
+  const meta = getZodiacMeta(slug);
+  return `/images/zodiac-icons/${meta.enTitle}.webp`;
 }
 
 function fnv1aHash(seed: string): number {
@@ -334,5 +376,95 @@ export function extractAspectSnippets(
     career: findAspect(["career", "work"], fallbacks.career),
     health: findAspect(["health", "wellbeing"], fallbacks.health),
     wealth: findAspect(["money", "finance", "wealth"], fallbacks.wealth),
+  };
+}
+
+const PLANET_LUCKY_MAP: Record<
+  string,
+  { planet: string; number: number; primaryColor: LuckyColorKey }
+> = {
+  sun: { planet: "Sun", number: 1, primaryColor: "gold" },
+  moon: { planet: "Moon", number: 2, primaryColor: "white" },
+  jupiter: { planet: "Jupiter", number: 3, primaryColor: "yellow" },
+  rahu: { planet: "Rahu", number: 4, primaryColor: "smokyGrey" },
+  mercury: { planet: "Mercury", number: 5, primaryColor: "green" },
+  venus: { planet: "Venus", number: 6, primaryColor: "white" },
+  ketu: { planet: "Ketu", number: 7, primaryColor: "grey" },
+  saturn: { planet: "Saturn", number: 8, primaryColor: "navyBlue" },
+  mars: { planet: "Mars", number: 9, primaryColor: "red" },
+};
+
+const ZODIAC_RULING_PLANET: Record<string, string> = {
+  aries: "mars",
+  taurus: "venus",
+  gemini: "mercury",
+  cancer: "moon",
+  leo: "sun",
+  virgo: "mercury",
+  libra: "venus",
+  scorpio: "mars",
+  sagittarius: "jupiter",
+  capricorn: "saturn",
+  aquarius: "saturn",
+  pisces: "jupiter",
+};
+
+const ZODIAC_COLOR_OVERRIDE: Partial<Record<string, LuckyColorKey>> = {
+  libra: "pink",
+  capricorn: "navyBlue",
+  aquarius: "black",
+};
+
+const COLOR_SWATCH_HEX: Record<LuckyColorKey, string> = {
+  gold: "#D4AF37",
+  orange: "#F26B1D",
+  white: "#FFFFFF",
+  silver: "#C0C0C0",
+  yellow: "#EAB308",
+  smokyGrey: "#708090",
+  blue: "#2563EB",
+  green: "#16A34A",
+  pink: "#EC4899",
+  grey: "#6B7280",
+  brown: "#8B4513",
+  black: "#111111",
+  navyBlue: "#1E3A8A",
+  red: "#DC2626",
+  coral: "#F97316",
+};
+
+/**
+ * Derives traditional Lucky Number and Lucky Color from `sign.lord.name`
+ * in the horoscope payload, falling back to the canonical ruling planet
+ * for the requested zodiac slug when `lord.name` is omitted.
+ */
+export function extractLuckyTraits(
+  rawData: unknown,
+  signSlug: string,
+): LuckyTraits {
+  const normalizedSlug = signSlug.toLowerCase();
+  const payload =
+    rawData && typeof rawData === "object"
+      ? (rawData as RawDailyHoroscopePayload)
+      : undefined;
+
+  const rawLordName =
+    payload?.sign?.lord?.name ??
+    payload?.daily_predictions?.[0]?.sign?.lord?.name;
+  const lordKey = rawLordName?.trim().toLowerCase();
+
+  const planetEntry =
+    (lordKey ? PLANET_LUCKY_MAP[lordKey] : undefined) ??
+    PLANET_LUCKY_MAP[ZODIAC_RULING_PLANET[normalizedSlug] ?? "mars"] ??
+    PLANET_LUCKY_MAP.mars!;
+
+  const colorKey =
+    ZODIAC_COLOR_OVERRIDE[normalizedSlug] ?? planetEntry.primaryColor;
+
+  return {
+    planet: planetEntry.planet,
+    number: planetEntry.number,
+    colorKey,
+    swatchHex: COLOR_SWATCH_HEX[colorKey],
   };
 }

@@ -205,11 +205,11 @@ The screenshot shows only default states. Suggested defaults:
 
   /* Type */
   --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --fs-h1: 2.25rem;
-  --fs-h2: 1.625rem;
-  --fs-title: 1rem;
-  --fs-body: 0.875rem;
-  --fs-meta: 0.75rem;
+  --fs-h1: 2.625rem;
+  --fs-h2: 2rem;
+  --fs-title: 1.125rem;
+  --fs-body: 1rem;
+  --fs-meta: 0.875rem;
 
   /* Shape */
   --radius-card: 14px;

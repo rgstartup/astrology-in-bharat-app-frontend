@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { Button, Paper, Text, Title } from "@mantine/core";
 import Link from "next/link";
