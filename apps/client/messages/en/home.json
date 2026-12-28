@@ -521,5 +521,32 @@
       "onlinePooja": "Online Pooja",
       "palmistry": "Palmistry"
     }
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Quick answers about Vedic astrology, Kundli readings, privacy, and how consultations work.",
+    "askCta": "Ask a verified consultant",
+    "items": [
+      {
+        "question": "What is Vedic Astrology, and how can it help me?",
+        "answer": "Vedic Astrology reads the planets at your birth to prepare your Janam Kundli—offering perspective on personality, relationships, career, and key life phases."
+      },
+      {
+        "question": "How can I talk to an astrologer online?",
+        "answer": "Browse verified profiles by expertise, language, and rate. Pick your astrologer and connect via chat, voice, or video with your question and birth details."
+      },
+      {
+        "question": "What details are required for an accurate Kundli reading?",
+        "answer": "Just three things: your date, time, and place of birth. Exact birth time sharpens the chart—if you're unsure, simply tell your astrologer."
+      },
+      {
+        "question": "Are online astrology consultations private and confidential?",
+        "answer": "Yes. Share only what's needed for your reading, and never share passwords or payment PINs. See our Privacy Policy for full details."
+      },
+      {
+        "question": "How accurate are astrology predictions?",
+        "answer": "Astrology is interpretive guidance, not a guarantee. Use readings for clarity and reflection alongside your own judgment on major life decisions."
+      }
+    ]
   }
 }

@@ -4,6 +4,7 @@ import { BrowseByCategory } from "@/features/home/browse-by-category";
 import { AstrologyServices } from "@/features/home/astrology-services";
 import WhyChooseUs from "@/features/home/why-choose-us";
 import CTA from "@/features/home/cta";
+import { FaqSection } from "@/features/home/faq";
 import ClientLayout from "@/components/layout/ClientLayout";
 
 export default function HomeLayout({
@@ -29,6 +30,7 @@ export default function HomeLayout({
       <WhyChooseUs />
       {testimonials}
       <CTA />
+      <FaqSection />
     </ClientLayout>
   );
 }
