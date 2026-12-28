@@ -12,6 +12,7 @@ import {
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import type HomeMessages from "@messages/en/home.json";
+import { HeroFeatureCards } from "./components/hero-feature-cards.component";
 import styles from "./hero-section.module.css";
 
 const HeroSection = async () => {
@@ -136,6 +137,8 @@ const HeroSection = async () => {
               </div>
             </div>
           </Card>
+
+          <HeroFeatureCards />
         </Container>
       </div>
     </section>

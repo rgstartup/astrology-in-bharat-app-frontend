@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import React from "react";
-import { Box, Burger, Group } from "@mantine/core";
+import { Box, Burger, Group, Button } from "@mantine/core";
 import NotificationComponent from "@/features/notification";
 import CompanyLogo from "./company-logo";
 import NavigationMenu from "./navigation";
@@ -32,12 +33,33 @@ const MiddleHeaderComponent: React.FC<MiddleHeaderProps> = ({
         className={styles.container}
         style={{ backdropFilter: "saturate(160%) blur(8px)" }}
       >
-        <Group align="center" justify="space-between" className={styles.wrapper}>
+        <Group
+          align="center"
+          justify="space-between"
+          className={styles.wrapper}
+        >
           <Box component="div" className={styles.logoSide}>
             <nav className="flex items-center gap-2">
               <CompanyLogo />
 
               <NavigationMenu />
+              <Button
+                size="md"
+                leftSection={
+                  <Image
+                    src="/images/chat.svg"
+                    alt=""
+                    width={16}
+                    height={16}
+                    style={{
+                      width: "auto",
+                      filter: "brightness(0) invert(1)",
+                    }}
+                  />
+                }
+              >
+                Ask Consultant
+              </Button>
             </nav>
           </Box>
 
