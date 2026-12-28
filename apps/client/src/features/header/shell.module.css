@@ -15,6 +15,11 @@
   will-change: transform;
 }
 
+.headerStack > :nth-child(2) {
+  position: relative;
+  z-index: 2;
+}
+
 .headerStackHidden {
   transform: translate3d(0, calc(var(--top-header-height) * -1), 0);
 }

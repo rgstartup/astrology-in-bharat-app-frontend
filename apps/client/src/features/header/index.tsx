@@ -7,7 +7,6 @@ import ProfileImagePreviewModal from "./profile-image-preview.modal";
 import TopHeader from "./top";
 import MiddleHeader from "./middle";
 import BottomHeader from "./bottom";
-import AskExpertCTA from "./middle/ask-expert.cta";
 import { MobileNavbar } from "./middle/navigation/mobile/mobile-navbar.root";
 import { usePathname } from "@/i18n/navigation";
 import { cx } from "@repo/design/cn";
@@ -75,7 +74,7 @@ const Header: React.FC<HeaderProps> = ({ show, children }) => {
             onToggleMobileMenu={toggle}
             isScrolled={isScrolled || !pinned}
           />
-          <BottomHeader />
+          <BottomHeader isHidden={!pinned} />
         </div>
       </AppShell.Header>
 
@@ -83,7 +82,6 @@ const Header: React.FC<HeaderProps> = ({ show, children }) => {
 
       <AppShell.Main className={styles.main}>{children}</AppShell.Main>
 
-      <AskExpertCTA />
       <ProfileImagePreviewModal />
     </AppShell>
   );

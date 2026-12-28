@@ -1,8 +1,22 @@
 .strip {
+  position: relative;
+  z-index: 1;
   width: 100%;
   background-color: var(--app-primary);
   border-bottom: 1px solid var(--mantine-color-aibOrange-7);
   pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.stripHidden {
+  transform: translate3d(0, -100%, 0);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .inner {
@@ -98,6 +112,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .strip,
   .item {
     transition: none;
   }

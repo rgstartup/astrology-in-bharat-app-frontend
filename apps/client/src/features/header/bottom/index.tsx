@@ -3,8 +3,14 @@
 import Image from "next/image";
 import { Heart } from "@repo/design/lucide";
 import { PATHS } from "@repo/routes";
+import { cx } from "@repo/design/cn";
 import { Link } from "@/i18n/navigation";
 import styles from "./bottom.module.css";
+
+interface BottomHeaderProps {
+  /** Collapses the quick-services strip behind MiddleHeader when scrolled down. */
+  isHidden?: boolean;
+}
 
 interface QuickServiceItem {
   key: string;
@@ -55,9 +61,13 @@ const QUICK_SERVICES: readonly QuickServiceItem[] = [
  * Full-width orange quick-services strip below MiddleHeader,
  * replicating the `services-list-card` tier from `aib-design/index.html`.
  */
-const BottomHeader = () => {
+const BottomHeader = ({ isHidden = false }: BottomHeaderProps) => {
   return (
-    <nav className={styles.strip} aria-label="Quick astrology services">
+    <nav
+      className={cx(styles.strip, isHidden && styles.stripHidden)}
+      aria-label="Quick astrology services"
+      aria-hidden={isHidden}
+    >
       <div className={styles.inner}>
         <div className={styles.grid}>
           {QUICK_SERVICES.map((service) => (

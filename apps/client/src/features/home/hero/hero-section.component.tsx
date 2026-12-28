@@ -3,6 +3,7 @@ import {
   Badge,
   Button,
   Card,
+  Checkbox,
   Container,
   Stack,
   Text,
@@ -83,14 +84,7 @@ const HeroSection = async () => {
                           key={point}
                           className="flex items-start md:items-center gap-2.5 py-0.5"
                         >
-                          <ThemeIcon
-                            size={22}
-                            radius="xl"
-                            color="aibOrange"
-                            variant="filled"
-                          >
-                            {/* <i className="fa-solid fa-check text-[11px]" /> */}
-                          </ThemeIcon>
+                          <Checkbox defaultChecked radius="lg" size="md" />
                           <Text
                             fz={{ base: "sm", md: "md" }}
                             c="var(--app-text)"
