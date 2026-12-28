@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { Container, Skeleton, Text } from "@mantine/core";
 import { getTranslations } from "next-intl/server";
 import styles from "./daily-horoscope.module.css";
-import { HoroscopePreviewCard } from "./components/horoscope-preview-card";
+import { HoroscopePreviewCardV2 } from "./components/horoscope-preview-card-v2";
 import type {
   HoroscopeAspectScores,
   HoroscopeAspectSnippets,
@@ -47,7 +47,7 @@ export async function DailyHoroscopeSection({
           <SignPicker selectedSign={sign} />
         </Suspense>
 
-        <HoroscopePreviewCard
+        <HoroscopePreviewCardV2
           sign={sign}
           summary={summary}
           scores={scores}

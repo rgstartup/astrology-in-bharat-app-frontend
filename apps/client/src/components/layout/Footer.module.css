@@ -1,5 +1,5 @@
 .footer {
-  background-color: var(--color-surface-darker);
+  background-color: var(--mantine-color-aibInk-9);
   border-top: 1px solid var(--mantine-color-aibMaroon-7);
   padding-top: 2.5rem;
   padding-bottom: 0;
@@ -171,8 +171,8 @@
 .copyrightBar {
   margin-top: 2.5rem;
   padding: 1.25rem 1rem;
-  background-color: var(--mantine-color-aibMaroon-9);
-  border-top: 1px solid var(--mantine-color-aibMaroon-7);
+  background-color: color-mix(in srgb, var(--mantine-color-aibInk-9) 80%, black);
+  border-top: 1px solid var(--mantine-color-aibMaroon-8);
   text-align: center;
 }
 

@@ -29,8 +29,8 @@ export default function HomeLayout({
       <AstrologyServices />
       <WhyChooseUs />
       {testimonials}
-      <CTA />
       <FaqSection />
+      <CTA />
     </ClientLayout>
   );
 }
