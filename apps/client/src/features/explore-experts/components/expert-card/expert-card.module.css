@@ -136,11 +136,11 @@
 }
 
 .presenceOffline {
-  color: var(--app-text-secondary);
+  color: var(--mantine-color-error);
 }
 
 .dotOffline {
-  background-color: var(--app-text-muted);
+  background-color: var(--mantine-color-error);
 }
 
 .statusDivider {
