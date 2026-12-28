@@ -1,0 +1,145 @@
+.section {
+  background-color: var(--app-surface);
+  color: var(--app-text);
+  border-top: 1px solid var(--app-border);
+  border-bottom: 1px solid var(--app-border);
+  padding-block: 3.5rem;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--section-pad);
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  max-width: 58ch;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .header {
+    margin-bottom: 2.5rem;
+  }
+}
+
+.title {
+  color: var(--app-text);
+}
+
+.subtitle {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--app-text-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background-color: var(--app-surface);
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  color: var(--app-text);
+  text-align: center;
+  transition:
+    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: 0.875rem;
+    gap: 0.875rem;
+  }
+}
+
+.card:hover {
+  border-color: var(--app-primary);
+  box-shadow: var(--mantine-shadow-lg);
+  transform: translateY(-3px);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+.imageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: calc(var(--radius-card) - 4px);
+  background-color: var(--app-background);
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .image {
+  transform: scale(1.04);
+}
+
+.cardTitle {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--app-text);
+  margin: 0;
+  padding-inline: 0.25rem;
+  padding-bottom: 0.125rem;
+}
+
+@media (min-width: 768px) {
+  .cardTitle {
+    font-size: 0.9375rem;
+  }
+}
+
+.toggleRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .image {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:hover .image {
+    transform: none;
+  }
+}

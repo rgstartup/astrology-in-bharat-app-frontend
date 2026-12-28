@@ -478,5 +478,29 @@
     "title": "Browse by Topic",
     "subtitle": "Pick the area on your mind and connect with verified consultants who specialize in it.",
     "cta": "View all consultants"
+  },
+  "astrologyServices": {
+    "title": "Astrology Services",
+    "subtitle": "Explore our Vedic tools, readings, and rituals designed for clarity in every stage of life.",
+    "showAll": "Show all 16 services",
+    "showLess": "Show less",
+    "items": {
+      "kundli": "Kundli (Birth Chart)",
+      "panchang": "Panchang",
+      "numerology": "Numerology",
+      "vedicAstrology": "Vedic Astrology",
+      "matchmaking": "Matchmaking",
+      "relationshipGuidance": "Relationship Guidance",
+      "muhurat": "Muhurat (Auspicious Timing)",
+      "nakshatra": "Nakshatra",
+      "careerAstrology": "Career Astrology",
+      "financeAstrology": "Finance Astrology",
+      "familyAstrology": "Family Astrology",
+      "healthAstrology": "Health Astrology",
+      "zodiacSigns": "Zodiac Signs",
+      "tarotReading": "Tarot Reading",
+      "onlinePooja": "Online Pooja",
+      "palmistry": "Palmistry"
+    }
   }
 }

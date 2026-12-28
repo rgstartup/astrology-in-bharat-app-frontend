@@ -478,5 +478,29 @@
     "title": "विषय के अनुसार चुनें",
     "subtitle": "अपनी समस्या का विषय चुनें और उस क्षेत्र के सत्यापित विशेषज्ञों से सीधे जुड़ें।",
     "cta": "सभी विशेषज्ञ देखें"
+  },
+  "astrologyServices": {
+    "title": "ज्योतिष सेवाएँ",
+    "subtitle": "जीवन के हर चरण में स्पष्टता के लिए हमारे वैदिक उपकरण, परामर्श और अनुष्ठान देखें।",
+    "showAll": "सभी 16 सेवाएँ देखें",
+    "showLess": "कम दिखाएँ",
+    "items": {
+      "kundli": "कुंडली (जन्म पत्रिका)",
+      "panchang": "पंचांग",
+      "numerology": "अंक ज्योतिष",
+      "vedicAstrology": "वैदिक ज्योतिष",
+      "matchmaking": "कुंडली मिलान",
+      "relationshipGuidance": "संबंध मार्गदर्शन",
+      "muhurat": "मुहूर्त (शुभ समय)",
+      "nakshatra": "नक्षत्र",
+      "careerAstrology": "करियर ज्योतिष",
+      "financeAstrology": "धन एवं वित्त ज्योतिष",
+      "familyAstrology": "पारिवारिक ज्योतिष",
+      "healthAstrology": "स्वास्थ्य ज्योतिष",
+      "zodiacSigns": "राशि चक्र",
+      "tarotReading": "टैरो रीडिंग",
+      "onlinePooja": "ऑनलाइन पूजा",
+      "palmistry": "हस्तरेखा विज्ञान"
+    }
   }
 }

@@ -73,11 +73,11 @@ function getFallbackImage(group: ProductGroup) {
     case ProductGroup.RITUAL:
       return "/images/online-puja-banner.png";
     case ProductGroup.BOOK:
-      return "/images/ser11.jpg";
+      return "/images/services/family-astrology.jpg";
     case ProductGroup.SESSION:
       return "/images/horoscope-bg-elegant.jpg";
     default:
-      return "/images/ser3.jpg";
+      return "/images/services/numerology.jpg";
   }
 }
 
