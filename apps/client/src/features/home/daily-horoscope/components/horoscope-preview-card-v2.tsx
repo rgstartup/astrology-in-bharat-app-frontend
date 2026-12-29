@@ -143,8 +143,13 @@ export async function HoroscopePreviewCardV2({
             <div className={styles.luckyGroup}>
               <div className={styles.luckyItem}>
                 <Text className={styles.luckyLabel}>{t("luckyNumber")}</Text>
-                <Text className={styles.luckyValue}>{luckyTraits.number}</Text>
+                <span className={styles.luckyNumberBadge}>
+                  {luckyTraits.number}
+                </span>
               </div>
+
+              <span className={styles.luckyDivider} aria-hidden="true" />
+
               <div className={styles.luckyItem}>
                 <Text className={styles.luckyLabel}>{t("luckyColor")}</Text>
                 <div className={styles.colorValue}>
