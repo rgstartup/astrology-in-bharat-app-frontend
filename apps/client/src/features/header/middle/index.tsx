@@ -8,6 +8,7 @@ import CompanyLogo from "./company-logo";
 import NavigationMenu from "./navigation";
 import { cx } from "@repo/design/cn";
 import styles from "./middle.module.css";
+import { PATHS } from "@repo/routes";
 
 interface MiddleHeaderProps {
   /** Current open state of the mobile AppShell.Navbar. */
@@ -40,6 +41,7 @@ const MiddleHeaderComponent: React.FC<MiddleHeaderProps> = ({
               <CompanyLogo />
 
               <NavigationMenu />
+
               <Button
                 size="md"
                 visibleFrom="lg"
@@ -55,6 +57,8 @@ const MiddleHeaderComponent: React.FC<MiddleHeaderProps> = ({
                     }}
                   />
                 }
+                component="a"
+                href={PATHS.CONSULTANTS.ROOT}
               >
                 Ask Consultant
               </Button>
