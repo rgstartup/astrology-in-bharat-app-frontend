@@ -13,6 +13,17 @@ import { useAuthStore } from "@/store/authStore";
  * subscription rehydration, stale marking) are delegated to hooks.
  */
 const DEAD_MAN_INTERVAL_MS = 30_000;
+let socketTokenRequest: Promise<string | null> | null = null;
+
+function getSocketToken(): Promise<string | null> {
+  if (!socketTokenRequest) {
+    socketTokenRequest = getSocketTokenAction().finally(() => {
+      socketTokenRequest = null;
+    });
+  }
+
+  return socketTokenRequest;
+}
 
 export function RealtimeProvider({ children }: { children: React.ReactNode }) {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -29,9 +40,15 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
     let cancelled = false;
 
     const connectWithAuth = () => {
-      if (!isAuthenticated) connectRealtimeSocket();
+      if (!isAuthenticated) {
+        if (!socket.connected) connectRealtimeSocket();
+        return;
+      }
 
-      getSocketTokenAction()
+      const currentAuth = socket.auth as { token?: string } | undefined;
+      if (socket.connected && currentAuth?.token) return;
+
+      getSocketToken()
         .then((token) => {
           if (!cancelled) connectRealtimeSocket(token);
         })
@@ -53,11 +70,13 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
     };
 
     const handleVisible = () => {
-      if (document.visibilityState === "visible") connectWithAuth();
+      if (document.visibilityState === "visible" && !socket.connected) {
+        connectWithAuth();
+      }
     };
 
     const handleFocus = () => {
-      connectWithAuth();
+      if (!socket.connected) connectWithAuth();
     };
 
     // socket.io re-fires "connect" on every reconnection.
