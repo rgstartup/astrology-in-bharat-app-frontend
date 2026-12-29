@@ -26,17 +26,16 @@ import { formatCompactNumber } from "@repo/ui";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useAuth } from "@/store/authStore";
 import { withCallbackUrl } from "@/utils/getPathnameOrDefault";
-import { getProfileImageUrl } from "@/utils/image-utils";
 import styles from "./profile-dropdown.module.css";
 
 function TriggerAvatar({
   isAuthenticated,
   avatarUrl,
-  userInitial,
+  name,
 }: {
   isAuthenticated: boolean;
   avatarUrl: string;
-  userInitial: string;
+  name: string;
 }) {
   if (!isAuthenticated) {
     return (
@@ -49,25 +48,24 @@ function TriggerAvatar({
   return (
     <Avatar
       src={avatarUrl || undefined}
-      alt=""
+      name={name}
+      alt={name}
       size={26}
       radius="xl"
       color="aibMaroon"
       variant="light"
-    >
-      {userInitial}
-    </Avatar>
+    />
   );
 }
 
 function HeaderAvatar({
   isAuthenticated,
   avatarUrl,
-  userInitial,
+  name,
 }: {
   isAuthenticated: boolean;
   avatarUrl: string;
-  userInitial: string;
+  name: string;
 }) {
   if (!isAuthenticated) {
     return (
@@ -80,14 +78,13 @@ function HeaderAvatar({
   return (
     <Avatar
       src={avatarUrl || undefined}
-      alt=""
+      name={name}
+      alt={name}
       size={44}
       radius="xl"
       color="aibMaroon"
       variant="light"
-    >
-      {userInitial}
-    </Avatar>
+    />
   );
 }
 
@@ -155,18 +152,15 @@ const UserProfileDropdown = () => {
     router.push(redirectUrl);
   };
 
-  const userDisplayName = user?.name?.trim() || "User";
+  const userDisplayName = user?.first_name?.trim() || "User";
+  const userFullName =
+    [user?.first_name, user?.last_name].filter(Boolean).join(" ").trim() ||
+    user?.name?.trim() ||
+    userDisplayName;
   const userSubline = isAuthenticated
     ? user?.email || user?.phone || "Your guidance, all in one place."
     : "Begin your astrology journey.";
-  const userInitial =
-    userDisplayName
-      .split(/\s+/)
-      .slice(0, 2)
-      .map((part) => part[0])
-      .join("")
-      .toUpperCase() || "U";
-  const avatarUrl = user ? getProfileImageUrl(user.avatar, user.name) : "";
+  const avatarUrl = user?.avatar_media?.url || user?.avatar || "";
 
   const resolveAccountHref = (targetPath: string) =>
     isAuthenticated ? targetPath : withCallbackUrl(PATHS.LOGIN, targetPath);
@@ -197,7 +191,7 @@ const UserProfileDropdown = () => {
           <TriggerAvatar
             isAuthenticated={isAuthenticated}
             avatarUrl={avatarUrl}
-            userInitial={userInitial}
+            name={userFullName}
           />
           {isAuthenticated && (
             <Text
@@ -209,7 +203,11 @@ const UserProfileDropdown = () => {
               {userDisplayName}
             </Text>
           )}
-          <ChevronDown aria-hidden="true" size={14} className={styles.chevron} />
+          <ChevronDown
+            aria-hidden="true"
+            size={14}
+            className={styles.chevron}
+          />
         </UnstyledButton>
       </Menu.Target>
 
@@ -219,7 +217,7 @@ const UserProfileDropdown = () => {
             <HeaderAvatar
               isAuthenticated={isAuthenticated}
               avatarUrl={avatarUrl}
-              userInitial={userInitial}
+              name={userFullName}
             />
             <Stack gap={2} style={{ minWidth: 0, flex: 1 }}>
               <Text size="sm" fw={600} c="var(--app-text)" truncate>
