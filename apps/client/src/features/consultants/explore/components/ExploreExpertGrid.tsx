@@ -12,7 +12,7 @@ import {
 } from "@mantine/core";
 import { RotateCcw, Sparkles } from "@repo/design/lucide";
 import type { ExpertListingItem } from "@repo/lib/contracts/index";
-import { ExploreExpertCard } from "./ExploreExpertCard";
+import { ExploreExpertCard } from "../../shared/consultant-card";
 
 interface ExploreExpertGridProps {
   experts: ExpertListingItem[];

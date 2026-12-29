@@ -1,6 +1,6 @@
 import { Box, Group, Skeleton, Stack } from "@mantine/core";
-import heroClasses from "@/features/explore-experts/components/ExploreHeroHeader.module.css";
-import toolbarClasses from "@/features/explore-experts/components/ExploreHeader.module.css";
+import heroClasses from "@/features/consultants/explore/components/header/ExploreHeroHeader.module.css";
+import toolbarClasses from "@/features/consultants/explore/components/header/ExploreHeader.module.css";
 
 /**
  * Loading skeleton for the `@header` parallel route slot on `/consultants`.

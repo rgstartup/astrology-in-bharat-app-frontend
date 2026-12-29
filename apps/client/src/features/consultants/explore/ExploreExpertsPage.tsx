@@ -2,8 +2,8 @@
 
 import type { ExpertListingItem as Expert } from "@repo/lib/contracts/index";
 import { ExploreExpertGrid } from "./components/ExploreExpertGrid";
-import { ExploreHeader } from "./components/ExploreHeader";
-import { ExploreMobileFiltersDrawer } from "./components/ExploreMobileFiltersDrawer";
+import { ExploreHeader } from "./components/header/ExploreHeader";
+import { ExploreMobileFiltersDrawer } from "./components/header/ExploreMobileFiltersDrawer";
 import classes from "./components/ExplorePage.module.css";
 import {
   ExploreExpertsProvider,

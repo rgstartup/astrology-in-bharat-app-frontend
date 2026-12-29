@@ -29,10 +29,7 @@ const MiddleHeaderComponent: React.FC<MiddleHeaderProps> = ({
 }) => {
   return (
     <div className={cx(styles.root, isScrolled && styles.scrolled)}>
-      <div
-        className={styles.container}
-        style={{ backdropFilter: "saturate(160%) blur(8px)" }}
-      >
+      <div className={styles.container}>
         <Group
           align="center"
           justify="space-between"
@@ -45,6 +42,7 @@ const MiddleHeaderComponent: React.FC<MiddleHeaderProps> = ({
               <NavigationMenu />
               <Button
                 size="md"
+                visibleFrom="lg"
                 leftSection={
                   <Image
                     src="/images/chat.svg"

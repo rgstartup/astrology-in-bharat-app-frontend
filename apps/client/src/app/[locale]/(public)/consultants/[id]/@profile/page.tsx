@@ -1,5 +1,5 @@
 import React from "react";
-import { ExpertDetailsClient } from "@/features/experts";
+import { ExpertDetailsClient } from "@/features/consultants/profile";
 import { clientAPI, API_ROUTES } from "@/actions";
 import { IExpert } from "@repo/lib";
 

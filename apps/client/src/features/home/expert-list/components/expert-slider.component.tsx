@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { ActionIcon, Card, Group, Skeleton } from "@mantine/core";
 import { ChevronLeft, ChevronRight } from "@repo/design/lucide";
 import type { ExpertListingItem } from "@repo/lib/contracts/index";
-import { ExploreExpertCard } from "@/features/explore-experts/components/ExploreExpertCard";
+import { ExploreExpertCard } from "@/features/consultants/shared/consultant-card";
 import { useExpertListStore } from "@/store/expertListStore";
 import styles from "../expert-list.module.css";
 

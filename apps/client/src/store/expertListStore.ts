@@ -38,7 +38,7 @@ export interface ExpertListStore {
   setSearchQuery: (searchQuery: string) => void;
   setDebouncedSearch: (debouncedSearch: string) => void;
   setSelectedSpecializations: (selectedSpecializations: string[]) => void;
-  toggleSpecialization: (id: string) => void;
+  toggleSpecialization: (slug: string) => void;
   clearSpecializations: () => void;
   setFilterState: (filterState: ExpertFilterState) => void;
   setLocalFilter: (localFilter: ExpertFilterState) => void;
@@ -90,11 +90,11 @@ export const expertListStore = create<ExpertListStore>((set, get) => ({
   setSelectedSpecializations: (selectedSpecializations) =>
     set({ selectedSpecializations }),
 
-  toggleSpecialization: (id) =>
+  toggleSpecialization: (slug) =>
     set((state) => ({
-      selectedSpecializations: state.selectedSpecializations.includes(id)
-        ? state.selectedSpecializations.filter((item) => item !== id)
-        : [...state.selectedSpecializations, id],
+      selectedSpecializations: state.selectedSpecializations.includes(slug)
+        ? state.selectedSpecializations.filter((item) => item !== slug)
+        : [...state.selectedSpecializations, slug],
     })),
 
   clearSpecializations: () => set({ selectedSpecializations: [] }),
@@ -114,8 +114,8 @@ export const expertListStore = create<ExpertListStore>((set, get) => ({
       params.set("q", debouncedSearch);
     }
 
-    for (const specializationId of selectedSpecializations) {
-      params.append("specializations", specializationId);
+    for (const specializationSlug of selectedSpecializations) {
+      params.append("specializationSlugs", specializationSlug);
     }
 
     if (filterState.sortBy && filterState.sortBy !== "newest") {

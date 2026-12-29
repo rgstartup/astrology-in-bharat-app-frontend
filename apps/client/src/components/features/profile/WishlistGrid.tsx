@@ -3,7 +3,7 @@
 import React from "react";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { ProductCard } from "@/features/shop";
-import { ExpertCard } from "@/features/experts";
+import { ExpertCard } from "@/features/consultants/shared/legacy-expert-card";
 import { FaHeart, FaGift, FaUserAstronaut, FaSpinner } from "@repo/design/react-icons";
 import { HiOutlineSparkles } from "@repo/design/react-icons";
 import { MdStars } from "@repo/design/react-icons";

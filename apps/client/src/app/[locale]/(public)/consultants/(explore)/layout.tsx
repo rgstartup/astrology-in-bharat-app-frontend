@@ -1,6 +1,6 @@
 import React, { Suspense } from "react";
-import classes from "@/features/explore-experts/components/ExplorePage.module.css";
-import { ExploreExpertsProvider } from "@/features/explore-experts/context/ExploreExpertsContext";
+import classes from "@/features/consultants/explore/components/ExplorePage.module.css";
+import { ExploreExpertsProvider } from "@/features/consultants/explore/context/ExploreExpertsContext";
 import CardsLoading from "./@cards/loading";
 import HeaderLoading from "./@header/loading";
 

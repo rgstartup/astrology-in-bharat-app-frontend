@@ -3,6 +3,7 @@ export default [
   "page",
   "q",
   "specializations",
+  "specializationSlugs",
   "location",
   "state",
   "minRating",

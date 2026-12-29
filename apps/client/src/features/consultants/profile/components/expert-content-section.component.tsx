@@ -6,13 +6,13 @@ import { ChevronLeft, ChevronRight } from "@repo/design/lucide";
 import type { IExpert } from "@repo/lib";
 import type { Review } from "@repo/lib/contracts/expert/reviews-api";
 import { useDraggableScroll } from "@/hooks/useDraggableScroll";
-import { ExpertAboutTab } from "./expert-tabs/expert-about-tab.component";
-import { ExpertExperienceTab } from "./expert-tabs/expert-experience-tab.component";
+import { ExpertAboutTab } from "./tabs/expert-about-tab.component";
+import { ExpertExperienceTab } from "./tabs/expert-experience-tab.component";
 import {
   ExpertGalleryTab,
   ExpertVideosTab,
-} from "./expert-tabs/expert-media-tab.component";
-import { ExpertReviewsTab } from "./expert-tabs/expert-reviews-tab.component";
+} from "./tabs/expert-media-tab.component";
+import { ExpertReviewsTab } from "./tabs/expert-reviews-tab.component";
 import classes from "./ExpertProfile.module.css";
 
 export type ExpertTabKey =

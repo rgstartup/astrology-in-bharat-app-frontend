@@ -120,7 +120,7 @@ export const ExpertListHeader = ({ title }: ExpertListHeaderProps) => {
 
       <ExpertSpecializationPills
         specializations={specializations}
-        selectedIds={selectedSpecializations}
+        selectedSlugs={selectedSpecializations}
         onToggle={toggleSpecialization}
         onClear={clearSpecializations}
         allLabel={t("expertSection.all") || "All"}

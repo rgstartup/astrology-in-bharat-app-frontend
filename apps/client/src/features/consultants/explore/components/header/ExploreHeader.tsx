@@ -13,8 +13,8 @@ import {
 } from "@mantine/core";
 import { cx } from "@repo/design/cn";
 import { ArrowUpDown, SlidersHorizontal, X } from "@repo/design/lucide";
-import { useExploreExpertsContext } from "../context/ExploreExpertsContext";
-import type { ExploreFilterState, SortOption } from "../types";
+import { useExploreExpertsContext } from "../../context/ExploreExpertsContext";
+import type { ExploreFilterState, SortOption } from "../../types";
 import classes from "./ExploreHeader.module.css";
 import { ExploreHeroHeader } from "./ExploreHeroHeader";
 
@@ -69,8 +69,20 @@ function ActiveFilterStrip({
   onToggleSpecialization: (spec: string) => void;
   onResetFilters: () => void;
 }) {
-  const { setOnlyOnline, setMinRating, setPriceRange, toggleLanguage } =
-    useExploreExpertsContext();
+  const {
+    specializationsList = [],
+    setOnlyOnline,
+    setMinRating,
+    setPriceRange,
+    toggleLanguage,
+  } = useExploreExpertsContext();
+
+  const specTitleBySlug = new Map<string, string>();
+  for (const s of specializationsList) {
+    if (s.slug && s.title) {
+      specTitleBySlug.set(s.slug, s.title);
+    }
+  }
 
   if (activeFiltersCount <= 0) return null;
 
@@ -94,23 +106,26 @@ function ActiveFilterStrip({
         </Badge>
       ) : null}
 
-      {filters.selectedSpecializations.map((spec) => (
-        <Badge
-          key={spec}
-          color="aibMaroon"
-          size="sm"
-          variant="light"
-          radius="xl"
-          rightSection={
-            <DismissIcon
-              onRemove={() => onToggleSpecialization(spec)}
-              label={spec}
-            />
-          }
-        >
-          {spec}
-        </Badge>
-      ))}
+      {filters.selectedSpecializations.map((slug) => {
+        const label = specTitleBySlug.get(slug) ?? slug;
+        return (
+          <Badge
+            key={slug}
+            color="aibMaroon"
+            size="sm"
+            variant="light"
+            radius="xl"
+            rightSection={
+              <DismissIcon
+                onRemove={() => onToggleSpecialization(slug)}
+                label={label}
+              />
+            }
+          >
+            {label}
+          </Badge>
+        );
+      })}
 
       {filters.minRating > 0 ? (
         <Badge
@@ -205,13 +220,13 @@ export function ExploreHeader({
     onSearchChange("");
   };
 
-  const specTitles = Array.from(
-    new Set(
-      specializationsList
-        .map((s) => s.title)
-        .filter((title): title is string => Boolean(title)),
-    ),
-  );
+  const specOptionsBySlug = new Map<string, { slug: string; title: string }>();
+  for (const s of specializationsList) {
+    if (s.slug && s.title && !specOptionsBySlug.has(s.slug)) {
+      specOptionsBySlug.set(s.slug, { slug: s.slug, title: s.title });
+    }
+  }
+  const specOptions = Array.from(specOptionsBySlug.values());
 
   const countLabel = totalCount === 1 ? "consultant" : "consultants";
 
@@ -280,24 +295,26 @@ export function ExploreHeader({
             </Box>
           </Box>
 
-          {specTitles.length > 0 ? (
+          {specOptions.length > 0 ? (
             <Box className={classes.secondaryRow}>
               <Text fz="xs" fw={600} c="aibInk.4" mr={4}>
                 Specialties:
               </Text>
-              {specTitles.map((title) => {
-                const active = filters.selectedSpecializations.includes(title);
+              {specOptions.map((spec) => {
+                const active = filters.selectedSpecializations.includes(
+                  spec.slug,
+                );
                 return (
                   <button
-                    key={title}
+                    key={spec.slug}
                     type="button"
-                    onClick={() => onToggleSpecialization(title)}
+                    onClick={() => onToggleSpecialization(spec.slug)}
                     className={cx(
                       classes.pillItem,
                       active && classes.pillItemActive,
                     )}
                   >
-                    {title}
+                    {spec.title}
                   </button>
                 );
               })}

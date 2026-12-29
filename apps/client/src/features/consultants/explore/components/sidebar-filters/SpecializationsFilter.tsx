@@ -30,17 +30,17 @@ export function SpecializationsFilter() {
   const [showAllSpecs, setShowAllSpecs] = useState(false);
 
   const allSpecializations = useMemo(() => {
-    return Array.from(
-      new Set(
-        specializationsList
-          .map((s) => s.title)
-          .filter((title): title is string => Boolean(title)),
-      ),
-    );
+    const bySlug = new Map<string, { slug: string; title: string }>();
+    for (const s of specializationsList) {
+      if (s.slug && s.title && !bySlug.has(s.slug)) {
+        bySlug.set(s.slug, { slug: s.slug, title: s.title });
+      }
+    }
+    return Array.from(bySlug.values());
   }, [specializationsList]);
 
   const filteredSpecs = allSpecializations.filter((s) =>
-    s.toLowerCase().includes(specSearch.toLowerCase()),
+    s.title.toLowerCase().includes(specSearch.toLowerCase()),
   );
 
   const displayedSpecs = useMemo(() => {
@@ -87,20 +87,22 @@ export function SpecializationsFilter() {
         ) : (
           <Stack gap="xs" mah={240} pr={4} style={{ overflowY: "auto" }}>
             {displayedSpecs.map((spec) => {
-              const isChecked = filters.selectedSpecializations.includes(spec);
+              const isChecked = filters.selectedSpecializations.includes(
+                spec.slug,
+              );
               const fontWeight = isChecked ? 600 : 500;
 
               return (
                 <Checkbox
-                  key={spec}
+                  key={spec.slug}
                   checked={isChecked}
-                  onChange={() => toggleSpecialization(spec)}
+                  onChange={() => toggleSpecialization(spec.slug)}
                   size="xs"
                   color="aibMaroon"
                   radius="sm"
                   label={
                     <Text fz="xs" fw={fontWeight}>
-                      {spec}
+                      {spec.title}
                     </Text>
                   }
                   className={cx(

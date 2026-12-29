@@ -8,8 +8,8 @@ import { useSpecializationScroll } from "../hooks/use-specialization-scroll";
 
 interface ExpertSpecializationPillsProps {
   specializations: Specialization[];
-  selectedIds: string[];
-  onToggle: (id: string) => void;
+  selectedSlugs: string[];
+  onToggle: (slug: string) => void;
   onClear: () => void;
   allLabel: string;
 }
@@ -19,13 +19,13 @@ interface ExpertSpecializationPillsProps {
  */
 export function ExpertSpecializationPills({
   specializations,
-  selectedIds,
+  selectedSlugs,
   onToggle,
   onClear,
   allLabel,
 }: ExpertSpecializationPillsProps) {
-  const { scrollRef, goLeft, goRight } = useSpecializationScroll(selectedIds);
-  const isAllActive = selectedIds.length === 0;
+  const { scrollRef, goLeft, goRight } = useSpecializationScroll(selectedSlugs);
+  const isAllActive = selectedSlugs.length === 0;
   const allClassName = isAllActive
     ? styles.pillButtonActive
     : styles.pillButton;
@@ -56,20 +56,20 @@ export function ExpertSpecializationPills({
         </Button>
 
         {specializations.map((spec) => {
-          const specId = String(spec.id);
-          const isActive = selectedIds.includes(specId);
+          const specSlug = spec.slug;
+          const isActive = selectedSlugs.includes(specSlug);
           const pillClassName = isActive
             ? styles.pillButtonActive
             : styles.pillButton;
 
           return (
             <Button
-              key={spec.id}
+              key={specSlug}
               size="xs"
               radius="xl"
               variant="unstyled"
               data-active={isActive ? "true" : undefined}
-              onClick={() => onToggle(specId)}
+              onClick={() => onToggle(specSlug)}
               className={pillClassName}
             >
               {spec.title}

@@ -134,7 +134,7 @@ export function useExploreExperts(initialExperts?: ExpertListingItem[]) {
 
     if (currentFilters.selectedSpecializations.length > 0) {
       params.append(
-        "specializations",
+        "specializationSlugs",
         currentFilters.selectedSpecializations.join(","),
       );
     }
@@ -264,14 +264,14 @@ export function useExploreExperts(initialExperts?: ExpertListingItem[]) {
     setFilters((prev) => ({ ...prev, searchQuery: q }));
   };
 
-  const toggleSpecialization = (specTitle: string) => {
+  const toggleSpecialization = (specSlug: string) => {
     setFilters((prev) => {
-      const exists = prev.selectedSpecializations.includes(specTitle);
+      const exists = prev.selectedSpecializations.includes(specSlug);
       return {
         ...prev,
         selectedSpecializations: exists
-          ? prev.selectedSpecializations.filter((s) => s !== specTitle)
-          : [...prev.selectedSpecializations, specTitle],
+          ? prev.selectedSpecializations.filter((s) => s !== specSlug)
+          : [...prev.selectedSpecializations, specSlug],
       };
     });
   };

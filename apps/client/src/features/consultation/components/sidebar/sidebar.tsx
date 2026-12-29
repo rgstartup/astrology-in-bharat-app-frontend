@@ -1,7 +1,7 @@
 "use client";
 
 import { Card, CardContent } from "@repo/design/shadcn";
-import { ExpertCard } from "@/features/experts";
+import { ExpertCard } from "@/features/consultants/shared/legacy-expert-card";
 import { IExpert } from "@repo/lib";
 
 type SidebarProps = {

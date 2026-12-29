@@ -11,9 +11,9 @@ import {
   Title,
 } from "@mantine/core";
 import { RotateCcw, SlidersHorizontal, X } from "@repo/design/lucide";
-import { useExploreExpertsContext } from "../context/ExploreExpertsContext";
-import { ExploreSidebarFilters } from "./sidebar-filters";
-import classes from "./sidebar-filters/SidebarFilters.module.css";
+import { useExploreExpertsContext } from "../../context/ExploreExpertsContext";
+import { ExploreSidebarFilters } from "../sidebar-filters";
+import classes from "../sidebar-filters/SidebarFilters.module.css";
 
 export interface ExploreMobileFiltersDrawerProps {
   isOpen: boolean;

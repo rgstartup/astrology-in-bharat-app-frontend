@@ -24,21 +24,21 @@ async function getInitialExpertListProps({
   });
 
   for (const key of Object.keys(normalized)) {
-    if (key === "specializations") continue;
+    if (key === "specializationSlugs") continue;
     if (allowedParams.includes(key) && normalized[key]) {
       queryParams.set(key, normalized[key]);
     }
   }
 
-  const rawSpecializations = searchParams.specializations;
-  if (Array.isArray(rawSpecializations)) {
-    for (const item of rawSpecializations) {
+  const rawSpecializationSlugs = searchParams.specializationSlugs;
+  if (Array.isArray(rawSpecializationSlugs)) {
+    for (const item of rawSpecializationSlugs) {
       if (item) {
-        queryParams.append("specializations", item);
+        queryParams.append("specializationSlugs", item);
       }
     }
-  } else if (rawSpecializations) {
-    queryParams.append("specializations", rawSpecializations);
+  } else if (rawSpecializationSlugs) {
+    queryParams.append("specializationSlugs", rawSpecializationSlugs);
   }
 
   const params = queryParams.toString();
