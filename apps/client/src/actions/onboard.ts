@@ -102,6 +102,7 @@ export async function uploadOnboardingPictureAction(
   }
 
   const result = await clientAPI.patch<{
+    avatar_url?: string;
     avatar?: string;
     avatar_media: Media | null;
   }>(API_ROUTES.AUTH.PICTURE, formData, {
@@ -111,9 +112,9 @@ export async function uploadOnboardingPictureAction(
     },
   });
 
-  console.log(result.error);
+  const avatarUrl = result.data?.avatar_url ?? result.data?.avatar;
 
-  if (!result.ok || !result.data?.avatar) {
+  if (!result.ok || !avatarUrl) {
     return {
       error: getErrorMessage(result.error || "Failed to upload picture"),
     };
@@ -121,7 +122,7 @@ export async function uploadOnboardingPictureAction(
 
   return {
     success: true,
-    avatar: result.data.avatar,
+    avatar: avatarUrl,
     avatar_media: result.data.avatar_media,
   };
 }
