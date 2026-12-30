@@ -1,6 +1,15 @@
 "use client";
 
 import { useEffect } from "react";
+import {
+  Box,
+  Button,
+  Group,
+  Paper,
+  Skeleton,
+  Stack,
+  Text,
+} from "@mantine/core";
 import { useRouter } from "@/i18n/navigation";
 import { toast } from "react-toastify";
 import apiV2 from "@/api/apiV2";
@@ -12,22 +21,19 @@ import {
 } from "../../api";
 import { useOnboardingStore } from "../../store";
 import { useOnboarding } from "../../hooks";
+import {
+  PersonalInfoStep,
+  type PersonalInfoStepValues,
+} from "./personal-info-step.component";
 import { ProfessionsStep } from "./professions-step.component";
 import { SpecializationsStep } from "./specializations-step.component";
-import { ProfileStep } from "./profile-step.component";
 import { WizardFrame } from "./wizard-frame.component";
-
-const PRIMARY_BTN =
-  "inline-flex h-12 items-center justify-center rounded-full bg-[#111111] px-7 text-base font-medium text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:bg-[#ebe7e1] disabled:text-[#9c9fa5]";
-const SECONDARY_BTN =
-  "inline-flex h-12 items-center justify-center rounded-full border border-[#d3cec6] bg-white px-7 text-base font-medium text-[#111111] transition-colors hover:bg-[#f5f1ec] disabled:cursor-not-allowed disabled:opacity-50";
-const SKIP_BTN =
-  "text-base font-medium text-[#626260] underline-offset-4 hover:text-[#111111] hover:underline disabled:cursor-not-allowed disabled:opacity-50";
+import classes from "./onboarding-wizard.module.css";
 
 export function OnboardingWizard() {
   const router = useRouter();
   const store = useOnboardingStore();
-  useOnboarding(); // triggers fetch effect that sets loading: false
+  useOnboarding();
 
   const { status, account, loading: onboardingLoading } = store;
   const {
@@ -45,7 +51,6 @@ export function OnboardingWizard() {
     setSkipping,
   } = store;
 
-  // Fetch professions (step 0 data)
   useEffect(() => {
     let cancelled = false;
 
@@ -63,18 +68,21 @@ export function OnboardingWizard() {
     };
   }, [setProfessions]);
 
-  // Redirect if already completed; prefill from account (/expert/account)
   useEffect(() => {
     if (onboardingLoading || !status) return;
 
-    if (status.onboarding_completed) {
-      router.replace("/dashboard");
-      return;
-    }
+    // if (status.onboarding_completed) {
+    //   router.replace("/dashboard");
+    //   return;
+    // }
 
     if (account) {
       setFullName(typeof account.name === "string" ? account.name : "");
       if (typeof account.gender === "string") setGender(account.gender);
+      const acct = account as unknown as Record<string, unknown>;
+      if (typeof acct.phone === "string") setPhone(acct.phone);
+      else if (typeof acct.phone_number === "string")
+        setPhone(acct.phone_number);
       if (typeof account.about === "string") setAboutMe(account.about);
       const photoUrl = account.avatar_media?.url || account.avatar || null;
       if (photoUrl) setAvatarUrl(photoUrl);
@@ -83,33 +91,17 @@ export function OnboardingWizard() {
     onboardingLoading,
     status,
     account,
+    router,
     setFullName,
+    setGender,
+    setPhone,
     setAboutMe,
     setAvatarUrl,
   ]);
 
   const finish = async (skip: boolean) => {
-    if (skip) {
-      setSkipping(true);
-    } else {
-      setSubmitting(true);
-    }
-
-    if (!skip) {
-      const personalResult = await apiV2.patch(API_ROUTES.ACCOUNT.PERSONAL_INFO, {
-        full_name: store.fullName.trim() || undefined,
-        gender: store.gender || undefined,
-        phone: store.phone.trim() || undefined,
-        about_me: store.aboutMe.trim() || undefined,
-      });
-      if (!personalResult.ok) {
-        toast.error(
-          personalResult.error?.message || "Failed to update profile",
-        );
-        setSubmitting(false);
-        return;
-      }
-    }
+    if (skip) setSkipping(true);
+    else setSubmitting(true);
 
     const completeResult = await completeOnboarding();
     if (!completeResult.ok) {
@@ -122,6 +114,14 @@ export function OnboardingWizard() {
       return;
     }
     window.location.href = "/dashboard";
+  };
+
+  const handlePersonalInfoSaved = (values: PersonalInfoStepValues) => {
+    setFullName(values.full_name);
+    setGender(values.gender);
+    setPhone(values.phone || "");
+    setAboutMe(values.about_me || "");
+    setStep(1);
   };
 
   const goProfessions = async () => {
@@ -143,7 +143,7 @@ export function OnboardingWizard() {
       setSpecializations(specResult);
     }
     setSubmitting(false);
-    setStep(1);
+    setStep(2);
   };
 
   const goSpecializations = async () => {
@@ -160,79 +160,96 @@ export function OnboardingWizard() {
         return;
       }
     }
-    setSubmitting(false);
-    setStep(2);
+    await finish(false);
   };
 
   if (onboardingLoading) {
     return (
-      <div className="mx-auto mt-16 w-full max-w-2xl animate-pulse rounded-xl border border-[#d3cec6] bg-white p-8">
-        <div className="h-4 w-24 rounded bg-[#ebe7e1]" />
-        <div className="mt-6 h-8 w-2/3 rounded bg-[#ebe7e1]" />
-        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="h-20 rounded-xl bg-[#ebe7e1]" />
-          <div className="h-20 rounded-xl bg-[#ebe7e1]" />
-          <div className="h-20 rounded-xl bg-[#ebe7e1]" />
-          <div className="h-20 rounded-xl bg-[#ebe7e1]" />
-        </div>
-      </div>
+      <Box className={classes.standalonePage}>
+        <Box className={classes.standaloneInner}>
+          <Paper className={classes.card}>
+            <Stack gap="md">
+              <Skeleton height={24} width={180} radius="md" />
+              <Skeleton height={32} width="60%" radius="md" />
+              <Skeleton height={44} radius="md" />
+              <Skeleton height={44} radius="md" />
+              <Skeleton height={96} radius="md" />
+            </Stack>
+          </Paper>
+        </Box>
+      </Box>
     );
   }
 
   if (!status) {
     return (
-      <div className="mx-auto mt-16 w-full max-w-2xl rounded-xl border border-[#d3cec6] bg-white p-8 text-center">
-        <p className="text-base text-[#111111]">
-          We couldn&apos;t load your onboarding status.
-        </p>
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          className="mt-4 text-sm font-medium text-[#111111] underline-offset-4 hover:underline"
-        >
-          Try again
-        </button>
-      </div>
+      <Box className={classes.standalonePage}>
+        <Box className={classes.standaloneInner}>
+          <Paper className={classes.card} ta="center">
+            <Text size="sm" c="var(--app-text)">
+              We couldn&apos;t load your onboarding status.
+            </Text>
+            <Button
+              mt="md"
+              variant="default"
+              radius="md"
+              onClick={() => window.location.reload()}
+            >
+              Try again
+            </Button>
+          </Paper>
+        </Box>
+      </Box>
     );
   }
 
   const busy = store.submitting || store.skipping;
+  const rawAccount = account as unknown as Record<string, unknown> | null;
+  const genderValue =
+    store.gender === "male" ||
+    store.gender === "female" ||
+    store.gender === "other"
+      ? store.gender
+      : "other";
 
   if (store.step === 0) {
     return (
       <WizardFrame
-        title="What do you do?"
-        subtitle="This helps clients find the right expert."
+        title="Tell us about yourself"
+        subtitle="Start with the basic details clients will see on your profile."
         step={0}
         status={status}
         busy={busy}
         onSkip={() => void finish(true)}
-        onBack={undefined}
+        onSelectStep={setStep}
       >
-        <ProfessionsStep
-          professions={store.professions}
-          selected={store.selectedProfessions}
-          onToggle={toggleProfession}
-          disabled={busy}
+        <PersonalInfoStep
+          initialValues={{
+            full_name: store.fullName,
+            gender: genderValue,
+            phone: store.phone,
+            date_of_birth:
+              typeof rawAccount?.date_of_birth === "string"
+                ? rawAccount.date_of_birth.split("T")[0]
+                : "",
+            experience_in_years:
+              typeof rawAccount?.experience_in_years === "number"
+                ? rawAccount.experience_in_years
+                : 0,
+            languages:
+              typeof rawAccount?.languages === "string"
+                ? rawAccount.languages
+                : Array.isArray(rawAccount?.languages)
+                  ? rawAccount.languages.join(", ")
+                  : "",
+            about_me: store.aboutMe,
+          }}
+          avatarUrl={store.avatarUrl}
+          onAvatarUploaded={setAvatarUrl}
+          busy={busy}
+          onSkip={() => void finish(true)}
+          onSaved={handlePersonalInfoSaved}
         />
-        <div className="mt-8 flex items-center justify-between gap-4">
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => void finish(true)}
-            className={SKIP_BTN}
-          >
-            {store.skipping ? "Skipping…" : "Skip for now"}
-          </button>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => void goProfessions()}
-            className={PRIMARY_BTN}
-          >
-            {store.submitting ? "Saving…" : "Continue"}
-          </button>
-        </div>
       </WizardFrame>
     );
   }
@@ -240,105 +257,104 @@ export function OnboardingWizard() {
   if (store.step === 1) {
     return (
       <WizardFrame
-        title="What are your specializations?"
-        subtitle="Pick what you're best at."
+        title="What do you do?"
+        subtitle="Pick the professions that best describe your practice."
         step={1}
         status={status}
         busy={busy}
         onSkip={() => void finish(true)}
-        onBack={() => setStep(0)}
+        onSelectStep={setStep}
       >
-        <SpecializationsStep
-          specializations={store.specializations}
-          selected={store.selectedSpecializations}
-          onToggle={toggleSpecialization}
+        <ProfessionsStep
+          professions={store.professions}
+          selected={store.selectedProfessions}
+          onToggle={toggleProfession}
           disabled={busy}
         />
-        <div className="mt-8 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <button
+        <Box className={classes.actionsRow}>
+          <Group gap="xs">
+            <Button
               type="button"
+              variant="default"
+              radius="md"
               disabled={busy}
               onClick={() => setStep(0)}
-              className={SECONDARY_BTN}
             >
               Back
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              variant="subtle"
+              color="stone"
               disabled={busy}
               onClick={() => void finish(true)}
-              className={SKIP_BTN}
             >
               {store.skipping ? "Skipping…" : "Skip for now"}
-            </button>
-          </div>
-          <button
+            </Button>
+          </Group>
+          <Button
             type="button"
+            color="orange"
+            radius="md"
+            loading={store.submitting}
             disabled={busy}
-            onClick={() => void goSpecializations()}
-            className={PRIMARY_BTN}
+            onClick={() => void goProfessions()}
           >
-            {store.submitting ? "Saving…" : "Continue"}
-          </button>
-        </div>
+            Continue
+          </Button>
+        </Box>
       </WizardFrame>
     );
   }
 
   return (
     <WizardFrame
-      title="Complete your profile"
-      subtitle="A photo and a short intro build trust with clients."
+      title="What are your specializations?"
+      subtitle="Choose the areas where you help clients most."
       step={2}
       status={status}
       busy={busy}
       onSkip={() => void finish(true)}
-      onBack={() => setStep(1)}
+      onSelectStep={setStep}
     >
-      <ProfileStep
-        fullName={store.fullName}
-        gender={store.gender}
-        phone={store.phone}
-        aboutMe={store.aboutMe}
-        onChange={(field, value) => {
-          if (field === "full_name") setFullName(value);
-          else if (field === "gender") setGender(value);
-          else if (field === "phone") setPhone(value);
-          else setAboutMe(value);
-        }}
-        avatarUrl={store.avatarUrl}
-        onAvatarUploaded={setAvatarUrl}
+      <SpecializationsStep
+        specializations={store.specializations}
+        selected={store.selectedSpecializations}
+        onToggle={toggleSpecialization}
         disabled={busy}
       />
-      <div className="mt-8 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <button
+      <Box className={classes.actionsRow}>
+        <Group gap="xs">
+          <Button
             type="button"
+            variant="default"
+            radius="md"
             disabled={busy}
             onClick={() => setStep(1)}
-            className={SECONDARY_BTN}
           >
             Back
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
+            variant="subtle"
+            color="stone"
             disabled={busy}
             onClick={() => void finish(true)}
-            className={SKIP_BTN}
           >
             {store.skipping ? "Skipping…" : "Skip for now"}
-          </button>
-        </div>
-        <button
+          </Button>
+        </Group>
+        <Button
           type="button"
+          color="orange"
+          radius="md"
+          loading={store.submitting}
           disabled={busy}
-          onClick={() => void finish(false)}
-          className={PRIMARY_BTN}
+          onClick={() => void goSpecializations()}
         >
-          {store.submitting ? "Finishing…" : "Finish"}
-        </button>
-      </div>
+          Finish setup
+        </Button>
+      </Box>
     </WizardFrame>
   );
 }

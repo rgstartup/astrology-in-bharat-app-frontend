@@ -31,7 +31,7 @@ import {
   ServiceModal,
   type ServiceModalService,
 } from "@/components/shared/ServiceModal";
-import ManageServicesEmpty from "@/app/[locale]/dashboard/@manage-services/ManageServicesEmpty";
+import ManageServicesEmpty from "@/app/[locale]/dashboard/(root)/@manage-services/ManageServicesEmpty";
 
 const STANDARD_SERVICES = (profile: any | null) => [
   {
@@ -155,11 +155,7 @@ export function ManageConsultationsClient({
             </Text>
           </Stack>
 
-          <Button
-            size="sm"
-            onClick={openAdd}
-            leftSection={<Plus size={16} />}
-          >
+          <Button size="sm" onClick={openAdd} leftSection={<Plus size={16} />}>
             Add Service
           </Button>
         </Group>
@@ -176,7 +172,12 @@ export function ManageConsultationsClient({
                 <Paper key={svc.key} withBorder p="md" radius="md" bg="white">
                   <Stack gap="sm" h="100%" justify="space-between">
                     <Group align="flex-start" gap="sm" wrap="nowrap">
-                      <ThemeIcon variant="light" color={svc.color} size={36} radius="md">
+                      <ThemeIcon
+                        variant="light"
+                        color={svc.color}
+                        size={36}
+                        radius="md"
+                      >
                         <Icon size={16} />
                       </ThemeIcon>
                       <Stack gap={2} style={{ minWidth: 0 }}>

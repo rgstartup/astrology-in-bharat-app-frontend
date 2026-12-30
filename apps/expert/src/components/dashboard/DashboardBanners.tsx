@@ -3,19 +3,61 @@
 import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { Anchor, Group, Paper, Stack, Text, ThemeIcon } from "@mantine/core";
-import { UserPlus, Wallet } from "@repo/design/lucide";
+import { Coins, FileText, Wallet } from "@repo/design/lucide";
 import { getOnboardingStatus } from "@/features/onboarding/api";
-import type { OnboardingStatus } from "@/features/onboarding/types";
+import type {
+  OnboardingStatus,
+  OnboardingTaskKey,
+} from "@/features/onboarding/types";
 
 interface DashboardBannersProps {
   className?: string;
 }
 
+const TASK_BANNER_CONFIG: Record<
+  OnboardingTaskKey,
+  {
+    title: string;
+    description: string;
+    ctaLabel: string;
+    href: string;
+    icon: typeof Coins;
+    color: string;
+  }
+> = {
+  consultation_pricing: {
+    title: "Set your consultation pricing.",
+    description: "Add rates for chat, voice, or video consultations to go live.",
+    ctaLabel: "Set pricing",
+    href: "/dashboard/service-pricing",
+    icon: Coins,
+    color: "orange",
+  },
+  payout_account: {
+    title: "Link your bank account",
+    description: "to receive payouts from consultations.",
+    ctaLabel: "Set up",
+    href: "/dashboard/payout-accounts",
+    icon: Wallet,
+    color: "stone",
+  },
+  expert_documents: {
+    title: "Upload verification documents.",
+    description: "Add your KYC documents to speed up approval.",
+    ctaLabel: "Upload",
+    href: "/dashboard/settings?tab=kyc-documents",
+    icon: FileText,
+    color: "amber",
+  },
+};
+
+const REQUIRED_TASK_ORDER: OnboardingTaskKey[] = [
+  "consultation_pricing",
+  "payout_account",
+];
+
 /**
- * Mantine-based onboarding and payout-linking reminder banners on the dashboard.
- *
- * @param props - Optional className
- * @returns Stack of actionable reminder banners or null
+ * Mantine-based onboarding task reminder banner driven by `expert_onboarding.tasks`.
  */
 export const DashboardBanners: React.FC<DashboardBannersProps> = ({
   className,
@@ -32,69 +74,50 @@ export const DashboardBanners: React.FC<DashboardBannersProps> = ({
     };
   }, []);
 
-  if (!status) return null;
+  if (!status || status.status === "completed") return null;
+
+  const nextTaskKey = REQUIRED_TASK_ORDER.find(
+    (key) => status.tasks?.[key]?.status !== "completed",
+  );
+  if (!nextTaskKey) return null;
+
+  const config = TASK_BANNER_CONFIG[nextTaskKey];
+  const Icon = config.icon;
 
   return (
     <Stack gap="sm" mb="md" className={className}>
-      {!status.onboarding_completed && (
-        <Paper withBorder p="md" radius="md" bg="white">
-          <Group justify="space-between" wrap="nowrap" gap="md">
-            <Group gap="sm" wrap="nowrap">
-              <ThemeIcon variant="light" color="orange" size="lg" radius="md">
-                <UserPlus size={18} />
-              </ThemeIcon>
-              <Text size="sm">
-                <Text span fw={600}>
-                  Finish setting up your profile.
-                </Text>{" "}
-                <Text span c="dimmed">
-                  Add your profession, specializations and photo.
-                </Text>
+      <Paper
+        p="md"
+        radius="md"
+        bg="var(--app-surface)"
+        style={{ border: "1px solid var(--app-border)" }}
+      >
+        <Group justify="space-between" wrap="nowrap" gap="md">
+          <Group gap="sm" wrap="nowrap">
+            <ThemeIcon variant="light" color={config.color} size="lg" radius="md">
+              <Icon size={18} />
+            </ThemeIcon>
+            <Text size="sm">
+              <Text span fw={600}>
+                {config.title}
+              </Text>{" "}
+              <Text span c="dimmed">
+                {config.description}
               </Text>
-            </Group>
-            <Anchor
-              component={Link}
-              href="/onboarding"
-              size="sm"
-              fw={600}
-              c="orange.7"
-              style={{ whiteSpace: "nowrap" }}
-            >
-              Continue &rarr;
-            </Anchor>
+            </Text>
           </Group>
-        </Paper>
-      )}
-
-      {status.onboarding_completed && !status.bank_linked && (
-        <Paper withBorder p="md" radius="md" bg="white">
-          <Group justify="space-between" wrap="nowrap" gap="md">
-            <Group gap="sm" wrap="nowrap">
-              <ThemeIcon variant="light" color="gray" size="lg" radius="md">
-                <Wallet size={18} />
-              </ThemeIcon>
-              <Text size="sm">
-                <Text span fw={600}>
-                  Link your bank account
-                </Text>{" "}
-                <Text span c="dimmed">
-                  to receive payouts from consultations.
-                </Text>
-              </Text>
-            </Group>
-            <Anchor
-              component={Link}
-              href="/dashboard/payout-accounts"
-              size="sm"
-              fw={600}
-              c="orange.7"
-              style={{ whiteSpace: "nowrap" }}
-            >
-              Set up &rarr;
-            </Anchor>
-          </Group>
-        </Paper>
-      )}
+          <Anchor
+            component={Link}
+            href={config.href}
+            size="sm"
+            fw={600}
+            c="orange.7"
+            style={{ whiteSpace: "nowrap" }}
+          >
+            {config.ctaLabel} &rarr;
+          </Anchor>
+        </Group>
+      </Paper>
     </Stack>
   );
 };

@@ -1,11 +1,5 @@
-import ProfileManagement from '@/components/profile-management/ProfileManagement'
-import React from 'react'
+import { redirect } from "next/navigation";
 
-const page = () => {
-  return (
-    <ProfileManagement />
-  )
+export default function ProfileManagementRedirectPage() {
+  redirect("/dashboard/settings");
 }
-
-export default page
-

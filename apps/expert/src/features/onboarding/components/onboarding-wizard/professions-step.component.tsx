@@ -1,8 +1,10 @@
 "use client";
 
-import { cn } from "@/lib/cn";
-import { Check } from "lucide-react";
+import { Box, Text } from "@mantine/core";
+import { Check } from "@repo/design/lucide";
+import { cx } from "@repo/design/cn";
 import type { ProfessionItem } from "@repo/lib/contracts/expert/account-api";
+import classes from "./onboarding-wizard.module.css";
 
 interface ProfessionsStepProps {
   professions: ProfessionItem[];
@@ -18,52 +20,43 @@ export function ProfessionsStep({
   disabled,
 }: ProfessionsStepProps) {
   return (
-    <div>
-      <p className="text-sm text-[#626260]">
-        Pick the work you do. You can change this later in your profile.
-      </p>
-      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {professions.map((profession) => {
-          const isSelected = selected.includes(profession.slug);
-          return (
-            <button
-              key={profession.slug}
-              type="button"
-              disabled={disabled}
-              onClick={() => onToggle(profession.slug)}
-              aria-pressed={isSelected}
-              className={cn(
-                "flex items-center justify-between gap-3 rounded-xl border bg-white p-4 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-                isSelected
-                  ? "border-amber-500 ring-1 ring-amber-500"
-                  : "border-[#d3cec6] hover:border-[#b8b2a8]",
+    <Box className={classes.optionGrid}>
+      {professions.map((profession) => {
+        const isSelected = selected.includes(profession.slug);
+        return (
+          <button
+            key={profession.slug}
+            type="button"
+            disabled={disabled}
+            onClick={() => onToggle(profession.slug)}
+            aria-pressed={isSelected}
+            className={cx(
+              classes.optionCard,
+              isSelected && classes.optionCardSelected,
+            )}
+          >
+            <Box style={{ minWidth: 0 }}>
+              <Text size="sm" fw={600} c="var(--app-text)">
+                {profession.title}
+              </Text>
+              {profession.description && (
+                <Text size="xs" c="dimmed" mt={2}>
+                  {profession.description}
+                </Text>
               )}
+            </Box>
+            <span
+              className={cx(
+                classes.checkCircle,
+                isSelected && classes.checkCircleSelected,
+              )}
+              aria-hidden
             >
-              <span>
-                <span className="block text-base font-semibold text-[#111111]">
-                  {profession.title}
-                </span>
-                {profession.description && (
-                  <span className="mt-0.5 block text-[13px] text-[#7b7b78]">
-                    {profession.description}
-                  </span>
-                )}
-              </span>
-              <span
-                className={cn(
-                  "flex size-5 shrink-0 items-center justify-center rounded-full border",
-                  isSelected
-                    ? "border-amber-500 bg-amber-500 text-white"
-                    : "border-[#d3cec6] bg-white",
-                )}
-                aria-hidden
-              >
-                {isSelected && <Check className="size-3.5" strokeWidth={3} />}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
+              {isSelected && <Check size={13} strokeWidth={2.5} />}
+            </span>
+          </button>
+        );
+      })}
+    </Box>
   );
 }

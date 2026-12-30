@@ -13,10 +13,13 @@ import {
 import { updateProfile, toPricingProfile } from "@/lib/profile";
 import { getAccount } from "@/features/onboarding/api";
 import { PricingProfile } from "@/types/profile";
-import { ServiceModal, ServiceModalService } from "@/components/shared/ServiceModal";
+import {
+  ServiceModal,
+  ServiceModalService,
+} from "@/components/shared/ServiceModal";
 import { toast } from "react-toastify";
 import { Loading } from "@repo/ui";
-import ManageServicesEmpty from "@/app/[locale]/dashboard/@manage-services/ManageServicesEmpty";
+import ManageServicesEmpty from "@/app/[locale]/dashboard/(root)/@manage-services/ManageServicesEmpty";
 
 // ---- Static standard services config ----
 const STANDARD_SERVICES = (profile: PricingProfile | null) => [
@@ -59,7 +62,9 @@ export const ManageConsultations: React.FC = () => {
   const [profile, setProfile] = useState<PricingProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [modalMode, setModalMode] = useState<"add" | "edit" | null>(null);
-  const [editTarget, setEditTarget] = useState<ServiceModalService | undefined>();
+  const [editTarget, setEditTarget] = useState<
+    ServiceModalService | undefined
+  >();
 
   useEffect(() => {
     (async () => {
@@ -93,7 +98,9 @@ export const ManageConsultations: React.FC = () => {
     if (!profile) return;
     if (!window.confirm("Remove this service?")) return;
     try {
-      const updated = (profile.custom_services || []).filter((s) => s.id !== id);
+      const updated = (profile.custom_services || []).filter(
+        (s) => s.id !== id,
+      );
       await updateProfile({ custom_services: updated });
       setProfile({ ...profile, custom_services: updated });
       toast.success("Service removed.");
@@ -123,7 +130,9 @@ export const ManageConsultations: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h3 className="text-lg font-semibold text-gray-900">Manage Services</h3>
+          <h3 className="text-lg font-semibold text-gray-900">
+            Manage Services
+          </h3>
           <p className="text-xs text-gray-700 mt-0.5">
             Chat · Call · Video · Custom
           </p>
@@ -177,7 +186,9 @@ export const ManageConsultations: React.FC = () => {
                 <span className="text-xl font-black text-yellow-700">
                   ₹{svc.price}
                 </span>
-                <span className="text-xs text-gray-700 font-medium">{svc.unit}</span>
+                <span className="text-xs text-gray-700 font-medium">
+                  {svc.unit}
+                </span>
               </div>
 
               {/* Actions */}

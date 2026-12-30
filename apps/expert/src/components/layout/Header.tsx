@@ -3,29 +3,56 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   ActionIcon,
   Anchor,
   Avatar,
   Badge,
+  Box,
   Burger,
   Button,
   Divider,
   Group,
   Indicator,
-  Menu,
   Modal,
   Popover,
   Stack,
   Switch,
   Text,
   Title,
-  UnstyledButton,
 } from "@mantine/core";
-import { Bell, LogOut, Settings, User } from "@repo/design/lucide";
+import { Bell, Settings } from "@repo/design/lucide";
 import { useHeaderState } from "@/hooks/useHeaderState";
 import { useAuthStore } from "@/store/useAuthStore";
+import { HeaderProfileMenu } from "./HeaderProfileMenu";
+import expertMenu from "../../../public/data/expert_menu.json";
+import classes from "./header.module.css";
+
+const ROUTE_TITLES: Record<string, string> = {
+  ...Object.fromEntries(
+    expertMenu.menuItems
+      .filter((item) => item.href && item.href !== "#")
+      .map((item) => [item.href, item.label]),
+  ),
+  "/dashboard/consultation-history": "Consultation History",
+  "/dashboard/manage-profile": "Profile",
+  "/dashboard/profile": "Profile",
+  "/dashboard/profilemanagement": "Settings",
+  "/dashboard/settings": "Settings",
+};
+
+function getHeaderTitle(pathname: string): string {
+  const normalized =
+    pathname.replace(/^\/[a-z]{2}(?=\/|$)/, "").replace(/\/+$/, "") || "/";
+  if (ROUTE_TITLES[normalized]) return ROUTE_TITLES[normalized];
+
+  const match = Object.keys(ROUTE_TITLES)
+    .sort((a, b) => b.length - a.length)
+    .find((prefix) => prefix !== "/dashboard" && normalized.startsWith(prefix));
+
+  return (match && ROUTE_TITLES[match]) || "Dashboard";
+}
 
 export interface HeaderProps {
   opened?: boolean;
@@ -33,11 +60,9 @@ export interface HeaderProps {
 }
 
 /**
- * Mantine-based Expert Dashboard top header with mobile drawer toggle,
- * online availability switch, notification popover, and profile menu.
- *
- * @param props - Drawer state and toggle handler
- * @returns Mantine header bar
+ * Top header bar aligned with the borderless white AppShell frame.
+ * Logo occupies the sidebar column; route-driven page title aligns to the
+ * main content edge on desktop.
  */
 export const Header: React.FC<HeaderProps> = ({
   opened = false,
@@ -54,6 +79,8 @@ export const Header: React.FC<HeaderProps> = ({
     user,
   } = useHeaderState();
 
+  const pathname = usePathname() || "/dashboard";
+  const pageTitle = getHeaderTitle(pathname);
   const router = useRouter();
   const { logout } = useAuthStore();
   const [showImageModal, setShowImageModal] = useState(false);
@@ -65,8 +92,8 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <Group h="100%" px={{ base: "md", sm: "lg" }} justify="space-between">
-        <Group gap="sm">
+      <Box className={classes.headerRow}>
+        <Box className={classes.brandSlot}>
           <Burger
             opened={opened}
             onClick={toggleSidebar}
@@ -74,153 +101,148 @@ export const Header: React.FC<HeaderProps> = ({
             size="sm"
             aria-label="Toggle navigation"
           />
-          <Title order={1} fz={{ base: "lg", sm: "xl" }} fw={600}>
-            Dashboard
-          </Title>
-        </Group>
-
-        <Group gap="md">
-          <Group gap="xs">
-            <Switch
-              checked={isOnline}
-              onChange={handleToggleAvailability}
-              disabled={loading}
-              color="emerald"
-              size="md"
-              aria-label={isOnline ? "Go Offline" : "Go Online"}
-            />
-            <Badge
-              variant="light"
-              color={isOnline ? "emerald" : "gray"}
-              size="sm"
-              visibleFrom="xs"
-            >
-              {isOnline ? "Online" : "Offline"}
-            </Badge>
-          </Group>
-
-          <Popover
-            opened={isNotificationOpen}
-            onChange={setIsNotificationOpen}
-            width={300}
-            position="bottom-end"
-            shadow="md"
-            radius="md"
+          <Link
+            href="/dashboard"
+            style={{ display: "flex", alignItems: "center" }}
           >
-            <Popover.Target>
-              <Indicator
-                label={notifications.length}
-                size={16}
-                disabled={notifications.length === 0}
-                color="orange"
-              >
-                <ActionIcon
-                  variant="subtle"
-                  color="gray"
-                  size="lg"
-                  aria-label="Notifications"
-                  onClick={() => setIsNotificationOpen((prev) => !prev)}
-                >
-                  <Bell size={18} />
-                </ActionIcon>
-              </Indicator>
-            </Popover.Target>
-            <Popover.Dropdown>
-              <Stack gap="xs">
-                <Group justify="space-between">
-                  <Text size="sm" fw={600}>
-                    Notifications
-                  </Text>
-                  {notifications.length > 0 && (
-                    <Button
-                      variant="subtle"
-                      color="red"
-                      size="xs"
-                      onClick={handleClearNotifications}
-                    >
-                      Clear All
-                    </Button>
-                  )}
-                </Group>
-                <Divider />
-                {notifications.length === 0 ? (
-                  <Text size="sm" c="dimmed" ta="center" py="md">
-                    No new notifications
-                  </Text>
-                ) : (
-                  <Stack gap="xs">
-                    {notifications.map((n) => (
-                      <Stack key={n.id} gap={2}>
-                        <Text size="xs">{String(n.message ?? "")}</Text>
-                        <Text size="xs" c="dimmed">
-                          {String(n.time ?? "")}
-                        </Text>
-                      </Stack>
-                    ))}
-                  </Stack>
-                )}
-                <Anchor
-                  component={Link}
-                  href="/dashboard/notifications"
-                  size="xs"
-                  fw={600}
-                  c="orange.7"
-                  onClick={() => setIsNotificationOpen(false)}
-                >
-                  View all notifications
-                </Anchor>
-              </Stack>
-            </Popover.Dropdown>
-          </Popover>
+            <img
+              src="/images/web-logo.png"
+              alt="Astrology in Bharat"
+              style={{ display: "block", maxHeight: 34, width: "auto" }}
+            />
+          </Link>
+        </Box>
 
-          <Group gap={6}>
-            <UnstyledButton
-              onClick={() => setShowImageModal(true)}
-              aria-label="View Profile Picture"
-            >
-              <Avatar
-                src={user?.profilePic}
-                alt={user?.name || "Profile"}
+        <Box className={classes.contentSlot}>
+          <Title order={1} visibleFrom="md" className={classes.pageTitle}>
+            {pageTitle}
+          </Title>
+
+          <Group gap="sm" wrap="nowrap" ml="auto">
+            <Group gap="xs" wrap="nowrap" mr={4}>
+              <Switch
+                checked={isOnline}
+                onChange={handleToggleAvailability}
+                disabled={loading}
+                color="emerald"
+                size="sm"
+                aria-label={isOnline ? "Go Offline" : "Go Online"}
+              />
+              <Badge
+                variant="light"
+                color={isOnline ? "emerald" : "gray"}
+                size="sm"
                 radius="xl"
-                size="md"
-                color="orange"
+                visibleFrom="xs"
               >
-                {(user?.name || "E").charAt(0).toUpperCase()}
-              </Avatar>
-            </UnstyledButton>
+                {isOnline ? "Online" : "Offline"}
+              </Badge>
+            </Group>
 
-            <Menu position="bottom-end" shadow="md" radius="md">
-              <Menu.Target>
-                <ActionIcon
-                  variant="subtle"
-                  color="gray"
-                  size="md"
-                  aria-label="Profile Options"
-                >
-                  <Settings size={18} />
-                </ActionIcon>
-              </Menu.Target>
-              <Menu.Dropdown>
-                <Menu.Item
-                  component={Link}
-                  href="/dashboard/profilemanagement"
-                  leftSection={<User size={15} />}
-                >
-                  View Profile
-                </Menu.Item>
-                <Menu.Divider />
-                <Menu.Item
-                  color="red"
-                  leftSection={<LogOut size={15} />}
-                  onClick={handleLogout}
-                >
-                  Log Out
-                </Menu.Item>
-              </Menu.Dropdown>
-            </Menu>
+            <Group gap={4} wrap="nowrap">
+              <Popover
+                opened={isNotificationOpen}
+                onChange={setIsNotificationOpen}
+                width={300}
+                position="bottom-end"
+                shadow="md"
+                radius="md"
+              >
+                <Popover.Target>
+                  <Indicator
+                    label={notifications.length}
+                    size={16}
+                    disabled={notifications.length === 0}
+                    color="orange"
+                  >
+                    <ActionIcon
+                      variant="subtle"
+                      color="stone"
+                      radius="md"
+                      size="lg"
+                      aria-label="Notifications"
+                      onClick={() => setIsNotificationOpen((prev) => !prev)}
+                    >
+                      <Bell size={18} strokeWidth={1.9} />
+                    </ActionIcon>
+                  </Indicator>
+                </Popover.Target>
+                <Popover.Dropdown>
+                  <Stack gap="xs">
+                    <Group justify="space-between">
+                      <Text size="sm" fw={600}>
+                        Notifications
+                      </Text>
+                      {notifications.length > 0 && (
+                        <Button
+                          variant="subtle"
+                          color="danger"
+                          size="xs"
+                          onClick={handleClearNotifications}
+                        >
+                          Clear All
+                        </Button>
+                      )}
+                    </Group>
+                    <Divider />
+                    {notifications.length === 0 ? (
+                      <Text size="sm" c="dimmed" ta="center" py="md">
+                        No new notifications
+                      </Text>
+                    ) : (
+                      <Stack gap="xs">
+                        {notifications.map((n) => (
+                          <Stack key={n.id} gap={2}>
+                            <Text size="xs">{String(n.message ?? "")}</Text>
+                            <Text size="xs" c="dimmed">
+                              {String(n.time ?? "")}
+                            </Text>
+                          </Stack>
+                        ))}
+                      </Stack>
+                    )}
+                    <Anchor
+                      component={Link}
+                      href="/dashboard/notifications"
+                      size="xs"
+                      fw={600}
+                      c="orange.7"
+                      onClick={() => setIsNotificationOpen(false)}
+                    >
+                      View all notifications
+                    </Anchor>
+                  </Stack>
+                </Popover.Dropdown>
+              </Popover>
+
+              <ActionIcon
+                component={Link}
+                href="/dashboard/settings"
+                variant="subtle"
+                color="stone"
+                radius="md"
+                size="lg"
+                aria-label="Settings"
+              >
+                <Settings size={18} strokeWidth={1.9} />
+              </ActionIcon>
+            </Group>
+
+            <Divider
+              orientation="vertical"
+              h={24}
+              my="auto"
+              color="var(--app-border)"
+            />
+
+            <HeaderProfileMenu
+              user={user}
+              onLogout={handleLogout}
+              onViewPhoto={() => setShowImageModal(true)}
+            />
           </Group>
-        </Group>
-      </Group>
+        </Box>
+      </Box>
 
       <Modal
         opened={showImageModal}
@@ -240,9 +262,12 @@ export const Header: React.FC<HeaderProps> = ({
               style={{ borderRadius: 16, objectFit: "cover" }}
             />
           ) : (
-            <Avatar size={120} radius="xl" color="orange">
-              {(user?.name || "E").charAt(0).toUpperCase()}
-            </Avatar>
+            <Avatar
+              size={120}
+              radius="xl"
+              name={user?.name || "Expert"}
+              color="initials"
+            />
           )}
           {user?.email && (
             <Text size="sm" c="dimmed">

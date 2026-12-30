@@ -1,0 +1,48 @@
+.header {
+  margin-bottom: 4px;
+}
+
+.tabsList {
+  border-bottom: 1px solid var(--app-border);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 4px;
+  padding-bottom: 0;
+}
+
+.tabsList::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  border-radius: 8px 8px 0 0;
+  padding: 10px 14px;
+  color: var(--app-text-muted);
+  font-weight: 500;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.tab:hover:not([data-active="true"]) {
+  background-color: var(--app-surface-secondary);
+  color: var(--app-text);
+}
+
+.tab[data-active="true"] {
+  color: var(--app-primary);
+  border-bottom-color: var(--app-primary);
+  font-weight: 600;
+  background-color: transparent;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: -2px;
+}
+
+.panel {
+  padding-top: 20px;
+}

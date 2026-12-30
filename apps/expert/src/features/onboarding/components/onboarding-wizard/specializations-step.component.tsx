@@ -1,8 +1,10 @@
 "use client";
 
-import { cn } from "@/lib/cn";
-import { Check } from "lucide-react";
+import { Box, Paper, Text } from "@mantine/core";
+import { Check } from "@repo/design/lucide";
+import { cx } from "@repo/design/cn";
 import type { SpecializationItem } from "@repo/lib/contracts/expert/account-api";
+import classes from "./onboarding-wizard.module.css";
 
 interface SpecializationsStepProps {
   specializations: SpecializationItem[];
@@ -19,60 +21,58 @@ export function SpecializationsStep({
 }: SpecializationsStepProps) {
   if (specializations.length === 0) {
     return (
-      <p className="rounded-xl border border-[#d3cec6] bg-white p-4 text-sm text-[#626260]">
-        No specializations are available for the professions you picked yet. You
-        can skip this step.
-      </p>
+      <Paper
+        p="md"
+        radius="md"
+        bg="var(--app-canvas)"
+        style={{ border: "1px solid var(--app-border)" }}
+      >
+        <Text size="sm" c="dimmed">
+          No specializations are available for the professions you picked yet.
+          You can continue to the next step.
+        </Text>
+      </Paper>
     );
   }
 
   return (
-    <div>
-      <p className="text-sm text-[#626260]">
-        Choose what you specialize in, based on your professions.
-      </p>
-      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {specializations.map((specialization) => {
-          const isSelected = selected.includes(specialization.slug);
-          return (
-            <button
-              key={specialization.slug}
-              type="button"
-              disabled={disabled}
-              onClick={() => onToggle(specialization.slug)}
-              aria-pressed={isSelected}
-              className={cn(
-                "flex items-center justify-between gap-3 rounded-xl border bg-white p-4 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-                isSelected
-                  ? "border-amber-500 ring-1 ring-amber-500"
-                  : "border-[#d3cec6] hover:border-[#b8b2a8]",
+    <Box className={classes.optionGrid}>
+      {specializations.map((specialization) => {
+        const isSelected = selected.includes(specialization.slug);
+        return (
+          <button
+            key={specialization.slug}
+            type="button"
+            disabled={disabled}
+            onClick={() => onToggle(specialization.slug)}
+            aria-pressed={isSelected}
+            className={cx(
+              classes.optionCard,
+              isSelected && classes.optionCardSelected,
+            )}
+          >
+            <Box style={{ minWidth: 0 }}>
+              <Text size="sm" fw={600} c="var(--app-text)">
+                {specialization.title}
+              </Text>
+              {specialization.description && (
+                <Text size="xs" c="dimmed" mt={2}>
+                  {specialization.description}
+                </Text>
               )}
+            </Box>
+            <span
+              className={cx(
+                classes.checkCircle,
+                isSelected && classes.checkCircleSelected,
+              )}
+              aria-hidden
             >
-              <span>
-                <span className="block text-base font-semibold text-[#111111]">
-                  {specialization.title}
-                </span>
-                {specialization.description && (
-                  <span className="mt-0.5 block text-[13px] text-[#7b7b78]">
-                    {specialization.description}
-                  </span>
-                )}
-              </span>
-              <span
-                className={cn(
-                  "flex size-5 shrink-0 items-center justify-center rounded-full border",
-                  isSelected
-                    ? "border-amber-500 bg-amber-500 text-white"
-                    : "border-[#d3cec6] bg-white",
-                )}
-                aria-hidden
-              >
-                {isSelected && <Check className="size-3.5" strokeWidth={3} />}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
+              {isSelected && <Check size={13} strokeWidth={2.5} />}
+            </span>
+          </button>
+        );
+      })}
+    </Box>
   );
 }

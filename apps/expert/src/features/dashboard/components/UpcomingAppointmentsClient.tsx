@@ -16,7 +16,7 @@ import { CalendarDays, Search } from "@repo/design/lucide";
 import { format } from "date-fns";
 import { useRecentAppointmentsStore } from "@/features/dashboard/store/recent-appointments.store";
 import { TableSkeleton } from "@/components/dashboard/DashboardSkeletons";
-import UpcomingAppointmentsEmpty from "@/app/[locale]/dashboard/@recent-appointments/UpcomingAppointmentsEmpty";
+import UpcomingAppointmentsEmpty from "@/app/[locale]/dashboard/(root)/@recent-appointments/UpcomingAppointmentsEmpty";
 
 interface RecentAppointment {
   id: string | number;

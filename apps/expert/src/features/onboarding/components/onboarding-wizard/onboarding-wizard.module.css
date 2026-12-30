@@ -1,0 +1,384 @@
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  background-color: var(--app-canvas);
+}
+
+/* Left desktop rail: steps + live statuses */
+.sidebar {
+  background-color: var(--app-surface);
+  border-right: 1px solid var(--app-border);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebarBrand {
+  display: flex;
+  align-items: center;
+}
+
+.sidebarHeading {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--app-text);
+  margin-bottom: 4px;
+}
+
+.sidebarHint {
+  font-size: 0.8125rem;
+  color: var(--app-text-muted);
+  line-height: 1.45;
+}
+
+.sidebarFooter {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--app-border);
+  font-size: 0.8125rem;
+  color: var(--app-text-muted);
+  line-height: 1.45;
+}
+
+/* Vertical step list */
+.stepList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stepItemBtn {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  text-align: left;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.stepItemBtn:hover:not(:disabled):not(.stepItemActive) {
+  background-color: var(--app-surface-secondary);
+}
+
+.stepItemActive {
+  background-color: var(--app-primary-tint);
+  border-color: var(--app-border);
+}
+
+.stepItemBtn:disabled {
+  cursor: default;
+}
+
+.stepItemBtn:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+.stepMarker {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1.5px solid var(--app-border);
+  background-color: var(--app-surface);
+  color: var(--app-text-muted);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.stepMarkerActive {
+  border-color: var(--app-primary);
+  background-color: var(--app-primary);
+  color: var(--app-surface);
+}
+
+.stepMarkerDone {
+  border-color: var(--app-text);
+  background-color: var(--app-text);
+  color: var(--app-surface);
+}
+
+.stepMeta {
+  min-width: 0;
+  flex: 1;
+}
+
+.stepTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stepTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--app-text-muted);
+}
+
+.stepTitleActive {
+  color: var(--app-text);
+}
+
+.stepTitleDone {
+  color: var(--app-text);
+}
+
+.stepDesc {
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.stepStatus {
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-top: 4px;
+  color: var(--app-text-muted);
+}
+
+.stepStatusActive {
+  color: var(--app-primary);
+}
+
+.stepStatusDone {
+  color: var(--app-success);
+}
+
+/* Right form stage */
+.stage {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 32px 64px;
+  min-width: 0;
+}
+
+.stageInner {
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.mobileBrand {
+  display: none;
+  margin-bottom: 16px;
+}
+
+.stageTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.stepCount {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--app-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepCountTotal {
+  color: var(--app-text-muted);
+  font-weight: 500;
+}
+
+.card {
+  margin-top: 20px;
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  padding: 28px 32px;
+}
+
+.heading {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--app-text);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.subtitle {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  color: var(--app-text-muted);
+}
+
+.body {
+  margin-top: 24px;
+}
+
+.actionsRow {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--app-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Selectable option grids (Profession / Specialization) */
+.optionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.optionCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--app-border);
+  background-color: var(--app-surface);
+  text-align: left;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.optionCard:hover:not(:disabled):not(.optionCardSelected) {
+  background-color: var(--app-surface-secondary);
+}
+
+.optionCardSelected {
+  border-color: var(--app-primary);
+  background-color: var(--app-primary-tint);
+}
+
+.optionCard:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+.optionCard:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.checkCircle {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--app-border);
+  background-color: var(--app-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--app-surface);
+}
+
+.checkCircleSelected {
+  border-color: var(--app-primary);
+  background-color: var(--app-primary);
+}
+
+/* Photo upload step */
+.photoBox {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: var(--app-canvas);
+  border: 1px solid var(--app-border);
+}
+
+.photoPreview {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  background-color: var(--app-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.uploadOverlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(31, 24, 21, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Loading / Error standalone state */
+.standalonePage {
+  min-height: 100vh;
+  background-color: var(--app-canvas);
+  padding: 48px 16px;
+}
+
+.standaloneInner {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+/* Mobile view: hide left rail, show only form + step counts */
+@media (max-width: 62em) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .mobileBrand {
+    display: flex;
+    align-items: center;
+  }
+
+  .stage {
+    padding: 20px 16px 48px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 48em) {
+  .optionGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .photoBox {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actionsRow {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}

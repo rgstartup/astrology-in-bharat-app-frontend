@@ -57,7 +57,7 @@ export interface SidebarProps {
 }
 
 /**
- * Mantine-based Expert Dashboard navigation sidebar.
+ * DashVista-inspired pill navigation sidebar on a clean borderless white surface.
  *
  * @param props - Navigation callback handlers
  * @returns Sidebar navigation stack
@@ -108,16 +108,8 @@ export const Sidebar: React.FC<SidebarProps> = memo(
     const kycStatus = (user?.kycStatus || "").toLowerCase();
 
     return (
-      <Stack h="100%" gap={0} bg="#301118" c="white">
-        <Box p="md" bg="white" style={{ borderBottom: "1px solid #e2e8f0" }}>
-          <img
-            src="/images/web-logo.png"
-            alt="Astrology in Bharat"
-            style={{ display: "block", maxHeight: 40, borderRadius: 8 }}
-          />
-        </Box>
-
-        <ScrollArea flex={1} p="sm">
+      <Stack h="100%" gap="md" bg="white">
+        <ScrollArea flex={1} offsetScrollbars={false} scrollbarSize={4}>
           <Stack gap={4}>
             {menuItems.map((item) => {
               const Icon = item.icon;
@@ -126,7 +118,7 @@ export const Sidebar: React.FC<SidebarProps> = memo(
                   <NavLink
                     key={item.label}
                     label={item.label}
-                    leftSection={<Icon size={18} />}
+                    leftSection={<Icon size={18} strokeWidth={1.9} />}
                     onClick={item.onClick}
                     className={classes.navItem}
                   />
@@ -139,7 +131,7 @@ export const Sidebar: React.FC<SidebarProps> = memo(
                   <NavLink
                     key={item.label}
                     label={item.label}
-                    leftSection={<Icon size={18} />}
+                    leftSection={<Icon size={18} strokeWidth={1.9} />}
                     opened={isOpen}
                     onChange={() =>
                       setOpenSubmenu((prev) =>
@@ -148,37 +140,41 @@ export const Sidebar: React.FC<SidebarProps> = memo(
                     }
                     className={classes.navItem}
                   >
-                    {item.submenu.map((sub) => {
-                      const isSubActive = pathname === sub.href;
-                      return (
-                        <NavLink
-                          key={sub.label}
-                          component={Link}
-                          href={sub.href}
-                          label={sub.label}
-                          active={isSubActive}
-                          variant="filled"
-                          color="orange"
-                          onClick={handleClose}
-                          className={classes.navItem}
-                        />
-                      );
-                    })}
+                    <Stack gap={2} mt={4}>
+                      {item.submenu.map((sub) => {
+                        const isSubActive = pathname === sub.href;
+                        return (
+                          <NavLink
+                            key={sub.label}
+                            component={Link}
+                            href={sub.href}
+                            label={sub.label}
+                            active={isSubActive}
+                            variant="subtle"
+                            onClick={handleClose}
+                            className={classes.subNavItem}
+                          />
+                        );
+                      })}
+                    </Stack>
                   </NavLink>
                 );
               }
 
-              const isActive = pathname === item.href;
+              const isActive =
+                pathname === item.href ||
+                (item.href !== "/dashboard" &&
+                  pathname?.startsWith(`${item.href}/`));
+
               return (
                 <NavLink
                   key={item.label}
                   component={Link}
                   href={item.href}
                   label={item.label}
-                  leftSection={<Icon size={18} />}
+                  leftSection={<Icon size={18} strokeWidth={1.9} />}
                   active={isActive}
-                  variant="filled"
-                  color="orange"
+                  variant="subtle"
                   onClick={handleClose}
                   className={classes.navItem}
                 />
@@ -188,11 +184,11 @@ export const Sidebar: React.FC<SidebarProps> = memo(
         </ScrollArea>
 
         {kycStatus === "rejected" && (
-          <Box p="sm">
+          <Box>
             <Alert
               color="red"
-              variant="filled"
-              radius="md"
+              variant="light"
+              radius="lg"
               icon={<X size={16} />}
               title="Profile Rejected"
             >
@@ -204,10 +200,10 @@ export const Sidebar: React.FC<SidebarProps> = memo(
                 </Text>
                 <Button
                   component={Link}
-                  href="/dashboard/profilemanagement"
+                  href="/dashboard/settings"
                   size="xs"
-                  variant="white"
                   color="red"
+                  radius="xl"
                   onClick={handleClose}
                 >
                   Edit profile

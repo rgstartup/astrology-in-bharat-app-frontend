@@ -14,7 +14,7 @@ import {
 import { CalendarCheck, CheckCircle, Coins, Wallet } from "@repo/design/lucide";
 import { useStatsStore } from "@/features/dashboard/store/stats.store";
 import { StatsSkeleton } from "@/components/dashboard/DashboardSkeletons";
-import StatsEmpty from "@/app/[locale]/dashboard/@stats/StatsEmpty";
+import StatsEmpty from "@/app/[locale]/dashboard/(root)/@stats/StatsEmpty";
 
 interface StatsClientProps {
   initialData: any;
@@ -111,11 +111,21 @@ export function StatsClient({ initialData, initialPeriod }: StatsClientProps) {
                   <Text fz={24} fw={700}>
                     {card.value}
                   </Text>
-                  <Badge variant="light" color={card.color} size="sm" w="fit-content">
+                  <Badge
+                    variant="light"
+                    color={card.color}
+                    size="sm"
+                    w="fit-content"
+                  >
                     {card.badge}
                   </Badge>
                 </Stack>
-                <ThemeIcon variant="light" color={card.color} size={42} radius="md">
+                <ThemeIcon
+                  variant="light"
+                  color={card.color}
+                  size={42}
+                  radius="md"
+                >
                   <Icon size={20} />
                 </ThemeIcon>
               </Group>

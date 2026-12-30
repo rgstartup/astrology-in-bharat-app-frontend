@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
-import { StepProgress } from "./step-progress.component";
+import { Box, Button, Paper, Progress, Text, Title } from "@mantine/core";
+import { ONBOARDING_STEPS, StepProgress } from "./step-progress.component";
 import type { OnboardingStatus } from "../../types";
+import classes from "./onboarding-wizard.module.css";
 
 export interface WizardFrameProps {
   title: string;
@@ -9,7 +11,7 @@ export interface WizardFrameProps {
   status: OnboardingStatus;
   busy: boolean;
   onSkip: () => void;
-  onBack?: () => void;
+  onSelectStep?: (stepIndex: number) => void;
   children: ReactNode;
 }
 
@@ -20,35 +22,87 @@ export function WizardFrame({
   status,
   busy,
   onSkip,
-  onBack,
+  onSelectStep,
   children,
 }: WizardFrameProps) {
-  return (
-    <div className="mx-auto mt-10 w-full max-w-2xl px-4 pb-16">
-      <div className="rounded-xl border border-[#d3cec6] bg-white p-6 sm:p-8">
-        <div className="flex items-center justify-between gap-4">
-          <StepProgress current={step} />
-          <button
-            type="button"
-            disabled={busy}
-            onClick={onSkip}
-            className="shrink-0 text-sm font-medium text-[#626260] underline-offset-4 hover:text-[#111111] hover:underline disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            Skip all
-          </button>
-        </div>
-        <h1 className="mt-6 text-2xl font-semibold tracking-[-0.5px] text-[#111111]">
-          {title}
-        </h1>
-        <p className="mt-1 text-sm text-[#626260]">{subtitle}</p>
-        <div className="mt-6">{children}</div>
-      </div>
+  const totalSteps = ONBOARDING_STEPS.length;
+  const progressValue = ((step + 1) / totalSteps) * 100;
 
-      {status && !status.onboarding_completed && (
-        <p className="mt-4 text-center text-[13px] text-[#7b7b78]">
-          You can finish this anytime from your dashboard.
-        </p>
-      )}
-    </div>
+  return (
+    <Box className={classes.shell}>
+      <aside className={classes.sidebar}>
+        <Box className={classes.sidebarBrand}>
+          <img
+            src="/images/web-logo.png"
+            alt="Astrology in Bharat"
+            style={{ display: "block", maxHeight: 34, width: "auto" }}
+          />
+        </Box>
+
+        <Box>
+          <Text className={classes.sidebarHeading}>Expert setup</Text>
+          <Text className={classes.sidebarHint}>
+            Complete these steps so clients can discover and book you.
+          </Text>
+        </Box>
+
+        <StepProgress
+          current={step}
+          onSelectStep={onSelectStep}
+          disabled={busy}
+        />
+
+        {status && !status.onboarding_completed && (
+          <Text className={classes.sidebarFooter}>
+            You can update these details anytime from Settings.
+          </Text>
+        )}
+      </aside>
+
+      <main className={classes.stage}>
+        <Box className={classes.stageInner}>
+          <Box className={classes.mobileBrand}>
+            <img
+              src="/images/web-logo.png"
+              alt="Astrology in Bharat"
+              style={{ display: "block", maxHeight: 30, width: "auto" }}
+            />
+          </Box>
+
+          <Box className={classes.stageTopBar}>
+            <Text className={classes.stepCount}>
+              Step {step + 1}{" "}
+              <span className={classes.stepCountTotal}>of {totalSteps}</span>
+            </Text>
+            <Button
+              variant="subtle"
+              color="stone"
+              size="xs"
+              disabled={busy}
+              onClick={onSkip}
+            >
+              Skip all
+            </Button>
+          </Box>
+
+          <Progress
+            value={progressValue}
+            color="orange"
+            size="xs"
+            radius="xl"
+            aria-label={`Step ${step + 1} of ${totalSteps}`}
+          />
+
+          <Paper className={classes.card}>
+            <Title order={1} className={classes.heading}>
+              {title}
+            </Title>
+            <Text className={classes.subtitle}>{subtitle}</Text>
+
+            <Box className={classes.body}>{children}</Box>
+          </Paper>
+        </Box>
+      </main>
+    </Box>
   );
 }

@@ -1,44 +1,76 @@
-import { cn } from "@/lib/cn";
+"use client";
 
-const STEPS = ["Profession", "Specialization", "Profile"] as const;
+import { Stepper, Text } from "@mantine/core";
+import { Check } from "@repo/design/lucide";
+
+export const ONBOARDING_STEPS = [
+  {
+    title: "Personal info",
+    description: "Photo, name, contact, and bio",
+  },
+  {
+    title: "Profession",
+    description: "Your primary roles on the platform",
+  },
+  {
+    title: "Specializations",
+    description: "Areas where you advise clients",
+  },
+] as const;
 
 interface StepProgressProps {
   current: number;
+  onSelectStep?: (stepIndex: number) => void;
+  disabled?: boolean;
 }
 
-export function StepProgress({ current }: StepProgressProps) {
+export function StepProgress({
+  current,
+  onSelectStep,
+  disabled,
+}: StepProgressProps) {
   return (
-    <ol className="flex items-center gap-2" aria-label="Onboarding progress">
-      {STEPS.map((label, i) => {
-        const isDone = i < current;
-        const isActive = i === current;
+    <Stepper
+      active={current}
+      orientation="vertical"
+      color="orange"
+      size="sm"
+      allowNextStepsSelect={false}
+      onStepClick={(stepIndex) => {
+        if (!disabled && stepIndex < current) {
+          onSelectStep?.(stepIndex);
+        }
+      }}
+      completedIcon={<Check size={14} strokeWidth={2.5} />}
+      aria-label="Onboarding steps"
+    >
+      {ONBOARDING_STEPS.map((step, i) => {
+        const statusLabel =
+          i < current ? "Completed" : i === current ? "In progress" : "Pending";
+        const statusColor =
+          i < current
+            ? "var(--app-success)"
+            : i === current
+              ? "var(--app-primary)"
+              : "var(--app-text-muted)";
+
         return (
-          <li key={label} className="flex items-center gap-2">
-            <span
-              aria-current={isActive ? "step" : undefined}
-              className={cn(
-                "flex size-7 items-center justify-center rounded-full border text-[13px] font-medium",
-                isDone && "border-[#111111] bg-[#111111] text-white",
-                isActive && "border-amber-500 bg-amber-500 text-white",
-                !isDone && !isActive && "border-[#d3cec6] bg-white text-[#7b7b78]",
-              )}
-            >
-              {isDone ? "✓" : i + 1}
-            </span>
-            <span
-              className={cn(
-                "hidden text-[13px] font-medium sm:block",
-                isActive ? "text-[#111111]" : "text-[#7b7b78]",
-              )}
-            >
-              {label}
-            </span>
-            {i < STEPS.length - 1 && (
-              <span className="mx-1 h-px w-6 bg-[#d3cec6]" aria-hidden />
-            )}
-          </li>
+          <Stepper.Step
+            key={step.title}
+            label={step.title}
+            description={
+              <>
+                <Text size="xs" c="dimmed">
+                  {step.description}
+                </Text>
+                <Text size="xs" fw={500} c={statusColor} mt={2}>
+                  {statusLabel}
+                </Text>
+              </>
+            }
+          />
         );
       })}
-    </ol>
+    </Stepper>
   );
 }

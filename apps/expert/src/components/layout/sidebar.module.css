@@ -1,10 +1,49 @@
 .navItem {
   border-radius: 8px;
-  color: #ffffff;
-  --nl-hover: rgba(255, 255, 255, 0.12);
+  padding: 9px 14px;
+  color: var(--app-text-muted);
+  font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease;
+  --nl-hover: var(--app-surface-secondary);
 }
 
 .navItem:hover:not([data-active="true"]) {
-  background-color: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  background-color: var(--app-surface-secondary);
+  color: var(--app-text);
+}
+
+.navItem[data-active="true"] {
+  background-color: var(--app-text);
+  color: var(--app-surface);
+  font-weight: 600;
+}
+
+.navItem:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+.subNavItem {
+  border-radius: 8px;
+  padding: 7px 12px;
+  color: var(--app-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.subNavItem:hover:not([data-active="true"]) {
+  background-color: var(--app-surface-secondary);
+  color: var(--app-text);
+}
+
+.subNavItem[data-active="true"] {
+  background-color: var(--app-primary-tint);
+  color: var(--app-primary);
+  font-weight: 600;
+}
+
+.subNavItem:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
 }

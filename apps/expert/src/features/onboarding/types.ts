@@ -1,12 +1,31 @@
+export type OnboardingStatusValue = 'pending' | 'in_progress' | 'completed';
+
+export type OnboardingTaskKey =
+  | 'consultation_pricing'
+  | 'payout_account'
+  | 'expert_documents';
+
+export type OnboardingTaskStatus = 'pending' | 'completed';
+
+export interface OnboardingTaskState {
+  status: OnboardingTaskStatus;
+  required: boolean;
+  completed_at: string | null;
+}
+
+export type ExpertOnboardingTasks = Record<
+  OnboardingTaskKey,
+  OnboardingTaskState
+>;
+
 export interface OnboardingStatus {
+  id: number;
+  expert_id: number;
+  status: OnboardingStatusValue;
+  tasks: ExpertOnboardingTasks;
+  completed_at: string | null;
   onboarding_completed: boolean;
   onboarding_completed_at: string | null;
-  steps: {
-    professions: boolean;
-    specializations: boolean;
-    profile_photo: boolean;
-  };
-  bank_linked: boolean;
 }
 
 export interface Profession {

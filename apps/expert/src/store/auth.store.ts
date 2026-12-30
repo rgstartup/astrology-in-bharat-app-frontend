@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import apiV2 from "@/api/apiV2";
-import { expertLogoutAction } from "@/actions/auth";
+import { expertLogoutAction, getMeAction } from "@/actions/auth";
 import { type IExpert } from "@repo/lib";
 import { API_ROUTES } from "@/utils/api.routes";
 import {
@@ -16,6 +16,7 @@ export interface AuthState {
   isInitialized: boolean;
 
   // Actions
+  setInitialUser: (user: IExpert | null) => void;
   init: (force?: boolean) => Promise<void>;
   logout: (redirectUrl?: string) => Promise<string>;
   refreshAuth: () => Promise<void>;
@@ -32,13 +33,30 @@ export const useAuthStore = create<AuthState>()(
       loading: true,
       isInitialized: false,
 
+      setInitialUser: (user: IExpert | null) => {
+        if (user && (user.id || user.user)) {
+          set({
+            user,
+            isAuthenticated: true,
+            loading: false,
+            isInitialized: true,
+          });
+          return;
+        }
+
+        set({
+          user: null,
+          isAuthenticated: false,
+          loading: false,
+          isInitialized: true,
+        });
+      },
+
       init: async (force: boolean = false) => {
         if (get().isInitialized && !force) return;
 
-        set({ loading: true });
-
         const wasAuthenticated = get().isAuthenticated;
-        const result = await apiV2.get<IExpert>(API_ROUTES.ACCOUNT.ROOT);
+        const result = await getMeAction();
 
         if (!result.ok) {
           get().reset();
@@ -152,7 +170,7 @@ export const useAuthStore = create<AuthState>()(
           user: null,
           isAuthenticated: false,
           loading: false,
-          isInitialized: true,
+          isInitialized: false,
         });
       },
     }),

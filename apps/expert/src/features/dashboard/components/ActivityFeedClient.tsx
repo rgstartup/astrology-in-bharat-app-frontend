@@ -1,12 +1,20 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { Avatar, Group, Paper, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import {
+  Avatar,
+  Group,
+  Paper,
+  Stack,
+  Text,
+  ThemeIcon,
+  Title,
+} from "@mantine/core";
 import { Clock, User } from "@repo/design/lucide";
 import { format, formatDistanceToNow } from "date-fns";
 import { useRecentActivityStore } from "@/features/dashboard/store/recent-activity.store";
 import { ActivitySkeleton } from "@/components/dashboard/DashboardSkeletons";
-import RecentActivityEmpty from "@/app/[locale]/dashboard/@recent-activity/RecentActivityEmpty";
+import RecentActivityEmpty from "@/app/[locale]/dashboard/(root)/@recent-activity/RecentActivityEmpty";
 
 interface Activity {
   name: string;
@@ -74,7 +82,12 @@ export function ActivityFeedClient({ initialData }: ActivityFeedClientProps) {
           <Stack gap="xs">
             {activities.map((activity, index) => (
               <Group key={index} gap="sm" wrap="nowrap" py={4}>
-                <Avatar src={activity.avatar} alt={activity.name} radius="xl" color="orange">
+                <Avatar
+                  src={activity.avatar}
+                  alt={activity.name}
+                  radius="xl"
+                  color="orange"
+                >
                   <User size={16} />
                 </Avatar>
                 <Stack gap={2} style={{ minWidth: 0 }}>

@@ -74,6 +74,11 @@
       "types": "./styles/fontawesome.d.ts",
       "default": "./styles/fontawesome.css"
     },
+    "./fonts.css": {
+      "types": "./styles/index.d.ts",
+      "default": "./fonts/fonts.css"
+    },
+    "./fonts/files/*": "./fonts/files/*",
     "./lucide": "./src/icons/lucide.ts",
     "./react-icons": "./src/icons/react-icons.ts",
     "./icons": "./src/icons/index.ts",

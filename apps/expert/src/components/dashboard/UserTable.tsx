@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import React, { useState, useEffect } from "react";
 import { Search, CalendarDays } from "@repo/design/lucide";
 import { cn } from "@/lib/cn";
@@ -6,7 +6,7 @@ import apiV2 from "@/api/apiV2";
 import { useAuthStore } from "@/store/useAuthStore";
 import { format } from "date-fns";
 import { TableSkeleton } from "./DashboardSkeletons";
-import UpcomingAppointmentsEmpty from "@/app/[locale]/dashboard/@recent-appointments/UpcomingAppointmentsEmpty";
+import UpcomingAppointmentsEmpty from "@/app/[locale]/dashboard/(root)/@recent-appointments/UpcomingAppointmentsEmpty";
 
 interface RecentAppointment {
   id: string | string;
@@ -18,10 +18,10 @@ interface RecentAppointment {
 }
 
 const STATUS_STYLES: Record<string, string> = {
-  pending:   "bg-yellow-100 text-yellow-700",
-  active:    "bg-blue-100 text-blue-700",
+  pending: "bg-yellow-100 text-yellow-700",
+  active: "bg-blue-100 text-blue-700",
   completed: "bg-green-100 text-green-700",
-  expired:   "bg-orange-100 text-orange-700",
+  expired: "bg-orange-100 text-orange-700",
   cancelled: "bg-red-100 text-red-700",
   confirmed: "bg-green-100 text-green-700",
 };
@@ -29,13 +29,20 @@ const STATUS_STYLES: Record<string, string> = {
 function getStatusLabel(appt: RecentAppointment): string {
   if (appt.terminatedBy === "admin") return "Terminated";
   switch (appt.status) {
-    case "pending":   return "Waiting";
-    case "active":    return "Live";
-    case "completed": return "Completed";
-    case "expired":   return "Expired";
-    case "cancelled": return "Cancelled";
-    case "confirmed": return "Confirmed";
-    default:          return appt.status;
+    case "pending":
+      return "Waiting";
+    case "active":
+      return "Live";
+    case "completed":
+      return "Completed";
+    case "expired":
+      return "Expired";
+    case "cancelled":
+      return "Cancelled";
+    case "confirmed":
+      return "Confirmed";
+    default:
+      return appt.status;
   }
 }
 
@@ -55,14 +62,19 @@ export const UpcomingAppointments: React.FC = () => {
       try {
         const today = new Date().toISOString().split("T")[0];
 
-        const [chatPendingRes, chatCompletedRes, callPendingRes, callCompletedRes, pujaRes] =
-          await Promise.allSettled([
-            apiV2.get("/chat/sessions/appointments/pending"),
-            apiV2.get("/chat/sessions/appointments/completed"),
-            apiV2.get("/call/sessions/appointments/pending"),
-            apiV2.get("/call/sessions/appointments/completed"),
-            apiV2.get("/puja-appointments/expert"),
-          ]);
+        const [
+          chatPendingRes,
+          chatCompletedRes,
+          callPendingRes,
+          callCompletedRes,
+          pujaRes,
+        ] = await Promise.allSettled([
+          apiV2.get("/chat/sessions/appointments/pending"),
+          apiV2.get("/chat/sessions/appointments/completed"),
+          apiV2.get("/call/sessions/appointments/pending"),
+          apiV2.get("/call/sessions/appointments/completed"),
+          apiV2.get("/puja-appointments/expert"),
+        ]);
 
         const getSessions = (res: PromiseSettledResult<any>) => {
           if (res.status !== "fulfilled") return [];
@@ -99,8 +111,18 @@ export const UpcomingAppointments: React.FC = () => {
           .slice(0, 20) // Show top 20 recent sessions
           .map((s: any) => ({
             id: s.id,
-            name: s.user?.name || s.client?.user?.name || s.client?.name || "Client",
-            service: (s.type || s.session_type || (s.puja_name ? 'Puja' : 'Consultation')).toString().replace('_', ' '),
+            name:
+              s.user?.name ||
+              s.client?.user?.name ||
+              s.client?.name ||
+              "Client",
+            service: (
+              s.type ||
+              s.session_type ||
+              (s.puja_name ? "Puja" : "Consultation")
+            )
+              .toString()
+              .replace("_", " "),
             date: s.created_at || s.createdAt || new Date().toISOString(),
             status: s.status || "pending",
             terminatedBy: s.terminated_by || s.terminatedBy,
@@ -121,7 +143,7 @@ export const UpcomingAppointments: React.FC = () => {
   const filtered = appointments.filter(
     (appt) =>
       appt.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      appt.service.toLowerCase().includes(searchTerm.toLowerCase())
+      appt.service.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   return (
@@ -130,7 +152,9 @@ export const UpcomingAppointments: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-2">
           <CalendarDays className="w-5 h-5 text-purple-500" />
-          <h3 className="text-lg font-semibold text-gray-900">Recent Appointments</h3>
+          <h3 className="text-lg font-semibold text-gray-900">
+            Recent Appointments
+          </h3>
           <span className="ml-1 text-xs bg-purple-100 text-purple-600 px-2 py-0.5 rounded-full font-medium">
             Recent
           </span>
@@ -155,18 +179,30 @@ export const UpcomingAppointments: React.FC = () => {
           <table className="w-full text-sm">
             <thead className="border-b border-gray-200 bg-gray-50">
               <tr>
-                <th className="text-left py-3 px-4 font-medium text-gray-700">Name</th>
-                <th className="text-left py-3 px-4 font-medium text-gray-700">Service</th>
-                <th className="text-left py-3 px-4 font-medium text-gray-700">Consultation Time</th>
-                <th className="text-left py-3 px-4 font-medium text-gray-700">Status</th>
+                <th className="text-left py-3 px-4 font-medium text-gray-700">
+                  Name
+                </th>
+                <th className="text-left py-3 px-4 font-medium text-gray-700">
+                  Service
+                </th>
+                <th className="text-left py-3 px-4 font-medium text-gray-700">
+                  Consultation Time
+                </th>
+                <th className="text-left py-3 px-4 font-medium text-gray-700">
+                  Status
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
               {filtered.length > 0 ? (
                 filtered.map((appt) => (
                   <tr key={appt.id} className="hover:bg-gray-50">
-                    <td className="py-3 px-4 font-medium text-gray-900">{appt.name}</td>
-                    <td className="py-3 px-4 text-gray-900 capitalize">{appt.service}</td>
+                    <td className="py-3 px-4 font-medium text-gray-900">
+                      {appt.name}
+                    </td>
+                    <td className="py-3 px-4 text-gray-900 capitalize">
+                      {appt.service}
+                    </td>
                     <td className="py-3 px-4 text-gray-800 whitespace-nowrap">
                       {format(new Date(appt.date), "dd MMM yyyy, hh:mm a")}
                     </td>
@@ -176,7 +212,8 @@ export const UpcomingAppointments: React.FC = () => {
                           "px-2.5 py-0.5 rounded-full text-xs font-medium capitalize",
                           appt.terminatedBy === "admin"
                             ? "bg-red-100 text-red-700"
-                            : STATUS_STYLES[appt.status] || "bg-gray-100 text-gray-600"
+                            : STATUS_STYLES[appt.status] ||
+                                "bg-gray-100 text-gray-600",
                         )}
                       >
                         {getStatusLabel(appt)}
