@@ -5,7 +5,7 @@ import { AstrologyServices } from "@/features/home/astrology-services";
 import WhyChooseUs from "@/features/home/why-choose-us";
 import CTA from "@/features/home/cta";
 import { FaqSection } from "@/features/home/faq";
-import ClientLayout from "@/components/layout/ClientLayout";
+import { AppShell } from "@/features/shell";
 
 export default function HomeLayout({
   experts,
@@ -20,7 +20,7 @@ export default function HomeLayout({
   testimonials: React.ReactNode;
 }) {
   return (
-    <ClientLayout>
+    <AppShell>
       <HeroSection />
       {experts}
       <BrowseByCategory />
@@ -31,6 +31,6 @@ export default function HomeLayout({
       {testimonials}
       <FaqSection />
       <CTA />
-    </ClientLayout>
+    </AppShell>
   );
 }

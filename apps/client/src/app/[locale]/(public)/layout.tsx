@@ -1,10 +1,10 @@
 import React from "react";
-import ClientLayout from "@/components/layout/ClientLayout";
+import { AppShell } from "@/features/shell";
 
 export default function PublicLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <ClientLayout>{children}</ClientLayout>;
+  return <AppShell>{children}</AppShell>;
 }

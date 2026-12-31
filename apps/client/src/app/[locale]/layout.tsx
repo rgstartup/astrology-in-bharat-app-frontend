@@ -6,6 +6,7 @@ import "@repo/design/styles";
 import "@/styles/scrollbar.css";
 import "@/styles/globals.css";
 
+import { ColorSchemeScript, mantineHtmlProps } from "@mantine/core";
 import { Notifications } from "@repo/design/mantine";
 import { cx } from "@repo/design/cn";
 import { MantineThemeProvider } from "@/providers/MantineThemeProvider";
@@ -71,11 +72,11 @@ export default async function LocaleLayout({ children, params }: Props) {
         outfitFont.variable,
         jetBrainsMonoFont.variable,
       )}
-      data-mantine-color-scheme="light"
+      {...mantineHtmlProps}
       data-scroll-behavior="smooth"
-      suppressHydrationWarning
     >
       <head>
+        <ColorSchemeScript defaultColorScheme="light" />
         <Script
           src="https://kit.fontawesome.com/b5a575a6fb.js"
           crossOrigin="anonymous"

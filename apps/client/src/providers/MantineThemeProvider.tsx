@@ -3,9 +3,9 @@
 import { MantineProvider } from "@mantine/core";
 import type { ReactNode } from "react";
 import {
-  clientCssVariablesResolver,
-  clientMantineTheme,
-} from "@/lib/mantine-theme";
+  mantineCssVariablesResolver,
+  mantineTheme,
+} from "@/styles/theme/mantine-theme";
 
 type MantineThemeProviderProps = {
   children: ReactNode;
@@ -20,9 +20,9 @@ type MantineThemeProviderProps = {
 export function MantineThemeProvider({ children }: MantineThemeProviderProps) {
   return (
     <MantineProvider
-      theme={clientMantineTheme}
-      cssVariablesResolver={clientCssVariablesResolver}
-      forceColorScheme="light"
+      theme={mantineTheme}
+      cssVariablesResolver={mantineCssVariablesResolver}
+      defaultColorScheme="light"
     >
       {children}
     </MantineProvider>
