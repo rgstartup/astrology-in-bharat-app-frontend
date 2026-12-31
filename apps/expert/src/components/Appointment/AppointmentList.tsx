@@ -14,7 +14,7 @@ import { format } from "date-fns";
 import { Appointment } from "./types";
 import Button from "../ui/button";
 import apiV2 from "@/api/apiV2";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import { getErrorMessage } from "@repo/lib/utils/error";
 import { Loading } from "@repo/ui";
 
@@ -82,9 +82,9 @@ function PujaActions({ appt, onUpdate }: { appt: Appointment; onUpdate?: () => v
     });
 
     if (!result.ok) {
-      toast.error(getErrorMessage(result.error) || "Failed to update status");
+      notifications.show({ message: getErrorMessage(result.error) || "Failed to update status", color: "red" });
     } else {
-      toast.success(`Puja request ${status} successfully`);
+      notifications.show({ message: `Puja request ${status} successfully`, color: "green" });
       if (onUpdate) onUpdate();
     }
     setIsUpdating(false);
@@ -263,9 +263,9 @@ function StandardActions({
     });
 
     if (!result.ok) {
-      toast.error(getErrorMessage(result.error) || "Failed to update status");
+      notifications.show({ message: getErrorMessage(result.error) || "Failed to update status", color: "red" });
     } else {
-      toast.success(`Request ${status} successfully`);
+      notifications.show({ message: `Request ${status} successfully`, color: "green" });
       if (onUpdate) onUpdate();
     }
     setIsUpdating(false);

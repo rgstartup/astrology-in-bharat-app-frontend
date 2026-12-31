@@ -10,9 +10,8 @@ import {
   Text,
   TextInput,
 } from "@mantine/core";
-import { schemaResolver, useForm } from "@repo/design/mantine";
+import { schemaResolver, useForm, notifications } from "@repo/design/mantine";
 import { Shield } from "@repo/design/lucide";
-import { toast } from "react-toastify";
 import { getErrorMessage } from "@repo/lib";
 import {
   completePayoutOnboarding,
@@ -62,10 +61,8 @@ export function PayoutAccountStep({
     });
 
     if (!initResult.ok || !initResult.data) {
-      toast.error(
-        getErrorMessage(initResult.error) ||
-          "Failed to start payout account setup",
-      );
+      notifications.show({ message: getErrorMessage(initResult.error) ||
+          "Failed to start payout account setup", color: "red" });
       return;
     }
 
@@ -82,14 +79,12 @@ export function PayoutAccountStep({
     });
 
     if (!completeResult.ok) {
-      toast.error(
-        getErrorMessage(completeResult.error) ||
-          "Failed to link payout account",
-      );
+      notifications.show({ message: getErrorMessage(completeResult.error) ||
+          "Failed to link payout account", color: "red" });
       return;
     }
 
-    toast.success("Payout account linked");
+    notifications.show({ message: "Payout account linked", color: "green" });
     onSaved();
   };
 

@@ -4,7 +4,7 @@ import React, { FC, useState } from "react";
 import { X, Upload, Link as LinkIcon, Image as ImageIcon, ToggleLeft, ToggleRight } from "@repo/design/lucide";
 import { Product } from "@/types/product";
 import { Loading } from "@repo/ui";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 
 interface ProductFormProps {
     editingProduct: Product | null;
@@ -49,7 +49,7 @@ export const ProductForm: FC<ProductFormProps> = ({
         e.preventDefault();
         
         if (!formData.name || !formData.description) {
-            toast.error("Please fill in all required fields.");
+            notifications.show({ message: "Please fill in all required fields.", color: "red" });
             return;
         }
 
@@ -70,7 +70,7 @@ export const ProductForm: FC<ProductFormProps> = ({
             // Keep existing image if no new file is selected
             fd.append("imageUrl", formData.imageUrl);
         } else if (!editingProduct && !selectedFile && !formData.imageUrl) {
-            toast.error("Please provide an image URL or upload a file.");
+            notifications.show({ message: "Please provide an image URL or upload a file.", color: "red" });
             return;
         }
 

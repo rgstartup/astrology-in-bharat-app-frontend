@@ -7,7 +7,7 @@ import {
   type Dispatch,
   type SetStateAction,
 } from "react";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import { useAuthStore } from "@/store/useAuthStore";
 import {
   getChatAttachmentError,
@@ -90,10 +90,8 @@ export function useChatRoomComposer({
       setUploadProgress(null);
 
       if (!res.ok) {
-        toast.error(
-          getErrorMessage(res.error) ||
-            "Failed to send attachment. Tap send to retry.",
-        );
+        notifications.show({ message: getErrorMessage(res.error) ||
+            "Failed to send attachment. Tap send to retry.", color: "red" });
         return;
       }
 
@@ -121,7 +119,7 @@ export function useChatRoomComposer({
               attachmentType: pendingAttachment.type,
             }
           : {}),
-      }).catch(() => toast.error("Failed to send message. Please try again."));
+      }).catch(() => notifications.show({ message: "Failed to send message. Please try again.", color: "red" }));
       setInputValue("");
       removePendingAttachment();
       return;
@@ -141,7 +139,7 @@ export function useChatRoomComposer({
       if (e.target) e.target.value = "";
       const validationError = getChatAttachmentError(file);
       if (validationError) {
-        toast.error(validationError);
+        notifications.show({ message: validationError, color: "red" });
         return;
       }
       setPendingAttachment((prev) => {

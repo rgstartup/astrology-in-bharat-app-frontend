@@ -6,7 +6,7 @@ import { updateProfile, deletePujaApi, toPricingProfile } from "@/lib/profile";
 import { getAccount } from "@/features/onboarding/api";
 import { PujaService, PricingProfile } from "@/types/profile";
 import { PujaModal } from "@/components/shared/PujaModal";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import { ServiceModal, ServiceModalService } from "@/components/shared/ServiceModal";
 import { ChevronDown } from "@repo/design/lucide";
 import { PricingSkeleton } from "@/components/dashboard/DashboardSkeletons";
@@ -170,7 +170,7 @@ const ServicePricingPage = () => {
       }
     } catch (error) {
       console.error("Failed to fetch profile:", error);
-      toast.error(getErrorMessage(error) || "Failed to load pricing data.");
+      notifications.show({ message: getErrorMessage(error) || "Failed to load pricing data.", color: "red" });
     } finally {
       setLoading(false);
     }
@@ -199,14 +199,14 @@ const ServicePricingPage = () => {
       const updated = (profile.custom_services || []).filter(s => s.id !== id);
       const [_, error] = await updateProfile({ custom_services: updated });
       if (error) {
-        toast.error(getErrorMessage(error) || "Failed to remove service.");
+        notifications.show({ message: getErrorMessage(error) || "Failed to remove service.", color: "red" });
         return;
       }
       setProfile({ ...profile, custom_services: updated });
-      toast.success("Service removed successfully!");
+      notifications.show({ message: "Service removed successfully!", color: "green" });
     } catch (error) {
       console.error("Failed to delete service:", error);
-      toast.error(getErrorMessage(error) || "Failed to remove service.");
+      notifications.show({ message: getErrorMessage(error) || "Failed to remove service.", color: "red" });
     }
   };
 
@@ -216,15 +216,15 @@ const ServicePricingPage = () => {
     try {
       const [_, error] = await deletePujaApi(id);
       if (error) {
-        toast.error(getErrorMessage(error) || "Failed to remove puja service.");
+        notifications.show({ message: getErrorMessage(error) || "Failed to remove puja service.", color: "red" });
         return;
       }
       const updatedPujas = (profile.pujas || []).filter(p => p.id !== id);
       setProfile({ ...profile, pujas: updatedPujas });
-      toast.success("Puja service removed successfully!");
+      notifications.show({ message: "Puja service removed successfully!", color: "green" });
     } catch (error) {
       console.error("Failed to delete puja:", error);
-      toast.error(getErrorMessage(error) || "Failed to remove puja service.");
+      notifications.show({ message: getErrorMessage(error) || "Failed to remove puja service.", color: "red" });
     }
   };
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import apiV2 from "@/api/apiV2";
 import { useSocketEvent } from "@/realtime/hooks/use-socket-event";
 import { PRESENCE_EVENTS } from "@/realtime/topics/presence";
@@ -84,7 +84,7 @@ export function useExpertAvailability(): UseExpertAvailabilityResult {
     );
 
     if (!result.ok) {
-      toast.error(result.error?.message || "Failed to update availability");
+      notifications.show({ message: result.error?.message || "Failed to update availability", color: "red" });
       setLoading(false);
       return;
     }

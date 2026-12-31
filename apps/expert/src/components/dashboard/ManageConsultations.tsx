@@ -17,7 +17,7 @@ import {
   ServiceModal,
   ServiceModalService,
 } from "@/components/shared/ServiceModal";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import { Loading } from "@repo/ui";
 import ManageServicesEmpty from "@/app/[locale]/dashboard/(root)/@manage-services/ManageServicesEmpty";
 
@@ -103,9 +103,9 @@ export const ManageConsultations: React.FC = () => {
       );
       await updateProfile({ custom_services: updated });
       setProfile({ ...profile, custom_services: updated });
-      toast.success("Service removed.");
+      notifications.show({ message: "Service removed.", color: "green" });
     } catch {
-      toast.error("Failed to remove service.");
+      notifications.show({ message: "Failed to remove service.", color: "red" });
     }
   };
 

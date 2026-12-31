@@ -21,7 +21,7 @@ import {
   Video,
   X,
 } from "@repo/design/lucide";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import { getErrorMessage } from "@repo/lib";
 import apiV2 from "@/api/apiV2";
 import { uploadDocument, uploadVideo } from "@/lib/profile";
@@ -79,18 +79,18 @@ export function DocumentsStep({
     setUploadingIntro(false);
 
     if (error || !data) {
-      toast.error(getErrorMessage(error) || "Failed to upload intro video");
+      notifications.show({ message: getErrorMessage(error) || "Failed to upload intro video", color: "red" });
       return;
     }
 
     const url = data.fileUrl || data.url || data.secureUrl;
     if (!url) {
-      toast.error("Upload succeeded but video URL is missing");
+      notifications.show({ message: "Upload succeeded but video URL is missing", color: "red" });
       return;
     }
 
     setIntroVideo({ url, name: file.name });
-    toast.success("Intro video uploaded");
+    notifications.show({ message: "Intro video uploaded", color: "green" });
   };
 
   const handleMediaUpload = async (file: File | undefined) => {
@@ -103,13 +103,13 @@ export function DocumentsStep({
     setUploadingMedia(false);
 
     if (error || !data) {
-      toast.error(getErrorMessage(error) || "Failed to upload media");
+      notifications.show({ message: getErrorMessage(error) || "Failed to upload media", color: "red" });
       return;
     }
 
     const url = data.fileUrl || data.url || data.path || data.secureUrl;
     if (!url) {
-      toast.error("Upload succeeded but media URL is missing");
+      notifications.show({ message: "Upload succeeded but media URL is missing", color: "red" });
       return;
     }
 
@@ -131,13 +131,13 @@ export function DocumentsStep({
     setUploadingDoc(false);
 
     if (error || !data) {
-      toast.error(getErrorMessage(error) || "Failed to upload document");
+      notifications.show({ message: getErrorMessage(error) || "Failed to upload document", color: "red" });
       return;
     }
 
     const url = data.fileUrl || data.url || data.path;
     if (!url) {
-      toast.error("Upload succeeded but document URL is missing");
+      notifications.show({ message: "Upload succeeded but document URL is missing", color: "red" });
       return;
     }
 
@@ -180,11 +180,11 @@ export function DocumentsStep({
     setSaving(false);
 
     if (!result.ok) {
-      toast.error(result.error?.message || "Failed to save media & documents");
+      notifications.show({ message: result.error?.message || "Failed to save media & documents", color: "red" });
       return;
     }
 
-    toast.success("Media & documents saved");
+    notifications.show({ message: "Media & documents saved", color: "green" });
     onSaved();
   };
 

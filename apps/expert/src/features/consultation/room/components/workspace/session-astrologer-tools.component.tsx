@@ -20,7 +20,7 @@ import {
 } from "@mantine/core";
 import { useDisclosure, useListState } from "@mantine/hooks";
 import { Plus, Trash2 } from "@repo/design/lucide";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import {
   createTaxonomyTag,
   listTaxonomyTags,
@@ -441,7 +441,7 @@ export function SessionAstrologerTools({
     if (consultationId == null) return;
     const res = await saveConsultationNotes(consultationId, { tags: nextTags });
     if (!res.ok) {
-      toast.error("Failed to update tags");
+      notifications.show({ message: "Failed to update tags", color: "red" });
     }
   };
 

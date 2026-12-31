@@ -17,7 +17,7 @@ import {
 import { getAccount } from "@/features/onboarding/api";
 import { Profile, Gender, Todo, DocumentItem } from "@/types/profile";
 import { useAuthStore } from "@/store/useAuthStore";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import { getErrorMessage } from "@repo/lib";
 
 /**
@@ -272,7 +272,7 @@ export const useProfile = () => {
                 return updated;
             });
 
-            toast.success(`${variables.section.charAt(0).toUpperCase() + variables.section.slice(1).replace('_', ' ')} updated!`);
+            notifications.show({ message: `${variables.section.charAt(0).toUpperCase() + variables.section.slice(1).replace('_', ' ')} updated!`, color: "green" });
         }
     });
 

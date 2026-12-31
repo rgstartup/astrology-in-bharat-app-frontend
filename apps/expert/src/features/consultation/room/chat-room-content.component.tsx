@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { SegmentedControl } from "@mantine/core";
 import { useListState } from "@mantine/hooks";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import { useAuthStore } from "@/store/useAuthStore";
 import { SummaryModal } from "@/components/common/SummaryModal";
 import { ChatRoomHeader } from "./components/header";
@@ -244,7 +244,7 @@ export function ChatRoomContent({
         consultationId: newFlowId,
         error: voiceError,
       });
-      toast.error(voiceError);
+      notifications.show({ message: voiceError, color: "red" });
       voiceClearError();
     }
   }, [voiceError, voiceClearError, newFlowId]);
@@ -315,7 +315,7 @@ export function ChatRoomContent({
   const handleAddQuickQuestion = async (questionText: string): Promise<boolean> => {
     const res = await addQuickQuestion(questionText);
     if (!res.ok || !res.data) {
-      toast.error("Failed to add quick question");
+      notifications.show({ message: "Failed to add quick question", color: "red" });
       return false;
     }
     const added = res.data;
@@ -328,7 +328,7 @@ export function ChatRoomContent({
   const handleRemoveQuickQuestion = async (id: number) => {
     const res = await removeQuickQuestion(id);
     if (!res.ok) {
-      toast.error("Failed to remove quick question");
+      notifications.show({ message: "Failed to remove quick question", color: "red" });
       return;
     }
     qqHandlers.filter((q) => q.id !== id);

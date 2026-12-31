@@ -2,8 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { modals } from "@repo/design/mantine";
-import { toast } from "react-toastify";
+import { modals, notifications } from "@repo/design/mantine";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getChatSession, getChatHistory, activateChatSession } from "../api/chat-session.api";
 import { useChat } from "@/realtime/hooks/use-chat";
@@ -202,7 +201,11 @@ export function useChatRoomSession(sessionId: string, newFlowId: number | null, 
   useEffect(() => {
     if (!endedVerdict) return;
     setSessionStatus("completed");
-    toast.info("Session has ended. Redirecting...", { autoClose: 2000 });
+    notifications.show({
+        message: "Session has ended. Redirecting...",
+        color: "blue",
+        autoClose: 2000,
+      });
     setTimeout(() => router.push("/dashboard/consultations"), 2000);
   }, [endedVerdict, router]);
 
@@ -212,8 +215,10 @@ export function useChatRoomSession(sessionId: string, newFlowId: number | null, 
 
   useEffect(() => {
     if (isBalanceExhaustionPause) {
-      toast.warn("Client balance exhausted — chat paused. Waiting for recharge.", {
-        toastId: `chat_paused_${newFlowId ?? sessionId}`,
+      notifications.show({
+        id: `chat_paused_${newFlowId ?? sessionId}`,
+        message: "Client balance exhausted — chat paused. Waiting for recharge.",
+        color: "orange",
       });
     }
   }, [isBalanceExhaustionPause, newFlowId, sessionId]);
@@ -326,7 +331,7 @@ export function useChatRoomSession(sessionId: string, newFlowId: number | null, 
       if (msg.includes("active")) {
         setSessionStatus("active");
       } else {
-        toast.error(msg);
+        notifications.show({ message: msg, color: "red" });
       }
     }
     setIsActivating(false);
@@ -338,12 +343,12 @@ export function useChatRoomSession(sessionId: string, newFlowId: number | null, 
         const ack = await endLiveChat();
         const status = (ack as { status?: string } | undefined)?.status;
         if (status && status !== "ended" && status !== "ignored") {
-          toast.error("Failed to end chat. Please try again.");
+          notifications.show({ message: "Failed to end chat. Please try again.", color: "red" });
           return;
         }
         setSessionStatus("completed");
       } catch {
-        toast.error("Failed to end chat. Please try again.");
+        notifications.show({ message: "Failed to end chat. Please try again.", color: "red" });
         return;
       }
     }

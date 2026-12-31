@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ProductService } from "@/services/products.service";
 import { Product } from "@/types/product";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import { getErrorMessage } from "@repo/lib";
 
 export const useProducts = () => {
@@ -19,10 +19,10 @@ export const useProducts = () => {
         mutationFn: (formData: FormData) => ProductService.createProduct(formData),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["products"] });
-            toast.success("Product created successfully!");
+            notifications.show({ message: "Product created successfully!", color: "green" });
         },
         onError: (error: Error) => {
-            toast.error(getErrorMessage(error) || "Failed to create product");
+            notifications.show({ message: getErrorMessage(error) || "Failed to create product", color: "red" });
         },
     });
 
@@ -44,10 +44,10 @@ export const useProducts = () => {
                     return product;
                 });
             });
-            toast.success("Product updated successfully!");
+            notifications.show({ message: "Product updated successfully!", color: "green" });
         },
         onError: (error: Error) => {
-            toast.error(getErrorMessage(error) || "Failed to update product");
+            notifications.show({ message: getErrorMessage(error) || "Failed to update product", color: "red" });
         },
     });
 
@@ -59,10 +59,10 @@ export const useProducts = () => {
                 if (!oldData) return [];
                 return oldData.filter((product) => product.id !== id);
             });
-            toast.success("Product deleted successfully!");
+            notifications.show({ message: "Product deleted successfully!", color: "green" });
         },
         onError: (error: Error) => {
-            toast.error(getErrorMessage(error) || "Failed to delete product");
+            notifications.show({ message: getErrorMessage(error) || "Failed to delete product", color: "red" });
         },
     });
 

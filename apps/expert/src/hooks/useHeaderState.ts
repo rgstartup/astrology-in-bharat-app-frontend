@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { toast } from "react-toastify";
+import { notifications as mantineNotifications } from "@repo/design/mantine";
 import { useUnreadCount, useNotifications, useNotificationActions } from "@/features/notifications";
 import { useAuthStore } from "@/store/auth.store";
 import { useExpertAvailability } from "./useExpertAvailability";
@@ -41,7 +41,7 @@ export const useHeaderState = () => {
 
     setShowKycNotice(false);
     setIsNotificationOpen(false);
-    toast.success("Notifications cleared");
+    mantineNotifications.show({ message: "Notifications cleared", color: "green" });
   };
 
   const checkClosePopup = () => {

@@ -12,7 +12,7 @@ import {
   deleteAll,
 } from "./api";
 import type { ExpertNotification } from "./types";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 
 const SUBSCRIBE_EVENT = "notification:subscribe";
 const NEW_EVENT = "notification:new";
@@ -71,7 +71,10 @@ export function NotificationProvider({
   const onNew = useCallback(
     (payload: { notification: ExpertNotification }) => {
       prependNotification(payload.notification);
-      toast(payload.notification.message || payload.notification.title);
+      notifications.show({
+        title: payload.notification.title,
+        message: payload.notification.message || payload.notification.title,
+      });
     },
     [prependNotification],
   );

@@ -12,7 +12,7 @@ import {
   Shield,
   User,
 } from "@repo/design/lucide";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import { getErrorMessage } from "@repo/lib";
 import { Loading } from "@repo/ui";
 import { PersonalInfoForm } from "@/features/settings/personal-info";
@@ -135,7 +135,7 @@ function SettingsContent() {
 
       setEditMode(null);
     } catch (error) {
-      toast.error(getErrorMessage(error) || "Failed to save profile");
+      notifications.show({ message: getErrorMessage(error) || "Failed to save profile", color: "red" });
     } finally {
       setIsSaving(false);
     }
@@ -149,7 +149,7 @@ function SettingsContent() {
     setIsSaving(true);
     const [data, error] = await uploadDocument(file);
     if (error) {
-      toast.error(getErrorMessage(error) || "Upload failed");
+      notifications.show({ message: getErrorMessage(error) || "Upload failed", color: "red" });
       setIsSaving(false);
       return;
     }
@@ -278,7 +278,7 @@ function SettingsContent() {
               if (!e)
                 await handleSave("portfolio", { video: d.fileUrl || d.url });
               else {
-                toast.error(getErrorMessage(e) || "Video upload failed");
+                notifications.show({ message: getErrorMessage(e) || "Video upload failed", color: "red" });
                 setIsSaving(false);
               }
             }}
@@ -291,7 +291,7 @@ function SettingsContent() {
                   gallery: [...fetchedProfile.gallery, d.fileUrl || d.url],
                 });
               else {
-                toast.error(getErrorMessage(e) || "Image upload failed");
+                notifications.show({ message: getErrorMessage(e) || "Image upload failed", color: "red" });
                 setIsSaving(false);
               }
             }}
@@ -318,7 +318,7 @@ function SettingsContent() {
                   videos: [...fetchedProfile.videos, d.fileUrl || d.url],
                 });
               else {
-                toast.error(getErrorMessage(e) || "Video upload failed");
+                notifications.show({ message: getErrorMessage(e) || "Video upload failed", color: "red" });
                 setIsSaving(false);
               }
             }}
@@ -333,7 +333,7 @@ function SettingsContent() {
         <Tabs.Panel value="kyc-documents">
           <VerificationAndDocuments
             kycCompleted={fetchedProfile.kycCompleted}
-            onStartKYC={() => toast.info("KYC verification process initiated.")}
+            onStartKYC={() => notifications.show({ message: "KYC verification process initiated.", color: "blue" })}
             documents={fetchedProfile.documents || []}
             onUploadDocument={handleUploadDoc}
             onDeleteDocument={(id) =>
@@ -353,7 +353,7 @@ function SettingsContent() {
                   ],
                 });
               else {
-                toast.error(getErrorMessage(e) || "Certificate upload failed");
+                notifications.show({ message: getErrorMessage(e) || "Certificate upload failed", color: "red" });
                 setIsSaving(false);
               }
             }}
@@ -364,7 +364,7 @@ function SettingsContent() {
         <Tabs.Panel value="certificates">
           <VerificationAndDocuments
             kycCompleted={fetchedProfile.kycCompleted}
-            onStartKYC={() => toast.info("KYC verification process initiated.")}
+            onStartKYC={() => notifications.show({ message: "KYC verification process initiated.", color: "blue" })}
             documents={fetchedProfile.documents || []}
             onUploadDocument={handleUploadDoc}
             onDeleteDocument={(id) =>
@@ -384,7 +384,7 @@ function SettingsContent() {
                   ],
                 });
               else {
-                toast.error(getErrorMessage(e) || "Certificate upload failed");
+                notifications.show({ message: getErrorMessage(e) || "Certificate upload failed", color: "red" });
                 setIsSaving(false);
               }
             }}

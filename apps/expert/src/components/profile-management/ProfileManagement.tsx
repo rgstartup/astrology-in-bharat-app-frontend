@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { AlertTriangle, User, Briefcase, Image as ImageIcon, CreditCard, Shield, ListTodo, Award, ChevronRight } from "@repo/design/lucide";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import { getErrorMessage } from "@repo/lib";
 import PersonalInfo from "./PersonalInfo";
 import TodoList from "./TodoList";
@@ -128,7 +128,7 @@ const ProfileManagement = () => {
             
             setEditMode(null);
         } catch (error: any) {
-            toast.error(getErrorMessage(error) || "Failed to save profile");
+            notifications.show({ message: getErrorMessage(error) || "Failed to save profile", color: "red" });
         } finally {
             setIsSaving(false);
         }
@@ -140,7 +140,7 @@ const ProfileManagement = () => {
         setIsSaving(true);
         const [data, error] = await uploadDocument(file);
         if (error) { 
-            toast.error(getErrorMessage(error) || "Upload failed"); 
+            notifications.show({ message: getErrorMessage(error) || "Upload failed", color: "red" }); 
             setIsSaving(false);
             return; 
         }
@@ -310,7 +310,7 @@ const ProfileManagement = () => {
                             const [d, e] = await uploadVideo(f);
                             if (!e) await handleSave("portfolio", { video: d.fileUrl || d.url });
                             else {
-                                toast.error(getErrorMessage(e) || "Video upload failed");
+                                notifications.show({ message: getErrorMessage(e) || "Video upload failed", color: "red" });
                                 setIsSaving(false);
                             }
                         }}
@@ -321,7 +321,7 @@ const ProfileManagement = () => {
                             const [d, e] = await uploadDocument(f);
                             if (!e) await handleSave("portfolio", { gallery: [...fetchedProfile.gallery, d.fileUrl || d.url] });
                             else {
-                                toast.error(getErrorMessage(e) || "Image upload failed");
+                                notifications.show({ message: getErrorMessage(e) || "Image upload failed", color: "red" });
                                 setIsSaving(false);
                             }
                         }}
@@ -334,7 +334,7 @@ const ProfileManagement = () => {
                             const [d, e] = await uploadVideo(f);
                             if (!e) await handleSave("portfolio", { videos: [...fetchedProfile.videos, d.fileUrl || d.url] });
                             else {
-                                toast.error(getErrorMessage(e) || "Video upload failed");
+                                notifications.show({ message: getErrorMessage(e) || "Video upload failed", color: "red" });
                                 setIsSaving(false);
                             }
                         }}
@@ -349,7 +349,7 @@ const ProfileManagement = () => {
                 <div className={`w-full h-fit lg:col-span-2 transition-all duration-500 ${(activeTab === 'kyc-documents' || activeTab === 'certificates') ? 'scale-[1.005]' : 'scale-100'}`}>
                     <VerificationAndDocuments
                         kycCompleted={fetchedProfile.kycCompleted}
-                        onStartKYC={() => toast.info("KYC verification process initiated.")}
+                        onStartKYC={() => notifications.show({ message: "KYC verification process initiated.", color: "blue" })}
                         documents={fetchedProfile.documents || []}
                         onUploadDocument={handleUploadDoc}
                         onDeleteDocument={(id) => handleSave("documents", { documents: fetchedProfile.documents?.filter(d => d.id !== id) })}
@@ -360,7 +360,7 @@ const ProfileManagement = () => {
                             const [d, e] = await uploadDocument(f);
                             if (!e) await handleSave("certificates", { certificates: [...(fetchedProfile.certificates || []), d.fileUrl || d.url] });
                             else {
-                                toast.error(getErrorMessage(e) || "Certificate upload failed");
+                                notifications.show({ message: getErrorMessage(e) || "Certificate upload failed", color: "red" });
                                 setIsSaving(false);
                             }
                         }}

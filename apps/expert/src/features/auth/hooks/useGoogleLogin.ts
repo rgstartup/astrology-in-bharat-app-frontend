@@ -3,7 +3,7 @@
 import { useEffect, useCallback } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import { API_ROUTES } from "@/utils/api.routes";
 
 export interface UseGoogleLoginOptions {
@@ -40,7 +40,7 @@ export function useGoogleLogin(options: UseGoogleLoginOptions = {}) {
       if (onError) {
         onError(message);
       } else {
-        toast.error(message);
+        notifications.show({ message: message, color: "red" });
       }
 
       // Clean up error query param from URL

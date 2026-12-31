@@ -7,7 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Lock, Eye, EyeOff, CheckCircle, ShieldCheck } from "@repo/design/lucide";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 
 import { Button, Loading } from "@repo/ui";
 import { ResetPasswordSchema, ResetPasswordFormData } from "@/types/auth";
@@ -49,7 +49,7 @@ const ResetPasswordContent: React.FC = () => {
 
   useEffect(() => {
     if (!token) {
-      toast.error("Invalid or missing reset token.");
+      notifications.show({ message: "Invalid or missing reset token.", color: "red" });
       router.push("/");
     }
   }, [token, router]);
@@ -72,7 +72,7 @@ const ResetPasswordContent: React.FC = () => {
 
       if (result.success) {
         setIsSuccess(true);
-        toast.success("Password reset successful!");
+        notifications.show({ message: "Password reset successful!", color: "green" });
         setTimeout(() => {
           router.push("/");
         }, 3000);

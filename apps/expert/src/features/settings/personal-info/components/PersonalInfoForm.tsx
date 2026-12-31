@@ -20,9 +20,8 @@ import {
   TextInput,
   UnstyledButton,
 } from "@mantine/core";
-import { schemaResolver, useForm } from "@repo/design/mantine";
+import { schemaResolver, useForm, notifications } from "@repo/design/mantine";
 import { ChevronDown, ChevronUp, Save } from "@repo/design/lucide";
-import { toast } from "react-toastify";
 import type { Profile } from "@/types/profile";
 import { updatePersonalInfoApi } from "../api/update-personal-info";
 import {
@@ -68,12 +67,12 @@ export function PersonalInfoForm({ profile, onSaved }: PersonalInfoFormProps) {
     const result = await updatePersonalInfoApi(payload);
 
     if (!result.ok) {
-      toast.error(result.error?.message || "Failed to update personal info");
+      notifications.show({ message: result.error?.message || "Failed to update personal info", color: "red" });
       return;
     }
 
     form.resetDirty(values);
-    toast.success("Personal info updated");
+    notifications.show({ message: "Personal info updated", color: "green" });
     onSaved?.(values);
   };
 

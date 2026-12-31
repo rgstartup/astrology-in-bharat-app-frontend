@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useChatIncoming } from "@/realtime/hooks/use-chat-incoming";
 import { useVoiceSession } from "@/realtime/hooks/use-voice-session";
@@ -111,7 +111,7 @@ export function ChatIncomingStack() {
       setMicGranted(true);
     } catch (err) {
       console.warn("Microphone access denied:", err);
-      toast.error("Microphone access is required for voice and video consultations");
+      notifications.show({ message: "Microphone access is required for voice and video consultations", color: "red" });
     }
   };
 
@@ -260,7 +260,7 @@ export function ChatIncomingStack() {
         delete next[consultationId];
         return next;
       });
-      toast.error("Could not accept the consultation request");
+      notifications.show({ message: "Could not accept the consultation request", color: "red" });
     }
   };
 

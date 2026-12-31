@@ -14,7 +14,7 @@ import { createPortal } from "react-dom";
 import { X, Check } from "@repo/design/lucide";
 import "./earnings.css";
 import { exportElementToPDF } from "@/lib/export-utils";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import { StatsSkeleton, ChartSkeleton, InsightsSkeleton } from "../dashboard/DashboardSkeletons";
 import { getErrorMessage } from "@repo/lib/utils/error";
 
@@ -58,7 +58,7 @@ export default function EarningsPage() {
         );
         if (error) {
            console.error("[EarningsPage] Failed to load earnings stats:", error);
-           toast.error(getErrorMessage(error));
+           notifications.show({ message: getErrorMessage(error), color: "red" });
            setData(null);
         } else {
            setData(stats);
@@ -85,10 +85,10 @@ export default function EarningsPage() {
       const { exportDataToPDF } = await import('@/lib/export-utils');
       await exportDataToPDF(data, dateRangeStr, fileName);
       
-      toast.success("PDF Downloaded Successfully!");
+      notifications.show({ message: "PDF Downloaded Successfully!", color: "green" });
     } catch (error) {
       console.error("Export failed:", error);
-      toast.error(getErrorMessage(error) || "Failed to generate PDF. Please try again.");
+      notifications.show({ message: getErrorMessage(error) || "Failed to generate PDF. Please try again.", color: "red" });
     } finally {
       setIsExporting(false);
     }

@@ -24,7 +24,7 @@ import {
   Trash2,
   Video,
 } from "@repo/design/lucide";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import { toPricingProfile } from "@/lib/profile";
 import { useManageServicesStore } from "@/features/dashboard/store/manage-services.store";
 import {
@@ -104,9 +104,9 @@ export function ManageConsultationsClient({
     const result = await updateService(updated);
     if (result) {
       setModalMode(null);
-      toast.success("Service updated.");
+      notifications.show({ message: "Service updated.", color: "green" });
     } else {
-      toast.error("Failed to update service.");
+      notifications.show({ message: "Failed to update service.", color: "red" });
     }
   };
 
@@ -121,9 +121,9 @@ export function ManageConsultationsClient({
       useManageServicesStore.setState({
         profile: { ...profile, custom_services: updated },
       });
-      toast.success("Service removed.");
+      notifications.show({ message: "Service removed.", color: "green" });
     } catch {
-      toast.error("Failed to remove service.");
+      notifications.show({ message: "Failed to remove service.", color: "red" });
     }
   };
 

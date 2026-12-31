@@ -12,7 +12,7 @@ import {
 } from "@mantine/core";
 import { Check, Plus, Search } from "@repo/design/lucide";
 import { cx } from "@repo/design/cn";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import type {
   ProfessionItem,
   SpecializationItem,
@@ -110,7 +110,7 @@ export function ExpertiseStep({
 
   const handleAddProfession = async () => {
     if (trimmedProfQuery.length < 2) {
-      toast.error("Enter at least 2 characters for the profession title.");
+      notifications.show({ message: "Enter at least 2 characters for the profession title.", color: "red" });
       return;
     }
 
@@ -119,7 +119,7 @@ export function ExpertiseStep({
     setAddingProfession(false);
 
     if (!result.ok || !result.data) {
-      toast.error(result.error || "Could not add profession");
+      notifications.show({ message: result.error || "Could not add profession", color: "red" });
       return;
     }
 
@@ -131,7 +131,7 @@ export function ExpertiseStep({
       onToggleProfession(created.slug);
     }
     setProfQuery("");
-    toast.success(`Added "${created.title}"`);
+    notifications.show({ message: `Added "${created.title}"`, color: "green" });
   };
 
   const handleSelectSpecialization = (title: string) => {
@@ -146,7 +146,7 @@ export function ExpertiseStep({
 
   const handleAddSpecialization = async () => {
     if (trimmedSpecQuery.length < 2) {
-      toast.error("Enter at least 2 characters for the specialization title.");
+      notifications.show({ message: "Enter at least 2 characters for the specialization title.", color: "red" });
       return;
     }
 
@@ -155,7 +155,7 @@ export function ExpertiseStep({
     setAddingSpecialization(false);
 
     if (!result.ok || !result.data) {
-      toast.error(result.error || "Could not add specialization");
+      notifications.show({ message: result.error || "Could not add specialization", color: "red" });
       return;
     }
 
@@ -167,7 +167,7 @@ export function ExpertiseStep({
       onToggleSpecialization(created.slug);
     }
     setSpecQuery("");
-    toast.success(`Added "${created.title}"`);
+    notifications.show({ message: `Added "${created.title}"`, color: "green" });
   };
 
   return (

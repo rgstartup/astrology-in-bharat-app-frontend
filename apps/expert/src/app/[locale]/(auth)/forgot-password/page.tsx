@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Mail, ArrowLeft, CheckCircle } from "@repo/design/lucide";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 
 import { Button } from "@repo/ui";
 import { ForgotPasswordSchema, ForgotPasswordFormData } from "@/types/auth";
@@ -59,7 +59,7 @@ const ForgotPasswordPage: React.FC = () => {
 
       if (result.success) {
         setIsSent(true);
-        toast.success("Reset link sent! Please check your inbox.");
+        notifications.show({ message: "Reset link sent! Please check your inbox.", color: "green" });
       } else {
         setServerError(result.error || "Failed to send reset link.");
       }

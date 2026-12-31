@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { X, Sparkles, Save } from "@repo/design/lucide";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import { updateProfile, updatePricing } from "@/lib/profile";
 import { Loading } from "@repo/ui";
 import { getErrorMessage } from "@repo/lib/utils/error";
@@ -63,18 +63,18 @@ export function ServiceModal({
     if (!profile) return;
 
     if (price < 0) {
-      toast.error("Price cannot be negative.");
+      notifications.show({ message: "Price cannot be negative.", color: "red" });
       return;
     }
 
     // Add mode → always creates a custom service
     if (!isEdit) {
       if (!name.trim()) {
-        toast.error("Please provide a service name.");
+        notifications.show({ message: "Please provide a service name.", color: "red" });
         return;
       }
       if (price <= 0) {
-        toast.error("Please provide a valid price.");
+        notifications.show({ message: "Please provide a valid price.", color: "red" });
         return;
       }
       try {
@@ -89,14 +89,14 @@ export function ServiceModal({
         const updated = [...(profile.custom_services || []), newItem];
         const [res, error] = await updateProfile({ custom_services: updated });
         if (error) {
-          toast.error(getErrorMessage(error) || "Failed to add service.");
+          notifications.show({ message: getErrorMessage(error) || "Failed to add service.", color: "red" });
           return;
         }
         onSaved({ ...profile, custom_services: updated });
-        toast.success("Service added successfully!");
+        notifications.show({ message: "Service added successfully!", color: "green" });
         onClose();
       } catch (err: any) {
-        toast.error(getErrorMessage(err) || "Failed to add service.");
+        notifications.show({ message: getErrorMessage(err) || "Failed to add service.", color: "red" });
       } finally {
         setSaving(false);
       }
@@ -116,7 +116,7 @@ export function ServiceModal({
         );
         const [_, error] = await updateProfile({ custom_services: updated });
         if (error) {
-          toast.error(getErrorMessage(error) || "Failed to save service.");
+          notifications.show({ message: getErrorMessage(error) || "Failed to save service.", color: "red" });
           return;
         }
         onSaved({ ...profile, custom_services: updated });
@@ -125,15 +125,15 @@ export function ServiceModal({
         const payload = { [service.key]: Number(price) };
         const [_, error] = await updatePricing(payload);
         if (error) {
-          toast.error(getErrorMessage(error) || "Failed to save pricing.");
+          notifications.show({ message: getErrorMessage(error) || "Failed to save pricing.", color: "red" });
           return;
         }
         onSaved({ ...profile, ...payload } as PricingProfile);
       }
-      toast.success("Service updated successfully!");
+      notifications.show({ message: "Service updated successfully!", color: "green" });
       onClose();
     } catch (err: any) {
-      toast.error(getErrorMessage(err) || "Failed to save service.");
+      notifications.show({ message: getErrorMessage(err) || "Failed to save service.", color: "red" });
     } finally {
       setSaving(false);
     }

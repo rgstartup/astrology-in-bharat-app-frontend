@@ -9,7 +9,7 @@ import {
   poppinsFont,
 } from "@/lib/fonts";
 
-import { ToastContainer } from "react-toastify";
+import { Notifications } from "@repo/design/mantine";
 
 import { getMeAction } from "@/actions/auth";
 import {
@@ -23,7 +23,7 @@ import { cn } from "@/lib/cn";
 
 import "@mantine/core/styles.layer.css";
 import "@repo/design/styles";
-import "react-toastify/dist/ReactToastify.css";
+import "@repo/design/mantine/notifications.css";
 import "@/styles/index.css";
 
 export default async function RootLayout({
@@ -56,11 +56,7 @@ export default async function RootLayout({
               <AuthProvider initialUser={initialUser}>
                 <RealtimeProvider>
                   <NotificationProvider>{children}</NotificationProvider>
-                  <ToastContainer position="top-right" />
-                  <ToastContainer
-                    containerId="notification"
-                    position="bottom-right"
-                  />
+                  <Notifications position="top-right" />
                 </RealtimeProvider>
               </AuthProvider>
             </ReactQueryProvider>

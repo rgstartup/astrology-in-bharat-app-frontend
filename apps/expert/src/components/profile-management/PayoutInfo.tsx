@@ -9,7 +9,7 @@ import {
   Plus,
   CheckCircle2,
 } from "@repo/design/lucide";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import { Profile } from "@/types/profile";
 import {
   getBankAccounts,
@@ -56,7 +56,7 @@ export default function PayoutInfo({ isActive }: { isActive?: boolean }) {
       setAccounts(data);
     } else if (error) {
       console.error("Failed to fetch bank accounts:", error);
-      toast.error("Could not load bank accounts");
+      notifications.show({ message: "Could not load bank accounts", color: "red" });
     }
     setLoading(false);
   };
@@ -88,10 +88,10 @@ export default function PayoutInfo({ isActive }: { isActive?: boolean }) {
     if (confirm("Are you sure you want to remove this bank account?")) {
       const [res, error] = await deleteBankAccount(id);
       if (!error) {
-        toast.success((res as any)?.message || "Account removed successfully");
+        notifications.show({ message: (res as any)?.message || "Account removed successfully", color: "green" });
         fetchAccounts();
       } else {
-        toast.error(getErrorMessage(error) || "Failed to delete account");
+        notifications.show({ message: getErrorMessage(error) || "Failed to delete account", color: "red" });
       }
     }
   };
@@ -99,16 +99,16 @@ export default function PayoutInfo({ isActive }: { isActive?: boolean }) {
   const handleSetPrimary = async (id: string) => {
     const [res, error] = await setPrimaryBankAccount(id);
     if (!error) {
-      toast.success((res as any)?.message || "Primary account updated");
+      notifications.show({ message: (res as any)?.message || "Primary account updated", color: "green" });
       fetchAccounts();
     } else {
-      toast.error(getErrorMessage(error) || "Failed to set primary account");
+      notifications.show({ message: getErrorMessage(error) || "Failed to set primary account", color: "red" });
     }
   };
 
   const saveCurrentEdit = async () => {
     if (formData.account_number !== confirmAccNo) {
-      toast.error("Account numbers do not match!");
+      notifications.show({ message: "Account numbers do not match!", color: "red" });
       return;
     }
 
@@ -123,14 +123,12 @@ export default function PayoutInfo({ isActive }: { isActive?: boolean }) {
 
     const [res, error] = result;
     if (!error) {
-      toast.success(
-        (res as any)?.message ||
-          (editingAccountId === "new" ? "New bank account added" : "Bank account updated"),
-      );
+      notifications.show({ message: (res as any)?.message ||
+          (editingAccountId === "new" ? "New bank account added" : "Bank account updated"), color: "green" });
       setEditingAccountId(null);
       fetchAccounts();
     } else {
-      toast.error(getErrorMessage(error) || "Failed to save bank details");
+      notifications.show({ message: getErrorMessage(error) || "Failed to save bank details", color: "red" });
     }
   };
 

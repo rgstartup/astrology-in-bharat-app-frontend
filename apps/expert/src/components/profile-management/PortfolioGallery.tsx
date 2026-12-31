@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import { Image as ImageIcon, Video, Trash2, Plus, Upload, Link as LinkIcon, X, Play, Save, ChevronDown, ChevronUp } from "@repo/design/lucide";
 import Image from "next/image";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import Button from "@/components/ui/button";
 import { Profile } from "@/types/profile";
 
@@ -73,7 +73,7 @@ export default function PortfolioGallery({
             // Check file size (50MB limit)
             if (file.size > 50 * 1024 * 1024) {
                 const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
-                toast.error(`❌ Video too large! Your file is ${sizeMB}MB. Maximum allowed size is 50MB.`);
+                notifications.show({ message: `❌ Video too large! Your file is ${sizeMB}MB. Maximum allowed size is 50MB.`, color: "red" });
                 if (e.target) e.target.value = "";
                 return;
             }
@@ -91,7 +91,7 @@ export default function PortfolioGallery({
         // Check file size (50MB limit)
         if (file.size > 50 * 1024 * 1024) {
             const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
-            toast.error(`❌ Video too large! Your file is ${sizeMB}MB. Maximum allowed size is 50MB.`);
+            notifications.show({ message: `❌ Video too large! Your file is ${sizeMB}MB. Maximum allowed size is 50MB.`, color: "red" });
             if (e.target) e.target.value = "";
             return;
         }
@@ -105,13 +105,13 @@ export default function PortfolioGallery({
             const duration = videoElement.duration;
 
             if (duration < 30) {
-                toast.error("Intro video cannot be shorter than 30 seconds! (Minimum 30 seconds required)");
+                notifications.show({ message: "Intro video cannot be shorter than 30 seconds! (Minimum 30 seconds required)", color: "red" });
                 if (e.target) e.target.value = "";
                 return;
             }
 
             if (duration > 90) {
-                toast.error("Intro video cannot be longer than 90 seconds! (Maximum 90 seconds allowed)");
+                notifications.show({ message: "Intro video cannot be longer than 90 seconds! (Maximum 90 seconds allowed)", color: "red" });
                 if (e.target) e.target.value = "";
                 return;
             }
@@ -122,7 +122,7 @@ export default function PortfolioGallery({
         };
 
         videoElement.onerror = () => {
-            toast.error("Video file invalid hai ya load nahi ho rahi.");
+            notifications.show({ message: "Video file invalid hai ya load nahi ho rahi.", color: "red" });
             if (e.target) e.target.value = "";
         };
 

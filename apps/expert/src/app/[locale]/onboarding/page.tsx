@@ -1,7 +1,7 @@
 "use client";
 
 import { Box, Button, Group } from "@mantine/core";
-import { toast } from "react-toastify";
+import { notifications } from "@repo/design/mantine";
 import apiV2 from "@/api/apiV2";
 import { API_ROUTES } from "@/utils/api.routes";
 import { completeOnboarding } from "@/features/onboarding/api";
@@ -57,10 +57,8 @@ export default function OnboardingPage() {
 
     const completeResult = await completeOnboarding();
     if (!completeResult.ok) {
-      toast.error(
-        (completeResult.error as { message?: string } | undefined)?.message ||
-          "Failed to complete onboarding",
-      );
+      notifications.show({ message: (completeResult.error as { message?: string } | undefined)?.message ||
+          "Failed to complete onboarding", color: "red" });
       setSubmitting(false);
       setSkipping(false);
       return;
@@ -83,7 +81,7 @@ export default function OnboardingPage() {
         slugs: selectedProfessions,
       });
       if (!profSync.ok) {
-        toast.error(profSync.error?.message || "Failed to save professions");
+        notifications.show({ message: profSync.error?.message || "Failed to save professions", color: "red" });
         setSubmitting(false);
         return;
       }
@@ -94,9 +92,7 @@ export default function OnboardingPage() {
         slugs: selectedSpecializations,
       });
       if (!specSync.ok) {
-        toast.error(
-          specSync.error?.message || "Failed to save specializations",
-        );
+        notifications.show({ message: specSync.error?.message || "Failed to save specializations", color: "red" });
         setSubmitting(false);
         return;
       }
