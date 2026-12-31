@@ -40,13 +40,7 @@ export function useAccountStatusBanner(): AccountStatusBanner | null {
     };
   }
 
-  return {
-    tone: "warning",
-    message:
-      "Your account is inactive. Complete your profile and KYC for review.",
-    ctaLabel: "Complete KYC",
-    ctaHref: "/dashboard/settings?tab=kyc-documents",
-  };
+  return null;
 }
 
 interface TopStatusBarProps {
@@ -55,7 +49,7 @@ interface TopStatusBarProps {
 
 /**
  * Slim full-width top bar above the dashboard header showing account-level
- * KYC / verification blockers.
+ * rejection notices.
  */
 export function TopStatusBar({ banner }: TopStatusBarProps) {
   if (!banner) return null;

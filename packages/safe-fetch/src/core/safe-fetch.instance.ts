@@ -5,6 +5,7 @@ import {
   LegacyResult,
   executeFetch,
   getCallSite,
+  getCallSiteFromInit,
   mergeHeaders,
   withBody,
 } from "./index";
@@ -22,7 +23,7 @@ export function createSafeFetchInstance(
     url: string,
     init?: SafeFetchInit,
   ) => {
-    const callSite = getCallSite(instance);
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(instance);
     return executeFetch<T, TErrorBody>(url, init, config, callSite);
   }) as SafeFetchInstance;
 
@@ -30,7 +31,7 @@ export function createSafeFetchInstance(
     url: string,
     init?: SafeFetchInit,
   ) => {
-    const callSite = getCallSite(instance.get);
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(instance.get);
     return executeFetch<T, TErrorBody>(
       url,
       { method: "GET", ...init },
@@ -44,7 +45,7 @@ export function createSafeFetchInstance(
     body?: unknown,
     init?: SafeFetchInit,
   ) => {
-    const callSite = getCallSite(instance.post);
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(instance.post);
     return executeFetch<T, TErrorBody>(
       url,
       { ...withBody("POST", body), ...init },
@@ -58,7 +59,7 @@ export function createSafeFetchInstance(
     body?: unknown,
     init?: SafeFetchInit,
   ) => {
-    const callSite = getCallSite(instance.put);
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(instance.put);
     return executeFetch<T, TErrorBody>(
       url,
       { ...withBody("PUT", body), ...init },
@@ -72,7 +73,7 @@ export function createSafeFetchInstance(
     body?: unknown,
     init?: SafeFetchInit,
   ) => {
-    const callSite = getCallSite(instance.patch);
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(instance.patch);
     return executeFetch<T, TErrorBody>(
       url,
       { ...withBody("PATCH", body), ...init },
@@ -85,7 +86,7 @@ export function createSafeFetchInstance(
     url: string,
     init?: SafeFetchInit,
   ) => {
-    const callSite = getCallSite(instance.delete);
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(instance.delete);
     return executeFetch<T, TErrorBody>(
       url,
       { method: "DELETE", ...init },
@@ -99,7 +100,7 @@ export function createSafeFetchInstance(
     body: FormData,
     init?: SafeFetchInit,
   ) => {
-    const callSite = getCallSite(instance.upload);
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(instance.upload);
     return executeFetch<T, TErrorBody>(
       url,
       { ...withBody("POST", body), ...init },

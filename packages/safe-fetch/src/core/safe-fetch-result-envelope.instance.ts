@@ -14,10 +14,13 @@ import type { ApiErrorBody, FieldErrors } from "./error";
 import { ApiError } from "./error";
 import type { Result } from "./result";
 import { createSafeFetchResultInstance } from "./safe-fetch-result.instance";
-import type {
-  SafeFetchResultInstance,
-  SafeFetchInstanceConfig,
-  SafeFetchInit,
+import {
+  getCallSite,
+  getCallSiteFromInit,
+  withCallSite,
+  type SafeFetchResultInstance,
+  type SafeFetchInstanceConfig,
+  type SafeFetchInit,
 } from "./index";
 
 /** Backend symmetric response envelope. */
@@ -186,6 +189,7 @@ export async function unwrapEnvelope<
 >(
   promise: Promise<Result<EnvelopeResponse<T>, TErrorBody>>,
   onError?: SafeFetchInstanceConfig["onError"],
+  callSiteStack?: string,
 ): Promise<EnvelopeResult<T, TErrorBody>> {
   const result = await promise;
   if (!result.ok) {
@@ -212,6 +216,7 @@ export async function unwrapEnvelope<
       {
         errorCode: envelope.error?.code,
         fieldErrors,
+        callSiteStack,
       },
     );
 
@@ -252,69 +257,89 @@ export function createSafeFetchEnvelopeInstance(
     url: string,
     init?: SafeFetchInit,
   ): Promise<EnvelopeResult<T, TErrorBody>> => {
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(callable);
     return unwrapEnvelope(
-      base<EnvelopeResponse<T>, TErrorBody>(url, init),
+      base<EnvelopeResponse<T>, TErrorBody>(url, withCallSite(init, callSite)),
       config.onError,
+      callSite,
     );
   }) as SafeFetchEnvelopeInstance;
 
   callable.get = <T, TErrorBody extends ApiErrorBody = ApiErrorBody>(
     url: string,
     init?: SafeFetchInit,
-  ) =>
-    unwrapEnvelope(
-      base.get<EnvelopeResponse<T>, TErrorBody>(url, init),
+  ) => {
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(callable.get);
+    return unwrapEnvelope(
+      base.get<EnvelopeResponse<T>, TErrorBody>(url, withCallSite(init, callSite)),
       config.onError,
+      callSite,
     );
+  };
 
   callable.post = <T, TErrorBody extends ApiErrorBody = ApiErrorBody>(
     url: string,
     body?: unknown,
     init?: SafeFetchInit,
-  ) =>
-    unwrapEnvelope(
-      base.post<EnvelopeResponse<T>, TErrorBody>(url, body, init),
+  ) => {
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(callable.post);
+    return unwrapEnvelope(
+      base.post<EnvelopeResponse<T>, TErrorBody>(url, body, withCallSite(init, callSite)),
       config.onError,
+      callSite,
     );
+  };
 
   callable.put = <T, TErrorBody extends ApiErrorBody = ApiErrorBody>(
     url: string,
     body?: unknown,
     init?: SafeFetchInit,
-  ) =>
-    unwrapEnvelope(
-      base.put<EnvelopeResponse<T>, TErrorBody>(url, body, init),
+  ) => {
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(callable.put);
+    return unwrapEnvelope(
+      base.put<EnvelopeResponse<T>, TErrorBody>(url, body, withCallSite(init, callSite)),
       config.onError,
+      callSite,
     );
+  };
 
   callable.patch = <T, TErrorBody extends ApiErrorBody = ApiErrorBody>(
     url: string,
     body?: unknown,
     init?: SafeFetchInit,
-  ) =>
-    unwrapEnvelope(
-      base.patch<EnvelopeResponse<T>, TErrorBody>(url, body, init),
+  ) => {
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(callable.patch);
+    return unwrapEnvelope(
+      base.patch<EnvelopeResponse<T>, TErrorBody>(url, body, withCallSite(init, callSite)),
       config.onError,
+      callSite,
     );
+  };
 
   callable.delete = <T, TErrorBody extends ApiErrorBody = ApiErrorBody>(
     url: string,
     init?: SafeFetchInit,
-  ) =>
-    unwrapEnvelope(
-      base.delete<EnvelopeResponse<T>, TErrorBody>(url, init),
+  ) => {
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(callable.delete);
+    return unwrapEnvelope(
+      base.delete<EnvelopeResponse<T>, TErrorBody>(url, withCallSite(init, callSite)),
       config.onError,
+      callSite,
     );
+  };
 
   callable.upload = <T, TErrorBody extends ApiErrorBody = ApiErrorBody>(
     url: string,
     body: FormData,
     init?: SafeFetchInit,
-  ) =>
-    unwrapEnvelope(
-      base.upload<EnvelopeResponse<T>, TErrorBody>(url, body, init),
+  ) => {
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(callable.upload);
+    return unwrapEnvelope(
+      base.upload<EnvelopeResponse<T>, TErrorBody>(url, body, withCallSite(init, callSite)),
       config.onError,
+      callSite,
     );
+  };
 
   /** Inherit config and override with new values — headers are merged, not replaced */
   callable.extend = (overrides: SafeFetchInstanceConfig) =>

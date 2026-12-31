@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
 import { Box, Button, Paper, Progress, Text, Title } from "@mantine/core";
 import { ONBOARDING_STEPS, StepProgress } from "./step-progress.component";
-import type { OnboardingStatus } from "../../types";
+import type { OnboardingStatus } from "../types";
 import classes from "./onboarding-wizard.module.css";
 
 export interface WizardFrameProps {
   title: string;
   subtitle: string;
   step: number;
+  skippedSteps?: number[];
   status: OnboardingStatus;
   busy: boolean;
   onSkip: () => void;
@@ -19,6 +20,7 @@ export function WizardFrame({
   title,
   subtitle,
   step,
+  skippedSteps,
   status,
   busy,
   onSkip,
@@ -48,6 +50,7 @@ export function WizardFrame({
 
         <StepProgress
           current={step}
+          skippedSteps={skippedSteps}
           onSelectStep={onSelectStep}
           disabled={busy}
         />

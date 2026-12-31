@@ -1,6 +1,7 @@
 "use client";
 
-import { create } from "zustand";
+import { createContext, useContext } from "react";
+import { createStore, useStore, type StoreApi } from "zustand";
 import type { OnboardingStatus } from "../types";
 import type {
   ExpertAccount,
@@ -8,144 +9,217 @@ import type {
   SpecializationItem,
 } from "@repo/lib/contracts/expert/account-api";
 
+export const TOTAL_ONBOARDING_STEPS = 4;
+
+export interface OnboardingInitialData {
+  status: OnboardingStatus | null;
+  account: ExpertAccount | null;
+  professions: ProfessionItem[];
+  specializations: SpecializationItem[];
+}
+
 export interface OnboardingWizardStore {
-  // Server-fetched state
   status: OnboardingStatus | null;
   account: ExpertAccount | null;
   loading: boolean;
   error: unknown | null;
 
-  // Wizard step
   step: number;
+  totalSteps: number;
+  skippedSteps: number[];
   submitting: boolean;
   skipping: boolean;
 
-  // Step 0: Professions
   professions: ProfessionItem[];
   selectedProfessions: string[];
 
-  // Step 1: Specializations
   specializations: SpecializationItem[];
   selectedSpecializations: string[];
 
-  // Step 2: Profile
   fullName: string;
   gender: string;
   phone: string;
   aboutMe: string;
   avatarUrl: string | null;
 
-  // Actions — server data
   setStatus: (status: OnboardingStatus | null) => void;
   setAccount: (account: ExpertAccount | null) => void;
   setLoading: (loading: boolean) => void;
   setError: (error: unknown | null) => void;
 
-  // Actions — wizard navigation
   setStep: (step: number) => void;
+  nextStep: () => void;
+  prevStep: () => void;
+  markStepCompleted: (stepIndex: number) => void;
+  markStepSkipped: (stepIndex: number) => void;
+  skipStep: () => boolean;
   setSubmitting: (submitting: boolean) => void;
   setSkipping: (skipping: boolean) => void;
 
-  // Actions — step 0
   setProfessions: (professions: ProfessionItem[]) => void;
   toggleProfession: (slug: string) => void;
 
-  // Actions — step 1
   setSpecializations: (specializations: SpecializationItem[]) => void;
   toggleSpecialization: (slug: string) => void;
 
-  // Actions — step 2
   setFullName: (value: string) => void;
   setGender: (value: string) => void;
   setPhone: (value: string) => void;
   setAboutMe: (value: string) => void;
   setAvatarUrl: (url: string | null) => void;
 
-  // Lifecycle
   reset: () => void;
 }
 
-export const useOnboardingStore = create<OnboardingWizardStore>((set) => ({
-  // Server-fetched state
-  status: null,
-  account: null,
-  loading: true,
-  error: null,
+function deriveInitialProfile(account: ExpertAccount | null) {
+  if (!account) {
+    return { fullName: "", gender: "", phone: "", aboutMe: "", avatarUrl: null };
+  }
+  return {
+    fullName: account.name ?? "",
+    gender: account.gender ?? "",
+    phone: account.phone ?? account.phone_number ?? "",
+    aboutMe: account.about ?? "",
+    avatarUrl: account.avatar_media?.url || account.avatar || null,
+  };
+}
 
-  // Wizard step
-  step: 0,
-  submitting: false,
-  skipping: false,
+export function createOnboardingStore(
+  initial?: OnboardingInitialData,
+): StoreApi<OnboardingWizardStore> {
+  const profile = deriveInitialProfile(initial?.account ?? null);
 
-  // Step 0: Professions
-  professions: [],
-  selectedProfessions: [],
+  return createStore<OnboardingWizardStore>((set, get) => ({
+    status: initial?.status ?? null,
+    account: initial?.account ?? null,
+    loading: false,
+    error: null,
 
-  // Step 1: Specializations
-  specializations: [],
-  selectedSpecializations: [],
+    step: 0,
+    totalSteps: TOTAL_ONBOARDING_STEPS,
+    skippedSteps: [],
+    submitting: false,
+    skipping: false,
 
-  // Step 2: Profile
-  fullName: "",
-  gender: "",
-  phone: "",
-  aboutMe: "",
-  avatarUrl: null,
+    professions: initial?.professions ?? [],
+    selectedProfessions: [],
 
-  // Actions — server data
-  setStatus: (status) => set({ status }),
-  setAccount: (account) => set({ account }),
-  setLoading: (loading) => set({ loading }),
-  setError: (error) => set({ error }),
+    specializations: initial?.specializations ?? [],
+    selectedSpecializations: [],
 
-  // Actions — wizard navigation
-  setStep: (step) => set({ step }),
-  setSubmitting: (submitting) => set({ submitting }),
-  setSkipping: (skipping) => set({ skipping }),
+    fullName: profile.fullName,
+    gender: profile.gender,
+    phone: profile.phone,
+    aboutMe: profile.aboutMe,
+    avatarUrl: profile.avatarUrl,
 
-  // Actions — step 0
-  setProfessions: (professions) => set({ professions }),
-  toggleProfession: (slug) =>
-    set((state) => ({
-      selectedProfessions: state.selectedProfessions.includes(slug)
-        ? state.selectedProfessions.filter((p) => p !== slug)
-        : [...state.selectedProfessions, slug],
-    })),
+    setStatus: (status) => set({ status }),
+    setAccount: (account) => set({ account }),
+    setLoading: (loading) => set({ loading }),
+    setError: (error) => set({ error }),
 
-  // Actions — step 1
-  setSpecializations: (specializations) => set({ specializations }),
-  toggleSpecialization: (slug) =>
-    set((state) => ({
-      selectedSpecializations: state.selectedSpecializations.includes(slug)
-        ? state.selectedSpecializations.filter((sid) => sid !== slug)
-        : [...state.selectedSpecializations, slug],
-    })),
+    setStep: (step) =>
+      set({
+        step: Math.max(0, Math.min(step, TOTAL_ONBOARDING_STEPS - 1)),
+      }),
+    nextStep: () =>
+      set((state) => ({
+        step: Math.min(state.step + 1, TOTAL_ONBOARDING_STEPS - 1),
+      })),
+    prevStep: () =>
+      set((state) => ({
+        step: Math.max(0, state.step - 1),
+      })),
+    markStepCompleted: (stepIndex) =>
+      set((state) => ({
+        skippedSteps: state.skippedSteps.filter((s) => s !== stepIndex),
+      })),
+    markStepSkipped: (stepIndex) =>
+      set((state) => ({
+        skippedSteps: state.skippedSteps.includes(stepIndex)
+          ? state.skippedSteps
+          : [...state.skippedSteps, stepIndex],
+      })),
+    skipStep: () => {
+      const { step, skippedSteps } = get();
+      const nextSkipped = skippedSteps.includes(step)
+        ? skippedSteps
+        : [...skippedSteps, step];
+      const hasNext = step < TOTAL_ONBOARDING_STEPS - 1;
+      set({
+        totalSteps: TOTAL_ONBOARDING_STEPS,
+        skippedSteps: nextSkipped,
+        step: hasNext ? step + 1 : step,
+      });
+      return hasNext;
+    },
+    setSubmitting: (submitting) => set({ submitting }),
+    setSkipping: (skipping) => set({ skipping }),
 
-  // Actions — step 2
-  setFullName: (fullName) => set({ fullName }),
-  setGender: (gender) => set({ gender }),
-  setPhone: (phone) => set({ phone }),
-  setAboutMe: (aboutMe) => set({ aboutMe }),
-  setAvatarUrl: (avatarUrl) => set({ avatarUrl }),
+    setProfessions: (professions) => set({ professions }),
+    toggleProfession: (slug) =>
+      set((state) => ({
+        selectedProfessions: state.selectedProfessions.includes(slug)
+          ? state.selectedProfessions.filter((p) => p !== slug)
+          : [...state.selectedProfessions, slug],
+      })),
 
-  // Lifecycle
-  reset: () =>
-    set({
-      status: null,
-      account: null,
-      loading: true,
-      error: null,
-      step: 0,
-      submitting: false,
-      skipping: false,
-      professions: [],
-      selectedProfessions: [],
-      specializations: [],
-      selectedSpecializations: [],
-      fullName: "",
-      gender: "",
-      phone: "",
-      aboutMe: "",
-      avatarUrl: null,
-    }),
-}));
+    setSpecializations: (specializations) => set({ specializations }),
+    toggleSpecialization: (slug) =>
+      set((state) => ({
+        selectedSpecializations: state.selectedSpecializations.includes(slug)
+          ? state.selectedSpecializations.filter((sid) => sid !== slug)
+          : [...state.selectedSpecializations, slug],
+      })),
+
+    setFullName: (fullName) => set({ fullName }),
+    setGender: (gender) => set({ gender }),
+    setPhone: (phone) => set({ phone }),
+    setAboutMe: (aboutMe) => set({ aboutMe }),
+    setAvatarUrl: (avatarUrl) => set({ avatarUrl }),
+
+    reset: () =>
+      set({
+        status: null,
+        account: null,
+        loading: false,
+        error: null,
+        step: 0,
+        totalSteps: TOTAL_ONBOARDING_STEPS,
+        skippedSteps: [],
+        submitting: false,
+        skipping: false,
+        professions: [],
+        selectedProfessions: [],
+        specializations: [],
+        selectedSpecializations: [],
+        fullName: "",
+        gender: "",
+        phone: "",
+        aboutMe: "",
+        avatarUrl: null,
+      }),
+  }));
+}
+
+export const OnboardingStoreContext =
+  createContext<StoreApi<OnboardingWizardStore> | null>(null);
+
+export function useOnboardingStore(): OnboardingWizardStore;
+export function useOnboardingStore<T>(
+  selector: (state: OnboardingWizardStore) => T,
+): T;
+export function useOnboardingStore<T>(
+  selector?: (state: OnboardingWizardStore) => T,
+) {
+  const store = useContext(OnboardingStoreContext);
+  if (!store) {
+    throw new Error(
+      "useOnboardingStore must be used within an <OnboardingProvider>",
+    );
+  }
+  return useStore(
+    store,
+    selector ?? ((state) => state as unknown as T),
+  );
+}

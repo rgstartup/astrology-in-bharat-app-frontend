@@ -2,10 +2,13 @@ import {
   SafeFetchResultInstance,
   SafeFetchInstanceConfig,
   SafeFetchInit,
+  executeFetch,
+  getCallSite,
+  getCallSiteFromInit,
   toResult,
   mergeHeaders,
+  withBody,
 } from "./index";
-import { createSafeFetchInstance } from "./safe-fetch.instance";
 import { ApiErrorBody } from "./error";
 
 /**
@@ -14,49 +17,107 @@ import { ApiErrorBody } from "./error";
 export function createSafeFetchResultInstance(
   config: SafeFetchInstanceConfig = {},
 ): SafeFetchResultInstance {
-  const legacyInstance = createSafeFetchInstance(config);
-
   const instance = (<T, TErrorBody extends ApiErrorBody = ApiErrorBody>(
     url: string,
     init?: SafeFetchInit,
-  ) =>
-    toResult(
-      legacyInstance<T, TErrorBody>(url, init),
-    )) as SafeFetchResultInstance;
+  ) => {
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(instance);
+    return toResult(executeFetch<T, TErrorBody>(url, init, config, callSite));
+  }) as SafeFetchResultInstance;
 
   instance.get = <T, TErrorBody extends ApiErrorBody = ApiErrorBody>(
     url: string,
     init?: SafeFetchInit,
-  ) => toResult(legacyInstance.get<T, TErrorBody>(url, init));
+  ) => {
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(instance.get);
+    return toResult(
+      executeFetch<T, TErrorBody>(
+        url,
+        { method: "GET", ...init },
+        config,
+        callSite,
+      ),
+    );
+  };
 
   instance.post = <T, TErrorBody extends ApiErrorBody = ApiErrorBody>(
     url: string,
     body?: unknown,
     init?: SafeFetchInit,
-  ) => toResult(legacyInstance.post<T, TErrorBody>(url, body, init));
+  ) => {
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(instance.post);
+    return toResult(
+      executeFetch<T, TErrorBody>(
+        url,
+        { ...withBody("POST", body), ...init },
+        config,
+        callSite,
+      ),
+    );
+  };
 
   instance.put = <T, TErrorBody extends ApiErrorBody = ApiErrorBody>(
     url: string,
     body?: unknown,
     init?: SafeFetchInit,
-  ) => toResult(legacyInstance.put<T, TErrorBody>(url, body, init));
+  ) => {
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(instance.put);
+    return toResult(
+      executeFetch<T, TErrorBody>(
+        url,
+        { ...withBody("PUT", body), ...init },
+        config,
+        callSite,
+      ),
+    );
+  };
 
   instance.patch = <T, TErrorBody extends ApiErrorBody = ApiErrorBody>(
     url: string,
     body?: unknown,
     init?: SafeFetchInit,
-  ) => toResult(legacyInstance.patch<T, TErrorBody>(url, body, init));
+  ) => {
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(instance.patch);
+    return toResult(
+      executeFetch<T, TErrorBody>(
+        url,
+        { ...withBody("PATCH", body), ...init },
+        config,
+        callSite,
+      ),
+    );
+  };
 
   instance.delete = <T, TErrorBody extends ApiErrorBody = ApiErrorBody>(
     url: string,
     init?: SafeFetchInit,
-  ) => toResult(legacyInstance.delete<T, TErrorBody>(url, init));
+  ) => {
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(instance.delete);
+    return toResult(
+      executeFetch<T, TErrorBody>(
+        url,
+        { method: "DELETE", ...init },
+        config,
+        callSite,
+      ),
+    );
+  };
 
   instance.upload = <T, TErrorBody extends ApiErrorBody = ApiErrorBody>(
     url: string,
     body: FormData,
     init?: SafeFetchInit,
-  ) => toResult(legacyInstance.upload<T, TErrorBody>(url, body, init));
+  ) => {
+    const callSite = getCallSiteFromInit(init) ?? getCallSite(instance.upload);
+    return toResult(
+      executeFetch<T, TErrorBody>(
+        url,
+        { ...withBody("POST", body), ...init },
+        config,
+        callSite,
+      ),
+    );
+  };
 
   instance.extend = (overrides: SafeFetchInstanceConfig) =>
     createSafeFetchResultInstance({

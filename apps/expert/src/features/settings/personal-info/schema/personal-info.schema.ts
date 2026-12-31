@@ -2,11 +2,16 @@ import { z } from "zod";
 import type { Profile } from "@/types/profile";
 
 export const personalInfoSchema = z.object({
-  name: z
+  first_name: z
     .string()
     .trim()
-    .min(2, { message: "Full name must be at least 2 characters" })
-    .max(120, { message: "Full name is too long" }),
+    .min(2, { message: "First name must be at least 2 characters" })
+    .max(60, { message: "First name is too long" }),
+  last_name: z
+    .string()
+    .trim()
+    .max(60, { message: "Last name is too long" })
+    .optional(),
   gender: z.enum(["male", "female", "other"], {
     message: "Select a gender",
   }),
@@ -48,6 +53,8 @@ export const personalInfoSchema = z.object({
 export type PersonalInfoFormValues = z.infer<typeof personalInfoSchema>;
 
 export interface PersonalInfoApiPayload {
+  first_name?: string;
+  last_name?: string;
   name?: string;
   gender: "male" | "female" | "other";
   date_of_birth?: string;
@@ -79,8 +86,18 @@ export function toPersonalInfoFormValues(
       ? profile.gender
       : "other";
 
+  const raw = profile as unknown as Record<string, unknown>;
+  const nameParts = (profile.name || "").trim().split(/\s+/);
+
   return {
-    name: profile.name || "",
+    first_name:
+      typeof raw.first_name === "string" && raw.first_name.trim()
+        ? raw.first_name
+        : nameParts[0] || "",
+    last_name:
+      typeof raw.last_name === "string" && raw.last_name.trim()
+        ? raw.last_name
+        : nameParts.slice(1).join(" ") || "",
     gender: genderValue,
     date_of_birth: profile.date_of_birth
       ? profile.date_of_birth.split("T")[0]
@@ -118,6 +135,8 @@ export function toPersonalInfoPayload(
     .filter(Boolean);
 
   const payload: PersonalInfoApiPayload = {
+    first_name: values.first_name.trim(),
+    last_name: values.last_name?.trim() || undefined,
     gender: values.gender,
     date_of_birth: values.date_of_birth || undefined,
     phone_number: values.phoneNumber || undefined,
@@ -142,8 +161,11 @@ export function toPersonalInfoPayload(
       : [],
   };
 
-  if (values.name.trim() && values.name.trim() !== (originalName || "").trim()) {
-    payload.name = values.name.trim();
+  const derivedName = [values.first_name.trim(), values.last_name?.trim()]
+    .filter(Boolean)
+    .join(" ");
+  if (derivedName && derivedName !== (originalName || "").trim()) {
+    payload.name = derivedName;
   }
 
   return payload;

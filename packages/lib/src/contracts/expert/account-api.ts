@@ -71,8 +71,13 @@ export interface CustomServiceItem {
 
 export interface ExpertAccount {
   id: string;
+  first_name?: string | null;
+  last_name?: string | null;
   name: string | null;
   gender: string | null;
+  phone?: string | null;
+  phone_number?: string | null;
+  date_of_birth?: string | null;
   about: string | null;
   languages: string | null;
   avatar: string | null;

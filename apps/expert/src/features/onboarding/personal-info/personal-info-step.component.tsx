@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { z } from "zod";
 import {
   Box,
   Button,
@@ -16,43 +15,12 @@ import { schemaResolver, useForm } from "@repo/design/mantine";
 import { toast } from "react-toastify";
 import apiV2 from "@/api/apiV2";
 import { API_ROUTES } from "@/utils/api.routes";
+import {
+  personalInfoStepSchema,
+  type PersonalInfoStepValues,
+} from "./personal-info.schema";
 import { ProfileStep } from "./profile-step.component";
-import classes from "./onboarding-wizard.module.css";
-
-const personalInfoStepSchema = z.object({
-  full_name: z
-    .string()
-    .trim()
-    .min(2, { message: "Full name must be at least 2 characters" })
-    .max(120, { message: "Full name is too long" }),
-  gender: z.enum(["male", "female", "other"], {
-    message: "Select a gender",
-  }),
-  phone: z.string().trim().max(20, { message: "Phone number is too long" }).optional(),
-  date_of_birth: z
-    .string()
-    .optional()
-    .refine(
-      (val) => {
-        if (!val) return true;
-        const parsed = new Date(val);
-        if (Number.isNaN(parsed.getTime())) return false;
-        const minAdult = new Date();
-        minAdult.setFullYear(minAdult.getFullYear() - 18);
-        return parsed <= minAdult;
-      },
-      { message: "Must be at least 18 years old" },
-    ),
-  experience_in_years: z.coerce
-    .number()
-    .int({ message: "Must be a whole number" })
-    .min(0, { message: "Cannot be negative" })
-    .max(80, { message: "Enter a valid number of years" }),
-  languages: z.string().trim().optional(),
-  about_me: z.string().trim().max(1500, { message: "Keep intro under 1500 chars" }).optional(),
-});
-
-export type PersonalInfoStepValues = z.infer<typeof personalInfoStepSchema>;
+import classes from "../shared/onboarding-wizard.module.css";
 
 interface PersonalInfoStepProps {
   initialValues: Partial<PersonalInfoStepValues>;
@@ -74,7 +42,8 @@ export function PersonalInfoStep({
   const form = useForm<PersonalInfoStepValues>({
     mode: "uncontrolled",
     initialValues: {
-      full_name: initialValues.full_name || "",
+      first_name: initialValues.first_name || "",
+      last_name: initialValues.last_name || "",
       gender: initialValues.gender || "other",
       phone: initialValues.phone || "",
       date_of_birth: initialValues.date_of_birth || "",
@@ -88,7 +57,8 @@ export function PersonalInfoStep({
 
   useEffect(() => {
     form.initialize({
-      full_name: initialValues.full_name || "",
+      first_name: initialValues.first_name || "",
+      last_name: initialValues.last_name || "",
       gender: initialValues.gender || "other",
       phone: initialValues.phone || "",
       date_of_birth: initialValues.date_of_birth || "",
@@ -98,7 +68,8 @@ export function PersonalInfoStep({
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    initialValues.full_name,
+    initialValues.first_name,
+    initialValues.last_name,
     initialValues.gender,
     initialValues.phone,
     initialValues.date_of_birth,
@@ -114,7 +85,8 @@ export function PersonalInfoStep({
       .filter(Boolean);
 
     const result = await apiV2.patch(API_ROUTES.ACCOUNT.PERSONAL_INFO, {
-      full_name: values.full_name.trim(),
+      first_name: values.first_name.trim(),
+      last_name: values.last_name?.trim() || undefined,
       gender: values.gender,
       phone: values.phone?.trim() || undefined,
       date_of_birth: values.date_of_birth || undefined,
@@ -132,12 +104,15 @@ export function PersonalInfoStep({
   };
 
   const disabled = busy || form.submitting;
+  const displayName = [initialValues.first_name, initialValues.last_name]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <form onSubmit={form.onSubmit(handleSubmit)}>
       <Box mb="lg">
         <ProfileStep
-          fullName={initialValues.full_name || ""}
+          fullName={displayName}
           avatarUrl={avatarUrl}
           onAvatarUploaded={onAvatarUploaded}
           disabled={disabled}
@@ -147,13 +122,24 @@ export function PersonalInfoStep({
       <Grid gap="md">
         <GridCol span={{ base: 12, sm: 6 }}>
           <TextInput
-            label="Full name"
-            placeholder="Your full name"
+            label="First name"
+            placeholder="First name"
             radius="md"
             withAsterisk
             disabled={disabled}
-            key={form.key("full_name")}
-            {...form.getInputProps("full_name")}
+            key={form.key("first_name")}
+            {...form.getInputProps("first_name")}
+          />
+        </GridCol>
+
+        <GridCol span={{ base: 12, sm: 6 }}>
+          <TextInput
+            label="Last name"
+            placeholder="Last name"
+            radius="md"
+            disabled={disabled}
+            key={form.key("last_name")}
+            {...form.getInputProps("last_name")}
           />
         </GridCol>
 
@@ -168,7 +154,7 @@ export function PersonalInfoStep({
           />
         </GridCol>
 
-        <GridCol span={{ base: 12, sm: 4 }}>
+        <GridCol span={{ base: 12, sm: 6 }}>
           <Select
             label="Gender"
             radius="md"
@@ -183,7 +169,7 @@ export function PersonalInfoStep({
           />
         </GridCol>
 
-        <GridCol span={{ base: 12, sm: 4 }}>
+        <GridCol span={{ base: 12, sm: 6 }}>
           <TextInput
             type="date"
             label="Date of birth"
@@ -194,7 +180,7 @@ export function PersonalInfoStep({
           />
         </GridCol>
 
-        <GridCol span={{ base: 12, sm: 4 }}>
+        <GridCol span={{ base: 12, sm: 6 }}>
           <NumberInput
             label="Experience (years)"
             min={0}

@@ -48,6 +48,16 @@ export const useRealtimeStatus = (): { isConnected: boolean } => {
  * they listen to events via `useSocketEvent` or `useSocketEvents`.
  */
 const DEAD_MAN_INTERVAL_MS = 30_000;
+let socketTokenRequest: Promise<string | null> | null = null;
+
+function getSocketToken(): Promise<string | null> {
+  if (!socketTokenRequest) {
+    socketTokenRequest = getSocketTokenAction().finally(() => {
+      socketTokenRequest = null;
+    });
+  }
+  return socketTokenRequest;
+}
 
 export function RealtimeProvider({ children }: { children: React.ReactNode }) {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -89,15 +99,23 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
       emitPresenceHeartbeat().catch(() => undefined);
     };
 
+    /** Connect with a deduplicated token fetch only when disconnected or missing auth. */
+    const connectWithAuth = () => {
+      const currentAuth = socket.auth as { token?: string } | undefined;
+      if (socket.connected && currentAuth?.token) return;
+
+      getSocketToken()
+        .then((token) => {
+          if (!cancelled) connectRealtimeSocket(token);
+        })
+        .catch(() => undefined);
+    };
+
     /** Re-drive a dead socket with a fresh token; otherwise just pulse. */
     const repulse = () => {
       if (!socket.connected) {
         setIsConnected(false);
-        getSocketTokenAction()
-          .then((token) => {
-            if (!cancelled) connectRealtimeSocket(token);
-          })
-          .catch(() => undefined);
+        connectWithAuth();
       } else {
         setIsConnected(true);
         pulse();
@@ -125,11 +143,7 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
     window.addEventListener("visibilitychange", handleVisibilityChange);
     window.addEventListener("focus", handleFocus);
 
-    getSocketTokenAction()
-      .then((token) => {
-        if (!cancelled) connectRealtimeSocket(token);
-      })
-      .catch(() => undefined);
+    if (!socket.connected) connectWithAuth();
 
     const deadManTimer = setInterval(() => {
       if (!cancelled) repulse();

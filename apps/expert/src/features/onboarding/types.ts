@@ -1,6 +1,7 @@
 export type OnboardingStatusValue = 'pending' | 'in_progress' | 'completed';
 
 export type OnboardingTaskKey =
+  | 'setup_profile'
   | 'consultation_pricing'
   | 'payout_account'
   | 'expert_documents';

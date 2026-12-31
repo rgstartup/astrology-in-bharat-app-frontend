@@ -219,7 +219,9 @@ function SettingsContent() {
                 prev
                   ? {
                       ...prev,
-                      name: values.name,
+                      name: [values.first_name, values.last_name]
+                        .filter(Boolean)
+                        .join(" "),
                       gender: values.gender as Profile["gender"],
                       date_of_birth: values.date_of_birth || undefined,
                       phoneNumber: values.phoneNumber || "",

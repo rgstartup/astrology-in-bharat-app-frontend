@@ -16,7 +16,7 @@ import {
   uploadDirectToCloud,
   verifyAvatarUpload,
 } from "@/actions/avatar.api";
-import classes from "./onboarding-wizard.module.css";
+import classes from "../shared/onboarding-wizard.module.css";
 
 interface ProfileStepProps {
   fullName: string;

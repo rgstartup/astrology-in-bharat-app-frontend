@@ -140,6 +140,40 @@ export function resolveUrl(base: string | undefined, path: string): string {
   return base.replace(/\/+$/, "") + "/" + path.replace(/^\/+/, "");
 }
 
+/** @internal Symbol carrying a pre-captured call-site stack across wrapper layers. */
+export const CALL_SITE_SYMBOL = Symbol("safeFetch.callSite");
+
+type InternalSafeFetchInit = SafeFetchInit & {
+  [CALL_SITE_SYMBOL]?: string;
+};
+
+/**
+ * @desc Read a pre-captured call-site stack attached via `withCallSite`.
+ */
+export function getCallSiteFromInit(
+  init?: SafeFetchInit,
+): string | undefined {
+  return (init as InternalSafeFetchInit | undefined)?.[CALL_SITE_SYMBOL];
+}
+
+/**
+ * @desc Attach a non-enumerable call-site stack to `init` so it flows through
+ * wrapper layers (envelope, retry, result) without leaking into `fetch()` options.
+ */
+export function withCallSite(
+  init: SafeFetchInit | undefined,
+  callSite: string | undefined,
+): SafeFetchInit | undefined {
+  if (!callSite) return init;
+  const next: InternalSafeFetchInit = { ...init };
+  Object.defineProperty(next, CALL_SITE_SYMBOL, {
+    value: callSite,
+    enumerable: false,
+    configurable: true,
+  });
+  return next;
+}
+
 /**
  * @desc Core fetch executor shared by instances and standalone functions.
  * Returns a legacy [data, error] tuple.
@@ -153,7 +187,7 @@ export async function executeFetch<
   instanceConfig: SafeFetchInstanceConfig,
   callSiteStack?: string,
 ): Promise<LegacyResult<T, TErrorBody>> {
-  const callSite = callSiteStack || new Error().stack;
+  const callSite = callSiteStack || getCallSiteFromInit(init) || new Error().stack;
   const {
     timeoutMs = instanceConfig.timeoutMs ?? 15000,
     controller: userController,

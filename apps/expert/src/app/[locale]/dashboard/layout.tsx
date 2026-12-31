@@ -9,7 +9,7 @@ import {
   TopStatusBar,
   useAccountStatusBanner,
 } from "@/components/layout/TopStatusBar";
-import { DashboardBanners } from "@/components/dashboard/DashboardBanners";
+import { OnboardingBanner } from "@/features/onboarding/banner";
 import type { LayoutProps } from "@/types/expert";
 import "react-calendar/dist/Calendar.css";
 import classes from "./dashboard-shell.module.css";
@@ -50,7 +50,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       </AppShell.Navbar>
 
       <AppShell.Main>
-        <DashboardBanners />
+        <OnboardingBanner />
         {children}
       </AppShell.Main>
     </AppShell>

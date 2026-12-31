@@ -9,23 +9,29 @@ export const ONBOARDING_STEPS = [
     description: "Photo, name, contact, and bio",
   },
   {
-    title: "Profession",
-    description: "Your primary roles on the platform",
+    title: "Expertise",
+    description: "Professions and specializations",
   },
   {
-    title: "Specializations",
-    description: "Areas where you advise clients",
+    title: "Payout account",
+    description: "Bank details to receive earnings",
+  },
+  {
+    title: "Media & certificates",
+    description: "Intro video, photos, and certificates",
   },
 ] as const;
 
 interface StepProgressProps {
   current: number;
+  skippedSteps?: number[];
   onSelectStep?: (stepIndex: number) => void;
   disabled?: boolean;
 }
 
 export function StepProgress({
   current,
+  skippedSteps = [],
   onSelectStep,
   disabled,
 }: StepProgressProps) {
@@ -45,19 +51,27 @@ export function StepProgress({
       aria-label="Onboarding steps"
     >
       {ONBOARDING_STEPS.map((step, i) => {
-        const statusLabel =
-          i < current ? "Completed" : i === current ? "In progress" : "Pending";
-        const statusColor =
-          i < current
-            ? "var(--app-success)"
+        const isSkipped = i < current && skippedSteps.includes(i);
+        const isDone = i < current && !isSkipped;
+        const statusLabel = isDone
+          ? "Completed"
+          : isSkipped
+            ? "Skipped"
             : i === current
-              ? "var(--app-primary)"
-              : "var(--app-text-muted)";
+              ? "In progress"
+              : "Pending";
+        const statusColor = isDone
+          ? "var(--app-success)"
+          : i === current
+            ? "var(--app-primary)"
+            : "var(--app-text-muted)";
 
         return (
           <Stepper.Step
             key={step.title}
             label={step.title}
+            color={isSkipped ? "stone" : undefined}
+            completedIcon={isSkipped ? i + 1 : undefined}
             description={
               <>
                 <Text size="xs" c="dimmed">

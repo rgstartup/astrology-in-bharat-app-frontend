@@ -123,12 +123,22 @@ export function PersonalInfoForm({ profile, onSaved }: PersonalInfoFormProps) {
           <Grid gap="md">
             <GridCol span={{ base: 12, sm: 6 }}>
               <TextInput
-                label="Full Name"
-                placeholder="Enter your full name"
+                label="First Name"
+                placeholder="First name"
                 radius="md"
                 withAsterisk
-                key={form.key("name")}
-                {...form.getInputProps("name")}
+                key={form.key("first_name")}
+                {...form.getInputProps("first_name")}
+              />
+            </GridCol>
+
+            <GridCol span={{ base: 12, sm: 6 }}>
+              <TextInput
+                label="Last Name"
+                placeholder="Last name"
+                radius="md"
+                key={form.key("last_name")}
+                {...form.getInputProps("last_name")}
               />
             </GridCol>
 
@@ -142,7 +152,7 @@ export function PersonalInfoForm({ profile, onSaved }: PersonalInfoFormProps) {
               />
             </GridCol>
 
-            <GridCol span={{ base: 12, sm: 4 }}>
+            <GridCol span={{ base: 12, sm: 6 }}>
               <Select
                 label="Gender"
                 radius="md"
@@ -156,7 +166,7 @@ export function PersonalInfoForm({ profile, onSaved }: PersonalInfoFormProps) {
               />
             </GridCol>
 
-            <GridCol span={{ base: 12, sm: 4 }}>
+            <GridCol span={{ base: 12, sm: 6 }}>
               <TextInput
                 type="date"
                 label="Date of Birth"
@@ -166,7 +176,7 @@ export function PersonalInfoForm({ profile, onSaved }: PersonalInfoFormProps) {
               />
             </GridCol>
 
-            <GridCol span={{ base: 12, sm: 4 }}>
+            <GridCol span={{ base: 12, sm: 6 }}>
               <NumberInput
                 label="Experience (Years)"
                 min={0}

@@ -26,9 +26,12 @@ export const API_ROUTES = {
   },
   PROFESSIONS: {
     LIST: "/professions?limit=100&is_active=true",
+    CREATE: "/expert/professions",
     SYNC_ME: "/expert/professions/me",
   },
   SPECIALIZATIONS: {
+    LIST: "/specializations?limit=100&is_active=true",
+    CREATE: "/expert/specializations",
     AVAILABLE: "/expert/specializations/available",
     SYNC_ME: "/expert/specializations/me",
   },

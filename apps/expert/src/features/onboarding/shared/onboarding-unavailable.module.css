@@ -1,0 +1,109 @@
+.screen {
+  min-height: 100vh;
+  background-color: var(--app-canvas);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 32px 48px;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brandLink:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 48px;
+}
+
+.content {
+  width: 100%;
+  max-width: 560px;
+}
+
+.iconWell {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: var(--app-primary-tint);
+  color: var(--app-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.heading {
+  font-size: clamp(1.625rem, 3vw, 2.125rem);
+  font-weight: 600;
+  color: var(--app-text);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.description {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  color: var(--app-text-muted);
+  line-height: 1.6;
+  max-width: 48ch;
+}
+
+.actions {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.reassurance {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--app-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reassuranceItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: var(--app-text-muted);
+}
+
+.reassuranceIcon {
+  color: var(--app-success);
+  flex-shrink: 0;
+}
+
+@media (max-width: 48em) {
+  .screen {
+    padding: 20px 18px 36px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
