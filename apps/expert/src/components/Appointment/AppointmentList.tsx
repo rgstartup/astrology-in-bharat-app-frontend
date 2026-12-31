@@ -1,4 +1,5 @@
 import React from "react";
+import { notify } from "@/lib/notify";
 import {
   Clock as LucideClock,
   Video as LucideVideo,
@@ -14,7 +15,6 @@ import { format } from "date-fns";
 import { Appointment } from "./types";
 import Button from "../ui/button";
 import apiV2 from "@/api/apiV2";
-import { notifications } from "@repo/design/mantine";
 import { getErrorMessage } from "@repo/lib/utils/error";
 import { Loading } from "@repo/ui";
 
@@ -82,9 +82,9 @@ function PujaActions({ appt, onUpdate }: { appt: Appointment; onUpdate?: () => v
     });
 
     if (!result.ok) {
-      notifications.show({ message: getErrorMessage(result.error) || "Failed to update status", color: "red" });
+      notify.error(getErrorMessage(result.error) || "Failed to update status");
     } else {
-      notifications.show({ message: `Puja request ${status} successfully`, color: "green" });
+      notify.success(`Puja request ${status} successfully`);
       if (onUpdate) onUpdate();
     }
     setIsUpdating(false);
@@ -263,9 +263,9 @@ function StandardActions({
     });
 
     if (!result.ok) {
-      notifications.show({ message: getErrorMessage(result.error) || "Failed to update status", color: "red" });
+      notify.error(getErrorMessage(result.error) || "Failed to update status");
     } else {
-      notifications.show({ message: `Request ${status} successfully`, color: "green" });
+      notify.success(`Request ${status} successfully`);
       if (onUpdate) onUpdate();
     }
     setIsUpdating(false);

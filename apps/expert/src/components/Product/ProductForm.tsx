@@ -1,10 +1,10 @@
 "use client";
 
 import React, { FC, useState } from "react";
+import { notify } from "@/lib/notify";
 import { X, Upload, Link as LinkIcon, Image as ImageIcon, ToggleLeft, ToggleRight } from "@repo/design/lucide";
 import { Product } from "@/types/product";
 import { Loading } from "@repo/ui";
-import { notifications } from "@repo/design/mantine";
 
 interface ProductFormProps {
     editingProduct: Product | null;
@@ -49,7 +49,7 @@ export const ProductForm: FC<ProductFormProps> = ({
         e.preventDefault();
         
         if (!formData.name || !formData.description) {
-            notifications.show({ message: "Please fill in all required fields.", color: "red" });
+            notify.error("Please fill in all required fields.");
             return;
         }
 
@@ -70,7 +70,7 @@ export const ProductForm: FC<ProductFormProps> = ({
             // Keep existing image if no new file is selected
             fd.append("imageUrl", formData.imageUrl);
         } else if (!editingProduct && !selectedFile && !formData.imageUrl) {
-            notifications.show({ message: "Please provide an image URL or upload a file.", color: "red" });
+            notify.error("Please provide an image URL or upload a file.");
             return;
         }
 

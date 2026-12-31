@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
         if (cookies) headers['Cookie'] = cookies;
     }
 
-    const response = await fetch(`${backendUrl}/expert/upload-file`, {
+    const response = await fetch(`${backendUrl}/expert/account/upload`, {
         method: 'POST',
         headers,
         body: formData,

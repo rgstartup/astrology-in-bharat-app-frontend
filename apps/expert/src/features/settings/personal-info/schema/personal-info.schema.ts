@@ -1,5 +1,6 @@
 import { z } from "zod";
-import type { Profile } from "@/types/profile";
+import type { ExpertAccount } from "@repo/lib/contracts/expert/account-api";
+import { Gender, type Profile } from "@/types/profile";
 
 export const personalInfoSchema = z.object({
   first_name: z
@@ -76,14 +77,86 @@ export interface PersonalInfoApiPayload {
   }>;
 }
 
+export function toProfileFromAccount(account: ExpertAccount): Profile {
+  const normalizedGender =
+    typeof account.gender === "string"
+      ? account.gender.trim().toLowerCase()
+      : "";
+  const gender: Gender =
+    normalizedGender === "male"
+      ? Gender.MALE
+      : normalizedGender === "female"
+        ? Gender.FEMALE
+        : Gender.OTHER;
+
+  const languages =
+    typeof account.languages === "string"
+      ? account.languages
+          .split(",")
+          .map((l) => l.trim())
+          .filter(Boolean)
+      : [];
+
+  const specialization = Array.isArray(account.specializations)
+    ? account.specializations
+        .map((s) => s.title)
+        .filter(Boolean)
+        .join(", ")
+    : "";
+
+  const derivedName =
+    account.name ||
+    [account.first_name, account.last_name].filter(Boolean).join(" ") ||
+    "";
+
+  const rawAccount = account as ExpertAccount & { bio?: string | null };
+
+  return {
+    name: derivedName,
+    email: "",
+    gender,
+    date_of_birth: account.date_of_birth ?? undefined,
+    phoneNumber: account.phone_number || account.phone || "",
+    languages,
+    experience_in_years: Number(account.experience_in_years) || 0,
+    specialization,
+    about: account.about || "",
+    bio: rawAccount.bio || "",
+    profilePic: account.avatar_media?.url || account.avatar || "",
+    gallery: [],
+    videos: [],
+    video: account.intro_video_media?.url || account.intro_video || "",
+    certificates: [],
+    documents: [],
+    price: 0,
+    chat_price: account.pricing?.chat_price ?? 0,
+    call_price: account.pricing?.call_price ?? 0,
+    video_call_price: account.pricing?.video_call_price ?? 0,
+    report_price: 0,
+    horoscope_price: 0,
+    bank_details: "",
+    is_available: false,
+    kycStatus: "pending",
+    kycCompleted: false,
+    addresses: [],
+    detailed_experience: [],
+    first_name: account.first_name ?? undefined,
+    last_name: account.last_name ?? undefined,
+  } as Profile;
+}
+
 export function toPersonalInfoFormValues(
   profile: Profile,
 ): PersonalInfoFormValues {
+  const normalizedGender =
+    typeof profile.gender === "string"
+      ? profile.gender.trim().toLowerCase()
+      : "";
   const genderValue =
-    profile.gender === "male" ||
-    profile.gender === "female" ||
-    profile.gender === "other"
-      ? profile.gender
+    normalizedGender === "male" ||
+    normalizedGender === "female" ||
+    normalizedGender === "other"
+      ? normalizedGender
       : "other";
 
   const raw = profile as unknown as Record<string, unknown>;

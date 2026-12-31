@@ -1,7 +1,7 @@
 "use client";
 
 import { Box, Button, Group } from "@mantine/core";
-import { notifications } from "@repo/design/mantine";
+import { notify } from "@/lib/notify";
 import apiV2 from "@/api/apiV2";
 import { API_ROUTES } from "@/utils/api.routes";
 import { completeOnboarding } from "@/features/onboarding/api";
@@ -57,8 +57,8 @@ export default function OnboardingPage() {
 
     const completeResult = await completeOnboarding();
     if (!completeResult.ok) {
-      notifications.show({ message: (completeResult.error as { message?: string } | undefined)?.message ||
-          "Failed to complete onboarding", color: "red" });
+      notify.error((completeResult.error as { message?: string } | undefined)?.message ||
+          "Failed to complete onboarding");
       setSubmitting(false);
       setSkipping(false);
       return;
@@ -81,7 +81,7 @@ export default function OnboardingPage() {
         slugs: selectedProfessions,
       });
       if (!profSync.ok) {
-        notifications.show({ message: profSync.error?.message || "Failed to save professions", color: "red" });
+        notify.error(profSync.error?.message || "Failed to save professions");
         setSubmitting(false);
         return;
       }
@@ -92,7 +92,7 @@ export default function OnboardingPage() {
         slugs: selectedSpecializations,
       });
       if (!specSync.ok) {
-        notifications.show({ message: specSync.error?.message || "Failed to save specializations", color: "red" });
+        notify.error(specSync.error?.message || "Failed to save specializations");
         setSubmitting(false);
         return;
       }

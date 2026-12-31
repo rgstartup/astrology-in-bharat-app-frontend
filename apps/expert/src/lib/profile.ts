@@ -1,3 +1,8 @@
+/**
+ * @deprecated Legacy tuple-returning API module. Use feature-scoped
+ * `EnvelopeResult` APIs under `src/features/settings/<section>/api.ts`,
+ * `src/features/onboarding/api/`, or `src/features/payout-accounts/api/`.
+ */
 import apiV2 from "@/api/apiV2";
 import type { EnvelopeResult } from "@repo/safe-fetch";
 import { ApiError } from "@repo/safe-fetch";
@@ -9,29 +14,32 @@ import { Profile, Todo, PricingProfile } from "@/types/profile";
  * Calls the legacy `/expert` endpoint which is unreliable; use `/expert/account` via `getAccount`.
  */
 export const getProfile = async (): Promise<[any | null, ApiError | null]> => {
-    const result: EnvelopeResult<any> = await apiV2.get('/expert');
+    const result: EnvelopeResult<any> = await apiV2.get('/expert/account');
     if (!result.ok) return [null, result.error];
     const data = result.data ?? null;
     return [data, null];
 };
 
+/** @deprecated Use `updatePersonalInfoApi` / feature-scoped `EnvelopeResult` API. */
 export const updateProfile = async (data: Partial<Profile>): Promise<[any | null, ApiError | null]> => {
-    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert', data);
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/account', data);
     if (!result.ok) return [null, result.error];
     return [result.data, null];
 };
 
+/** @deprecated Legacy tuple-returning API. Use feature-scoped `EnvelopeResult` APIs. */
 export const createProfile = async (data: Partial<Profile>): Promise<[any | null, ApiError | null]> => {
-    const result: EnvelopeResult<any> = await apiV2.post<any>('/expert', data);
+    const result: EnvelopeResult<any> = await apiV2.post<any>('/expert/account', data);
     if (!result.ok) return [null, result.error];
     return [result.data, null];
 };
 
+/** @deprecated Use `uploadCertificateFileApi` / `uploadPortfolioImageApi`. */
 export const uploadDocument = async (file: File): Promise<[any | null, ApiError | null]> => {
     const formData = new FormData();
     formData.append('file', file);
 
-    const result: EnvelopeResult<any> = await apiV2.post(`/expert/upload-file`, formData);
+    const result: EnvelopeResult<any> = await apiV2.post(`/expert/account/upload`, formData);
     if (!result.ok) return [null, result.error];
     const data = result.data ?? null;
     return [data, null];
@@ -48,6 +56,7 @@ export const MAX_VIDEO_SIZE_BYTES = MAX_VIDEO_SIZE_MB * 1024 * 1024;
  *  2. Fetch access token from server-side route (reads httpOnly cookie)
  *  3. Upload FormData directly to backend URL with Bearer token
  */
+/** @deprecated Use `uploadPortfolioVideoApi` (`EnvelopeResult`). */
 export const uploadVideo = async (file: File): Promise<[any | null, ApiError | null]> => {
     // 1. Client-side size check
     if (file.size > MAX_VIDEO_SIZE_BYTES) {
@@ -70,7 +79,7 @@ export const uploadVideo = async (file: File): Promise<[any | null, ApiError | n
         const formData = new FormData();
         formData.append('file', file);
 
-        const res = await fetch(`${backendUrl}/expert/upload-file`, {
+        const res = await fetch(`${backendUrl}/expert/account/upload`, {
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${token}`,
@@ -95,55 +104,64 @@ export const uploadVideo = async (file: File): Promise<[any | null, ApiError | n
 
 
 // Segmented Updates
+/** @deprecated Use `updatePersonalInfoApi` (`EnvelopeResult`). */
 export const updatePersonalInfo = async (data: any): Promise<[any | null, ApiError | null]> => {
-    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/personal-info', data);
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/account/personal-info', data);
     if (!result.ok) return [null, result.error];
     return [result.data, null];
 };
 
+/** @deprecated Use `updatePricingApi` (`EnvelopeResult`). */
 export const updatePricing = async (data: any): Promise<[any | null, ApiError | null]> => {
-    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/pricing', data);
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/account/pricing', data);
     if (!result.ok) return [null, result.error];
     return [result.data, null];
 };
 
+/** @deprecated Use `updateAvailability` in `features/header/api` (`EnvelopeResult`). */
 export const updateExpertStatus = async (isAvailable: boolean): Promise<[any | null, ApiError | null]> => {
-    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/availability', { mode: isAvailable ? 'available' : 'unavailable' });
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/account/availability', { mode: isAvailable ? 'available' : 'unavailable' });
     if (!result.ok) return [null, result.error];
     return [result.data, null];
 };
 
+/** @deprecated Use `features/payout-accounts/api` (`EnvelopeResult`). */
 export const updateBankDetails = async (bankDetails: string): Promise<[any | null, ApiError | null]> => {
-    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/bank-details', { bank_details: bankDetails });
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/account/bank-details', { bank_details: bankDetails });
     if (!result.ok) return [null, result.error];
     return [result.data, null];
 };
 
+/** @deprecated Use `updatePortfolioApi` (`EnvelopeResult`). */
 export const updatePortfolio = async (data: any): Promise<[any | null, ApiError | null]> => {
-    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/portfolio', data);
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/account/portfolio', data);
     if (!result.ok) return [null, result.error];
     return [result.data, null];
 };
 
+/** @deprecated Use `updateCertificatesApi` (`EnvelopeResult`). */
 export const updateCertificates = async (certificates: string[]): Promise<[any | null, ApiError | null]> => {
-    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/certificates', { certificates });
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/account/certificates', { certificates });
     if (!result.ok) return [null, result.error];
     return [result.data, null];
 };
 
+/** @deprecated Use `updateDocumentsApi` (`EnvelopeResult`). */
 export const updateDocuments = async (documents: any[]): Promise<[any | null, ApiError | null]> => {
-    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/documents', { documents });
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/account/documents', { documents });
     if (!result.ok) return [null, result.error];
     return [result.data, null];
 };
 
+/** @deprecated Legacy tuple-returning API. Use feature-scoped `EnvelopeResult` APIs. */
 export const updateExperience = async (experience: any[]): Promise<[any | null, ApiError | null]> => {
-    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/experience', { detailed_experience: experience });
+    const result: EnvelopeResult<any> = await apiV2.patch<any>('/expert/account/experience', { detailed_experience: experience });
     if (!result.ok) return [null, result.error];
     return [result.data, null];
 };
 
 // Bank Account APIs
+/** @deprecated Use `listPayoutAccountLinks` in `features/payout-accounts/api`. */
 export const getBankAccounts = async (): Promise<[any | null, ApiError | null]> => {
     const result: EnvelopeResult<any> = await apiV2.get('/expert/bank-accounts');
     if (!result.ok) return [null, result.error];
@@ -151,6 +169,7 @@ export const getBankAccounts = async (): Promise<[any | null, ApiError | null]> 
     return [data, null];
 };
 
+/** @deprecated Use `features/payout-accounts/api`. */
 export const addBankAccount = async (data: any): Promise<[any | null, ApiError | null]> => {
     const result: EnvelopeResult<any> = await apiV2.post<any>('/expert/bank-accounts', data);
     if (!result.ok) return [null, result.error];
@@ -158,6 +177,7 @@ export const addBankAccount = async (data: any): Promise<[any | null, ApiError |
     return [respData, null];
 };
 
+/** @deprecated Use `features/payout-accounts/api`. */
 export const updateBankAccount = async (id: string, data: any): Promise<[any | null, ApiError | null]> => {
     const result: EnvelopeResult<any> = await apiV2.patch<any>(`/expert/bank-accounts/${id}`, data);
     if (!result.ok) return [null, result.error];
@@ -165,12 +185,14 @@ export const updateBankAccount = async (id: string, data: any): Promise<[any | n
     return [respData, null];
 };
 
+/** @deprecated Use `removePayoutAccount` in `features/payout-accounts/api`. */
 export const deleteBankAccount = async (id: string): Promise<[any | null, ApiError | null]> => {
     const result: EnvelopeResult<any> = await apiV2.delete<any>(`/expert/bank-accounts/${id}`);
     if (!result.ok) return [null, result.error];
     return [result.data, null];
 };
 
+/** @deprecated Use `setPrimaryPayoutAccount` in `features/payout-accounts/api`. */
 export const setPrimaryBankAccount = async (id: string): Promise<[any | null, ApiError | null]> => {
     const result: EnvelopeResult<any> = await apiV2.patch<any>(`/expert/bank-accounts/${id}/set-primary`);
     if (!result.ok) return [null, result.error];
@@ -178,6 +200,7 @@ export const setPrimaryBankAccount = async (id: string): Promise<[any | null, Ap
 };
 
 // Todo APIs
+/** @deprecated Legacy tuple-returning API. */
 export const getTodos = async (): Promise<[Todo[] | null, ApiError | null]> => {
     const result: EnvelopeResult<any> = await apiV2.get('/expert/todos');
     if (!result.ok) return [null, result.error];
@@ -185,6 +208,7 @@ export const getTodos = async (): Promise<[Todo[] | null, ApiError | null]> => {
     return [data, null];
 };
 
+/** @deprecated Legacy tuple-returning API. */
 export const createTodo = async (text: string): Promise<[Todo | null, ApiError | null]> => {
     const result: EnvelopeResult<any> = await apiV2.post<any>('/expert/todos', { text });
     if (!result.ok) return [null, result.error];
@@ -192,6 +216,7 @@ export const createTodo = async (text: string): Promise<[Todo | null, ApiError |
     return [data, null];
 };
 
+/** @deprecated Legacy tuple-returning API. */
 export const updateTodo = async (id: string, updates: Partial<Todo>): Promise<[Todo | null, ApiError | null]> => {
     const result: EnvelopeResult<any> = await apiV2.patch<any>(`/expert/todos/${id}`, updates);
     if (!result.ok) return [null, result.error];
@@ -199,6 +224,7 @@ export const updateTodo = async (id: string, updates: Partial<Todo>): Promise<[T
     return [data, null];
 };
 
+/** @deprecated Legacy tuple-returning API. */
 export const deleteTodoApi = async (id: string): Promise<[any | null, ApiError | null]> => {
     const result: EnvelopeResult<any> = await apiV2.delete<any>(`/expert/todos/${id}`);
     if (!result.ok) return [null, result.error];
@@ -206,16 +232,18 @@ export const deleteTodoApi = async (id: string): Promise<[any | null, ApiError |
 };
 
 // Puja APIs
+/** @deprecated Legacy tuple-returning API. */
 export const upsertPujaApi = async (data: any, id?: string): Promise<[any | null, ApiError | null]> => {
-    const url = id ? `/expert/puja?id=${id}` : '/expert/puja';
+    const url = id ? `/expert/account/puja?id=${id}` : '/expert/account/puja';
     const result: EnvelopeResult<any> = await apiV2.post(url, data);
     if (!result.ok) return [null, result.error];
     const respData = result.data ?? null;
     return [respData, null];
 };
 
+/** @deprecated Legacy tuple-returning API. */
 export const deletePujaApi = async (id: string): Promise<[any | null, ApiError | null]> => {
-    const result: EnvelopeResult<any> = await apiV2.delete<any>(`/expert/puja/${id}`);
+    const result: EnvelopeResult<any> = await apiV2.delete<any>(`/expert/account/puja/${id}`);
     if (!result.ok) return [null, result.error];
     return [result.data, null];
 };

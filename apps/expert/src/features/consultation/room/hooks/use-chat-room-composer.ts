@@ -1,5 +1,6 @@
 "use client";
 
+import { notify } from "@/lib/notify";
 import {
   useState,
   useRef,
@@ -7,7 +8,6 @@ import {
   type Dispatch,
   type SetStateAction,
 } from "react";
-import { notifications } from "@repo/design/mantine";
 import { useAuthStore } from "@/store/useAuthStore";
 import {
   getChatAttachmentError,
@@ -90,8 +90,8 @@ export function useChatRoomComposer({
       setUploadProgress(null);
 
       if (!res.ok) {
-        notifications.show({ message: getErrorMessage(res.error) ||
-            "Failed to send attachment. Tap send to retry.", color: "red" });
+        notify.error(getErrorMessage(res.error) ||
+            "Failed to send attachment. Tap send to retry.");
         return;
       }
 
@@ -119,7 +119,7 @@ export function useChatRoomComposer({
               attachmentType: pendingAttachment.type,
             }
           : {}),
-      }).catch(() => notifications.show({ message: "Failed to send message. Please try again.", color: "red" }));
+      }).catch(() => notify.error("Failed to send message. Please try again."));
       setInputValue("");
       removePendingAttachment();
       return;
@@ -139,7 +139,7 @@ export function useChatRoomComposer({
       if (e.target) e.target.value = "";
       const validationError = getChatAttachmentError(file);
       if (validationError) {
-        notifications.show({ message: validationError, color: "red" });
+        notify.error(validationError);
         return;
       }
       setPendingAttachment((prev) => {

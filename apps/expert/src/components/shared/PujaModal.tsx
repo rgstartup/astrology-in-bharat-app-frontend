@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import { notify } from "@/lib/notify";
 import { X, Plus, Trash2, Info, Upload, Image as ImageIcon } from "@repo/design/lucide";
 import { PujaService, SamagriItem } from "@/types/profile";
 import { upsertPujaApi } from '@/lib/profile';
-import { notifications } from "@repo/design/mantine";
 import { Loading } from '@repo/ui';
 import { getErrorMessage } from '@repo/lib';
 
@@ -62,7 +62,7 @@ export const PujaModal = ({ mode, puja, onClose, onSaved }: PujaModalProps) => {
     const file = e.target.files?.[0];
     if (file) {
       if (file.size > 5 * 1024 * 1024) {
-        notifications.show({ message: 'Image size should be less than 5MB', color: "red" });
+        notify.error('Image size should be less than 5MB');
         return;
       }
       const reader = new FileReader();
@@ -79,12 +79,12 @@ export const PujaModal = ({ mode, puja, onClose, onSaved }: PujaModalProps) => {
     e.preventDefault();
 
     if (!formData.is_online && !formData.is_home_visit) {
-        notifications.show({ message: 'Please select at least one availability type (Online or Home Visit).', color: "red" });
+        notify.error('Please select at least one availability type (Online or Home Visit).');
         return;
     }
     
     if ((formData.min_duration_hours || 0) > (formData.max_duration_hours || 0)) {
-      notifications.show({ message: 'Minimum duration cannot be greater than maximum duration.', color: "red" });
+      notify.error('Minimum duration cannot be greater than maximum duration.');
       return;
     }
 
@@ -108,10 +108,10 @@ export const PujaModal = ({ mode, puja, onClose, onSaved }: PujaModalProps) => {
 
       const [data, error] = await upsertPujaApi(payload, puja?.id);
       if (error) {
-        notifications.show({ message: getErrorMessage(error) || "Failed to save puja service.", color: "red" });
+        notify.error(getErrorMessage(error) || "Failed to save puja service.");
         return;
       }
-      notifications.show({ message: `Puja service ${mode === 'add' ? 'added' : 'updated'} successfully!`, color: "green" });
+      notify.success(`Puja service ${mode === 'add' ? 'added' : 'updated'} successfully!`);
       // The onSaved expects the updated Profile object.
       // If upsertPujaApi returns just the puja or the whole profile, we need to be careful.
       // In ServicePricingPage, onSaved(data) sets the entire profile.
@@ -122,7 +122,7 @@ export const PujaModal = ({ mode, puja, onClose, onSaved }: PujaModalProps) => {
 
     } catch (error: any) {
       console.error('Failed to save puja:', error);
-      notifications.show({ message: getErrorMessage(error) || 'Failed to save puja service.', color: "red" });
+      notify.error(getErrorMessage(error) || 'Failed to save puja service.');
     } finally {
       setLoading(false);
     }

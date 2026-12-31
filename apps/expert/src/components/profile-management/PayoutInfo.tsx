@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { notify } from "@/lib/notify";
 import {
   CreditCard,
   Edit3,
@@ -9,7 +10,6 @@ import {
   Plus,
   CheckCircle2,
 } from "@repo/design/lucide";
-import { notifications } from "@repo/design/mantine";
 import { Profile } from "@/types/profile";
 import {
   getBankAccounts,
@@ -56,7 +56,7 @@ export default function PayoutInfo({ isActive }: { isActive?: boolean }) {
       setAccounts(data);
     } else if (error) {
       console.error("Failed to fetch bank accounts:", error);
-      notifications.show({ message: "Could not load bank accounts", color: "red" });
+      notify.error("Could not load bank accounts");
     }
     setLoading(false);
   };
@@ -88,10 +88,10 @@ export default function PayoutInfo({ isActive }: { isActive?: boolean }) {
     if (confirm("Are you sure you want to remove this bank account?")) {
       const [res, error] = await deleteBankAccount(id);
       if (!error) {
-        notifications.show({ message: (res as any)?.message || "Account removed successfully", color: "green" });
+        notify.success((res as any)?.message || "Account removed successfully");
         fetchAccounts();
       } else {
-        notifications.show({ message: getErrorMessage(error) || "Failed to delete account", color: "red" });
+        notify.error(getErrorMessage(error) || "Failed to delete account");
       }
     }
   };
@@ -99,16 +99,16 @@ export default function PayoutInfo({ isActive }: { isActive?: boolean }) {
   const handleSetPrimary = async (id: string) => {
     const [res, error] = await setPrimaryBankAccount(id);
     if (!error) {
-      notifications.show({ message: (res as any)?.message || "Primary account updated", color: "green" });
+      notify.success((res as any)?.message || "Primary account updated");
       fetchAccounts();
     } else {
-      notifications.show({ message: getErrorMessage(error) || "Failed to set primary account", color: "red" });
+      notify.error(getErrorMessage(error) || "Failed to set primary account");
     }
   };
 
   const saveCurrentEdit = async () => {
     if (formData.account_number !== confirmAccNo) {
-      notifications.show({ message: "Account numbers do not match!", color: "red" });
+      notify.error("Account numbers do not match!");
       return;
     }
 
@@ -123,12 +123,12 @@ export default function PayoutInfo({ isActive }: { isActive?: boolean }) {
 
     const [res, error] = result;
     if (!error) {
-      notifications.show({ message: (res as any)?.message ||
-          (editingAccountId === "new" ? "New bank account added" : "Bank account updated"), color: "green" });
+      notify.success((res as any)?.message ||
+          (editingAccountId === "new" ? "New bank account added" : "Bank account updated"));
       setEditingAccountId(null);
       fetchAccounts();
     } else {
-      notifications.show({ message: getErrorMessage(error) || "Failed to save bank details", color: "red" });
+      notify.error(getErrorMessage(error) || "Failed to save bank details");
     }
   };
 

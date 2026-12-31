@@ -1,12 +1,12 @@
 "use client";
 import React, { useState } from "react";
+import { notify } from "@/lib/notify";
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, ArrowLeft, CheckCircle } from "@repo/design/lucide";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { notifications } from "@repo/design/mantine";
 
 import { Button } from "@repo/ui";
 import { ForgotPasswordSchema, ForgotPasswordFormData } from "@/types/auth";
@@ -59,7 +59,7 @@ const ForgotPasswordPage: React.FC = () => {
 
       if (result.success) {
         setIsSent(true);
-        notifications.show({ message: "Reset link sent! Please check your inbox.", color: "green" });
+        notify.success("Reset link sent! Please check your inbox.");
       } else {
         setServerError(result.error || "Failed to send reset link.");
       }

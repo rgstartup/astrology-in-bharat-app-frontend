@@ -193,6 +193,32 @@ export async function unwrapEnvelope<
 ): Promise<EnvelopeResult<T, TErrorBody>> {
   const result = await promise;
   if (!result.ok) {
+    const body = result.error.body as unknown as
+      | Partial<EnvelopeResponse<T>>
+      | undefined;
+    if (body && body.success === false && body.error && typeof body.error === "object") {
+      const envErr = body.error as EnvelopeErrorPayload;
+      const fieldErrors =
+        extractFieldErrors(envErr.details) ?? result.error.fieldErrors;
+      const error = new ApiError<TErrorBody>(
+        result.error.status,
+        envErr.message || result.error.message || "Request failed",
+        result.error.body,
+        result.error.headers,
+        {
+          errorCode: envErr.code ?? result.error.errorCode,
+          fieldErrors,
+          callSiteStack,
+        },
+      );
+      return {
+        ok: false,
+        data: (body.data as T | null) ?? null,
+        error,
+        meta: body.meta,
+      };
+    }
+
     return {
       ok: false,
       data: null,

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { notify } from "@/lib/notify";
 import { SegmentedControl } from "@mantine/core";
 import { useListState } from "@mantine/hooks";
-import { notifications } from "@repo/design/mantine";
 import { useAuthStore } from "@/store/useAuthStore";
 import { SummaryModal } from "@/components/common/SummaryModal";
 import { ChatRoomHeader } from "./components/header";
@@ -244,7 +244,7 @@ export function ChatRoomContent({
         consultationId: newFlowId,
         error: voiceError,
       });
-      notifications.show({ message: voiceError, color: "red" });
+      notify.error(voiceError);
       voiceClearError();
     }
   }, [voiceError, voiceClearError, newFlowId]);
@@ -315,7 +315,7 @@ export function ChatRoomContent({
   const handleAddQuickQuestion = async (questionText: string): Promise<boolean> => {
     const res = await addQuickQuestion(questionText);
     if (!res.ok || !res.data) {
-      notifications.show({ message: "Failed to add quick question", color: "red" });
+      notify.error("Failed to add quick question");
       return false;
     }
     const added = res.data;
@@ -328,7 +328,7 @@ export function ChatRoomContent({
   const handleRemoveQuickQuestion = async (id: number) => {
     const res = await removeQuickQuestion(id);
     if (!res.ok) {
-      notifications.show({ message: "Failed to remove quick question", color: "red" });
+      notify.error("Failed to remove quick question");
       return;
     }
     qqHandlers.filter((q) => q.id !== id);

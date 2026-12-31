@@ -1,4 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { notify } from "@/lib/notify";
 import { 
     updatePersonalInfo, 
     updatePricing, 
@@ -17,7 +18,6 @@ import {
 import { getAccount } from "@/features/onboarding/api";
 import { Profile, Gender, Todo, DocumentItem } from "@/types/profile";
 import { useAuthStore } from "@/store/useAuthStore";
-import { notifications } from "@repo/design/mantine";
 import { getErrorMessage } from "@repo/lib";
 
 /**
@@ -173,6 +173,11 @@ export const constructProfilePayload = (profile: Profile) => {
     };
 };
 
+/**
+ * @deprecated Fetch expert account details server-side via
+ * `serverAPI.get<ExpertAccount>(API_ROUTES.ACCOUNT.ROOT)` instead of using
+ * this client-side React Query hook.
+ */
 export const useProfile = () => {
     const { user: authUser } = useAuthStore();
     const queryClient = useQueryClient();
@@ -272,7 +277,7 @@ export const useProfile = () => {
                 return updated;
             });
 
-            notifications.show({ message: `${variables.section.charAt(0).toUpperCase() + variables.section.slice(1).replace('_', ' ')} updated!`, color: "green" });
+            notify.success(`${variables.section.charAt(0).toUpperCase() + variables.section.slice(1).replace('_', ' ')} updated!`);
         }
     });
 

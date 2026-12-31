@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { notify } from "@/lib/notify";
 import { useRouter } from "@/i18n/navigation";
-import { notifications } from "@repo/design/mantine";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useChatIncoming } from "@/realtime/hooks/use-chat-incoming";
 import { useVoiceSession } from "@/realtime/hooks/use-voice-session";
@@ -111,7 +111,7 @@ export function ChatIncomingStack() {
       setMicGranted(true);
     } catch (err) {
       console.warn("Microphone access denied:", err);
-      notifications.show({ message: "Microphone access is required for voice and video consultations", color: "red" });
+      notify.error("Microphone access is required for voice and video consultations");
     }
   };
 
@@ -260,7 +260,7 @@ export function ChatIncomingStack() {
         delete next[consultationId];
         return next;
       });
-      notifications.show({ message: "Could not accept the consultation request", color: "red" });
+      notify.error("Could not accept the consultation request");
     }
   };
 

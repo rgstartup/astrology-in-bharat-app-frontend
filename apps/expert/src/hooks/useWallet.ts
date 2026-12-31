@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { notify } from "@/lib/notify";
 import { getWalletBalance, getWalletTransactions, requestWithdrawal } from "@/lib/wallet";
 import { getBankAccounts } from "@/lib/profile";
-import { notifications } from "@repo/design/mantine";
 import { getErrorMessage } from "@repo/lib";
 
 // Helper to handle [data, error] pattern and throw for React Query
@@ -48,10 +48,10 @@ export const useWallet = () => {
     onSuccess: () => {
       // Invalidate queries to trigger refresh
       queryClient.invalidateQueries({ queryKey: ["wallet"] });
-      notifications.show({ message: "Withdrawal request submitted successfully!", color: "green" });
+      notify.success("Withdrawal request submitted successfully!");
     },
     onError: (error: Error) => {
-      notifications.show({ message: getErrorMessage(error) || "Failed to submit withdrawal request", color: "red" });
+      notify.error(getErrorMessage(error) || "Failed to submit withdrawal request");
     },
   });
 

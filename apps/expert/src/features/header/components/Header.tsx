@@ -8,7 +8,6 @@ import {
   ActionIcon,
   Anchor,
   Avatar,
-  Badge,
   Box,
   Burger,
   Button,
@@ -18,15 +17,15 @@ import {
   Modal,
   Popover,
   Stack,
-  Switch,
   Text,
   Title,
 } from "@mantine/core";
 import { Bell, Settings } from "@repo/design/lucide";
-import { useHeaderState } from "@/hooks/useHeaderState";
+import { useHeaderState } from "../hooks/useHeaderState";
 import { useAuthStore } from "@/store/useAuthStore";
 import { HeaderProfileMenu } from "./HeaderProfileMenu";
-import expertMenu from "../../../public/data/expert_menu.json";
+import { OnlineToggle } from "../online-toggle";
+import expertMenu from "../../../../public/data/expert_menu.json";
 import classes from "./header.module.css";
 
 const ROUTE_TITLES: Record<string, string> = {
@@ -39,7 +38,14 @@ const ROUTE_TITLES: Record<string, string> = {
   "/dashboard/manage-profile": "Profile",
   "/dashboard/profile": "Profile",
   "/dashboard/profilemanagement": "Settings",
-  "/dashboard/settings": "Settings",
+  "/dashboard/settings": "Settings Overview",
+  "/dashboard/settings/about-me": "About Me",
+  "/dashboard/settings/expertise-pricing": "Expertise & Pricing",
+  "/dashboard/settings/portfolio-media": "Portfolio & Media",
+  "/dashboard/settings/payout-bank": "Payout & Bank Info",
+  "/dashboard/settings/certificates": "Certificates",
+  "/dashboard/settings/notifications": "Notifications",
+  "/dashboard/settings/security": "Security & Privacy",
 };
 
 function getHeaderTitle(pathname: string): string {
@@ -69,12 +75,9 @@ export const Header: React.FC<HeaderProps> = ({
   toggleSidebar,
 }) => {
   const {
-    isOnline,
-    loading,
     notifications,
     isNotificationOpen,
     setIsNotificationOpen,
-    handleToggleAvailability,
     handleClearNotifications,
     user,
   } = useHeaderState();
@@ -119,25 +122,7 @@ export const Header: React.FC<HeaderProps> = ({
           </Title>
 
           <Group gap="sm" wrap="nowrap" ml="auto">
-            <Group gap="xs" wrap="nowrap" mr={4}>
-              <Switch
-                checked={isOnline}
-                onChange={handleToggleAvailability}
-                disabled={loading}
-                color="emerald"
-                size="sm"
-                aria-label={isOnline ? "Go Offline" : "Go Online"}
-              />
-              <Badge
-                variant="light"
-                color={isOnline ? "emerald" : "gray"}
-                size="sm"
-                radius="xl"
-                visibleFrom="xs"
-              >
-                {isOnline ? "Online" : "Offline"}
-              </Badge>
-            </Group>
+            <OnlineToggle />
 
             <Group gap={4} wrap="nowrap">
               <Popover

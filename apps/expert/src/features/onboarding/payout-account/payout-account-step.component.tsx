@@ -1,5 +1,6 @@
 "use client";
 
+import { notify } from "@/lib/notify";
 import {
   Alert,
   Box,
@@ -10,7 +11,7 @@ import {
   Text,
   TextInput,
 } from "@mantine/core";
-import { schemaResolver, useForm, notifications } from "@repo/design/mantine";
+import { schemaResolver, useForm } from "@repo/design/mantine";
 import { Shield } from "@repo/design/lucide";
 import { getErrorMessage } from "@repo/lib";
 import {
@@ -61,8 +62,8 @@ export function PayoutAccountStep({
     });
 
     if (!initResult.ok || !initResult.data) {
-      notifications.show({ message: getErrorMessage(initResult.error) ||
-          "Failed to start payout account setup", color: "red" });
+      notify.error(getErrorMessage(initResult.error) ||
+          "Failed to start payout account setup");
       return;
     }
 
@@ -79,12 +80,12 @@ export function PayoutAccountStep({
     });
 
     if (!completeResult.ok) {
-      notifications.show({ message: getErrorMessage(completeResult.error) ||
-          "Failed to link payout account", color: "red" });
+      notify.error(getErrorMessage(completeResult.error) ||
+          "Failed to link payout account");
       return;
     }
 
-    notifications.show({ message: "Payout account linked", color: "green" });
+    notify.success("Payout account linked");
     onSaved();
   };
 

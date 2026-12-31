@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { notify } from "@/lib/notify";
 import {
   ActionIcon,
   Badge,
@@ -24,7 +25,6 @@ import {
   Trash2,
   Video,
 } from "@repo/design/lucide";
-import { notifications } from "@repo/design/mantine";
 import { toPricingProfile } from "@/lib/profile";
 import { useManageServicesStore } from "@/features/dashboard/store/manage-services.store";
 import {
@@ -104,9 +104,9 @@ export function ManageConsultationsClient({
     const result = await updateService(updated);
     if (result) {
       setModalMode(null);
-      notifications.show({ message: "Service updated.", color: "green" });
+      notify.success("Service updated.");
     } else {
-      notifications.show({ message: "Failed to update service.", color: "red" });
+      notify.error("Failed to update service.");
     }
   };
 
@@ -121,9 +121,9 @@ export function ManageConsultationsClient({
       useManageServicesStore.setState({
         profile: { ...profile, custom_services: updated },
       });
-      notifications.show({ message: "Service removed.", color: "green" });
+      notify.success("Service removed.");
     } catch {
-      notifications.show({ message: "Failed to remove service.", color: "red" });
+      notify.error("Failed to remove service.");
     }
   };
 

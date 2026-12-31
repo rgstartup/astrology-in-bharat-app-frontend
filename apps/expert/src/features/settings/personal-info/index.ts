@@ -5,6 +5,7 @@ export {
   personalInfoSchema,
   toPersonalInfoFormValues,
   toPersonalInfoPayload,
+  toProfileFromAccount,
 } from "./schema/personal-info.schema";
 export type {
   PersonalInfoApiPayload,

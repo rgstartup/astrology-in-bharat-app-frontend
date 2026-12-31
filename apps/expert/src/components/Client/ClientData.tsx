@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState, useMemo, useEffect } from "react";
+import { notify } from "@/lib/notify";
 import ClientHeader from "./ClientHeader";
 import ClientTable from "./ClientTable";
 import ClientMobileList from "./ClientMobileList";
 import { Client, SortConfig, SortKey } from "./types";
 import apiV2 from "@/api/apiV2";
-import { notifications } from "@repo/design/mantine";
 import * as LucideIcons from "@repo/design/lucide";
 import { useAuthStore } from "@/store/useAuthStore";
 import Button from "../ui/button";
@@ -128,7 +128,7 @@ export default function ClientsPage() {
         setClients(mappedClients);
       } catch (error) {
         console.error("Failed to fetch clients:", error);
-        notifications.show({ message: "Failed to load clients history", color: "red" });
+        notify.error("Failed to load clients history");
       } finally {
         setLoading(false);
       }
@@ -157,7 +157,7 @@ export default function ClientsPage() {
         setChatMessages(messages);
       } catch (error) {
         console.error("Failed to load chat history:", error);
-        notifications.show({ message: "Failed to load chat history", color: "red" });
+        notify.error("Failed to load chat history");
       } finally {
         setLoadingChat(false);
       }

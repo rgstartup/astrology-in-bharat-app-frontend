@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useCallback } from "react";
+import { notify } from "@/lib/notify";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
-import { notifications } from "@repo/design/mantine";
 import { API_ROUTES } from "@/utils/api.routes";
 
 export interface UseGoogleLoginOptions {
@@ -40,7 +40,7 @@ export function useGoogleLogin(options: UseGoogleLoginOptions = {}) {
       if (onError) {
         onError(message);
       } else {
-        notifications.show({ message: message, color: "red" });
+        notify.error(message);
       }
 
       // Clean up error query param from URL

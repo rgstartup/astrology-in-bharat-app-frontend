@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, Suspense } from "react";
+import { notify } from "@/lib/notify";
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,7 +8,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Lock, Eye, EyeOff, CheckCircle, ShieldCheck } from "@repo/design/lucide";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { notifications } from "@repo/design/mantine";
 
 import { Button, Loading } from "@repo/ui";
 import { ResetPasswordSchema, ResetPasswordFormData } from "@/types/auth";
@@ -49,7 +49,7 @@ const ResetPasswordContent: React.FC = () => {
 
   useEffect(() => {
     if (!token) {
-      notifications.show({ message: "Invalid or missing reset token.", color: "red" });
+      notify.error("Invalid or missing reset token.");
       router.push("/");
     }
   }, [token, router]);
@@ -72,7 +72,7 @@ const ResetPasswordContent: React.FC = () => {
 
       if (result.success) {
         setIsSuccess(true);
-        notifications.show({ message: "Password reset successful!", color: "green" });
+        notify.success("Password reset successful!");
         setTimeout(() => {
           router.push("/");
         }, 3000);

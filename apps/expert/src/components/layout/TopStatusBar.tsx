@@ -36,7 +36,7 @@ export function useAccountStatusBanner(): AccountStatusBanner | null {
         ? `Profile rejected: ${reason}`
         : "Profile rejected. Please review and update your details.",
       ctaLabel: "Fix profile",
-      ctaHref: "/dashboard/settings?tab=about-expert",
+      ctaHref: "/dashboard/settings/about-me",
     };
   }
 

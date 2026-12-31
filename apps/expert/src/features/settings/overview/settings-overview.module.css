@@ -1,0 +1,318 @@
+/* Hallmark: settings-overview · app-screen · warm-stone-terracotta */
+/* Operate mode: clean account-management hub using existing --app-* tokens only. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1120px;
+  width: 100%;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.headerIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--app-primary-tint);
+  color: var(--app-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pageTitle {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--app-text);
+  margin: 0;
+}
+
+.pageSubtitle {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--app-text-muted);
+  margin: 0;
+}
+
+/* Profile Completion Card */
+.completionCard {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+}
+
+.completionRingWrap {
+  flex-shrink: 0;
+}
+
+.completionRingValue {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--app-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.completionBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.completionTopRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.completionTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--app-text);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.completionMeta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--app-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.completionDesc {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--app-text-muted);
+  margin: 0;
+}
+
+.completionBarRow {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.completionProgress {
+  flex: 1;
+  min-width: 0;
+}
+
+.completionRemaining {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--app-text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sections */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--app-text);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Navigation Card */
+.navCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  height: 100%;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.navCard:hover {
+  border-color: var(--app-primary);
+  background: var(--app-surface);
+}
+
+.navCard:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+.navCardTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.cardIconTile {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--app-surface-secondary);
+  color: var(--app-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.navCard:hover .cardIconTile {
+  background: var(--app-primary-tint);
+  color: var(--app-primary);
+}
+
+.cardText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cardTitle {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--app-text);
+  margin: 0;
+}
+
+.cardDescription {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--app-text-muted);
+  margin: 0;
+}
+
+.cardArrow {
+  color: var(--app-text-muted);
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: transform 140ms ease, color 140ms ease;
+}
+
+.navCard:hover .cardArrow {
+  transform: translateX(2px);
+  color: var(--app-primary);
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 52px;
+  min-height: 20px;
+}
+
+/* Support Band */
+.supportCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--app-surface-secondary);
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+}
+
+.supportText {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.supportIcon {
+  color: var(--app-text-muted);
+  flex-shrink: 0;
+}
+
+.supportTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--app-text);
+  margin: 0;
+}
+
+.supportDesc {
+  font-size: 13px;
+  color: var(--app-text-muted);
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .completionCard {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+  }
+
+  .completionBarRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .completionProgress {
+    width: 100%;
+  }
+
+  .supportCard {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navCard,
+  .cardIconTile,
+  .cardArrow {
+    transition: none;
+  }
+}

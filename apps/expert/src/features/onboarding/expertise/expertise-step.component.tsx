@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { notify } from "@/lib/notify";
 import {
   Autocomplete,
   Box,
@@ -12,7 +13,6 @@ import {
 } from "@mantine/core";
 import { Check, Plus, Search } from "@repo/design/lucide";
 import { cx } from "@repo/design/cn";
-import { notifications } from "@repo/design/mantine";
 import type {
   ProfessionItem,
   SpecializationItem,
@@ -110,7 +110,7 @@ export function ExpertiseStep({
 
   const handleAddProfession = async () => {
     if (trimmedProfQuery.length < 2) {
-      notifications.show({ message: "Enter at least 2 characters for the profession title.", color: "red" });
+      notify.error("Enter at least 2 characters for the profession title.");
       return;
     }
 
@@ -119,7 +119,7 @@ export function ExpertiseStep({
     setAddingProfession(false);
 
     if (!result.ok || !result.data) {
-      notifications.show({ message: result.error || "Could not add profession", color: "red" });
+      notify.error(result.error || "Could not add profession");
       return;
     }
 
@@ -131,7 +131,7 @@ export function ExpertiseStep({
       onToggleProfession(created.slug);
     }
     setProfQuery("");
-    notifications.show({ message: `Added "${created.title}"`, color: "green" });
+    notify.success(`Added "${created.title}"`);
   };
 
   const handleSelectSpecialization = (title: string) => {
@@ -146,7 +146,7 @@ export function ExpertiseStep({
 
   const handleAddSpecialization = async () => {
     if (trimmedSpecQuery.length < 2) {
-      notifications.show({ message: "Enter at least 2 characters for the specialization title.", color: "red" });
+      notify.error("Enter at least 2 characters for the specialization title.");
       return;
     }
 
@@ -155,7 +155,7 @@ export function ExpertiseStep({
     setAddingSpecialization(false);
 
     if (!result.ok || !result.data) {
-      notifications.show({ message: result.error || "Could not add specialization", color: "red" });
+      notify.error(result.error || "Could not add specialization");
       return;
     }
 
@@ -167,7 +167,7 @@ export function ExpertiseStep({
       onToggleSpecialization(created.slug);
     }
     setSpecQuery("");
-    notifications.show({ message: `Added "${created.title}"`, color: "green" });
+    notify.success(`Added "${created.title}"`);
   };
 
   return (

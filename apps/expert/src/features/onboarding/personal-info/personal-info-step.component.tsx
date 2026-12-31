@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { notify } from "@/lib/notify";
 import {
   Box,
   Button,
@@ -11,7 +12,7 @@ import {
   Textarea,
   TextInput,
 } from "@mantine/core";
-import { schemaResolver, useForm, notifications } from "@repo/design/mantine";
+import { schemaResolver, useForm } from "@repo/design/mantine";
 import apiV2 from "@/api/apiV2";
 import { API_ROUTES } from "@/utils/api.routes";
 import {
@@ -95,7 +96,7 @@ export function PersonalInfoStep({
     });
 
     if (!result.ok) {
-      notifications.show({ message: result.error?.message || "Failed to save personal info", color: "red" });
+      notify.error(result.error?.message || "Failed to save personal info");
       return;
     }
 

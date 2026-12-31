@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { notify } from "@/lib/notify";
 import { useRouter } from "next/navigation";
-import { modals, notifications } from "@repo/design/mantine";
+import { modals } from "@repo/design/mantine";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getChatSession, getChatHistory, activateChatSession } from "../api/chat-session.api";
 import { useChat } from "@/realtime/hooks/use-chat";
@@ -201,11 +202,7 @@ export function useChatRoomSession(sessionId: string, newFlowId: number | null, 
   useEffect(() => {
     if (!endedVerdict) return;
     setSessionStatus("completed");
-    notifications.show({
-        message: "Session has ended. Redirecting...",
-        color: "blue",
-        autoClose: 2000,
-      });
+    notify.info({ message: "Session has ended. Redirecting...", autoClose: 2000 });
     setTimeout(() => router.push("/dashboard/consultations"), 2000);
   }, [endedVerdict, router]);
 
@@ -215,11 +212,7 @@ export function useChatRoomSession(sessionId: string, newFlowId: number | null, 
 
   useEffect(() => {
     if (isBalanceExhaustionPause) {
-      notifications.show({
-        id: `chat_paused_${newFlowId ?? sessionId}`,
-        message: "Client balance exhausted — chat paused. Waiting for recharge.",
-        color: "orange",
-      });
+      notify.warning({ id: `chat_paused_${newFlowId ?? sessionId}`, message: "Client balance exhausted — chat paused. Waiting for recharge." });
     }
   }, [isBalanceExhaustionPause, newFlowId, sessionId]);
 
@@ -331,7 +324,7 @@ export function useChatRoomSession(sessionId: string, newFlowId: number | null, 
       if (msg.includes("active")) {
         setSessionStatus("active");
       } else {
-        notifications.show({ message: msg, color: "red" });
+        notify.error(msg);
       }
     }
     setIsActivating(false);
@@ -343,12 +336,12 @@ export function useChatRoomSession(sessionId: string, newFlowId: number | null, 
         const ack = await endLiveChat();
         const status = (ack as { status?: string } | undefined)?.status;
         if (status && status !== "ended" && status !== "ignored") {
-          notifications.show({ message: "Failed to end chat. Please try again.", color: "red" });
+          notify.error("Failed to end chat. Please try again.");
           return;
         }
         setSessionStatus("completed");
       } catch {
-        notifications.show({ message: "Failed to end chat. Please try again.", color: "red" });
+        notify.error("Failed to end chat. Please try again.");
         return;
       }
     }

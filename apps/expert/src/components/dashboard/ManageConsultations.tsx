@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { notify } from "@/lib/notify";
 import {
   MessageSquare,
   Phone,
@@ -17,7 +18,6 @@ import {
   ServiceModal,
   ServiceModalService,
 } from "@/components/shared/ServiceModal";
-import { notifications } from "@repo/design/mantine";
 import { Loading } from "@repo/ui";
 import ManageServicesEmpty from "@/app/[locale]/dashboard/(root)/@manage-services/ManageServicesEmpty";
 
@@ -103,9 +103,9 @@ export const ManageConsultations: React.FC = () => {
       );
       await updateProfile({ custom_services: updated });
       setProfile({ ...profile, custom_services: updated });
-      notifications.show({ message: "Service removed.", color: "green" });
+      notify.success("Service removed.");
     } catch {
-      notifications.show({ message: "Failed to remove service.", color: "red" });
+      notify.error("Failed to remove service.");
     }
   };
 

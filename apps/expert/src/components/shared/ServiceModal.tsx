@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { notify } from "@/lib/notify";
 import { X, Sparkles, Save } from "@repo/design/lucide";
-import { notifications } from "@repo/design/mantine";
 import { updateProfile, updatePricing } from "@/lib/profile";
 import { Loading } from "@repo/ui";
 import { getErrorMessage } from "@repo/lib/utils/error";
@@ -63,18 +63,18 @@ export function ServiceModal({
     if (!profile) return;
 
     if (price < 0) {
-      notifications.show({ message: "Price cannot be negative.", color: "red" });
+      notify.error("Price cannot be negative.");
       return;
     }
 
     // Add mode → always creates a custom service
     if (!isEdit) {
       if (!name.trim()) {
-        notifications.show({ message: "Please provide a service name.", color: "red" });
+        notify.error("Please provide a service name.");
         return;
       }
       if (price <= 0) {
-        notifications.show({ message: "Please provide a valid price.", color: "red" });
+        notify.error("Please provide a valid price.");
         return;
       }
       try {
@@ -89,14 +89,14 @@ export function ServiceModal({
         const updated = [...(profile.custom_services || []), newItem];
         const [res, error] = await updateProfile({ custom_services: updated });
         if (error) {
-          notifications.show({ message: getErrorMessage(error) || "Failed to add service.", color: "red" });
+          notify.error(getErrorMessage(error) || "Failed to add service.");
           return;
         }
         onSaved({ ...profile, custom_services: updated });
-        notifications.show({ message: "Service added successfully!", color: "green" });
+        notify.success("Service added successfully!");
         onClose();
       } catch (err: any) {
-        notifications.show({ message: getErrorMessage(err) || "Failed to add service.", color: "red" });
+        notify.error(getErrorMessage(err) || "Failed to add service.");
       } finally {
         setSaving(false);
       }
@@ -116,7 +116,7 @@ export function ServiceModal({
         );
         const [_, error] = await updateProfile({ custom_services: updated });
         if (error) {
-          notifications.show({ message: getErrorMessage(error) || "Failed to save service.", color: "red" });
+          notify.error(getErrorMessage(error) || "Failed to save service.");
           return;
         }
         onSaved({ ...profile, custom_services: updated });
@@ -125,15 +125,15 @@ export function ServiceModal({
         const payload = { [service.key]: Number(price) };
         const [_, error] = await updatePricing(payload);
         if (error) {
-          notifications.show({ message: getErrorMessage(error) || "Failed to save pricing.", color: "red" });
+          notify.error(getErrorMessage(error) || "Failed to save pricing.");
           return;
         }
         onSaved({ ...profile, ...payload } as PricingProfile);
       }
-      notifications.show({ message: "Service updated successfully!", color: "green" });
+      notify.success("Service updated successfully!");
       onClose();
     } catch (err: any) {
-      notifications.show({ message: getErrorMessage(err) || "Failed to save service.", color: "red" });
+      notify.error(getErrorMessage(err) || "Failed to save service.");
     } finally {
       setSaving(false);
     }

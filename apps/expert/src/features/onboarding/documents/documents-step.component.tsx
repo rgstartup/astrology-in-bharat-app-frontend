@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { notify } from "@/lib/notify";
 import {
   ActionIcon,
   Badge,
@@ -21,7 +22,6 @@ import {
   Video,
   X,
 } from "@repo/design/lucide";
-import { notifications } from "@repo/design/mantine";
 import { getErrorMessage } from "@repo/lib";
 import apiV2 from "@/api/apiV2";
 import { uploadDocument, uploadVideo } from "@/lib/profile";
@@ -79,18 +79,18 @@ export function DocumentsStep({
     setUploadingIntro(false);
 
     if (error || !data) {
-      notifications.show({ message: getErrorMessage(error) || "Failed to upload intro video", color: "red" });
+      notify.error(getErrorMessage(error) || "Failed to upload intro video");
       return;
     }
 
     const url = data.fileUrl || data.url || data.secureUrl;
     if (!url) {
-      notifications.show({ message: "Upload succeeded but video URL is missing", color: "red" });
+      notify.error("Upload succeeded but video URL is missing");
       return;
     }
 
     setIntroVideo({ url, name: file.name });
-    notifications.show({ message: "Intro video uploaded", color: "green" });
+    notify.success("Intro video uploaded");
   };
 
   const handleMediaUpload = async (file: File | undefined) => {
@@ -103,13 +103,13 @@ export function DocumentsStep({
     setUploadingMedia(false);
 
     if (error || !data) {
-      notifications.show({ message: getErrorMessage(error) || "Failed to upload media", color: "red" });
+      notify.error(getErrorMessage(error) || "Failed to upload media");
       return;
     }
 
     const url = data.fileUrl || data.url || data.path || data.secureUrl;
     if (!url) {
-      notifications.show({ message: "Upload succeeded but media URL is missing", color: "red" });
+      notify.error("Upload succeeded but media URL is missing");
       return;
     }
 
@@ -131,13 +131,13 @@ export function DocumentsStep({
     setUploadingDoc(false);
 
     if (error || !data) {
-      notifications.show({ message: getErrorMessage(error) || "Failed to upload document", color: "red" });
+      notify.error(getErrorMessage(error) || "Failed to upload document");
       return;
     }
 
     const url = data.fileUrl || data.url || data.path;
     if (!url) {
-      notifications.show({ message: "Upload succeeded but document URL is missing", color: "red" });
+      notify.error("Upload succeeded but document URL is missing");
       return;
     }
 
@@ -180,11 +180,11 @@ export function DocumentsStep({
     setSaving(false);
 
     if (!result.ok) {
-      notifications.show({ message: result.error?.message || "Failed to save media & documents", color: "red" });
+      notify.error(result.error?.message || "Failed to save media & documents");
       return;
     }
 
-    notifications.show({ message: "Media & documents saved", color: "green" });
+    notify.success("Media & documents saved");
     onSaved();
   };
 

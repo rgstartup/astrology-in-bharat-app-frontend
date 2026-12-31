@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useCallback, createContext, useContext, useMemo } from "react";
+import { notify } from "@/lib/notify";
 import { useRealtime } from "@/realtime/socket-provider";
 import { useSocketEvent } from "@/realtime/hooks/use-socket-event";
 import { useAuthStore } from "@/store/auth.store";
@@ -12,7 +13,6 @@ import {
   deleteAll,
 } from "./api";
 import type { ExpertNotification } from "./types";
-import { notifications } from "@repo/design/mantine";
 
 const SUBSCRIBE_EVENT = "notification:subscribe";
 const NEW_EVENT = "notification:new";
@@ -71,10 +71,7 @@ export function NotificationProvider({
   const onNew = useCallback(
     (payload: { notification: ExpertNotification }) => {
       prependNotification(payload.notification);
-      notifications.show({
-        title: payload.notification.title,
-        message: payload.notification.message || payload.notification.title,
-      });
+      notify.info({ title: payload.notification.title, message: payload.notification.message || payload.notification.title });
     },
     [prependNotification],
   );

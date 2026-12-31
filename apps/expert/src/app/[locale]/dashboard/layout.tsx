@@ -4,7 +4,7 @@ import React from "react";
 import { AppShell, Box } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { Sidebar } from "@/components/layout/Sidebar";
-import { Header } from "@/components/layout/Header";
+import { Header } from "@/features/header";
 import {
   TopStatusBar,
   useAccountStatusBanner,

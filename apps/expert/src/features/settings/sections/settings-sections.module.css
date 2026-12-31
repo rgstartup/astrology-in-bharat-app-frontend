@@ -1,0 +1,381 @@
+/* Hallmark: settings-subpages · app-screen · warm-stone-terracotta */
+/* Operate mode: clean flat surfaces using --app-* tokens only. Zero nested cards. */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sectionCard {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sectionHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sectionTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--app-text);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.sectionDesc {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--app-text-muted);
+  margin: 0;
+}
+
+.rateGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rateGridTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fieldCell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--app-surface-secondary);
+}
+
+.fieldLabelRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--app-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fieldIcon {
+  color: var(--app-primary);
+  flex-shrink: 0;
+}
+
+.actionsBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--app-border);
+}
+
+/* Media & Portfolio */
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 20px;
+  border-radius: 12px;
+  border: 1px dashed var(--app-border);
+  background: var(--app-surface-secondary);
+  text-align: center;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.dropzone:hover {
+  border-color: var(--app-primary);
+  background: var(--app-primary-tint);
+}
+
+.dropzoneIcon {
+  color: var(--app-primary);
+}
+
+.dropzoneTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--app-text);
+  margin: 0;
+}
+
+.dropzoneHint {
+  font-size: 12px;
+  color: var(--app-text-muted);
+  margin: 0;
+}
+
+.introSplit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.introControls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--app-surface-secondary);
+}
+
+.videoPreviewWrap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface-secondary);
+  width: 100%;
+}
+
+.dualGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.dualGrid > .sectionCard {
+  height: 100%;
+}
+
+.videoPlayer {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.mediaGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mediaTile {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface-secondary);
+}
+
+.mediaImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mediaRemoveBtn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--app-surface);
+  color: var(--app-danger);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.mediaRemoveBtn:hover {
+  border-color: var(--app-danger);
+}
+
+.mediaRemoveBtn:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+.addTile {
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  border: 1px dashed var(--app-border);
+  background: var(--app-surface-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--app-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.addTile:hover {
+  border-color: var(--app-primary);
+  color: var(--app-primary);
+  background: var(--app-primary-tint);
+}
+
+.addTile:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+.inlineAddRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.inlineAddInput {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* Rows (Certificates / Supporting docs / Video links) */
+.rowList {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.listRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-surface);
+}
+
+.listRow:last-child {
+  border-bottom: none;
+}
+
+.listRowMain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.rowIconTile {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--app-primary-tint);
+  color: var(--app-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rowText {
+  min-width: 0;
+  flex: 1;
+}
+
+.rowTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--app-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.rowSub {
+  font-size: 12px;
+  color: var(--app-text-muted);
+  margin: 0;
+}
+
+.rowActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.emptyState {
+  padding: 24px 16px;
+  border-radius: 10px;
+  border: 1px dashed var(--app-border);
+  background: var(--app-surface-secondary);
+  text-align: center;
+  color: var(--app-text-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .rateGrid,
+  .mediaGrid,
+  .introSplit,
+  .dualGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dualGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .sectionCard {
+    padding: 16px;
+  }
+
+  .rateGrid,
+  .rateGridTwo,
+  .mediaGrid,
+  .introSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .actionsBar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropzone,
+  .mediaRemoveBtn,
+  .addTile {
+    transition: none;
+  }
+}

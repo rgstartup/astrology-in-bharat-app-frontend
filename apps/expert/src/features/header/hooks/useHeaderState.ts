@@ -1,15 +1,13 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { notifications as mantineNotifications } from "@repo/design/mantine";
+import { notify } from "@/lib/notify";
 import { useUnreadCount, useNotifications, useNotificationActions } from "@/features/notifications";
 import { useAuthStore } from "@/store/auth.store";
-import { useExpertAvailability } from "./useExpertAvailability";
 import { getErrorMessage } from "@repo/lib";
 
 export const useHeaderState = () => {
   const { user, isAuthenticated } = useAuthStore();
-  const { isOnline, loading, toggleAvailability } = useExpertAvailability();
   const notifications = useNotifications();
   const unreadCount = useUnreadCount();
   const { deleteAllNotifications } = useNotificationActions();
@@ -41,7 +39,7 @@ export const useHeaderState = () => {
 
     setShowKycNotice(false);
     setIsNotificationOpen(false);
-    mantineNotifications.show({ message: "Notifications cleared", color: "green" });
+    notify.success("Notifications cleared");
   };
 
   const checkClosePopup = () => {
@@ -51,8 +49,6 @@ export const useHeaderState = () => {
   };
 
   return {
-    isOnline,
-    loading,
     searchQuery,
     setSearchQuery,
     notifications,
@@ -61,7 +57,6 @@ export const useHeaderState = () => {
     setIsNotificationOpen,
     isHoveringIcon,
     isHoveringPopup,
-    handleToggleAvailability: toggleAvailability,
     handleClearNotifications,
     checkClosePopup,
     user,

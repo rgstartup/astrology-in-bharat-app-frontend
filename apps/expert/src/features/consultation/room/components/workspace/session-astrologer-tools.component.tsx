@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { notify } from "@/lib/notify";
 import { useFormatter } from "next-intl";
 import {
   ActionIcon,
@@ -20,7 +21,6 @@ import {
 } from "@mantine/core";
 import { useDisclosure, useListState } from "@mantine/hooks";
 import { Plus, Trash2 } from "@repo/design/lucide";
-import { notifications } from "@repo/design/mantine";
 import {
   createTaxonomyTag,
   listTaxonomyTags,
@@ -441,7 +441,7 @@ export function SessionAstrologerTools({
     if (consultationId == null) return;
     const res = await saveConsultationNotes(consultationId, { tags: nextTags });
     if (!res.ok) {
-      notifications.show({ message: "Failed to update tags", color: "red" });
+      notify.error("Failed to update tags");
     }
   };
 

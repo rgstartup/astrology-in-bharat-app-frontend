@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { notify } from "@/lib/notify";
 import {
   Avatar,
   Badge,
@@ -20,7 +21,7 @@ import {
   TextInput,
   UnstyledButton,
 } from "@mantine/core";
-import { schemaResolver, useForm, notifications } from "@repo/design/mantine";
+import { schemaResolver, useForm } from "@repo/design/mantine";
 import { ChevronDown, ChevronUp, Save } from "@repo/design/lucide";
 import type { Profile } from "@/types/profile";
 import { updatePersonalInfoApi } from "../api/update-personal-info";
@@ -40,7 +41,7 @@ export interface PersonalInfoFormProps {
 /**
  * Redesigned Personal Info settings form using Mantine uncontrolled `useForm`
  * from `@repo/design/mantine`, Zod validation via `schemaResolver`, and
- * direct API submission to `/expert/personal-info`.
+ * direct API submission to `/expert/account/personal-info`.
  */
 export function PersonalInfoForm({ profile, onSaved }: PersonalInfoFormProps) {
   const [addressOpen, setAddressOpen] = useState(false);
@@ -67,12 +68,24 @@ export function PersonalInfoForm({ profile, onSaved }: PersonalInfoFormProps) {
     const result = await updatePersonalInfoApi(payload);
 
     if (!result.ok) {
-      notifications.show({ message: result.error?.message || "Failed to update personal info", color: "red" });
+      const fieldErrors = result.error?.fieldErrors;
+      if (fieldErrors) {
+        const nextErrors: Record<string, string> = {};
+        for (const [field, messages] of Object.entries(fieldErrors)) {
+          if (messages?.length) {
+            nextErrors[field] = messages[0]!;
+          }
+        }
+        if (Object.keys(nextErrors).length > 0) {
+          form.setErrors(nextErrors);
+        }
+      }
+      notify.error(result.error?.message || "Failed to update personal info");
       return;
     }
 
     form.resetDirty(values);
-    notifications.show({ message: "Personal info updated", color: "green" });
+    notify.success("Personal info updated");
     onSaved?.(values);
   };
 
